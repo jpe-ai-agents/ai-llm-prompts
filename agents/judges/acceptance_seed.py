@@ -38,6 +38,38 @@ def _exact(rows, field, value, description):
     return int(matches[0]["id"])
 
 
+def youtrack_tag(action, run_id, url, token, opener=None):
+    """Create or delete the run-specific YouTrack acceptance tag."""
+    if action not in {"create", "delete"}:
+        raise ValueError(f"unsupported YouTrack tag action {action}")
+    base_url = url[:-1] if url.endswith("/") else url
+    send = opener or _urllib_opener(token)
+    name = f"clerk-acceptance-{run_id}"
+
+    def request(method, request_url, body=None, expected=None):
+        status, data = send(method, request_url, body)
+        if expected is not None and status != expected:
+            raise ValueError(f"YouTrack {method} {request_url} status {status}")
+        if expected is None and not 200 <= status < 300:
+            raise ValueError(f"YouTrack {method} {request_url} status {status}")
+        return data
+
+    if action == "create":
+        reply = request("POST", f"{base_url}/api/tags?fields=id,name", {"name": name}, 200)
+        if not isinstance(reply, dict) or "id" not in reply:
+            raise ValueError("YouTrack tag creation response has no id")
+        print(f"seed youtrack-clerk {run_id}: tag created")
+        return
+
+    rows = request("GET", f"{base_url}/api/tags?fields=id,name&$top=1000") or []
+    matches = [row for row in rows if isinstance(row, dict) and row.get("name") == name]
+    if not matches:
+        print(f"seed youtrack-clerk {run_id}: no tag to delete")
+        return
+    for row in matches:
+        request("DELETE", f"{base_url}/api/tags/{row['id']}")
+
+
 def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
          opener=None, environ=None, now=None):
     """Create a suite's seed steps in order and print its step count."""
@@ -154,8 +186,26 @@ def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
 
 
 def main():
-    if len(sys.argv) != 3: print("usage: acceptance_seed.py <suite> <run_id>", file=sys.stderr); return 2
-    suite, run_id = sys.argv[1:]
+    if len(sys.argv) == 4 and sys.argv[1] == "--teardown":
+        teardown = True
+        suite, run_id = sys.argv[2:]
+    elif len(sys.argv) == 3:
+        teardown = False
+        suite, run_id = sys.argv[1:]
+    else:
+        print("usage: acceptance_seed.py <suite> <run_id> | acceptance_seed.py --teardown <suite> <run_id>", file=sys.stderr)
+        return 2
+    if teardown and suite != "youtrack-clerk": return 0
+    if suite == "youtrack-clerk":
+        missing = [name for name in ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN") if not os.environ.get(name)]
+        if missing:
+            print("missing environment variable " + ", ".join(missing), file=sys.stderr)
+            return 0
+        try:
+            youtrack_tag("delete" if teardown else "create", run_id,
+                         os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])
+        except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
+        return 0
     if not (DEFAULT_SEEDS_DIR / f"{suite}.yaml").exists(): print(f"seed {suite}: no seed file"); return 0
     missing = [name for name in ("ACCEPTANCE_SEED_URL", "ACCEPTANCE_SEED_TOKEN") if not os.environ.get(name)]
     if missing:

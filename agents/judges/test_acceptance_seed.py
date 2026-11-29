@@ -27,6 +27,42 @@ def _fake(responses):
     return calls, opener
 
 
+def test_youtrack_tag_create_posts_run_tag_and_strips_trailing_slash(capsys):
+    calls, opener = _fake([(200, {"id": "tag-7", "name": "clerk-acceptance-run-7"})])
+    acceptance_seed.youtrack_tag("create", "run-7", "https://youtrack.example/", "marker", opener)
+    assert calls == [("POST", "https://youtrack.example/api/tags?fields=id,name",
+                      {"name": "clerk-acceptance-run-7"})]
+    assert capsys.readouterr().out == "seed youtrack-clerk run-7: tag created\n"
+
+
+def test_youtrack_tag_create_rejects_non_200_status():
+    calls, opener = _fake([(201, {"id": "tag-7"})])
+    with pytest.raises(ValueError, match="status 201"):
+        acceptance_seed.youtrack_tag("create", "run-7", "https://youtrack.example", "marker", opener)
+    assert calls[0][0] == "POST"
+
+
+def test_youtrack_tag_delete_only_deletes_exact_name_match():
+    calls, opener = _fake([
+        (200, [{"id": "tag-1", "name": "clerk-acceptance-run-7-extra"},
+              {"id": "tag-7", "name": "clerk-acceptance-run-7"},
+              {"id": "tag-2", "name": "other"}]),
+        (204, None),
+    ])
+    acceptance_seed.youtrack_tag("delete", "run-7", "https://youtrack.example", "marker", opener)
+    assert calls == [
+        ("GET", "https://youtrack.example/api/tags?fields=id,name&$top=1000", None),
+        ("DELETE", "https://youtrack.example/api/tags/tag-7", None),
+    ]
+
+
+def test_youtrack_tag_delete_with_no_match_makes_no_delete_call(capsys):
+    calls, opener = _fake([(200, [{"id": "tag-1", "name": "another-tag"}])])
+    acceptance_seed.youtrack_tag("delete", "run-7", "https://youtrack.example", "marker", opener)
+    assert [call[0] for call in calls] == ["GET"]
+    assert capsys.readouterr().out == "seed youtrack-clerk run-7: no tag to delete\n"
+
+
 def test_steps_substitute_run_env_and_saved_ids(tmp_path, capsys):
     _write_seed(tmp_path, [
         {"key": "task", "method": "POST", "path": "/tasks",
@@ -136,6 +172,22 @@ def test_main_handles_missing_seed_and_token(tmp_path, monkeypatch, capsys):
     _write_seed(tmp_path, [])
     assert acceptance_seed.main() == 2
     assert "ACCEPTANCE_SEED_TOKEN" in capsys.readouterr().err
+
+
+def test_main_youtrack_clerk_missing_url_is_nonfatal(monkeypatch, capsys):
+    monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "youtrack-clerk", "run-7"])
+    monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    assert acceptance_seed.main() == 0
+    assert capsys.readouterr().err == "missing environment variable YOUTRACK_SEED_URL\n"
+
+
+def test_main_teardown_for_other_suite_is_noop(monkeypatch, capsys):
+    monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "--teardown", "vikunja-clerk", "x"])
+    monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
+    monkeypatch.delenv("YOUTRACK_SEED_TOKEN", raising=False)
+    assert acceptance_seed.main() == 0
+    assert capsys.readouterr() == ("", "")
 
 
 def test_makefile_seeds_after_run_id_before_first_eval():

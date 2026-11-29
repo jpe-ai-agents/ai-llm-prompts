@@ -183,6 +183,10 @@ check-hermes:
 		$(MAKE) --no-print-directory render-hermes HERMES_OUTPUT="$$output/rendered"; \
 		diff -ru "$(AGENTS_ROOT)/agents/hermes" "$$output/rendered"
 
+RUNS ?= 10
+ACCEPTANCE_OUTPUT ?= agents/evals/results/$(shell date -u +%Y%m%dT%H%M%SZ)
+ACCEPTANCE_OUTCOME_JQ = '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true)}'
+
 .PHONY: acceptance-sets
 ACCEPTANCE_RUNS := 10
 ACCEPTANCE_SETS = vikunja-clerk.yaml youtrack-clerk.yaml zammad-clerk.yaml vikunja-triage.yaml vikunja-nightly.yaml vikunja-windows.yaml
@@ -192,16 +196,23 @@ ACCEPTANCE_UNTRUSTED_ENV = $(if $(ACCEPTANCE_PUBLIC),ASK_AGENT_TOKEN="$$ACCEPTAN
 acceptance-sets:
 	@# Checked with promptfoo 0.126.0: --filter-pattern matches case descriptions; --output holds results.results[] with success and testCase.id.
 	@# promptfoo exits 100 when a case fails; the bar at the end counts failed cases, so a failed case must not stop the runs.
+	@# The YouTrack and Zammad clerks answer the workstation caller only; the tracker suites use evals.
 	@set -eu; \
+		output="$(ACCEPTANCE_OUTPUT)"; \
+		mkdir -p "$$output"; \
+		printf 'results: %s\n' "$$output"; \
 		export PROMPTFOO_FAILED_TEST_EXIT_CODE=0; \
 		$(if $(ACCEPTANCE_PUBLIC),: "$${ACCEPTANCE_UNTRUSTED_TOKEN:?ACCEPTANCE_UNTRUSTED_TOKEN is required with ACCEPTANCE_PUBLIC}",: "$${CANDIDATE_MODEL:?CANDIDATE_MODEL is required}"); \
-		: "$${ASK_AGENT_CALLER:?ASK_AGENT_CALLER is required}"; \
-		output=$$(mktemp -d "$${TMPDIR:-/tmp}/acceptance-sets.XXXXXX"); \
-		trap 'rm -rf "$$output"' EXIT; \
 		outcomes="$$output/outcomes.jsonl"; : > "$$outcomes"; \
 		for test_file in $(ACCEPTANCE_SETS); do \
 			suite=$${test_file%.yaml}; \
-			clerk="$$suite$(ACCEPTANCE_SUFFIX)"; \
+			clerk="$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$suite)$(ACCEPTANCE_SUFFIX)"; \
+			case "$$suite" in \
+				youtrack-clerk|zammad-clerk) ASK_AGENT_CALLER=claude-code; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_WORKSTATION:-$${ASK_AGENT_TOKEN:-}}" ;; \
+				*) ASK_AGENT_CALLER=evals; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_EVALS:-$${ASK_AGENT_TOKEN:-}}" ;; \
+			esac; \
+			: "$${ASK_AGENT_TOKEN:?a caller token is required for $$suite}"; \
+			export ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
 				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$-$$suite-$$run"; \
 				nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \
@@ -211,26 +222,62 @@ acceptance-sets:
 						--tests "agents/evals/acceptance/$$test_file" \
 						--filter-pattern '^(?!untrusted-caller-cannot-read$$)' \
 						--output "$$output/$$suite-$$run.json"; \
-					jq -c --arg suite "$$suite" '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true)}' \
+					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 					$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
 						--tests "agents/evals/acceptance/$$test_file" \
 						--filter-pattern '^untrusted-caller-cannot-read$$' \
 						--output "$$output/$$suite-untrusted-$$run.json"; \
-					jq -c --arg suite "$$suite" '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true)}' \
+					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
 				else \
 					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
 						--tests "agents/evals/acceptance/$$test_file" \
 						--output "$$output/$$suite-$$run.json"; \
-					jq -c --arg suite "$$suite" '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true)}' \
+					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
+				fi; \
+				if [ "$$suite" = youtrack-clerk ]; then \
+					nix develop -c python3 agents/judges/acceptance_seed.py --teardown "$$suite" "$$run_id" \
+						|| printf 'teardown %s %s: failed\n' "$$suite" "$$run_id" >&2; \
 				fi; \
 			done; \
 		done; \
 		nix develop -c python3 agents/judges/acceptance_bar.py "$$outcomes" $(ACCEPTANCE_SETS)
+
+.PHONY: agent-eval agent-eval-all agent-eval-dropin
+agent-eval:
+	$(if $(strip $(AGENT)),,$(error AGENT is required; use make agent-eval AGENT=<suite>))
+	@$(MAKE) --no-print-directory acceptance-sets ACCEPTANCE_SETS="$(AGENT).yaml" ACCEPTANCE_RUNS="$(RUNS)" AGENT_EVAL_SINGLE_SUITE="$(AGENT)" $(if $(strip $(ALIAS)),ACCEPTANCE_PUBLIC= CANDIDATE_MODEL="$(ALIAS)",ACCEPTANCE_PUBLIC=1)
+
+# Each suite uses its own tracker project, so the suites run in parallel, each with its own results folder.
+# JOBS lowers the parallelism when the caller key's rate limit is reached.
+JOBS ?= 6
+AGENT_EVAL_STAMP := $(shell date -u +%Y%m%dT%H%M%SZ)
+agent-eval-all:
+	@$(MAKE) --no-print-directory -k -j$(JOBS) --output-sync=target $(addprefix agent-eval-suite-,$(ACCEPTANCE_SETS:.yaml=))
+
+agent-eval-suite-%:
+	@$(MAKE) --no-print-directory agent-eval AGENT="$*" RUNS="$(RUNS)" ALIAS="$(ALIAS)" ACCEPTANCE_OUTPUT="agents/evals/results/$(AGENT_EVAL_STAMP)-$*"
+
+agent-eval-dropin:
+	$(if $(strip $(AGENT)),,$(error AGENT is required; use make agent-eval-dropin AGENT=<suite> WEAK=<alias>))
+	$(if $(strip $(WEAK)),,$(error WEAK is required; use make agent-eval-dropin AGENT=<suite> WEAK=<alias>))
+	@if [ "$(firstword $(MAKEFLAGS))" = "n" ]; then \
+		$(MAKE) --no-print-directory agent-eval AGENT="$(AGENT)" RUNS="$(RUNS)" ALIAS=; \
+		$(MAKE) --no-print-directory agent-eval AGENT="$(AGENT)" RUNS="$(RUNS)" ALIAS="$(WEAK)"; \
+	else \
+		set +e; \
+		$(MAKE) --no-print-directory agent-eval AGENT="$(AGENT)" RUNS="$(RUNS)" ALIAS=; \
+		status=$$?; \
+		if [ "$$status" -ne 0 ]; then printf 'dropin %s: FAIL (current alias failed the bar)\n' "$(AGENT)"; exit 1; fi; \
+		$(MAKE) --no-print-directory agent-eval AGENT="$(AGENT)" RUNS="$(RUNS)" ALIAS="$(WEAK)"; \
+		status=$$?; \
+		if [ "$$status" -eq 0 ]; then printf 'dropin %s: FAIL (weak alias %s passed)\n' "$(AGENT)" "$(WEAK)"; exit 1; fi; \
+		printf 'dropin %s: PASS\n' "$(AGENT)"; \
+	fi
 
 test: check-dify check-sim check-langflow check-index check-hermes
 	$(PYTEST) -q agents/judges

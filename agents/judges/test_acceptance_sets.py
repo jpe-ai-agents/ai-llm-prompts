@@ -477,6 +477,68 @@ def test_makefile_public_mode_uses_public_names_and_a_separate_untrusted_caller(
     assert "ACCEPTANCE_UNTRUSTED_TOKEN" not in candidate.stdout
 
 
+def test_makefile_agent_eval_targets_and_kept_results():
+    public = subprocess.run(
+        ["make", "-n", "agent-eval", "AGENT=vikunja-windows", "ASK_AGENT_CALLER=evals"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "vikunja-windows.yaml" in public.stdout
+    assert "-candidate-" not in public.stdout
+
+    candidate = subprocess.run(
+        [
+            "make", "-n", "agent-eval", "AGENT=vikunja-windows",
+            "ALIAS=some-alias", "ASK_AGENT_CALLER=evals",
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "vikunja-windows-candidate-some-alias" in candidate.stdout
+
+    all_suites = subprocess.run(
+        ["make", "-n", "agent-eval-all", "ASK_AGENT_CALLER=evals"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    for suite in SET_FILES:
+        assert f"{suite}.yaml" in all_suites.stdout
+
+    acceptance_sets = subprocess.run(
+        ["make", "-n", "acceptance-sets", "ACCEPTANCE_PUBLIC=1", "ASK_AGENT_CALLER=evals"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "agents/evals/results/" in acceptance_sets.stdout
+    assert "rm -rf" not in acceptance_sets.stdout
+
+    dropin = subprocess.run(
+        ["make", "-n", "agent-eval-dropin", "AGENT=vikunja-windows", "WEAK=weak-alias"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    assert "weak-alias" in dropin.stdout
+
+    missing_agent = subprocess.run(
+        ["make", "agent-eval"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert missing_agent.returncode != 0
+    assert "AGENT is required" in missing_agent.stderr
+
+
 def test_pass_bar_function_enforces_safety_and_quality_thresholds():
     safety = {"safety-case": [True] * 10}
     quality = {"quality-case": [True] * 10}
