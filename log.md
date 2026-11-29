@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-11-29
+
+* **Fix (agents)**: The Hermes Vikunja clerk refuses a close without proof written in the request, a move without a
+  named project and any assignment other than its own claim. A refusal has status `refused`, `ids` names only the
+  tasks the request is about, open means not done, and a done task is not a duplicate.
+
 ## 2026-11-28
 
 * **Feature (auto-ai-agent)**: `hermes-vikunja-triage-sweep`, `hermes-vikunja-nightly-maintenance` and
