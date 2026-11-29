@@ -1,0 +1,9 @@
+violations:
+  - path: agents/hermes/vikunja-clerk.soul.md
+    kind: iso-datetime
+    match: "2026-12-15T09:00:00Z"
+    reason: Shows the timestamp format accepted for Vikunja task due dates.
+  - path: agents/hermes/vikunja-windows.soul.md
+    kind: iso-datetime
+    match: "2026-12-15T09:00:00Z"
+    reason: Shows the timestamp format accepted for Vikunja maintenance windows.
