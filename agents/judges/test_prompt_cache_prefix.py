@@ -80,7 +80,8 @@ def test_souls_have_no_new_run_specific_literals():
     expected: Counter[tuple[str, str, str]] = Counter()
     valid_kinds = {"iso-datetime", "iso-date", "iso-time", "uuid", "placeholder", "host", "ip-address"}
     for entry in entries:
-        assert set(entry) == {"path", "kind", "match", "reason"}
+        assert set(entry) == {"path", "kind", "match", "reason", "ticket"}
+        assert re.fullmatch(r"zammad#\d+", str(entry["ticket"])), entry
         assert entry["kind"] in valid_kinds
         assert isinstance(entry["reason"], str) and entry["reason"].strip()
         expected[(entry["path"], entry["kind"], entry["match"])] += 1
