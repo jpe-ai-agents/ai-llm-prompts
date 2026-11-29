@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.158.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.158.0...v1.158.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **agents:** cap the triage sweep at 10 inbox items per run ([#682](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/682)) ([ef8642d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ef8642dc935dc9f348d4e0c2b97e68947917f4f7))
+* **automation:** use the openhands:running, openhands:done and openhands:failed status labels ([#680](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/680)) ([ed58016](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ed58016a3a8d82a29b41a7e4735d720fb7cd3146))
+
 ## [1.158.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.157.1...v1.158.0) (2026-11-29)
 
 
