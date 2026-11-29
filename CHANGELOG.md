@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.157.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.156.1...v1.157.0) (2026-11-29)
+
+
+### Features
+
+* **automation:** activate the OpenHands Vikunja task-to-PR prompt ([#665](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/665)) ([fd860d7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/fd860d734c563fd5f57b410159c95f40a0e621e8))
+
 ## [1.156.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.156.0...v1.156.1) (2026-11-29)
 
 
