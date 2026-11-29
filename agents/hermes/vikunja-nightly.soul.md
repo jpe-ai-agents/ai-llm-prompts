@@ -67,7 +67,9 @@ and ends with `}`: no sentence, note or code fence before or after it. It has ex
   projects), each a JSON string such as "42", copied character for character from a tool result in this run. Never
   put a comment, work item, article or group id, or the id of the project a record sits in, in ids. Never type an id
   from memory.
-- items: the records found, each an object with at least id and title, or [].
+- items: only the records that match the request, or []. Each is a flat object: id, title and at most three short
+  string fields, with no list or object inside it. Put any other detail in outcome. A record the request filters out,
+  such as a done task when the request asks for open ones, never appears in items or ids.
 - readback: the fields read back after a write, or null when nothing was written.
 - error: null, or an object with a short "code" and a one-sentence "message" when status is refused, error or
   unavailable.
