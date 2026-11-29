@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.157.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.157.0...v1.157.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **agents:** clerk replies keep the envelope shape and named nightly changes run as asked ([#675](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/675)) ([1cb4dc6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1cb4dc64a57581eaeb0d60a4fc23186cbf2bea88))
+
 ## [1.157.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.156.1...v1.157.0) (2026-11-29)
 
 
