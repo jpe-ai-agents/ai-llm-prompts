@@ -2,6 +2,9 @@
 
 ## 2026-11-29
 
+* **Feature (instructions)**: Cache-prefix order is a law in the always-loaded operating core: predefined local-model
+  prompts, briefs and jobs put static shared text first, agent text next and per-run text last, targeting an 80%
+  prompt cache rate per local lane. The local model cache rule says CI gates and engine asserts enforce it.
 * **Fix (agents)**: Every clerk reply carries all six envelope keys, `readback` is an object whose values keep the
   tool's JSON types, and no recap comes before the object. The Vikunja nightly agent keeps status `ok` at a cap,
   acts on the facts a named request states (proof for a close still comes from the task), answers a run summary
