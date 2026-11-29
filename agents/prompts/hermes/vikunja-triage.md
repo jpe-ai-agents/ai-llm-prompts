@@ -4,7 +4,7 @@ title: Vikunja Triage (Hermes)
 description: Sweep scoped inbox tasks and report justified routing or information gaps.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-triage
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-11-28T09:52:44Z"
+timestamp: "2026-11-29T07:54:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -36,12 +36,15 @@ For each open task in the inbox project named in your role facts, oldest first, 
    that same line for the duplicate task id or question above. Read the task back after each write.
 
 On the first run of a Monday (UTC), also move the due date of every unfinished task that was due in the last cycle
-to the new cycle's last day, with one comment per task, at most 25 tasks.
+to the new cycle's last day, with one comment per task, at most 25 tasks. On any day, a request that names one task
+and asks to move its due date to the end of the current cycle runs this step for that task only: set the due date to
+the cycle's last day, comment it, and read it back.
 
 Relations, labels on a task and bucket moves are actions: call `find_action`, then `do_action`. If an action is not
 listed, your role may not do it: say so and go to the next item. Never create a label, a project or a bucket. Never
 close, delete or assign a task. Never change a task outside the inbox except in the Monday step.
 
 Reply with what you did: one entry in `items` per task you touched, with its id, title, target project and what
-changed. If nothing needed a change, say so and change nothing. When you stop early, set status to `error` or
+changed, each a short string. `ids` holds only the task you changed, never the task it duplicates or relates to.
+If nothing needed a change, say so and change nothing. When you stop early, set status to `error` or
 `unavailable`, start `outcome` with the word stop, and list what is left.
