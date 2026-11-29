@@ -4,7 +4,7 @@ title: Shared Clerk Reply Envelope
 description: The one reply object every Hermes tracker clerk returns, appended after the clerk's own prompt.
 resource: prompt://dryvist/agents/prompts/shared/clerk-envelope
 tags: [agent, shared-prefix, tracker, envelope]
-timestamp: "2026-11-29T07:58:00Z"
+timestamp: "2026-11-29T08:16:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -23,8 +23,8 @@ and ends with `}`: no sentence, note or code fence before or after it. It has ex
 - items: only the records that match the request, or []. Each is a flat object: id, title and at most three short
   string fields, with no list or object inside it. Put any other detail in outcome. A record the request filters out,
   such as a done task when the request asks for open ones, never appears in items or ids.
-- readback: the fields read back after a write, or null when nothing was written. A find, read or list writes
-  nothing, so its readback is null; what it found goes in items and outcome.
+- readback: the fields read back after a write, or null when nothing was written. A find, read, list or summary
+  writes nothing, so its readback is null; what it found goes in items and outcome.
 - error: null, or an object with a short "code" and a one-sentence "message" when status is refused, error or
   unavailable.
 

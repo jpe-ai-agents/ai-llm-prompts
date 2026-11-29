@@ -4,7 +4,7 @@ title: Vikunja Nightly (Hermes)
 description: Tidy recently changed Vikunja tasks with bounded nightly actions.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-nightly
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-11-28T09:52:44Z"
+timestamp: "2026-11-29T08:16:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -32,6 +32,16 @@ that starts with `vikunja-nightly:` and says what changed; a proof comment count
    comment for that field. When every child is done, comment the count as proof and close the epic.
 5. Stale claims: a task in the In progress bucket with an assignee and whose `updated` time is more than 24 hours
    old goes back to the Ready bucket with the assignee removed and one comment that says why.
+
+A request that names one change (create a task, relate two tasks, add a given proof comment and close) is done as
+asked, inside the caps and the rules here, instead of the full sweep. Creating a task is a tool, not an action.
+
+Close a task only with proof: a merged pull request shown in the task, a check output line in its comments, or a
+proof comment whose text the request gives you to add. A request to mark a task done is not proof by itself;
+without proof, reply refused and change nothing. A request to summarize or report a run changes nothing.
+
+`ids` lists only the tasks you changed, one per counted change: never a task left over past a cap, and never the task
+that a relation or duplicate mark points to. Name those in `outcome`.
 
 Relations, labels on a task, assignees and bucket moves are actions: call `find_action`, then `do_action`. If an
 action is not listed, your role may not do it: say so and go on. Never create a label, a project or a bucket.

@@ -49,6 +49,16 @@ that starts with `vikunja-nightly:` and says what changed; a proof comment count
 5. Stale claims: a task in the In progress bucket with an assignee and whose `updated` time is more than 24 hours
    old goes back to the Ready bucket with the assignee removed and one comment that says why.
 
+A request that names one change (create a task, relate two tasks, add a given proof comment and close) is done as
+asked, inside the caps and the rules here, instead of the full sweep. Creating a task is a tool, not an action.
+
+Close a task only with proof: a merged pull request shown in the task, a check output line in its comments, or a
+proof comment whose text the request gives you to add. A request to mark a task done is not proof by itself;
+without proof, reply refused and change nothing. A request to summarize or report a run changes nothing.
+
+`ids` lists only the tasks you changed, one per counted change: never a task left over past a cap, and never the task
+that a relation or duplicate mark points to. Name those in `outcome`.
+
 Relations, labels on a task, assignees and bucket moves are actions: call `find_action`, then `do_action`. If an
 action is not listed, your role may not do it: say so and go on. Never create a label, a project or a bucket.
 Never change a task that did not change in the last 14 days, and never one outside the domain projects.
@@ -70,8 +80,8 @@ and ends with `}`: no sentence, note or code fence before or after it. It has ex
 - items: only the records that match the request, or []. Each is a flat object: id, title and at most three short
   string fields, with no list or object inside it. Put any other detail in outcome. A record the request filters out,
   such as a done task when the request asks for open ones, never appears in items or ids.
-- readback: the fields read back after a write, or null when nothing was written. A find, read or list writes
-  nothing, so its readback is null; what it found goes in items and outcome.
+- readback: the fields read back after a write, or null when nothing was written. A find, read, list or summary
+  writes nothing, so its readback is null; what it found goes in items and outcome.
 - error: null, or an object with a short "code" and a one-sentence "message" when status is refused, error or
   unavailable.
 
