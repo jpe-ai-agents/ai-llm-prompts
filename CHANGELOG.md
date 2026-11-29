@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.158.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.157.1...v1.158.0) (2026-11-29)
+
+
+### Features
+
+* **instructions:** make cache-prefix order a law ([#677](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/677)) ([ac38ee5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ac38ee57e153e448ea83fbf46305ba20e0010952))
+
+
+### Bug Fixes
+
+* **agents:** put shared prompt text first in Hermes souls and gate it ([#679](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/679)) ([54ad6dc](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/54ad6dcd863c904d4137b7c43259a0132c477f50))
+
 ## [1.157.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.157.0...v1.157.1) (2026-11-29)
 
 
