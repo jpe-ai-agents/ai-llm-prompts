@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+* **Fix (agents)**: `vikunja-triage` handles at most 10 inbox items per run, so a scheduled sweep finishes inside
+  its time limit; reaching the limit is a normal `ok` run.
 * **Fix (automation)**: `openhands-vikunja-ticket-to-pr` uses the status labels `openhands:running`,
   `openhands:done` and `openhands:failed`. A colon separates the `openhands` prefix from the status.
 * **Fix (agents)**: Render Hermes tracker shared fragments before agent-specific prompts and gate their cache prefixes
