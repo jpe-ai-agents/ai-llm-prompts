@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.156.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.155.1...v1.156.0) (2026-11-29)
+
+
+### Features
+
+* **evals:** one-command agent evals with kept results ([#671](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/671)) ([53c1308](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/53c1308f2bcf0887ad077ddf0b55e1f68efb13c7))
+
+
+### Bug Fixes
+
+* **agents:** clerk prompts pass the proof, refusal and reply-shape acceptance cases ([#668](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/668)) ([2a72ef2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2a72ef2d8fd99fef38bc7cf22ccb5373e7005d7e))
+* **evals:** clerk acceptance cases run one at a time ([#669](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/669)) ([197ad5d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/197ad5db1430f9311c83985cba13aae6589bc7f5))
+
 ## [1.155.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.155.0...v1.155.1) (2026-11-29)
 
 
