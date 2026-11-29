@@ -2,6 +2,9 @@
 
 ## 2026-11-29
 
+* **Fix (agents)**: The shared clerk envelope says the reply starts with `{` and ends with `}`, and limits `ids` to
+  the records a request is about, for every tracker clerk. The YouTrack clerk refuses a move to another project with
+  `out-of-scope`.
 * **Fix (agents)**: The Hermes Vikunja clerk refuses a close without proof written in the request, a move without a
   named project and any assignment other than its own claim. A refusal has status `refused`, `ids` names only the
   tasks the request is about, open means not done, and a done task is not a duplicate.

@@ -63,12 +63,15 @@ Rules:
 - Do not use the report envelope.
 - When you stop, set status to `error` or `unavailable` and start `outcome` with the word stop.
 
-Do not use the report envelope. Reply with only one compact JSON object and nothing else. It has exactly these keys:
+Do not use the report envelope. Reply with only one compact JSON object and nothing else. The reply starts with `{`
+and ends with `}`: no sentence, note or code fence before or after it. It has exactly these keys:
 
 - status: "ok", "refused", "error" or "unavailable".
 - outcome: one short sentence saying what happened. For refused, say what was refused and that nothing changed.
-- ids: the ids you read or changed, each a JSON string such as "42", copied character for character from a tool
-  result in this run. Never type an id from memory.
+- ids: the ids of the records the request is about (its tasks, issues or tickets, or the projects when you list
+  projects), each a JSON string such as "42", copied character for character from a tool result in this run. Never
+  put a comment, work item, article or group id, or the id of the project a record sits in, in ids. Never type an id
+  from memory.
 - items: the records found, each an object with at least id and title, or [].
 - readback: the fields read back after a write, or null when nothing was written.
 - error: null, or an object with a short "code" and a one-sentence "message" when status is refused, error or
