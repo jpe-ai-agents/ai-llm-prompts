@@ -2,6 +2,9 @@
 
 ## 2026-11-29
 
+* **Fix (agents)**: Render Hermes tracker shared fragments before agent-specific prompts and gate their cache prefixes
+  against new run-specific literals.
+
 * **Feature (instructions)**: Cache-prefix order is a law in the always-loaded operating core: predefined local-model
   prompts, briefs and jobs put static shared text first, agent text next and per-run text last, targeting an 80%
   prompt cache rate per local lane. The local model cache rule says CI gates and engine asserts enforce it.

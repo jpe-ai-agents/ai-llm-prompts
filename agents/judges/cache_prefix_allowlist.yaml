@@ -1,0 +1,12 @@
+# Known run-specific literals in rendered souls. Each entry links its retrofit ticket; the list only shrinks.
+violations:
+  - path: agents/hermes/vikunja-clerk.soul.md
+    kind: iso-datetime
+    match: "2026-12-15T09:00:00Z"
+    reason: Shows the timestamp format accepted for Vikunja task due dates.
+    ticket: zammad#1001774
+  - path: agents/hermes/vikunja-windows.soul.md
+    kind: iso-datetime
+    match: "2026-12-15T09:00:00Z"
+    reason: Shows the timestamp format accepted for Vikunja maintenance windows.
+    ticket: zammad#1001775
