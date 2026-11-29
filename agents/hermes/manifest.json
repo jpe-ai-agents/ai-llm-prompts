@@ -108,7 +108,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.soul.md",
-    "sha256": "cf093ee5d74257e638e5b1322186c29bc1c0a16cf284e1aadbddb7bf77765956",
+    "sha256": "a4c29a8bcb972ce7236a30f7a235b0d0f716a1e7b2c8dcd9dc4b0e4048ed770a",
     "tools": [
       "tasks_list",
       "tasks_read",
