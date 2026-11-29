@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` uses the status labels `openhands:running`,
+  `openhands:done` and `openhands:failed`. A colon separates the `openhands` prefix from the status.
 * **Fix (agents)**: Render Hermes tracker shared fragments before agent-specific prompts and gate their cache prefixes
   against new run-specific literals.
 
