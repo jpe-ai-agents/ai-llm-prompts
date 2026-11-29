@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.156.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.156.0...v1.156.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **hermes:** tracker agent replies match their acceptance sets ([#672](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/672)) ([e4cbbe0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e4cbbe042d093346618678bc4376b52f444b0b3c))
+
 ## [1.156.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.155.1...v1.156.0) (2026-11-29)
 
 
