@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-27T23:14:09Z"
+timestamp: "2026-11-29T12:50:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -46,6 +46,10 @@ Behavior that applies to every task (always-loaded status: `rule-tiers.md`). Com
   output safe. Check a variable with a presence test, or print names only.
 - **Measure.** Warm before you measure — the first run carries cold-start cost; one noisy sample is an
   anecdote, replicate before concluding.
+- **Cache prefix (law).** Every predefined prompt, brief, job or agent that runs on a local model puts static
+  shared text first, agent-specific text next, and per-run text (dates, ids, memory, facts) last, in one block.
+  No run-specific token goes in the static part. Target: a prompt cache rate of 80% or more per local lane. CI
+  gates and engine asserts enforce it; detail is in [local-llm-cache.md](on-demand/local-llm-cache.md).
 - **Schedules.** Nothing starts exactly on :00, :15, :30 or :45, or at an exact hour or midnight.
   If the tool has native skew, use it and keep the nominal time: systemd `RandomizedDelaySec` with
   `FixedRandomDelay=true`, or Splunk `allow_skew`. If it has none (cron, Proxmox jobs, GitHub Actions), set an odd
