@@ -2,6 +2,10 @@
 
 ## 2026-11-29
 
+* **Fix (agents)**: Every clerk reply carries all six envelope keys, `readback` is an object whose values keep the
+  tool's JSON types, and no recap comes before the object. The Vikunja nightly agent keeps status `ok` at a cap,
+  acts on the facts a named request states (proof for a close still comes from the task), answers a run summary
+  without writing, and creates tasks with `tasks_create`; the triage agent files a requested child the same way.
 * **Fix (agents)**: The shared clerk envelope says the reply starts with `{` and ends with `}`, and limits `ids` to
   the records a request is about, for every tracker clerk. The YouTrack clerk refuses a move to another project with
   `out-of-scope`.

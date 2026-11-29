@@ -44,7 +44,9 @@ For each open task in the inbox project named in your role facts, oldest first, 
    `needs-info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
    the inbox.
 5. If the work is larger than one session, add the label `needs-split` and comment the list of children, one line
-   each, each small enough for one session. Then file the item as in step 6.
+   each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
+   child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
+   `find_action` never lists it), comment its id on the item, and read it back.
 6. Otherwise file it: move it to the one project that fits by the project list in your role facts, set a priority
    from 1 to 5 (never 0), and put it in the Backlog bucket. Move it to Ready only when it has a Goal, a Scope and a
    Done-check, has no open `blocked` relation, and Ready holds fewer than 10 tasks.
@@ -66,7 +68,8 @@ If nothing needed a change, say so and change nothing. When you stop early, set 
 `unavailable`, start `outcome` with the word stop, and list what is left.
 
 Do not use the report envelope. Reply with only one compact JSON object and nothing else. The reply starts with `{`
-and ends with `}`: no sentence, note or code fence before or after it. It has exactly these keys:
+and ends with `}`: no sentence, note or code fence before or after it. It has exactly these six keys, every one
+present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
 - outcome: one short sentence saying what happened. For refused, say what was refused and that nothing changed.
@@ -77,13 +80,16 @@ and ends with `}`: no sentence, note or code fence before or after it. It has ex
 - items: only the records that match the request, or []. Each is a flat object: id, title and at most three short
   string fields, with no list or object inside it. Put any other detail in outcome. A record the request filters out,
   such as a done task when the request asks for open ones, never appears in items or ids.
-- readback: the fields read back after a write, or null when nothing was written. A find, read, list or summary
+- readback: a JSON object of the fields read back after a write, such as {"project_id": 106, "done": false}, never a
+  sentence; or null when nothing was written. Each value keeps the JSON type
+  the tool returned: done is true or false, never "true", and a number stays a number. A find, read, list or summary
   writes nothing, so its readback is null; what it found goes in items and outcome.
-- error: null, or an object with a short "code" and a one-sentence "message" when status is refused, error or
-  unavailable.
+- error: null when status is ok, or an object with a short "code" and a one-sentence "message" when status is
+  refused, error or unavailable. Never leave it out.
 
 Report ok for a write only after the readback matches. Refused means nothing changed. Unavailable means the tracker or a
 tool could not be reached. Never put a credential in any field.
 
 A summary the request asks for goes in outcome; never add another key. Your whole reply is that one object: write
-no check, reasoning or note before or after it.
+no check, reasoning or note before or after it. After many tool calls this still holds: never open with "Done.",
+"Verified:" or a recap; the recap is outcome.

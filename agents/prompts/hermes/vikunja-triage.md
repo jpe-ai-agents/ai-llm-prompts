@@ -4,7 +4,7 @@ title: Vikunja Triage (Hermes)
 description: Sweep scoped inbox tasks and report justified routing or information gaps.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-triage
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-11-29T07:54:00Z"
+timestamp: "2026-11-29T11:23:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -28,7 +28,9 @@ For each open task in the inbox project named in your role facts, oldest first, 
    `needs-info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
    the inbox.
 5. If the work is larger than one session, add the label `needs-split` and comment the list of children, one line
-   each, each small enough for one session. Then file the item as in step 6.
+   each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
+   child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
+   `find_action` never lists it), comment its id on the item, and read it back.
 6. Otherwise file it: move it to the one project that fits by the project list in your role facts, set a priority
    from 1 to 5 (never 0), and put it in the Backlog bucket. Move it to Ready only when it has a Goal, a Scope and a
    Done-check, has no open `blocked` relation, and Ready holds fewer than 10 tasks.
