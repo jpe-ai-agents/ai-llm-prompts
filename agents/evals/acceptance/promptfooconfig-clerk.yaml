@@ -6,5 +6,9 @@ providers:
   # schema; a reply that does not match comes back as an error envelope, which fails the case's status check.
   - id: "exec: sh -c 'ask-agent \"$CLERK\" \"$1\"' sh"
     label: ask-agent
+# The cases share one live record and run in file order (log, then the duplicate check, then the count), so they run
+# one at a time.
+evaluateOptions:
+  maxConcurrency: 1
 sharing: false
 writeLatestResults: false
