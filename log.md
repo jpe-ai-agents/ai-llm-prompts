@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+* **Fix (agents)**: Hermes profile souls render shared prompt fragments before the agent-specific prompt. A
+  cache-prefix judge rejects new run-specific values and requires stale allowlist entries to be removed.
 * **Fix (agents)**: Every clerk reply carries all six envelope keys, `readback` is an object whose values keep the
   tool's JSON types, and no recap comes before the object. The Vikunja nightly agent keeps status `ok` at a cap,
   acts on the facts a named request states (proof for a close still comes from the task), answers a run summary

@@ -1,0 +1,8 @@
+- path: agents/hermes/vikunja-clerk.soul.md
+  kind: iso-date-time
+  match: "2026-12-15T09:00:00Z"
+  reason: Stable due-date format example in the clerk prompt, not a run timestamp.
+- path: agents/hermes/vikunja-windows.soul.md
+  kind: iso-date-time
+  match: "2026-12-15T09:00:00Z"
+  reason: Stable due-date format example in the maintenance-window prompt, not a run timestamp.

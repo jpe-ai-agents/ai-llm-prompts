@@ -1,4 +1,4 @@
-"""Rendered Hermes clerk souls carry the shared prefix, their own prompt and the envelope, and match the manifest."""
+"""Rendered Hermes clerk souls carry the shared prefix, envelope, own prompt and match the manifest."""
 
 import hashlib
 import json
@@ -72,14 +72,14 @@ def _body(path: str) -> str:
 
 
 @pytest.mark.parametrize("name", CLERKS)
-def test_soul_is_prefix_then_prompt_then_envelope(name):
+def test_soul_is_shared_prefix_then_envelope_then_prompt(name):
     soul = (ROOT / f"agents/hermes/{name}.soul.md").read_text(encoding="utf-8")
     trackers = _body("agents/prompts/shared/trackers.md")
     prompt = _body(f"agents/prompts/hermes/{name}.md")
     envelope = _body("agents/prompts/shared/clerk-envelope.md")
     assert soul.startswith(trackers)
-    assert soul.index(prompt) < soul.index(envelope)
-    assert soul.endswith(envelope + "\n")
+    assert soul.index(envelope) < soul.index(prompt)
+    assert soul.endswith(prompt + "\n")
     assert "{{" not in soul
 
 
