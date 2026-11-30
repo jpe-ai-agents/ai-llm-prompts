@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.1...v1.159.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** ask paged tools for their largest page ([#689](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/689)) ([89da59c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/89da59c4c8390297e77ae750a6ff0b2b3e8fb6c2))
+
 ## [1.159.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.0...v1.159.1) (2026-11-30)
 
 
