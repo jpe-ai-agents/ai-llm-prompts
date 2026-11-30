@@ -2,6 +2,8 @@
 
 ## 2026-11-30
 
+* **Fix (agents)**: The YouTrack clerk's third `search_issues` call asks for 10 issues, not 20, so its three calls
+  return at most 50 issues. A live list probe returned 60 issues while its outcome said 50.
 * **Fix (agents)**: A tracker agent returns the 50 records it holds with status ok instead of refusing a long list.
   The YouTrack clerk calls `search_issues` at most three times for one list (offset 0, 20 and 40), keeps the first 50
   issues and stops; it had paged through all 442 matches before refusing.
