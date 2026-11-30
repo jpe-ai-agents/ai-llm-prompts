@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.4...v1.159.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** cap the YouTrack clerk's third search page at 10 issues ([#696](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/696)) ([22dab18](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/22dab180538129ce1e101217fbb941b22055dd17))
+
 ## [1.159.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.3...v1.159.4) (2026-11-30)
 
 
