@@ -2,6 +2,10 @@
 
 ## 2026-11-30
 
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` never calls Vikunja directly. It reads the task from the
+  webhook payload, commits and opens the pull request with the OpenHands GitHub tools, and posts one result comment
+  (`openhands:done` or `openhands:failed`) through the tracker clerk. Editing the task description starts a new
+  attempt.
 * **Fix (agents)**: The shared Hermes base tells every agent that each tool call adds a model turn: make
   independent calls together in one turn, and make as few as it can. The YouTrack clerk answers list requests from
   search results and returns only the fields a read asks for.
