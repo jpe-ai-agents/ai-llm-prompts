@@ -2,7 +2,7 @@
   {
     "name": "base",
     "path": "agents/hermes/base.md",
-    "sha256": "43d4ce0ee800632af70a12e8232f13671927b0331c7ab9cc8a8807c3978dd90d"
+    "sha256": "bd57c88d82f9197fdc84c3eacdfecbcf305c77e0fc5448b1f93163204d8e7d7e"
   },
   {
     "name": "clerk-envelope-schema",
@@ -135,7 +135,7 @@
   {
     "name": "youtrack-clerk",
     "path": "agents/hermes/youtrack-clerk.soul.md",
-    "sha256": "311f6000109a974e9b1d00d374f69ade9c06fc7b8f0af1883ded735fdcd29727"
+    "sha256": "ef03618a567e6af5783b01a583d6a7e04dccc84b9471772404fe7b5f0784381d"
   },
   {
     "name": "zammad-clerk",

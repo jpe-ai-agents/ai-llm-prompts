@@ -2,6 +2,9 @@
 
 ## 2026-11-30
 
+* **Fix (agents)**: The shared Hermes base tells every agent to ask paged tools for their largest page, so a long
+  list takes fewer model turns. The YouTrack clerk puts the projects and states a list request names into its search
+  query.
 * **Fix (automation)**: `openhands-vikunja-ticket-to-pr` never calls Vikunja directly. It reads the task from the
   webhook payload, commits and opens the pull request with the OpenHands GitHub tools, and posts one result comment
   (`openhands:done` or `openhands:failed`) through the tracker clerk. Editing the task description starts a new
