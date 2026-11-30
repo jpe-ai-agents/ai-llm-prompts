@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.159.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.158.1...v1.159.0) (2026-11-30)
+
+
+### Features
+
+* **applications:** route the tracker specialists through their clerks ([#683](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/683)) ([194486b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/194486b59a59ecd287a9331649c8e24a749b6cda))
+
+
+### Bug Fixes
+
+* **agents:** spend fewer model turns per agent task ([#686](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/686)) ([d194b3d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d194b3d1f2bc290b0813b30b33ce5cf208e50279))
+
 ## [1.158.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.158.0...v1.158.1) (2026-11-29)
 
 
