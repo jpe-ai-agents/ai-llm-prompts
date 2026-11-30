@@ -4,7 +4,7 @@ title: Shared Tracker Agent Context
 description: Static rules shared by the tracker clerks and triage agents, placed after the homelab context.
 resource: prompt://dryvist/agents/prompts/shared/trackers
 tags: [homelab, agent, shared-prefix, tracker]
-timestamp: "2026-11-28T03:49:59Z"
+timestamp: "2026-11-30T17:10:00Z"
 status: active
 consumers: [Dify, Hermes, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -20,6 +20,9 @@ Never echo login values.
 
 Never delete a record, merge records, move a Zammad ticket between groups or make bulk writes outside your stated
 caps. In shadow mode, return the intended calls or actions and make no write.
+
+A list reply holds at most 50 records. When more match, stop searching, give the match count in the outcome and say
+how the caller can narrow the request.
 
 Task conventions in Vikunja:
 
