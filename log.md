@@ -2,6 +2,8 @@
 
 ## 2026-11-30
 
+* **Fix (ci)**: The flake no longer builds an `agent-tests` check. It ran `make check-dify` and the agent judges, the
+  same two commands the pull request job `dify-render` runs, and took 15 to 19 minutes of every Nix Validate run.
 * **Fix (agents)**: A tracker agent's list reply stops at 50 records even when the request asks for every record. It
   no longer pages on to count the matches; it says that more match and how to narrow the request. YouTrack search
   returns at most 20 issues per page and no total, so counting meant reading every page.
