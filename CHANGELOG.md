@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.159.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.3...v1.159.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** return the first 50 records of a long list and cap YouTrack paging ([#695](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/695)) ([9d61a99](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9d61a99e47196ba68d6e5aaefb023acece540345))
+* **ci:** stop building the duplicate agent-tests flake check ([#693](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/693)) ([cfaa6bb](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cfaa6bb4e01dc1d542b77d11150530fba7a42a98))
+
 ## [1.159.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.2...v1.159.3) (2026-11-30)
 
 
