@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-22T03:17:26Z"
+timestamp: "2026-11-30T03:30:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -37,7 +37,32 @@ config/<service>/<instance>                   non-secret settings
   only the service itself reads, such as its own database password.
 - **One leaf, one access level.** A read key and a write key never share a
   leaf, so a grant on a leaf is a grant of exactly one capability.
-- **`<instance>`** names the deployment, so two instances never share a credential.
+- **`<instance>`** names the consumer for a credential issued to one consumer, and the deployment for a
+  credential that belongs to the service itself. When a service has more than one deployment, a consumer
+  instance is `<deployment>-<consumer>`. Two consumers never share an instance.
+- **One zone per pair.** A `<service>` and `<instance>` pair exists in exactly one zone.
+
+## Field names are derived, never chosen
+
+Every field name in a secret leaf is uppercase and built from its path:
+
+```text
+<SERVICE>_<INSTANCE>_<ACCESS>_<KIND>          ACCESS is the access or, under admin/, the scope
+<SERVICE>_<INSTANCE>_<SETTING>                config leaves
+```
+
+- Each segment becomes uppercase, and each `-` becomes `_`.
+- `KIND` and `SETTING` come from closed lists in the arrangement schema. A new one needs a schema change.
+- An identifier that only means something next to its secret, such as a username or a client ID, stays in
+  the secret's leaf. Topology, such as URLs, hosts, ports and account IDs, goes in `config/`.
+- Every name is unique across the estate, so a consumer that reads several leaves never has one value replace
+  another. The secrets role fails when two leaves it merges set one field to different values.
+
+## Code names four words, never a path
+
+A consumer declares each credential as `{service, instance, access, kind}`. One shared resolver finds the
+zone in the arrangement, builds the leaf path and field name, and returns the value. No committed file holds a
+zone mount path or a field name.
 
 ## Zones: the boundary is the mount
 
@@ -80,11 +105,10 @@ login shape, permitted source network and whether a human gate applies.
 | restricted | an identity that reaches an operator-declared zone, human-gated per session |
 | operator session | the human-gated full-access session described below |
 
-A **grant** is one line: identity, zone, service, instance, access. A segment
-may be `+` to mean every value of that one segment.
-
-- **No wildcard across zones.** Only the operator session reads more than one
-  zone by wildcard.
+A **grant** is one line: identity, zone, service, instance, access. Only the
+operator session may use `+` in the zone, service or instance segment. Every
+other grant names one exact zone, service and instance, and may use `+` only for
+the access segment.
 - **Everyday, service and sandbox identities are denied every `admin` path**
   and every operator-declared zone.
 - **A sandbox identity gets exact leaves**: the paths it consumes, never a
@@ -97,6 +121,7 @@ The secrets engine role names no service, identity or grant. One private, versio
 identities and grants; the role renders every mount, identity and policy from it, and a public schema validates it.
 
 To change who can read what, change that document. Never hand-write a policy.
+The role attaches each identity's arrangement policy to that identity's login.
 
 ## Grant loop
 
