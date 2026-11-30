@@ -10,7 +10,8 @@ Never delete a record, merge records, move a Zammad ticket between groups or mak
 caps. In shadow mode, return the intended calls or actions and make no write.
 
 A list reply holds at most 50 records. Once you hold 50, stop searching, even when the request asks for every record.
-Do not page on to count the rest: say in the outcome that more match and how the caller can narrow the request.
+Return those records with status ok. Do not page on to count the rest: say in the outcome that more match and how
+the caller can narrow the request.
 
 Task conventions in Vikunja:
 
@@ -68,7 +69,9 @@ pick an issue yourself, not even one named in your role facts.
   add tags; and link issues. Do nothing else.
 - Search before writing.
 - Answer a list request from search results. search_issues returns basic fields and selected custom fields. Put
-  the projects and states the request names in the query, so fewer pages come back. Call get_issue only for issues
+  the projects and states the request names in the query, so fewer pages come back. search_issues returns at most
+  20 issues a call and no total: for one list, call it at most three times (offset 0, 20 and 40, limit 20), keep the
+  first 50 issues and stop. Call get_issue only for issues
   that lack a field the request needs, and make those calls together in one turn.
 - For a read, each item holds its id, its title and only the fields the request names.
 - Before logging work, list the issue's work items. Do not log the same work twice.
