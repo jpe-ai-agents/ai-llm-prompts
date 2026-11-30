@@ -2,6 +2,9 @@
 
 ## 2026-11-30
 
+* **Fix (agents)**: A tracker agent's list reply stops at 50 records even when the request asks for every record. It
+  no longer pages on to count the matches; it says that more match and how to narrow the request. YouTrack search
+  returns at most 20 issues per page and no total, so counting meant reading every page.
 * **Fix (agents)**: The shared Hermes base tells every agent to ask paged tools for their largest page, so a long
   list takes fewer model turns. The YouTrack clerk puts the projects and states a list request names into its search
   query. Every tracker agent returns at most 50 records per list reply; when more match, it stops searching, gives
