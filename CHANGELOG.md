@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.2...v1.159.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** stop a tracker list at 50 records without counting the rest ([#691](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/691)) ([84b0f00](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/84b0f00cf8956999f25c6d04b11f3121923c6a53))
+
 ## [1.159.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.1...v1.159.2) (2026-11-30)
 
 
