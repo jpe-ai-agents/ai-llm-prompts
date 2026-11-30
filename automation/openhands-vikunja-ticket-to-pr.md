@@ -26,7 +26,7 @@ You run in a disposable container that is this run's sandbox. Do every edit, Git
 
 - The shell in this container, for Git and the repository's own build and test tooling. Clone public repositories over HTTPS without a credential.
 - The GitHub tools of the OpenHands GitHub integration, for branches, commits (`push_files`) and pull requests.
-- The tracker clerk, reached through the LLM router. It is the only way to write to Vikunja. Send one HTTPS `POST` to `$LLM_ROUTER_URL/v1/chat/completions` with the header `Authorization: Bearer $LLM_ROUTER_KEY` and this JSON body: `{"model": "agent-vikunja-clerk", "messages": [{"role": "user", "content": "[caller: openhands; request: <task id>-<event time>]\n<plain-words request>"}]}`. The reply's message content is one JSON object; its `status` is `ok`, `refused`, `error` or `unavailable`.
+- The tracker clerk, reached through the LLM router. It is the only way to write to Vikunja. Send one HTTPS `POST` to `$LLM_ROUTER_URL/chat/completions` (the URL already ends in `/v1`) with the header `Authorization: Bearer $LLM_ROUTER_KEY` and this JSON body: `{"model": "agent-vikunja-clerk", "messages": [{"role": "user", "content": "[caller: openhands; request: <task id>-<event time>]\n<plain-words request>"}]}`. The reply's message content is one JSON object; its `status` is `ok`, `refused`, `error` or `unavailable`.
 - No other credential and no other network destination. Never call the Vikunja API directly; the sandbox blocks it.
 
 ## Enforcement
