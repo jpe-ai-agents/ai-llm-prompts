@@ -2,6 +2,9 @@
 
 ## 2026-11-30
 
+* **Fix (agents)**: A tracker agent returns the 50 records it holds with status ok instead of refusing a long list.
+  The YouTrack clerk calls `search_issues` at most three times for one list (offset 0, 20 and 40), keeps the first 50
+  issues and stops; it had paged through all 442 matches before refusing.
 * **Fix (ci)**: The flake no longer builds an `agent-tests` check. It ran `make check-dify` and the agent judges, the
   same two commands the pull request job `dify-render` runs, and took 15 to 19 minutes of every Nix Validate run.
 * **Fix (agents)**: A tracker agent's list reply stops at 50 records even when the request asks for every record. It
