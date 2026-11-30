@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.0...v1.159.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **automation:** post the Vikunja result through the tracker clerk ([#687](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/687)) ([4569f1f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4569f1f5d880aaab0bd264beab37ee818e956017))
+
 ## [1.159.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.158.1...v1.159.0) (2026-11-30)
 
 
