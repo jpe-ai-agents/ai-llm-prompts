@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-11-30
+
+* **Fix (agents)**: The shared Hermes base tells every agent that each tool call adds a model turn: make
+  independent calls together in one turn, and make as few as it can. The YouTrack clerk answers list requests from
+  search results and returns only the fields a read asks for.
+
 ## 2026-11-29
 
 * **Fix (agents)**: `vikunja-triage` handles at most 10 inbox items per run, so a scheduled sweep finishes inside
