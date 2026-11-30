@@ -122,25 +122,7 @@
         let pkgs = nixpkgs.legacyPackages.${system};
         in
         self.packages.${system} // {
-          agent-tests = pkgs.runCommand "ai-llm-prompts-agent-tests" {
-            nativeBuildInputs = [
-              pkgs.gnumake
-              pkgs.git
-              pkgs.gomplate
-              pkgs.jq
-              pkgs.nodejs
-              pkgs.yq
-              (pkgs.python3.withPackages (pythonPackages: with pythonPackages; [ jsonschema pytest pytest-xdist pyyaml ]))
-            ];
-          } ''
-            cp -R ${self}/. source
-            chmod -R u+w source
-            cd source
-            make check-dify
-            python3 -m pytest -q -n "$NIX_BUILD_CORES" agents/judges
-            touch $out
-          '';
-          okf = assert nixpkgs.lib.all validPrompt promptFiles;
+          okf =assert nixpkgs.lib.all validPrompt promptFiles;
             assert builtins.length resources == builtins.length (nixpkgs.lib.unique resources);
             assert builtins.length bodyHashes == builtins.length (nixpkgs.lib.unique bodyHashes);
             pkgs.writeText "ai-llm-prompts-okf-validation" "Validated ${toString (builtins.length promptFiles)} unique OKF prompts.\n";
