@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-01
+
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` pushes its branch and opens the pull request with
+  `GITHUB_TOKEN`, an OpenHands GitHub App installation token, instead of GitHub tools the run does not have. Every
+  run that gets past its first step posts a result comment, including a run that stops for a missing tool or
+  credential.
+
 ## 2026-11-30
 
 * **Fix (agents)**: The YouTrack clerk's third `search_issues` call asks for 10 issues, not 20, so its three calls
