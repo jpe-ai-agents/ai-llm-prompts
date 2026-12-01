@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.5...v1.159.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **automation:** push Vikunja task branches with GITHUB_TOKEN and always report ([#698](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/698)) ([8aaf680](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8aaf680b7989939cc0df829b88ca291dc7f0da96))
+
 ## [1.159.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.4...v1.159.5) (2026-11-30)
 
 
