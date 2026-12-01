@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.7](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.6...v1.159.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* **automation:** stop Vikunja task runs only on test failures the change adds ([#700](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/700)) ([3cca1ca](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3cca1ca79c9f73275372bf4761a1b73b32cd9974))
+
 ## [1.159.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.5...v1.159.6) (2026-12-01)
 
 
