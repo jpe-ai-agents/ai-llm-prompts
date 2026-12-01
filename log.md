@@ -2,6 +2,9 @@
 
 ## 2026-12-01
 
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` publishes its branch and commit through the GitHub API
+  (`git/refs`, then the `createCommitOnBranch` mutation) instead of `git push`, so GitHub signs the commit and
+  repositories that accept only signed commits take it.
 * **Fix (automation)**: `openhands-vikunja-ticket-to-pr` runs the repository's tests before and after its change
   and stops only on a failure its change adds. A test that already fails without the change, such as one needing a
   tool the sandbox lacks, is named in the pull request body instead of ending the run.
