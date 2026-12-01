@@ -93,13 +93,17 @@ and brief points here and never restates an executor order.
      whose discount or peak benefit is tied to its CLI. Claude is never proxied.
    - **Codex runs Luna at `xhigh`.** Luna is the only Codex model and `xhigh` the only Codex
      effort. Every hook, wrapper, profile, script and brief passes both explicitly.
+   - **Antigravity (`agy`) runs Hydrogen at `medium`.** Hydrogen is the only Antigravity model and
+     `medium` the only Antigravity effort (`--model gemini-4-hydrogen-medium --effort medium`). Every hook,
+     wrapper, profile, script and brief passes both explicitly; never run Claude models through `agy`.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;
-     Codex Luna). Public-sandbox executors take only definitely non-sensitive coding in public
+     Codex Luna; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
      repositories; their output is a ready PR that is leak-scanned before merge and never auto-merged.
      Open-internet research runs only in a separate untrusted, internet-open container.
 5. **Briefs are complete.** Follow `brief-delegates.md`, and give the full text of any file to create or test,
    plus the command that runs it. A refused or failed executor falls to the next eligible one and leaves a task.
 
-Never send secrets, credentials, inventory, or incident content to any executor. Antigravity (`agy`) is a
-second-opinion reviewer, not an executor. The `jpe-ai-delegation` plugin's hook and `delegation-ladder` skill
-implement this statement; [model-delegation.md](agentsmd/rules/on-demand/model-delegation.md) holds the CLI procedure.
+Never send secrets, credentials, inventory, or incident content to any executor. Antigravity (`agy`) is an
+eligible executor (ranked below Codex and all other subscriptions) as well as a second-opinion reviewer.
+The `jpe-ai-delegation` plugin's hook and `delegation-ladder` skill implement this statement;
+[model-delegation.md](agentsmd/rules/on-demand/model-delegation.md) holds the CLI procedure.

@@ -1,6 +1,6 @@
 ---
 name: model-delegation
-description: CLI procedure for delegated work through Codex, with the routing order defined in AGENTS.md
+description: CLI procedure for delegated work through Codex and Antigravity (`agy`), with the routing order defined in AGENTS.md
 type: LLM Prompt
 title: "Model delegation"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/model-delegation"
@@ -43,6 +43,12 @@ The agent hook denies `codex exec` from a tool shell unless stdin comes from a p
 When a runtime must call the Codex CLI directly (sandbox entrypoints or the router itself), pass the prompt as `-`
 with finite stdin, or as a positional argument with stdin closed (`</dev/null`); always set `-o <file>`. Treat a
 non-zero exit or empty final message as failure and surface it.
+
+Antigravity (`agy`) is eligible wherever Codex is, ranked below Codex and all other subscriptions. `agy` runs
+Hydrogen at `medium` (AGENTS.md, 'Delegation routing'); pass both explicitly:
+`agy --model gemini-4-hydrogen-medium --effort medium --mode <plan|accept-edits> --sandbox --output-format text --print=<prompt>`
+(plus `--add-dir <dir>` for workspace access). Never pass a Claude model to `agy`. Close stdin (`</dev/null`) when
+invoking `agy` from a non-interactive shell, and treat a non-zero exit or empty stdout as failure.
 
 A delegate returns its result in the final message: one line (`STATUS|ITEM|REASON`) or a schema. Read-only delegates
 never get a report-file contract. Background work is complete only after its result is retrieved and checked; a job ID
