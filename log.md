@@ -2,6 +2,9 @@
 
 ## 2026-12-01
 
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` runs the repository's tests before and after its change
+  and stops only on a failure its change adds. A test that already fails without the change, such as one needing a
+  tool the sandbox lacks, is named in the pull request body instead of ending the run.
 * **Fix (automation)**: `openhands-vikunja-ticket-to-pr` pushes its branch and opens the pull request with
   `GITHUB_TOKEN`, an OpenHands GitHub App installation token, instead of GitHub tools the run does not have. Every
   run that gets past its first step posts a result comment, including a run that stops for a missing tool or
