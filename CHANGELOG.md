@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.159.8](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.7...v1.159.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **automation:** publish Vikunja task commits through the GitHub API so they are signed ([#703](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/703)) ([d4cc48d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d4cc48db5c599cb5b6ea9195adcf6ef4bc68318b))
+
 ## [1.159.7](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.6...v1.159.7) (2026-12-01)
 
 
