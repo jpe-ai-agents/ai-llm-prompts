@@ -1,5 +1,74 @@
 # Changelog
 
+## [1.159.8](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.7...v1.159.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **automation:** publish Vikunja task commits through the GitHub API so they are signed ([#703](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/703)) ([d4cc48d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d4cc48db5c599cb5b6ea9195adcf6ef4bc68318b))
+
+## [1.159.7](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.6...v1.159.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* **automation:** stop Vikunja task runs only on test failures the change adds ([#700](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/700)) ([3cca1ca](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3cca1ca79c9f73275372bf4761a1b73b32cd9974))
+
+## [1.159.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.5...v1.159.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **automation:** push Vikunja task branches with GITHUB_TOKEN and always report ([#698](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/698)) ([8aaf680](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8aaf680b7989939cc0df829b88ca291dc7f0da96))
+
+## [1.159.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.4...v1.159.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** cap the YouTrack clerk's third search page at 10 issues ([#696](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/696)) ([22dab18](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/22dab180538129ce1e101217fbb941b22055dd17))
+
+## [1.159.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.3...v1.159.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** return the first 50 records of a long list and cap YouTrack paging ([#695](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/695)) ([9d61a99](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9d61a99e47196ba68d6e5aaefb023acece540345))
+* **ci:** stop building the duplicate agent-tests flake check ([#693](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/693)) ([cfaa6bb](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cfaa6bb4e01dc1d542b77d11150530fba7a42a98))
+
+## [1.159.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.2...v1.159.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** stop a tracker list at 50 records without counting the rest ([#691](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/691)) ([84b0f00](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/84b0f00cf8956999f25c6d04b11f3121923c6a53))
+
+## [1.159.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.1...v1.159.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **agents:** ask paged tools for their largest page ([#689](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/689)) ([89da59c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/89da59c4c8390297e77ae750a6ff0b2b3e8fb6c2))
+
+## [1.159.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.0...v1.159.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **automation:** post the Vikunja result through the tracker clerk ([#687](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/687)) ([4569f1f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4569f1f5d880aaab0bd264beab37ee818e956017))
+
+## [1.159.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.158.1...v1.159.0) (2026-11-30)
+
+
+### Features
+
+* **applications:** route the tracker specialists through their clerks ([#683](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/683)) ([194486b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/194486b59a59ecd287a9331649c8e24a749b6cda))
+
+
+### Bug Fixes
+
+* **agents:** spend fewer model turns per agent task ([#686](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/686)) ([d194b3d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d194b3d1f2bc290b0813b30b33ce5cf208e50279))
+
 ## [1.158.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.158.0...v1.158.1) (2026-11-29)
 
 

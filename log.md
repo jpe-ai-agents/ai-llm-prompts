@@ -1,12 +1,48 @@
 # Change Log
 
+## 2026-12-01
+
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` publishes its branch and commit through the GitHub API
+  (`git/refs`, then the `createCommitOnBranch` mutation) instead of `git push`, so GitHub signs the commit and
+  repositories that accept only signed commits take it.
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` runs the repository's tests before and after its change
+  and stops only on a failure its change adds. A test that already fails without the change, such as one needing a
+  tool the sandbox lacks, is named in the pull request body instead of ending the run.
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` pushes its branch and opens the pull request with
+  `GITHUB_TOKEN`, an OpenHands GitHub App installation token, instead of GitHub tools the run does not have. Every
+  run that gets past its first step posts a result comment, including a run that stops for a missing tool or
+  credential.
+
 ## 2026-11-30
+
 
 * **Feature (instructions)**: The secrets method derives every field name from its leaf path as uppercase
   `<SERVICE>_<INSTANCE>_<ACCESS>_<KIND>` from closed lists, so names are unique estate-wide. A service and instance
   pair lives in one zone, an instance names its consumer (`<deployment>-<consumer>` across deployments), only the
   operator session wildcards a zone, service or instance, and code names a credential by four words through one
   resolver instead of a path.
+* **Fix (agents)**: The YouTrack clerk's third `search_issues` call asks for 10 issues, not 20, so its three calls
+  return at most 50 issues. A live list probe returned 60 issues while its outcome said 50. A call that returns fewer
+  issues than its limit is the last page; a 6-issue list had still made all three calls.
+* **Fix (agents)**: A tracker agent returns the 50 records it holds with status ok instead of refusing a long list.
+  The YouTrack clerk calls `search_issues` at most three times for one list (offset 0, 20 and 40), keeps the first 50
+  issues and stops; it had paged through all 442 matches before refusing.
+* **Fix (ci)**: The flake no longer builds an `agent-tests` check. It ran `make check-dify` and the agent judges, the
+  same two commands the pull request job `dify-render` runs, and took 15 to 19 minutes of every Nix Validate run.
+* **Fix (agents)**: A tracker agent's list reply stops at 50 records even when the request asks for every record. It
+  no longer pages on to count the matches; it says that more match and how to narrow the request. YouTrack search
+  returns at most 20 issues per page and no total, so counting meant reading every page.
+* **Fix (agents)**: The shared Hermes base tells every agent to ask paged tools for their largest page, so a long
+  list takes fewer model turns. The YouTrack clerk puts the projects and states a list request names into its search
+  query. Every tracker agent returns at most 50 records per list reply; when more match, it stops searching, gives
+  the match count and says how to narrow the request.
+* **Fix (automation)**: `openhands-vikunja-ticket-to-pr` never calls Vikunja directly. It reads the task from the
+  webhook payload, commits and opens the pull request with the OpenHands GitHub tools, and posts one result comment
+  (`openhands:done` or `openhands:failed`) through the tracker clerk. Editing the task description starts a new
+  attempt.
+* **Fix (agents)**: The shared Hermes base tells every agent that each tool call adds a model turn: make
+  independent calls together in one turn, and make as few as it can. The YouTrack clerk answers list requests from
+  search results and returns only the fields a read asks for.
 
 ## 2026-11-29
 
