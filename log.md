@@ -2,6 +2,8 @@
 
 ## 2026-12-01
 
+* **Feat (automation)**: Added a scheduled, read-only OpenHands pull request sweep prompt. It records
+  one verdict per pull request and groups shared required-check failures across repositories.
 * **Fix (automation)**: `openhands-vikunja-ticket-to-pr` publishes its branch and commit through the GitHub API
   (`git/refs`, then the `createCommitOnBranch` mutation) instead of `git push`, so GitHub signs the commit and
   repositories that accept only signed commits take it.
