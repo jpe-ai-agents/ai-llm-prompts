@@ -283,6 +283,11 @@
 * Reader: requesting operator
 * Acted signal: verified task receipt or actionable blocked result
 
+### [vikunja-deleter](vikunja-deleter.yaml)
+
+* Tier: 0
+* Trigger: call: caller
+
 ### [vikunja-nightly](vikunja-nightly.yaml)
 
 * Tier: 2

@@ -64,6 +64,7 @@ The following requirements apply to the merged definition unless marked source-o
 | `tools`, `mcp_servers` | list[string] | With `mcp_servers`, `prefix.name` names tool `name` if `prefix` is listed, else (not `a2a.*`) a subcommand. |
 | `litellm_role` | string | Required router role. |
 | `memory_scope` | string | Required per-agent memory boundary, or `none`. |
+| `soul_fragments` | list | Optional, set by a profile: OKF prompt files placed in a Hermes soul after the tracker conventions. The `deleter` profile uses it. |
 | `identity`, `api_key_ref` | string | Explicit, non-empty runtime identity and credential reference; never inherited or derived. |
 | `eval_policy` | object | Merged acceptance thresholds and baseline comparison rule. |
 | `delivery` | object | Optional Slack thread digest for Dify agents; see [Delivery](#delivery). |
