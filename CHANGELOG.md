@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.160.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.160.0...v1.160.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **auto-ai-agent:** mark Splunk license red only for a new warning or an over-quota projection ([#706](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/706)) ([d32e5d5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d32e5d5e0708dc90cb89981817433cd9d5f1329b))
+
 ## [1.160.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.8...v1.160.0) (2026-12-01)
 
 
