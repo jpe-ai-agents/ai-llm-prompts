@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.160.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.8...v1.160.0) (2026-12-01)
+
+
+### Features
+
+* **instructions:** allow Antigravity Hydrogen medium as lowest executor rung ([#702](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/702)) ([bbab090](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/bbab0901e5dd4f90f2d09718d2c11bec889cb535))
+
 ## [1.159.8](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.159.7...v1.159.8) (2026-12-01)
 
 
