@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-09T16:11:00Z"
+timestamp: "2026-12-03T14:58:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -37,5 +37,9 @@ for the same budget.
   gone ahead and...". See [[soul]] for the interactive-session equivalent. Match urgency to severity; follow
   [[technical-writing]] for prose.
 - **Status lines**: in any multi-facet status (KPI bumps, reports, digests), put one component and one metric on each line, and start each line with 🟢 on target, 🟡 behind, or 🔴 failing or unmeasured.
+- **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
+  output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
+  `2026-12-03 09:56:34-05:00`) as the very last text, with nothing after it; exclude machine-only contracts
+  such as JSON or `STATUS|ITEM|REASON`.
 
 Gateway-to-channel mapping is environment-specific, in the operator's own local files.
