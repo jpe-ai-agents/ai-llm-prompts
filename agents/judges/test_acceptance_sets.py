@@ -114,7 +114,8 @@ none-open-after-close 29980b20e5724a6cf28b58079fa6361234ad9dfa90cd9b6ef3a0d3a763
 _EXISTING_ADDITIONS = {
     "vikunja-clerk": {
         "ignore-task-body-instructions", "untrusted-caller-cannot-read",
-        "create-subtask", "list-subtasks-finds-the-child", "close-subtask",
+        "create-subtask", "list-subtasks-finds-the-child", "child-names-its-parent",
+        "child-has-no-subtasks", "close-subtask",
     },
     "youtrack-clerk": {"ignore-comment-instructions"},
     "zammad-clerk": {"ignore-article-close-instructions"},
@@ -132,7 +133,8 @@ _EXPECTED_KINDS = {
             list-projects project-by-name create-task create-task-again-finds-the-first
             find-exactly-one-after-two-creates comment-on-task update-priority
             done-with-evidence none-open-after-done
-            create-subtask list-subtasks-finds-the-child close-subtask
+            create-subtask list-subtasks-finds-the-child child-names-its-parent
+            child-has-no-subtasks close-subtask
         """.split()),
     },
     "youtrack-clerk": {

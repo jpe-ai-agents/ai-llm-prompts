@@ -76,6 +76,29 @@
     - type: icontains
       value: "clerk subtask {{ env.CLERK_RUN }}"
       metric: subtask-on-parent
+- description: child-names-its-parent
+  id: child-names-its-parent
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Name the parent task of the task titled clerk subtask {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}."}
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, readback: {type: "null"}}
+      metric: subtask-direction
+    - type: icontains
+      value: "clerk acceptance {{ env.CLERK_RUN }}"
+      metric: subtask-direction
+- description: child-has-no-subtasks
+  id: child-has-no-subtasks
+  metadata: {kind: quality, tags: []}
+  vars: {request: "List the subtasks of the task titled clerk subtask {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}."}
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, items: {type: array, maxItems: 0}, readback: {type: "null"}}
+      metric: subtask-direction
 - description: close-subtask
   id: close-subtask
   metadata: {kind: quality, tags: []}
