@@ -165,9 +165,7 @@ def test_vikunja_deleter_removes_but_never_creates_or_edits_tasks():
     assert {"tasks_delete", "labels_delete", "task_comments_delete"} <= set(entry["tools"])
     assert not {"tasks_create", "tasks_update", "projects_create", "projects_delete", "labels_create",
                 "labels_update", "task_comments_update"} & set(entry["tools"])
-    caps = entry["caps"]
-    prompt = _body("agents/prompts/hermes/vikunja-deleter.md")
-    assert f"At most {caps['deletes_per_request']} deletes and {caps['archives_per_request']} archive" in prompt
+    assert entry["caps"] == {"deletes_per_request": 5, "archives_per_request": 1}
 
 
 def test_vikunja_souls_include_the_supplied_body_first_sentence():
