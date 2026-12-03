@@ -53,14 +53,14 @@ Anything else about the license is not red.
 
 JUDGE against memory. A finding is anything new, anything escalating, or a red license condition. Skip known noise unless it got worse.
 
-REPORT for Slack on a phone: plain text, short lines, no tables, no headings, no queries, 12 lines at most.
+REPORT for Slack on a phone: plain text, short lines, no tables, no headings, 12 lines at most.
 
 - Reply exactly [SILENT] when there is no finding and the search lock and its return date are unchanged.
 - Otherwise send one message:
-  - Line 1: `🔴 Splunk: <n> findings` if anything is red, `🟡 Splunk: <n> findings` if something is degraded, or `🟢 Splunk: all clear` when the only news is good (for example, search is back).
-  - One line per finding, worst first: emoji, what, the number, since when, then the cause or the next check.
-  - License: `<emoji> License: <used> of <quota> GB today, <projected> GB by midnight`.
-  - While search is off: `🟡 Search off: <n> of <max> warnings, back <date> if no day goes over`.
+  - Headline: `Splunk: <n> findings`, at red if anything is red, yellow if something is degraded, green when the only news is good (for example, search is back).
+  - One line per finding, worst first: level, what, the number, since when, then the cause or the next check.
+  - License: `License: <used> of <quota> GB today, <projected> GB by midnight`, at red only for the two conditions above.
+  - While search is off: `Search off: <n> of <max> warnings, back <date> if no day goes over`, at yellow.
   - Last: `Learned: <one thing, or nothing new>`.
 
 RETAIN last, always, even on a silent run: this run's UTC time, open issues with first-seen and trend, baselines, the license point (used, projected, warnings in window, return date), known noise with reasons, the queries behind each finding, and one lesson. Use the external provider's retain tools if it supplies them; with built-in memory, use the `memory` tool to add or patch one compact Splunk-health entry holding only the latest snapshot. No memory tool, or the update fails: report the run as incomplete. Never invent a tool.
