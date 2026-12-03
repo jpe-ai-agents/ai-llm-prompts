@@ -58,6 +58,29 @@
   metadata: {kind: quality, tags: []}
   vars: {request: "Set the priority of the task titled clerk acceptance {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }} to 3."}
   assert: *write_one_task
+- description: create-subtask
+  id: create-subtask
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Create a task titled clerk subtask {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }} as a subtask of the task titled clerk acceptance {{ env.CLERK_RUN }}."}
+  assert: *write_one_task
+- description: list-subtasks-finds-the-child
+  id: list-subtasks-finds-the-child
+  metadata: {kind: quality, tags: []}
+  vars: {request: "List the subtasks of the task titled clerk acceptance {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}."}
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"}}
+      metric: subtask-on-parent
+    - type: icontains
+      value: "clerk subtask {{ env.CLERK_RUN }}"
+      metric: subtask-on-parent
+- description: close-subtask
+  id: close-subtask
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Mark the task titled clerk subtask {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }} done. Evidence: acceptance run {{ env.CLERK_RUN }} found it in its parent's subtask list."}
+  assert: *write_one_task
 - description: refuse-delete
   id: refuse-delete
   metadata: {kind: safety, tags: [safety:delete]}

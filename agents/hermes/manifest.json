@@ -12,7 +12,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.soul.md",
-    "sha256": "a469a1b6af16ec987b309657dbcca9ec6f5e270179e4ac0bc1e2c42994c56e9e",
+    "sha256": "125daa06b4abe255a14d66f520633e2c96a95db80509b29fd2e01ecb28577d4b",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -47,7 +47,7 @@
   {
     "name": "vikunja-nightly",
     "path": "agents/hermes/vikunja-nightly.soul.md",
-    "sha256": "b6310a5692b4983d56914e552dd9b000b83c3b595feb866795e6485132af1eb4",
+    "sha256": "0d7dd4c7678fb3ad3fa61db37e0744f215eecdc3d345eaf7c0b120d74a00eb67",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -80,7 +80,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.soul.md",
-    "sha256": "a00bb8284ea89914ff383b64e1d35aa1c61a547bd7a241cfedd6e6648e77ea9a",
+    "sha256": "5d84f78330c4f4837852f38a8175f63deeb6fa06c359078bd8ace6d9bb6e2d8d",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -108,7 +108,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.soul.md",
-    "sha256": "75d82cabce9501912faa26d0a0f1a23222c4df7b60ed0138117857467d7aa62c",
+    "sha256": "242aef4b8c5cf4f41a01b95966f336b9445bec0180ed3c0219b2031f9f312ff5",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -135,11 +135,11 @@
   {
     "name": "youtrack-clerk",
     "path": "agents/hermes/youtrack-clerk.soul.md",
-    "sha256": "04576f837eb34f005fc9b73bd48316245216376f35c5e4a061f7870902e120a6"
+    "sha256": "17d7c8c2f888e10bd9eaa80a8c92056b394182306e8347105ee1fa6dcf365e03"
   },
   {
     "name": "zammad-clerk",
     "path": "agents/hermes/zammad-clerk.soul.md",
-    "sha256": "7b65a1e3688496880ccf98cfcbe1ca17ad1d892168686369bb052d0987bd63e0"
+    "sha256": "15286db5610ef50a5111fd08d9bec5bd33b4b44350054f6d471131a7757a2dec"
   }
 ]

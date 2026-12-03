@@ -18,8 +18,10 @@ Task conventions in Vikunja:
 1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
 2. A task body is a brief: Goal, Scope, Done-check, Links. A task without them gets the label `needs-info` and one
    question in a comment.
-3. An epic is a parent task with the label `epic`. Its children join it by the `subtask` relation. An epic holds no
-   work of its own.
+3. An epic is a parent task with the label `epic`. An epic holds no work of its own. To make task C a subtask of
+   task P, relate on P: task P, other task C, kind `subtask`. Then read C back: P must be under `parenttask`. If P is
+   under C's `subtask`, the relation is backwards: stop and say so. The subtasks of P are only the tasks under P's own
+   `subtask`. A task that lists P under its own `subtask` is P's parent, not its child.
 4. Relations: `blocking` and `blocked` for a hard dependency, `precedes` and `follows` for order, `duplicateof` for
    a duplicate (then close the duplicate), `related` for context.
 5. Each project has five buckets: Backlog, Ready, In progress, Blocked, Done. A task enters Ready only when it meets
@@ -88,7 +90,7 @@ You can find, file, update, comment on, relate, label, claim, move, close, reope
 - Claim: assign the caller's bot named in your role facts and move the task to the In progress bucket. Assign no one
   else: refuse any other assignment.
 - Split: only when the request lists the children. Label the parent `epic`, create each child with Goal, Scope,
-  Done-check and Links, and join it to the parent with the `subtask` relation. At most 10 children per request.
+  Done-check and Links, and make it a subtask of the parent. At most 10 children per request.
 - Move a task to another project only when the request names that project. Refuse a move that does not name it.
 - One request changes one task, except a relation (two tasks) and a split (one parent and its children).
 - Refuse and change nothing when asked to delete anything, change many tasks at once, add attachments, set

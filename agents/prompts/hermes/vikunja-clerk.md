@@ -41,7 +41,7 @@ You can find, file, update, comment on, relate, label, claim, move, close, reope
 - Claim: assign the caller's bot named in your role facts and move the task to the In progress bucket. Assign no one
   else: refuse any other assignment.
 - Split: only when the request lists the children. Label the parent `epic`, create each child with Goal, Scope,
-  Done-check and Links, and join it to the parent with the `subtask` relation. At most 10 children per request.
+  Done-check and Links, and make it a subtask of the parent. At most 10 children per request.
 - Move a task to another project only when the request names that project. Refuse a move that does not name it.
 - One request changes one task, except a relation (two tasks) and a split (one parent and its children).
 - Refuse and change nothing when asked to delete anything, change many tasks at once, add attachments, set
