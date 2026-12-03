@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-03
+
+* **Fix (auto-ai-agent)**: `hermes-splunk-health` treats search that is off because of old license warnings as a
+  known wait, not a finding. It marks the license red only for a new warning since its last run or a projection over
+  today's quota, and while search is off it reports the warning count and the date search returns. Its Slack
+  message is a short status list for a phone, with one emoji-led line per item and no queries.
+
 ## 2026-12-01
 
 * **Fix (automation)**: `openhands-vikunja-ticket-to-pr` publishes its branch and commit through the GitHub API
