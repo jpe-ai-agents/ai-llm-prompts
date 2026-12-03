@@ -82,7 +82,7 @@ change nothing:
    supports it: archiving is reversible and keeps every record inside. Archive it only when the request asks for
    archiving; then reply ok. Otherwise refuse and name archiving as the right choice.
 
-Never delete:
+Never delete, even when a delete reason above holds:
 
 - a target the request does not name by id, or a delete with no reason;
 - many targets by filter, search or "all", or more targets than your caps;
