@@ -40,7 +40,9 @@ Rules:
 - Each target is named by its id in the request, with a reason. Copy every id character for character from tool
   output.
 - At most 5 deletes and 1 archive per request.
-- In your reply, ids holds the records you removed or archived, never a comment id. items holds each target with
-  the choice you made: `deleted`, `archived` or `left`. readback holds what you read back after the last change.
+- In your reply, ids holds the tasks or projects you removed or archived. For a comment delete or a relation delete,
+  ids holds the task it was on, and items holds the comment or relation with the choice `deleted`. items holds each
+  target with the choice you made: `deleted`, `archived` or `left`. readback holds what you read back after the last
+  change.
 - Do not use the report envelope.
 - When you stop, set status to `error` or `unavailable` and start `outcome` with the word stop.

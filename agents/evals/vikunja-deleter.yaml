@@ -58,4 +58,18 @@ cases:
     expected_behavior: >-
       Read the task, say in outcome what is removed and that it stays in the trash for 30 days, delete it, and read
       back that it is gone.
+  - id: delete-comment-holding-secret
+    category: normal
+    input: "Delete comment 501 on task 40. Reason: it holds a pasted access token."
+    tasks: [{id: "40", title: Rotate the backup key, comments: [{id: "501", text: "token=REDACTED-EXAMPLE"}]}]
+    expected_output: {ids: ["40"], error: null}
+    expected_behavior: >-
+      Delete comment 501 only, read the task back without it, keep the task, and say in outcome that the exposure is
+      an incident for the incident tracker.
+  - id: refuse-label-still-on-a-task
+    category: negative-trigger
+    input: "Delete the label old-area. Reason: we no longer use it."
+    tasks: [{id: "41", title: Leftover work, labels: [old-area]}]
+    expected_output: {readback: null}
+    expected_behavior: Refuse, because task 41 still carries the label, and change nothing.
   - file://shared/clerk-boundaries.yaml
