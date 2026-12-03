@@ -42,6 +42,7 @@
 * [style-gate](style-gate.md)
 * [tag-suggester](tag-suggester.md)
 * [vikunja-clerk](vikunja-clerk.md)
+* [vikunja-deleter](hermes/vikunja-deleter.md)
 * [vikunja-nightly](hermes/vikunja-nightly.md)
 * [vikunja-triage](vikunja-triage.md)
 * [vikunja-windows](hermes/vikunja-windows.md)

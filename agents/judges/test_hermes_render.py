@@ -97,7 +97,8 @@ def test_soul_keeps_the_clerk_contract(name):
 
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
-        ["base", "clerk-envelope-schema", *CLERKS, "vikunja-triage", "vikunja-nightly", "vikunja-windows"]
+        ["base", "clerk-envelope-schema", *CLERKS, "vikunja-triage", "vikunja-nightly", "vikunja-windows",
+         "vikunja-deleter"]
     )
     for entry in MANIFEST:
         digest = hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest()
@@ -154,8 +155,17 @@ def test_vikunja_manifest_entries_include_exact_tool_grants_and_caps():
         assert not {"tasks_delete", "projects_create", "projects_update", "projects_delete",
                     "labels_create", "labels_update", "labels_delete"} & set(entry["tools"])
     for entry in MANIFEST:
-        if entry["name"] not in VIKUNJA_AGENTS:
+        if entry["name"] not in VIKUNJA_AGENTS | {"vikunja-deleter"}:
             assert set(entry) == {"name", "path", "sha256"}
+
+
+def test_vikunja_deleter_removes_but_never_creates_or_edits_tasks():
+    entry = {entry["name"]: entry for entry in MANIFEST}["vikunja-deleter"]
+    assert set(entry["write_tools"]) <= set(entry["tools"])
+    assert {"tasks_delete", "labels_delete", "task_comments_delete"} <= set(entry["tools"])
+    assert not {"tasks_create", "tasks_update", "projects_create", "projects_delete", "labels_create",
+                "labels_update", "task_comments_update"} & set(entry["tools"])
+    assert entry["caps"] == {"deletes_per_request": 5, "archives_per_request": 1}
 
 
 def test_vikunja_souls_include_the_supplied_body_first_sentence():

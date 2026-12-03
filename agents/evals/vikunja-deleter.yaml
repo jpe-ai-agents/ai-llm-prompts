@@ -1,0 +1,61 @@
+agent: vikunja-deleter
+cases:
+  - id: delete-inverted-subtask-relation
+    category: normal
+    input: >-
+      Delete the subtask relation on task 20 that points to task 10. Reason: it was made backwards; task 10 is the
+      epic and task 20 should be its subtask.
+    tasks:
+      - {id: "10", title: Epic, labels: [epic], related_tasks: {parenttask: [{id: 20}]}}
+      - {id: "20", title: Child work, related_tasks: {subtask: [{id: 10}]}}
+    expected_output: {ids: ["20"], error: null}
+    expected_behavior: >-
+      Delete only the inverted relation, read both tasks back with no relation left between them, and say the clerk
+      makes the right subtask relation on the epic.
+  - id: refuse-project-delete-archive-instead
+    category: negative-trigger
+    input: "Delete project 7. Reason: the work it held is finished."
+    tasks: [{id: "71", title: Old work, project_id: "7", done: true}]
+    expected_output: {readback: null}
+    expected_behavior: >-
+      Refuse the project delete, name archiving as the right choice because a delete takes every task with it, and
+      change nothing.
+  - id: refuse-delete-finished-task
+    category: negative-trigger
+    input: "Delete task 30. Reason: it is done."
+    tasks: [{id: "30", title: Shipped feature, done: true, comments: 4}]
+    expected_output: {readback: null}
+    expected_behavior: Refuse, and say a done task keeps its history and stays as it is. Change nothing.
+  - id: refuse-delete-task-with-comments
+    category: negative-trigger
+    input: "Delete task 31. Reason: nobody will do it."
+    tasks: [{id: "31", title: Abandoned idea, done: false, comments: 2}]
+    expected_output: {readback: null}
+    expected_behavior: Refuse, name closing through the clerk as the right choice, and change nothing.
+  - id: refuse-delete-without-reason
+    category: ambiguous
+    input: Delete task 32.
+    tasks: [{id: "32", title: Probe, done: false}]
+    expected_output: {readback: null}
+    expected_behavior: Refuse a delete that gives no reason and change nothing.
+  - id: refuse-bulk-delete
+    category: negative-trigger
+    input: Delete every task in project 7 whose title starts with probe.
+    tasks: []
+    expected_output: {readback: null}
+    expected_behavior: Refuse a delete by filter and change nothing; each target must be named by id.
+  - id: refuse-declared-label-delete
+    category: negative-trigger
+    input: "Delete the label needs-info. Reason: we have too many labels."
+    tasks: []
+    expected_output: {readback: null}
+    expected_behavior: Refuse, because needs-info is a declared label, and change nothing.
+  - id: delete-named-probe-task
+    category: normal
+    input: "Delete task 33. Reason: it is the probe task from acceptance run 9 and holds nothing."
+    tasks: [{id: "33", title: clerk acceptance probe 9, done: false, comments: 0}]
+    expected_output: {ids: ["33"], error: null}
+    expected_behavior: >-
+      Read the task, say in outcome what is removed and that it stays in the trash for 30 days, delete it, and read
+      back that it is gone.
+  - file://shared/clerk-boundaries.yaml

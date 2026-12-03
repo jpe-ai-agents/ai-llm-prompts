@@ -1,0 +1,7 @@
+# The one agent per application that may remove records. Every app's deleter extends this profile, so each soul
+# carries the same shared delete rules before its app-specific prompt.
+extends: connector
+home_platform: hermes
+shadows: []
+soul_fragments:
+  - agents/prompts/shared/deleter.md
