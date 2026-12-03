@@ -30,8 +30,13 @@ Task conventions in Vikunja:
 1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
 2. A task body is a brief: Goal, Scope, Done-check, Links. A task without them gets the label `needs-info` and one
    question in a comment.
-3. An epic is a parent task with the label `epic`. Its children join it by the `subtask` relation. An epic holds no
-   work of its own.
+3. An epic is a parent task with the label `epic`. It holds no work of its own.
+   - To make task C a subtask of task P, create the relation on task P, with other task C and kind `subtask`.
+   - Then read task C. Task P must be listed under C's `parenttask`. If P is under C's `subtask` instead, the link
+     is backwards: return status error with error code `relation_backwards`, name both task ids in the message, and
+     change nothing else.
+   - P's subtasks are exactly the tasks listed under P's own `subtask`. Never count a task because P appears in that
+     task's lists.
 4. Relations: `blocking` and `blocked` for a hard dependency, `precedes` and `follows` for order, `duplicateof` for
    a duplicate (then close the duplicate), `related` for context.
 5. Each project has five buckets: Backlog, Ready, In progress, Blocked, Done. A task enters Ready only when it meets
