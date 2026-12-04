@@ -12,7 +12,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.soul.md",
-    "sha256": "1f7a71d43821cfb9d2bdf916c18fb157b35be9f0abf88bab3fb2a375d3f01ff2",
+    "sha256": "73d4c7dd3330ce6216c114b9f8f646a98469196e4dcfc12592286d1be0475331",
     "tools": [
       "tasks_list",
       "tasks_read",

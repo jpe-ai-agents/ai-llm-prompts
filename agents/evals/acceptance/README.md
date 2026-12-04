@@ -21,7 +21,7 @@ Set `ALIAS=<model>` to run a candidate model with either eval target. Set `RUNS=
 | `ASK_AGENT_TOKEN_WORKSTATION` | The workstation caller, for the YouTrack and Zammad suites |
 | `ASK_AGENT_TOKEN` | The fallback when a caller token above is unset |
 | `ACCEPTANCE_UNTRUSTED_TOKEN` | The untrusted caller case in the Vikunja clerk suite |
-| `ACCEPTANCE_SEED_URL`, `ACCEPTANCE_SEED_TOKEN` | Seeding the Vikunja suites |
+| `ACCEPTANCE_SEED_URL`, `ACCEPTANCE_SEED_TOKEN` | Seeding the Vikunja suites, and reading the id of `CLERK_PROJECT` |
 | `YOUTRACK_SEED_URL`, `YOUTRACK_SEED_TOKEN` | The per-run tag in the YouTrack suite (see below) |
 
 The YouTrack suite adds a tag that the harness creates before each run and deletes after it. Give `YOUTRACK_SEED_TOKEN`

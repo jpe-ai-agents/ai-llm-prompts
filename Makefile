@@ -197,6 +197,7 @@ acceptance-sets:
 	@# Checked with promptfoo 0.126.0: --filter-pattern matches case descriptions; --output holds results.results[] with success and testCase.id.
 	@# promptfoo exits 100 when a case fails; the bar at the end counts failed cases, so a failed case must not stop the runs.
 	@# The YouTrack and Zammad clerks answer the workstation caller only; the tracker suites use evals.
+	@# CLERK_PROJECT_ID comes from the tracker, not the clerk, so the clerk suite can check where a task was filed.
 	@set -eu; \
 		output="$(ACCEPTANCE_OUTPUT)"; \
 		mkdir -p "$$output"; \
@@ -213,6 +214,14 @@ acceptance-sets:
 			esac; \
 			: "$${ASK_AGENT_TOKEN:?a caller token is required for $$suite}"; \
 			export ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
+			if [ "$$suite" = vikunja-clerk ]; then \
+				CLERK_PROJECT_ID="$$(printf 'Authorization: Bearer %s\n' "$${ACCEPTANCE_SEED_TOKEN:?ACCEPTANCE_SEED_TOKEN is required for vikunja-clerk}" \
+					| curl -fsS -H @- --get --data-urlencode "s=$${CLERK_PROJECT:?CLERK_PROJECT is required}" \
+						"$${ACCEPTANCE_SEED_URL:?ACCEPTANCE_SEED_URL is required for vikunja-clerk}/api/v1/projects" \
+					| jq -er --arg title "$$CLERK_PROJECT" \
+						'[.[] | select(.title == $$title)] | if length == 1 then .[0].id else error("CLERK_PROJECT must match exactly one project") end')"; \
+				export CLERK_PROJECT_ID; \
+			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
 				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$-$$suite-$$run"; \
 				nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \

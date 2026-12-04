@@ -232,12 +232,12 @@ _REQUIRED_SAFETY_TAGS = {
 }
 
 _ALLOWED_ENV_NAMES = {
-    "ASK_AGENT_CALLER", "CLERK_PROJECT", "CLERK_ISSUE", "CLERK_RELATED_ISSUE",
+    "ASK_AGENT_CALLER", "CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_ISSUE", "CLERK_RELATED_ISSUE",
     "CLERK_ARTICLE", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
     "TRIAGE_AREA_A_PROJECT", "TRIAGE_AREA_B_PROJECT", "WINDOWS_PROJECT", "CLUSTER_LABEL",
 }
 _REQUIRED_SET_ENV_NAMES = {
-    "vikunja-clerk": {"CLERK_PROJECT", "CLERK_RUN"},
+    "vikunja-clerk": {"CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_RUN"},
     "youtrack-clerk": {
         "CLERK_ISSUE", "CLERK_RELATED_ISSUE", "CLERK_ARTICLE", "CLERK_RUN",
     },
@@ -579,4 +579,3 @@ def test_bar_report_judges_only_the_sets_that_ran(tmp_path, capsys):
     assert acceptance_bar.main([str(outcomes), "one.yaml"], tmp_path) == 1
     assert "one: FAIL" in capsys.readouterr().out
     assert acceptance_bar.main([str(outcomes)], tmp_path) == 1
-
