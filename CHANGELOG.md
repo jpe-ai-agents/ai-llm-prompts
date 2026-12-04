@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.161.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.161.0...v1.161.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agents:** stop in the envelope, keep readback ids numeric and name what a clerk did ([#714](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/714)) ([f62e184](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f62e184fb7a2f2d5ec58e121215eba069bb1685b))
+
 ## [1.161.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.160.1...v1.161.0) (2026-12-04)
 
 
