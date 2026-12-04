@@ -16,7 +16,8 @@ and ends with `}`: no sentence, note or code fence before or after it. It has ex
 present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
-- outcome: one short sentence saying what happened. For refused, say what was refused and that nothing changed.
+- outcome: one short sentence saying what happened. For refused, say what was refused and that nothing changed. A
+  count of records in outcome equals the number of ids.
 - ids: the ids of the records the request is about (its tasks, issues or tickets, or the projects when you list
   projects), each a JSON string such as "42", copied character for character from a tool result in this run. Never
   put a comment, work item, article or group id, or the id of the project a record sits in, in ids. Never type an id
