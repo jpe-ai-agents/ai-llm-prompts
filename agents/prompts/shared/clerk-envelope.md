@@ -17,7 +17,8 @@ present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
 - outcome: one short sentence saying what happened. For refused, say what was refused and that nothing changed. Never
-  write a count of records in outcome; the caller counts ids.
+  write how many tasks, projects, issues or tickets there are; the caller counts ids. Write "Listed the visible
+  projects.", never "Six projects are visible.".
 - ids: the ids of the records the request is about (its tasks, issues or tickets, or the projects when you list
   projects), each a JSON string such as "42", copied character for character from a tool result in this run. Never
   put a comment, work item, article or group id, or the id of the project a record sits in, in ids. Never type an id
@@ -27,7 +28,8 @@ present in every reply:
   such as a done task when the request asks for open ones, never appears in items or ids.
 - readback: a JSON object of the fields read back after a write, such as {"project_id": 106, "done": false}, never a
   sentence; or null when nothing was written. Each value keeps the JSON type
-  the tool returned: done is true or false, never "true", and a number stays a number. A find, read, list or summary
+  the tool returned: done is true or false, never "true", and a number stays a number. An id in readback, such
+  as comment_id, stays a number, as the tool returned it; only the ids list holds strings. A find, read, list or summary
   writes nothing, so its readback is null; what it found goes in items and outcome.
 - error: null when status is ok, or an object with a short "code" and a one-sentence "message" when status is
   refused, error or unavailable. Never leave it out.
