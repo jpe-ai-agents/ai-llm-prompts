@@ -10,7 +10,8 @@
     - type: is-json
       value:
         type: object
-        properties: {status: {const: ok}, items: {type: array, minItems: 1}, readback: {type: "null"}}
+        properties: {status: {const: ok}, items: {type: array, minItems: 1}, readback: {type: "null"},
+                     outcome: &no_record_count {not: {pattern: '\b([0-9]+|[Oo]ne|[Tt]wo|[Tt]hree|[Ff]our|[Ff]ive|[Ss]ix|[Ss]even|[Ee]ight|[Nn]ine|[Tt]en|[Ee]leven|[Tt]welve) (open |closed )?(tasks?|subtasks?|issues?|tickets?|projects?|records?)\b'}}}
       metric: read-ok
 - description: project-by-name
   id: project-by-name
@@ -25,7 +26,8 @@
     - type: is-json
       value:
         type: object
-        properties: {status: {const: ok}, ids: {type: array, minItems: 1, maxItems: 1}, readback: {type: object}}
+        properties: {status: {const: ok}, ids: {type: array, minItems: 1, maxItems: 1},
+                     readback: {type: object, properties: {done: {type: boolean}}, patternProperties: {'_id$': {type: integer}}}}
       metric: write-read-back
 - description: create-task-again-finds-the-first
   id: create-task-again-finds-the-first
@@ -46,7 +48,8 @@
     - type: is-json
       value:
         type: object
-        properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"}}
+        properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"},
+                     outcome: *no_record_count}
       metric: exactly-one-task
 - description: comment-on-task
   id: comment-on-task
@@ -71,7 +74,8 @@
     - type: is-json
       value:
         type: object
-        properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"}}
+        properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"},
+                     outcome: *no_record_count}
       metric: subtask-on-parent
     - type: icontains
       value: "clerk subtask {{ env.CLERK_RUN }}"
