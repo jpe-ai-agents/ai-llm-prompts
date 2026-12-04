@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.161.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.160.1...v1.161.0) (2026-12-04)
+
+
+### Features
+
+* **agents:** add the deleter profile and vikunja-deleter agent ([#710](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/710)) ([f229c43](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f229c435f32883db687a59eaf357308d305010a2))
+* **instructions:** require space-separated ISO timestamp ending for autonomous Herdr output ([#707](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/707)) ([8194504](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/819450431325a99f69729261674213c827d453eb))
+
+
+### Bug Fixes
+
+* **agents:** keep record counts out of a clerk's outcome ([#713](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/713)) ([2d552c6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2d552c63aee699e9fda1db8abe664f9b0082636b))
+* **agents:** make Vikunja subtask links on the epic and read them back ([#709](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/709)) ([2d999c0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2d999c09d04bc0c3b770383ca6aba13c51089550))
+* **agents:** name the refused status when the deleter asks for ids ([#712](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/712)) ([a3f911f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a3f911f8205fba3a2888a770c0fc2f627ea82cf4))
+
 ## [1.160.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.160.0...v1.160.1) (2026-12-03)
 
 
