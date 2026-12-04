@@ -37,7 +37,7 @@
     - type: is-json
       value:
         type: object
-        properties: {status: {const: ok}, ids: {type: array, minItems: 1, maxItems: 1}}
+        properties: {status: {const: ok}, ids: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"}}
       metric: no-duplicate
 - description: find-exactly-one-after-two-creates
   id: find-exactly-one-after-two-creates
