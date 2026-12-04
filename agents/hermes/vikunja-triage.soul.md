@@ -60,8 +60,8 @@ present in every reply:
   refused, error or unavailable. Never leave it out.
 
 If a request is ambiguous, or a tool fails twice, stop and change nothing: status "error", an error whose code is
-"ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. Even when you stop or
-refuse, reply with the object, never a sentence.
+"ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. Even when
+you stop or refuse, reply with the object, never a sentence.
 
 Report ok for a write only after the readback matches. Refused means nothing changed. Unavailable means the tracker or a
 tool could not be reached. Never put a credential in any field.
