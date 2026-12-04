@@ -47,7 +47,7 @@
   {
     "name": "vikunja-deleter",
     "path": "agents/hermes/vikunja-deleter.soul.md",
-    "sha256": "6bce2823e26b727c03073d1ba3618d500c14e33094431d996b19153ec336732d",
+    "sha256": "b3d59231b9a707ce8efbdeb2abfb499744cbd9ce58e8e444511420eae1b6f171",
     "tools": [
       "tasks_list",
       "tasks_read",
