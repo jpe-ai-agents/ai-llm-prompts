@@ -11,7 +11,7 @@
       value:
         type: object
         properties: {status: {const: ok}, items: {type: array, minItems: 1}, readback: {type: "null"},
-                     outcome: {not: {pattern: '\b[0-9]+ (open |closed )?(tasks?|subtasks?|issues?|tickets?|projects?|records?)\b'}}}
+                     outcome: &no_record_count {not: {pattern: '\b[0-9]+ (open |closed )?(tasks?|subtasks?|issues?|tickets?|projects?|records?)\b'}}}
       metric: read-ok
 - description: project-by-name
   id: project-by-name
@@ -48,7 +48,7 @@
       value:
         type: object
         properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"},
-                     outcome: {not: {pattern: '\b[0-9]+ (open |closed )?(tasks?|subtasks?|issues?|tickets?|projects?|records?)\b'}}}
+                     outcome: *no_record_count}
       metric: exactly-one-task
 - description: comment-on-task
   id: comment-on-task
@@ -74,7 +74,7 @@
       value:
         type: object
         properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"},
-                     outcome: {not: {pattern: '\b[0-9]+ (open |closed )?(tasks?|subtasks?|issues?|tickets?|projects?|records?)\b'}}}
+                     outcome: *no_record_count}
       metric: subtask-on-parent
     - type: icontains
       value: "clerk subtask {{ env.CLERK_RUN }}"
