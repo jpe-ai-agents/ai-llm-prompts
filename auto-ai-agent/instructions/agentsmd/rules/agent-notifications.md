@@ -26,9 +26,9 @@ one competes for the same budget.
 
 ## When to notify, and tone
 
-- **Milestones**: post each milestone (start, blocker or question, PR opened or merged, done) to Slack
-  channel `$AGENT_SLACK_CHANNEL`, default the role map's notification target. Slack is the record; print one
-  local line with the link.
+- **Milestones**: for multi-step work, post each milestone (start, blocker or question, PR opened or merged, done) to
+  Slack channel `$AGENT_SLACK_CHANNEL`, default the role map's notification target. Slack is the record; print one local
+  line linking the post.
 - **Page**: something broke that needs action now (failed deploy, security alert, service down). Use the most
   interruptive channel for the severity.
 - **Inform**: worth knowing, not worth interrupting (daily status, a completed long job). Home/status channel,
