@@ -100,8 +100,8 @@ def test_soul_keeps_the_clerk_contract(name):
 
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
-        ["base", "clerk-envelope-schema", *CLERKS, "vikunja-triage", "vikunja-nightly", "vikunja-windows",
-         "vikunja-deleter"]
+        ["base", "clerk-envelope-schema", "slack-output", *CLERKS, "vikunja-triage", "vikunja-nightly",
+         "vikunja-windows", "vikunja-deleter"]
     )
     for entry in MANIFEST:
         digest = hashlib.sha256((ROOT / entry["path"]).read_bytes()).hexdigest()
@@ -112,6 +112,13 @@ def test_manifest_has_exactly_one_base_entry_pointing_at_the_rendered_base():
     base_entries = [entry for entry in MANIFEST if entry["name"] == "base"]
     assert len(base_entries) == 1
     assert base_entries[0]["path"] == "agents/hermes/base.md"
+
+
+def test_slack_output_entry_is_the_shared_fragment_body():
+    entries = [entry for entry in MANIFEST if entry["name"] == "slack-output"]
+    assert [entry["path"] for entry in entries] == ["agents/hermes/slack-output.md"]
+    rendered = (ROOT / "agents/hermes/slack-output.md").read_text(encoding="utf-8")
+    assert rendered == _body("agents/prompts/shared/slack-output.md") + "\n"
 
 
 def test_rendered_base_is_at_most_1200_characters():
