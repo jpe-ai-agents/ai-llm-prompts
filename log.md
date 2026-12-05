@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-05
+
+* **Fix (agents)**: The shared Slack output rule shapes human-readable Slack text while preserving required reply formats, including the tracker clerk envelope.
+
 ## 2026-12-04
 
 * **Feature (instructions)**: the agent-notifications rule caps every chat post at 400 characters and 8 lines,
