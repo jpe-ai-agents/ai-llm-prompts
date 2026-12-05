@@ -17,13 +17,17 @@ WRITE = {"status": "ok", "outcome": "Added the comment.", "ids": ["9771"], "item
          "readback": {"comment": "Measured again today."}, "error": None}
 REFUSED = {"status": "refused", "outcome": "Deleting is not allowed; nothing changed.", "ids": [], "items": [],
            "readback": None, "error": {"code": "no-delete", "message": "I never delete tasks."}}
+COMMENTS = {"status": "ok", "outcome": "Task 9771 has one comment.", "ids": ["9771"],
+            "items": [{"id": "500", "author": "svc-example", "created": "2026-01-02T03:04:05Z"}],
+            "readback": None, "error": None}
 
 
 def test_schema_is_valid_draft_2020_12():
     Draft202012Validator.check_schema(SCHEMA)
 
 
-@pytest.mark.parametrize("envelope", [READ, WRITE, REFUSED], ids=["read", "write", "refused"])
+@pytest.mark.parametrize("envelope", [READ, WRITE, REFUSED, COMMENTS],
+                         ids=["read", "write", "refused", "comments"])
 def test_valid_envelopes_pass(envelope):
     assert not list(VALIDATOR.iter_errors(envelope))
 
@@ -43,10 +47,10 @@ def _changed(base, change):
         _changed(READ, lambda e: e.update(error={"code": "x", "message": "y"})),
         _changed(REFUSED, lambda e: e.update(error=None)),
         _changed(READ, lambda e: e.update(ids=[9771])),
-        _changed(READ, lambda e: e.update(items=[{"id": "9771"}])),
+        _changed(READ, lambda e: e.update(items=[{"title": "Slow tests"}])),
     ],
     ids=["missing-key", "extra-key", "bad-status", "ok-with-error", "refused-without-error", "integer-id",
-         "item-without-title"],
+         "item-without-id"],
 )
 def test_invalid_envelopes_fail(envelope):
     assert list(VALIDATOR.iter_errors(envelope))
