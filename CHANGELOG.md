@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.162.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.162.0...v1.162.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* **agents:** keep tracker souls inside the clerk reply contract ([#725](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/725)) ([ce6cb04](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ce6cb0433484f2d24d9424a896c9273e98c42b8a))
+
 ## [1.162.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.161.2...v1.162.0) (2026-12-05)
 
 
