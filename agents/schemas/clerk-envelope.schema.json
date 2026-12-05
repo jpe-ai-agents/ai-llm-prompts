@@ -13,7 +13,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "title"],
+        "required": ["id"],
         "properties": {
           "id": {"type": ["string", "integer"]},
           "title": {"type": "string"}
