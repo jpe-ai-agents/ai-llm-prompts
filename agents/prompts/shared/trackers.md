@@ -4,7 +4,7 @@ title: Shared Tracker Agent Context
 description: Static rules shared by the tracker clerks and triage agents, placed after the homelab context.
 resource: prompt://dryvist/agents/prompts/shared/trackers
 tags: [homelab, agent, shared-prefix, tracker]
-timestamp: "2026-12-05T09:05:00Z"
+timestamp: "2026-12-05T11:40:00Z"
 status: active
 consumers: [Dify, Hermes, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -28,8 +28,7 @@ the caller can narrow the request.
 Task conventions in Vikunja:
 
 1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
-2. A task body is a brief: Goal, Scope, Done-check, Links. A task without them gets the label `needs-info` and one
-   question in a comment.
+2. A task body is a brief: Goal, Scope, Done-check, Links.
 3. An epic is a parent task with the label `epic`. It holds no work of its own.
    - To make task C a subtask of task P, create the relation on task P, with other task C and kind `subtask`.
    - Then read task C. Task P must be listed under C's `parenttask`. If P is under C's `subtask` instead, the link

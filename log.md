@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+* **Fix (agents)**: A tracker clerk find that matches nothing returns empty ids and items. The envelope describes
+  the outcome sentence instead of giving example sentences, and the outcome never states a record count. The
+  `needs-info` labelling rule lives only in the triage prompt, not the shared tracker rules. The Vikunja clerk
+  refuses a request for shell, file, web or code tools with a refused envelope.
 * **Fix (agents)**: Hermes tracker souls no longer include the Slack output fragment; these agents reply only with
   the envelope, and a profile that posts straight to Slack adds the fragment through `soul_fragments`. The shared
   priority rule keeps the scale only; "never 0" stays in the triage prompt. The Vikunja clerk uses only ids from the
