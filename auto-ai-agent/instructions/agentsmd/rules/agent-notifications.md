@@ -36,6 +36,8 @@ for the same budget.
 - **Tone**: actionable fact first, no preamble, no filler acknowledgments, no restating the question, no "I've
   gone ahead and...". See [[soul]] for the interactive-session equivalent. Match urgency to severity; follow
   [[technical-writing]] for prose.
+- **Length**: every chat post stays within 400 characters and 8 lines, never over 800 characters. Post only
+  what changed since your last post. Longer detail goes in a linked page, ticket or PR; the post carries the link.
 - **Status lines**: in any multi-facet status (KPI bumps, reports, digests), put one component and one metric on each line, and start each line with 🟢 on target, 🟡 behind, or 🔴 failing or unmeasured.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
