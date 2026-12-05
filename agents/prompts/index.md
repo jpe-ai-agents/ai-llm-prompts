@@ -2,6 +2,7 @@
 # Agent prompts
 
 * [Shared homelab context](shared/homelab.md) - Static safety and routing context composed into agent prompts.
+* [Shared Slack output rules](shared/slack-output.md) - Static reporting rules composed into every Hermes soul.
 
 * [action-extractor](action-extractor.md)
 * [agent-audit](agent-audit.md)

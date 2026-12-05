@@ -1,9 +1,15 @@
 # Change Log
 
+## 2026-12-05
+
+* **Fix (agents)**: The shared Slack output rule shapes human-readable Slack text while preserving required reply formats, including the tracker clerk envelope.
+
 ## 2026-12-04
 
 * **Feature (instructions)**: the agent-notifications rule caps every chat post at 400 characters and 8 lines,
   never over 800. A post carries only what changed since the last one and links to longer detail.
+* **Fix (agents)**: Every Hermes soul shares one Slack output rule before its agent-specific prompt, keeping the
+  output contract single-sourced and in the static cache prefix.
 
 ## 2026-12-03
 

@@ -2,9 +2,10 @@
 
 `soul.tmpl` renders one `SOUL.md` for each agent definition that has a Hermes prompt at
 `agents/prompts/hermes/<name>.md`. A soul is the shared tracker fragment `agents/prompts/shared/trackers.md`, then
-the shared reply envelope fragment `agents/prompts/shared/clerk-envelope.md`, then the fragments its profile lists in
-`soul_fragments` (the `deleter` profile adds `agents/prompts/shared/deleter.md`), then that Hermes prompt. Every part
-is static text, so the whole soul can stay in a model's prompt cache.
+the shared reply envelope fragment `agents/prompts/shared/clerk-envelope.md`, then the shared Slack output fragment
+`agents/prompts/shared/slack-output.md`, then the fragments its profile lists in `soul_fragments` (the `deleter`
+profile adds `agents/prompts/shared/deleter.md`), then that Hermes prompt. Every part is static text, so the whole soul
+can stay in a model's prompt cache.
 
 The shared base text `agents/prompts/shared/base.md` is not part of any soul. `render-hermes` also writes it to
 `agents/hermes/base.md` as its own manifest entry so a deployment can prepend one short base text to every agent

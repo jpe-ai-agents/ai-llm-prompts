@@ -10,7 +10,19 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED_FRAGMENTS = (
     "agents/prompts/shared/trackers.md",
     "agents/prompts/shared/clerk-envelope.md",
+    "agents/prompts/shared/slack-output.md",
 )
+SLACK_OUTPUT_RULE = """Slack output
+
+These rules shape the human-readable text a person reads in Slack (for a clerk, the envelope's outcome text). They never
+replace or drop a required reply format.
+
+- Lead with the actionable fact on the first line. No preamble, no restating the task, no sign-off.
+- Keep it to 400 characters and 8 lines or fewer; never exceed 800 characters.
+- Status reports: one component and one metric per line, each line starting with 🟢 on target, 🟡 behind, or 🔴 failing or unmeasured.
+- When the full result is longer, give a one-line summary plus a link to the full output.
+- Never paste raw errors, stack traces or tool output. Name the failure in one line: what failed, the error class, and the next step.
+- If nothing changed and nothing needs action, say so in one short line."""
 ALLOWLIST = ROOT / "agents/judges/cache_prefix_allowlist.yaml"
 
 ISO_DATETIME = re.compile(
@@ -75,6 +87,14 @@ def test_shared_fragments_are_the_byte_exact_prefix_of_each_soul():
         fragments = b"".join(_prompt_body(path) + b"\n\n" for path in profile.get("soul_fragments", []))
         expected = shared + b"\n\n" + fragments + prompt + b"\n"
         assert soul_path.read_bytes() == expected, soul_path.name
+
+
+def test_shared_slack_output_rule_is_exact_and_in_every_soul_once():
+    fragment = _prompt_body("agents/prompts/shared/slack-output.md")
+    assert fragment.decode("utf-8") == SLACK_OUTPUT_RULE
+    for soul_path in sorted((ROOT / "agents/hermes").glob("*.soul.md")):
+        soul = soul_path.read_bytes()
+        assert soul.count(fragment) == 1, soul_path.name
 
 
 def test_souls_have_no_new_run_specific_literals():
