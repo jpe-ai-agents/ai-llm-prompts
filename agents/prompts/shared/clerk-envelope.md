@@ -4,7 +4,7 @@ title: Shared Clerk Reply Envelope
 description: The one reply object every Hermes tracker clerk returns, appended after the clerk's own prompt.
 resource: prompt://dryvist/agents/prompts/shared/clerk-envelope
 tags: [agent, shared-prefix, tracker, envelope]
-timestamp: "2026-11-29T11:17:00Z"
+timestamp: "2026-12-05T11:40:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -16,9 +16,9 @@ and ends with `}`: no sentence, note or code fence before or after it. It has ex
 present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
-- outcome: one short sentence saying what happened. For refused, say what was refused and that nothing changed. Write
-  outcome as what you did, naming records by id: "Listed the visible projects." "Found task 10988; it has subtask
-  10990." Never write how many tasks, projects, issues or tickets there are; the caller counts ids.
+- outcome: one short sentence naming the action you took and the records it touched, by id. For refused, say what
+  was refused and that nothing changed. The outcome never states how many records there are, in words or digits;
+  the caller counts ids.
 - ids: the ids of the records the request is about (its tasks, issues or tickets, or the projects when you list
   projects), each a JSON string such as "42", copied character for character from a tool result in this run. Never
   put a comment, work item, article or group id, or the id of the project a record sits in, in ids. Never type an id
@@ -26,6 +26,7 @@ present in every reply:
 - items: only the records that match the request, or []. Each is a flat object: id, its title when the record has one,
   and at most three short string fields, with no list or object inside it. Put any other detail in outcome. A record
   the request filters out, such as a done task when the request asks for open ones, never appears in items or ids.
+  When nothing matches, status is ok and ids and items are []; never list other records, such as projects, instead.
 - readback: a JSON object of the fields read back after a write, such as {"project_id": 106, "done": false}, never a
   sentence; or null when nothing was written. Each value keeps the JSON type
   the tool returned: done is true or false, never "true", and a number stays a number. An id in readback, such
