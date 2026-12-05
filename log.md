@@ -15,7 +15,6 @@
 
 ## 2026-11-30
 
-
 * **Feature (instructions)**: The secrets method derives every field name from its leaf path as uppercase
   `<SERVICE>_<INSTANCE>_<ACCESS>_<KIND>` from closed lists, so names are unique estate-wide. A service and instance
   pair lives in one zone, an instance names its consumer (`<deployment>-<consumer>` across deployments), only the
