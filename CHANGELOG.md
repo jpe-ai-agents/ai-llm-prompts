@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.162.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.161.2...v1.162.0) (2026-12-05)
+
+
+### Features
+
+* **rules:** cap agent chat posts at 800 characters ([#718](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/718)) ([d9fd440](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d9fd44079c396e02b5c2d9a082387320ab37a0e3))
+
+
+### Bug Fixes
+
+* **agents:** accept clerk items without a title and decode comment readbacks ([1afad90](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1afad9031466a732e1cdb682d6fa44b389632df7))
+* **agents:** accept clerk items without a title and decode comment readbacks ([#720](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/720)) ([a57b673](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a57b67382b6feff99e2b611f98135c0b204a369f))
+* **agents:** make the Vikunja clerk change only the fields a request names ([47f87c2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/47f87c2712b688a01b180acb816ca48e119a621d))
+* **agents:** make the Vikunja clerk change only the fields a request names ([#722](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/722)) ([2fad7f6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2fad7f688eb959d08ec57ad5f9b2854219cc70a9))
+* **agents:** pin the item id requirement and keep comment text as given ([2a07d40](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2a07d401b54dcd5b1008a4dd7705fec25d069d24))
+* **agents:** scope the clerk's duplicate and project rules ([449afbd](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/449afbd4257097c813d1139609b1093b8be2e488))
+* **agents:** shared Slack output rule for Hermes agents ([#719](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/719)) ([0537855](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0537855d26ba051d9800d5737abfcaa95a7573c3))
+
 ## [1.161.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.161.1...v1.161.2) (2026-12-04)
 
 
