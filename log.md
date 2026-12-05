@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* **Fix (instructions)**: Non-Claude agents derive from the base prompt at the catalog's major version tag. The
+  release policy tells consumers to reference that tag in a form Renovate reads.
 * **Fix (agents)**: A tracker clerk find that matches nothing returns empty ids and items. The envelope describes
   the outcome sentence instead of giving example sentences, and the outcome never states a record count. The
   `needs-info` labelling rule lives only in the triage prompt, not the shared tracker rules. The Vikunja clerk

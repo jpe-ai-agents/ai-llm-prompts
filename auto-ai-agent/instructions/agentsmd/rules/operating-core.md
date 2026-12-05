@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-29T12:50:00Z"
+timestamp: "2026-12-05T16:10:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -22,8 +22,8 @@ source_history:
 # Operating core
 
 Behavior that applies to every task (always-loaded status: `rule-tiers.md`). Commit/PR subject conventions:
-`docs.jacobpevans.com/conventions/commit-conventions`. Non-Claude/direct-API agents derive from the immutable
-`jpe-ai-agents/ai-llm-prompts@0431be6/auto-ai-agent/autonomous-base.md`.
+`docs.jacobpevans.com/conventions/commit-conventions`. Non-Claude/direct-API agents derive from
+`jpe-ai-agents/ai-llm-prompts@v1/auto-ai-agent/autonomous-base.md`.
 
 ## Rules
 

@@ -40,7 +40,8 @@ AI agents MUST NOT create, push, or publish a major or major-equivalent breaking
 major-version increment, and breaking changes during 0.x development. Major and breaking releases are human-only decisions. Agents may
 prepare compatible patch or minor changes, but must halt before any human-only release boundary.
 
-Release tags are immutable. Consumers pin the full commit represented by a release and receive updates through Renovate PRs.
+Full version tags are immutable. Each release also moves the major version tag. Consumers reference the major tag, in a
+form Renovate reads, so releases reach them at once and Renovate proposes the next major.
 
 ## Change behavior
 
