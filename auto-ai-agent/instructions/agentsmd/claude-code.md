@@ -24,6 +24,8 @@ source_history:
 - **Routing.** Follow [model-delegation.md](rules/on-demand/model-delegation.md).
 - Never fork: a fork is a Claude subagent on your own model. The delegation hook places every spawn.
 - Prefer parallel tool calls to `&&` chains; they avoid extra permission prompts.
+- **Slack milestones.** The Slack send tool is deferred: at the start of multi-step work, load it with ToolSearch, then
+  post each milestone that `agent-notifications.md` names, following the `slack-by-salesforce:slack-messaging` skill.
 - After a PR needs manual verification CI cannot do (visual render, browser click, UI smoke), send a PushNotification
   immediately: PR URL plus the top check, 200 characters max. Put branch, worktree and repro steps
   in the reply. Skip when CI covers it.
