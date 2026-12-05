@@ -4,7 +4,7 @@ title: Hermes daily summary
 description: Once-daily delta-only operator rollup for the home channel.
 resource: prompt://dryvist/auto-ai-agent/hermes-daily-summary
 tags: [hermes, cron, autonomous-agent]
-timestamp: "2026-11-07T15:26:59Z"
+timestamp: "2026-12-05T20:07:00Z"
 status: active
 consumers: [dryvist/ansible-proxmox-ai]
 render:
@@ -30,7 +30,7 @@ Recall memory key "daily-summary-last" to compute the delta and save today's fin
 back to it. If genuinely nothing new and nothing open, say exactly that in one line —
 never pad. Self-check before posting: every line is a delta or an open action item —
 drop anything that is unchanged or benign status. VIKUNJA PRIORITIES. Query EXACTLY
-these project ids via the vikunja MCP route, and no others: {{ vikunja_project_list }}.
+these project ids, and no others: {{ vikunja_project_list }}.
 Do not guess, infer, or recall a project id from anywhere else — an id not on this list
 is wrong, and never query any project not listed here. From those projects' open (not
 done) tasks, rank by priority field first, then by age, then by whether it blocks other
