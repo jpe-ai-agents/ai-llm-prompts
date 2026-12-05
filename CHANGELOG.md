@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.161.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.161.1...v1.161.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agents:** fold the clerk's project lookup into its one name-resolution rule ([e93749d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e93749d8840f3d1d83ce9c27fe0a202c32e26057))
+* **agents:** make the Vikunja clerk create in the project it looked up ([5c15cd3](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5c15cd325b86a82b588a4f4abc93b85253e50d3a))
+* **agents:** make the Vikunja clerk create in the project it looked up ([#716](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/716)) ([4663806](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/46638069ef5f9b0ef17309f46c4e911a4ab1eba4))
+
 ## [1.161.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.161.0...v1.161.1) (2026-12-04)
 
 
