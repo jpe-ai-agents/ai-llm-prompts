@@ -1,13 +1,13 @@
 ---
 name: agent-notifications
-description: When an unattended agent notifies a human vs stays quiet.
+description: When an agent notifies a human vs stays quiet.
 type: LLM Prompt
 title: "Agent Notifications"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-notifications"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-03T14:58:00Z"
+timestamp: "2026-12-05T16:17:14Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -21,12 +21,14 @@ source_history:
 
 # Agent Notifications
 
-Covers **autonomous, unattended agents** (chat gateways, scheduled jobs, alert-triggered runs), not an
-interactive session. A human's attention is the scarcest resource; every channel that can page one competes
-for the same budget.
+Covers **every session**, attended or not. A human's attention is the scarcest resource; every channel that can page
+one competes for the same budget.
 
 ## When to notify, and tone
 
+- **Milestones**: for multi-step work, post each milestone (start, blocker or question, PR opened or merged, done) to
+  Slack channel `$AGENT_SLACK_CHANNEL`, default the role map's notification target. Slack is the record; print one local
+  line linking the post.
 - **Page**: something broke that needs action now (failed deploy, security alert, service down). Use the most
   interruptive channel for the severity.
 - **Inform**: worth knowing, not worth interrupting (daily status, a completed long job). Home/status channel,

@@ -70,6 +70,18 @@ Repo boundaries: `jpe-ai-agents/ai-llm-prompts` `auto-ai-agent/instructions` (ru
 `dryvist/nix-claude-code` `data/permissions` (tool permissions), `dryvist/claude-code-plugins` (commands,
 skills, agents, hooks).
 
+## Standing skills: run unasked
+
+| When | Skill |
+| --- | --- |
+| Always: you orchestrate only | `ai-delegation:premium-agent-orchestration`, `superpowers:dispatching-parallel-agents`: send every independent packet at once, in the background; tag public-repo code `[task: code] [repo: owner/repo]` |
+| Routine checkable steps | `ai-delegation:local-subagents`, `ai-delegation:fast-subagent` |
+| Planning | `agentops:plan`; end with a `/goal` line from `ai-cli-harness-better-practices:goal` |
+| Any credential | `openbao:openbao-secrets` |
+| Session start in a repo | `github-workflows:refresh-repo` |
+| Before merge | `agentops:review` |
+| Shipping, session end | `github-workflows:ship`, `resolve-pr-threads`, `merge-pr`, `promote-release`; `wrap-up` |
+
 **Delegation routing (binding, the only routing statement).** The lead never does delegable work itself: it plans,
 judges results, and merges, fanning every independent task out to subagents in parallel and keeping long-lived workers busy
 ([fleet-utilization.md](agentsmd/rules/on-demand/fleet-utilization.md)). Every other skill, rule, agent definition

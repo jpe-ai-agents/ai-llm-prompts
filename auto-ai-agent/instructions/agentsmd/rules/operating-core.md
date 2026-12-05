@@ -77,8 +77,6 @@ Behavior that applies to every task (always-loaded status: `rule-tiers.md`). Com
   never sets a major `release-as`, and never plans, dispatches or tags a major release, even on request.
   Ship compatible changes as minor or patch releases, with rename shims. If a change can't be made
   compatible, stop and ask the operator, who makes the major release.
-- **Planning.** In plan mode, or when asked to plan, scope or break down work, run the `plan` skill first
-  (Claude Code: `/agentops:plan`).
 - **Caps lock.** ALL CAPS from the user means refocus on the previous direction.
 - **Background work:** never foreground-wait on a long external job (CI, an infrastructure plan or apply, a
   build). Launch it in the background with one monitor for completion *and* failure, never a `sleep N`-poll.
