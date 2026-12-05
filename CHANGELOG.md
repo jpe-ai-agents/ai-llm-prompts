@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.165.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.164.0...v1.165.0) (2026-12-05)
+
+
+### Features
+
+* add test-simplicity rule to operating core ([#738](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/738)) ([6a49d98](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6a49d98f876ddebe71cf4a6d9f82134f1eeec02a))
+* **automation:** add the OpenHands CI-fix prompt ([7aa2134](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7aa2134532aa47f93aa4931855c8bdaa4d5ae682))
+* **automation:** add the OpenHands CI-fix prompt ([#740](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/740)) ([9194550](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9194550e0126e4b3e1743f55e5195a795531b9c2))
+* **hermes:** add slack-clerk soul on the shared clerk prefix ([8b6c9c5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8b6c9c5179c607bbd434106f3b691d49e8ba691c))
+* **hermes:** add slack-clerk soul on the shared clerk prefix ([#734](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/734)) ([58aef35](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/58aef354390955eaa854db6d909dc842ae9ed3f4))
+* tell Claude Code sessions to load the Slack tool for milestones ([#739](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/739)) ([e2d4f1d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e2d4f1d8481d3abd877f6e5ecd3d9c3a272431ee))
+
+
+### Bug Fixes
+
+* **prompts:** reach Vikunja maintenance windows through the clerk agent ([cac9409](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cac9409fb826821a00c682345e9519b900c25cfc))
+* **prompts:** reach Vikunja maintenance windows through the clerk agent ([#735](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/735)) ([831a42b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/831a42bfa33a00f943beac14705fc6f0b3d2bdee))
+* **rubrics:** pass first-party floating major refs and public dependency URLs ([#737](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/737)) ([8ac6d60](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8ac6d6074d8a30d352302cac216c71ec1ad8d0e3))
+
 ## [1.164.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.163.0...v1.164.0) (2026-12-05)
 
 
