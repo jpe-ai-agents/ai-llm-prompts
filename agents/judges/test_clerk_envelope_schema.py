@@ -47,8 +47,10 @@ def _changed(base, change):
         _changed(READ, lambda e: e.update(error={"code": "x", "message": "y"})),
         _changed(REFUSED, lambda e: e.update(error=None)),
         _changed(READ, lambda e: e.update(ids=[9771])),
+        _changed(READ, lambda e: e.update(items=[{"title": "Slow tests"}])),
     ],
-    ids=["missing-key", "extra-key", "bad-status", "ok-with-error", "refused-without-error", "integer-id"],
+    ids=["missing-key", "extra-key", "bad-status", "ok-with-error", "refused-without-error", "integer-id",
+         "item-without-id"],
 )
 def test_invalid_envelopes_fail(envelope):
     assert list(VALIDATOR.iter_errors(envelope))
