@@ -166,12 +166,14 @@ render-hermes:
 					'{name: $$name, path: $$path, sha256: $$sha256}' >> "$$output/entries.jsonl"; \
 			fi; \
 		done < "$$output/definitions.jsonl"; \
-		gomplate -t dify="$(CURDIR)/agents/dify-src/agent.tmpl" \
-			-i '{{ tmpl.Exec "prompt" "agents/prompts/shared/base.md" }}{{ "\n" }}' \
-			-o "$(abspath $(HERMES_OUTPUT))/base.md"; \
-		hash=$$(sha256sum "$(abspath $(HERMES_OUTPUT))/base.md"); \
-		jq -cn --arg name "base" --arg path "agents/hermes/base.md" --arg sha256 "$${hash%% *}" \
-			'{name: $$name, path: $$path, sha256: $$sha256}' >> "$$output/entries.jsonl"; \
+		for part in base slack-output; do \
+			gomplate -t dify="$(CURDIR)/agents/dify-src/agent.tmpl" \
+				-i '{{ tmpl.Exec "prompt" "agents/prompts/shared/'"$$part"'.md" }}{{ "\n" }}' \
+				-o "$(abspath $(HERMES_OUTPUT))/$$part.md"; \
+			hash=$$(sha256sum "$(abspath $(HERMES_OUTPUT))/$$part.md"); \
+			jq -cn --arg name "$$part" --arg path "agents/hermes/$$part.md" --arg sha256 "$${hash%% *}" \
+				'{name: $$name, path: $$path, sha256: $$sha256}' >> "$$output/entries.jsonl"; \
+		done; \
 		hash=$$(sha256sum agents/schemas/clerk-envelope.schema.json); \
 		jq -cn --arg sha256 "$${hash%% *}" \
 			'{name: "clerk-envelope-schema", path: "agents/schemas/clerk-envelope.schema.json", sha256: $$sha256}' \

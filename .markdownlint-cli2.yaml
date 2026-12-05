@@ -16,9 +16,10 @@ ignores:
   - "automation/**/!(index).md"
   - "applications/**/!(index).md"
   - "developer-tools/**/!(index).md"
-  # Rendered Hermes souls and the base text: generated runtime prompt bodies, checked by make check-hermes.
+  # Rendered Hermes souls, base text and Slack rules: generated runtime prompt bodies, checked by make check-hermes.
   - "agents/hermes/*.soul.md"
   - "agents/hermes/base.md"
+  - "agents/hermes/slack-output.md"
 
 overrides:
   - filter:

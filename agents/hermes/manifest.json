@@ -10,6 +10,11 @@
     "sha256": "b392fc1aac34e2d40b4b753f139dcee228013d8ef5dfbd5c920bab188980de3c"
   },
   {
+    "name": "slack-output",
+    "path": "agents/hermes/slack-output.md",
+    "sha256": "4e854f25ad6c5c4d5464e2c4f632f5d2fa822b8cdc51e70e848870eec80b5c31"
+  },
+  {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.soul.md",
     "sha256": "f3fcc6807bc44f5f03959a33bc7a79bfdd15f912716feda2a32ce72385de6cc4",

@@ -10,7 +10,9 @@ straight to Slack lists it in `soul_fragments`.
 
 The shared base text `agents/prompts/shared/base.md` is not part of any soul. `render-hermes` also writes it to
 `agents/hermes/base.md` as its own manifest entry so a deployment can prepend one short base text to every agent
-soul and share a single prompt cache across all of them.
+soul and share a single prompt cache across all of them. It writes the Slack output fragment the same way, to
+`agents/hermes/slack-output.md` as the `slack-output` entry, so a deployment can apply one copy of the Slack rules to
+every profile's Slack replies.
 
 ## Installation
 
