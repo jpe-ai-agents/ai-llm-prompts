@@ -7,7 +7,7 @@ tags:
   - "homelab"
   - "operations"
   - "vikunja"
-timestamp: "2026-07-20T12:00:00-04:00"
+timestamp: "2026-12-05T20:07:00Z"
 status: staged
 consumers:
   []
@@ -25,8 +25,8 @@ source_history:
 Shared, agent-visible "hands-off" state for the homelab lives in **Vikunja**,
 not the incident tracker. An incident/ticket object has no maintenance or
 change concept, and a repurposed ticket is invisible to anything that would
-query it. Vikunja is MCP-native both ways — `vikunja_projects` /
-`vikunja_tasks` — so any agent reads and writes a window with one call.
+query it. Agents read and write a window by asking the Vikunja clerk agent in
+plain words, one request per call. They never call Vikunja directly.
 
 Contract:
 

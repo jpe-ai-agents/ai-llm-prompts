@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* **Fix (autonomous agents)**: The maintenance-window prompt has agents read and write windows by asking the Vikunja
+  clerk agent, and the daily-summary prompt no longer names a connector route for Vikunja.
 * **Fix (instructions)**: Non-Claude agents derive from the base prompt at the catalog's major version tag. The
   release policy tells consumers to reference that tag in a form Renovate reads.
 * **Fix (agents)**: A tracker clerk find that matches nothing returns empty ids and items. The envelope describes
