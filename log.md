@@ -8,9 +8,6 @@
 
 * **Feature (instructions)**: the agent-notifications rule caps every chat post at 400 characters and 8 lines,
   never over 800. A post carries only what changed since the last one and links to longer detail.
-
-## 2026-12-04
-
 * **Fix (agents)**: Every Hermes soul shares one Slack output rule before its agent-specific prompt, keeping the
   output contract single-sourced and in the static cache prefix.
 
