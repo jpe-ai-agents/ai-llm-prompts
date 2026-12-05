@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.164.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.163.0...v1.164.0) (2026-12-05)
+
+
+### Features
+
+* **applications:** route the tracker specialists through the shared ask-clerk skill ([#730](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/730)) ([964821d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/964821d0251f5dbc4cfbb58a59557aaa0608866b))
+* **instructions:** standing skills table and orchestrate-only lead rule ([#732](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/732)) ([00b029c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/00b029c58b10ed8d367bd86b328b2d458d06dfe8))
+
+
+### Bug Fixes
+
+* reference the prompt catalog by its major version tag ([#731](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/731)) ([109181f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/109181fc310d88dcbe479753111f1d6adb30d650))
+
 ## [1.163.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.162.1...v1.163.0) (2026-12-05)
 
 
