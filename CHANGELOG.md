@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.163.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.162.1...v1.163.0) (2026-12-05)
+
+
+### Features
+
+* **hermes:** publish the Slack output rules as a prompt-pack entry ([#727](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/727)) ([e0b9d76](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e0b9d766e014ff8a287289f91d4ec7e3ee2b9b15))
+
+
+### Bug Fixes
+
+* **agents:** clerk envelope rules for empty finds, counts and refusals ([cef0205](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cef0205d6bb58e1579451d1473bdc3e23bcc020a))
+* **agents:** clerk envelope rules for empty finds, counts and refusals ([#729](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/729)) ([0bef9b0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0bef9b027a1fe998820efc0b7b63abda541ec156))
+
 ## [1.162.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.162.0...v1.162.1) (2026-12-05)
 
 
