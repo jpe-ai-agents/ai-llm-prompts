@@ -10,6 +10,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "agents/hermes/manifest.json").read_text(encoding="utf-8"))
 CLERKS = ["vikunja-clerk", "youtrack-clerk", "zammad-clerk"]
+# Clerks for apps that are not trackers: same shared prefix and envelope, their own app rules.
+CONNECTOR_CLERKS = ["slack-clerk"]
 VIKUNJA_AGENTS = {
     "vikunja-clerk",
     "vikunja-triage",
@@ -71,7 +73,7 @@ def _body(path: str) -> str:
     return (ROOT / path).read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
 
 
-@pytest.mark.parametrize("name", CLERKS)
+@pytest.mark.parametrize("name", CLERKS + CONNECTOR_CLERKS)
 def test_soul_is_shared_prefix_then_prompt(name):
     soul = (ROOT / f"agents/hermes/{name}.soul.md").read_text(encoding="utf-8")
     trackers = _body("agents/prompts/shared/trackers.md")
@@ -100,7 +102,7 @@ def test_soul_keeps_the_clerk_contract(name):
 
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
-        ["base", "clerk-envelope-schema", "slack-output", *CLERKS, "vikunja-triage", "vikunja-nightly",
+        ["base", "clerk-envelope-schema", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "vikunja-triage", "vikunja-nightly",
          "vikunja-windows", "vikunja-deleter"]
     )
     for entry in MANIFEST:
