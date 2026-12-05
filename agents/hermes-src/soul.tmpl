@@ -3,8 +3,6 @@
 {{- tmpl.Exec "prompt" "agents/prompts/shared/trackers.md" }}
 
 {{ tmpl.Exec "prompt" "agents/prompts/shared/clerk-envelope.md" }}
-
-{{ tmpl.Exec "prompt" "agents/prompts/shared/slack-output.md" }}
 {{- /* A profile's soul_fragments follow the text every soul shares, so that text stays one cache prefix. */ -}}
 {{- range (index . "soul_fragments" | default coll.Slice) }}
 

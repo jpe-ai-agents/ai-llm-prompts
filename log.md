@@ -2,6 +2,10 @@
 
 ## 2026-12-05
 
+* **Fix (agents)**: Hermes tracker souls no longer include the Slack output fragment; these agents reply only with
+  the envelope, and a profile that posts straight to Slack adds the fragment through `soul_fragments`. The shared
+  priority rule keeps the scale only; "never 0" stays in the triage prompt. The Vikunja clerk uses only ids from the
+  request or this run's tool results, and marks or closes a duplicate only when the request asks.
 * **Fix (agents)**: The shared Slack output rule shapes human-readable Slack text while preserving required reply formats, including the tracker clerk envelope.
 
 ## 2026-12-04

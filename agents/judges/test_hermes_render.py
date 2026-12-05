@@ -79,9 +79,10 @@ def test_soul_is_shared_prefix_then_prompt(name):
     envelope = _body("agents/prompts/shared/clerk-envelope.md")
     slack_output = _body("agents/prompts/shared/slack-output.md")
     assert soul.startswith(trackers)
-    assert soul.index(envelope) < soul.index(slack_output) < soul.index(prompt)
+    assert soul.index(envelope) < soul.index(prompt)
     assert soul.endswith(prompt + "\n")
-    assert soul.count(slack_output) == 1
+    # A clerk replies only with the envelope; Slack formatting rules pull its first line out of it.
+    assert slack_output not in soul
     assert "{{" not in soul
 
 

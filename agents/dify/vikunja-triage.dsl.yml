@@ -1467,7 +1467,7 @@ workflow:
                    rules 1 and 2 and has no open `blocked` relation. Ready holds at most 10 tasks.
                 6. To claim a task, assign the caller's bot and move the task to In progress. One assignee.
                 7. A cycle is one week, Monday to Sunday UTC. A task planned for the cycle has its due date on the cycle's last day.
-                8. Priority: 5 do now, 4 this cycle, 3 high, 2 medium, 1 low. Never leave 0.
+                8. Priority: 5 do now, 4 this cycle, 3 high, 2 medium, 1 low.
                 9. Labels: `epic`, `needs-split`, `needs-info`, `from-untrusted`, `operator-step`. The area is the project.
                 10. Close a task with a comment that holds its proof: the merged pull request URL or the check's output line.
                 11. Repeating work is one repeating task, not a new task each time.
