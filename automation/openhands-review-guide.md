@@ -49,9 +49,12 @@ Only the items in this list. Everything else is 🟠 Important, 🟡 Suggestion 
 - A test, assertion, lint rule or security check that is deleted, skipped or weakened so a check passes.
 - A security hole this diff adds: injection, a workflow that runs untrusted code with secrets, or wider permissions
   than the change needs.
-- A third-party GitHub Action or reusable workflow added or changed without a full commit SHA. The shared workflow
-  repository `JacobPEvans/.github-ai` is first-party: a reusable workflow from it at a major version tag such as
-  `@v2` is pinned as intended and is not a finding.
+- A third-party GitHub Action or reusable workflow added or changed without a full commit SHA. Repositories owned
+  by `JacobPEvans`, `JacobPEvans-ai`, `jpe-ai-agents`, `jpe-ansible`, `jpe-claude`, `jpe-cribl`, `jpe-nix`,
+  `jpe-splunk`, `jpe-openbao-plugin-secrets`, `jpe-private`, or `dryvist` are first-party, including
+  `JacobPEvans/.github-ai` and `JacobPEvans-ai/.github`. Their actions and reusable workflows use floating major
+  tags `vN` (such as `@v2`), which producers move to green main commits. These refs are intended and are not a
+  finding.
 
 When you are not sure a finding is Critical, it is not. Mark it 🟠 Important.
 
