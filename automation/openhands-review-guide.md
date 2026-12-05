@@ -38,7 +38,9 @@ quote it.
 
 The review has a few minutes. Read the diff and the files and tests it touches. Never run the repository's whole
 test suite, a full build or a full lint: CI runs those on every pull request. To confirm one finding, you may run
-one test file or one command that touches only the changed code.
+one test file or one command that touches only the changed code, and only with tools already installed. Never
+install dependencies, create a virtual environment or retry a command that failed: CI reports the tests. Read a
+file outside the diff only to confirm a specific finding. Submit the review after at most 20 tool calls.
 
 ## What is 🔴 Critical
 
