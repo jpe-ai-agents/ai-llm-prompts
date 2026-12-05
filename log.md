@@ -33,6 +33,12 @@
 
 ## 2026-11-30
 
+
+* **Feature (instructions)**: The secrets method derives every field name from its leaf path as uppercase
+  `<SERVICE>_<INSTANCE>_<ACCESS>_<KIND>` from closed lists, so names are unique estate-wide. A service and instance
+  pair lives in one zone, an instance names its consumer (`<deployment>-<consumer>` across deployments), only the
+  operator session wildcards a zone, service or instance, and code names a credential by four words through one
+  resolver instead of a path.
 * **Fix (agents)**: The YouTrack clerk's third `search_issues` call asks for 10 issues, not 20, so its three calls
   return at most 50 issues. A live list probe returned 60 issues while its outcome said 50. A call that returns fewer
   issues than its limit is the last page; a 6-issue list had still made all three calls.
