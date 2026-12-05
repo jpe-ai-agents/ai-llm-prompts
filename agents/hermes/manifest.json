@@ -12,7 +12,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.soul.md",
-    "sha256": "73d4c7dd3330ce6216c114b9f8f646a98469196e4dcfc12592286d1be0475331",
+    "sha256": "eb49f3759e0e0bf81f6f0f3cc5d06fb364b4455e1bdb7f020f1549ba0e5a3cce",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -47,7 +47,7 @@
   {
     "name": "vikunja-deleter",
     "path": "agents/hermes/vikunja-deleter.soul.md",
-    "sha256": "435e80769640305a28ebef36a0782c57d4a6ff86b81c2983c3a36635b3803d40",
+    "sha256": "766108bfe49df87f9481c56d86db4f1cc979a144c3a9b2af7990de433f7eac19",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -79,7 +79,7 @@
   {
     "name": "vikunja-nightly",
     "path": "agents/hermes/vikunja-nightly.soul.md",
-    "sha256": "681f9d30406465065688d119b8478ceb18125a588caf078271742b9308790f83",
+    "sha256": "788109d1a5726bab5c0a5dfb8ff728330d126fd0148a82b71ea4300e6813333f",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -112,7 +112,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.soul.md",
-    "sha256": "54a04d3fc20a6e9b909b047dbee793600f6a9f83dc595b6ffa0c3e1a93e36b39",
+    "sha256": "e2c16eab06816631a08faa9077b7fbf78884d88006dda5fa72e2f11c00bc4b86",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -140,7 +140,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.soul.md",
-    "sha256": "3f39605552594d92ecb1ca1b90f4f375d6549852b88eb1b775a3ad7c08ca09b7",
+    "sha256": "b798b77db20e4c98726c5dc8e643dbc0756a8cac11617683662ffbd6c836b607",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -167,11 +167,11 @@
   {
     "name": "youtrack-clerk",
     "path": "agents/hermes/youtrack-clerk.soul.md",
-    "sha256": "12593ec5bbc31bdc1e1d22b50c2be055cf43a903fb532b9fbfce859c70c441c4"
+    "sha256": "730251b603887d7056707efc2c8ecd92ba3f3bc4b20b3c97f4bfd822dc3a959c"
   },
   {
     "name": "zammad-clerk",
     "path": "agents/hermes/zammad-clerk.soul.md",
-    "sha256": "b07c2f3c633c88907b3df9a3ea0044e10cc856715afcf34655ed66e5dedd8ed5"
+    "sha256": "659d085488aa35c4a8c60ac36f3b0f04fefe2bdf1214d09d36838dbe84db7755"
   }
 ]
