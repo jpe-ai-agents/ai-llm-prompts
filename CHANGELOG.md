@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.166.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.165.0...v1.166.0) (2026-12-05)
+
+
+### Features
+
+* **rules:** derive secret field names from the leaf path and resolve paths from four words ([#685](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/685)) ([cce66b9](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cce66b92c69f4e8fa7b60f9f8d363538df3aa829))
+
+
+### Bug Fixes
+
+* **review:** cap the OpenHands review at 20 tool calls with no installs ([#741](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/741)) ([989f3a7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/989f3a7296a9cf55fd77ff0198033cdcea1362c7))
+
 ## [1.165.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.164.0...v1.165.0) (2026-12-05)
 
 
