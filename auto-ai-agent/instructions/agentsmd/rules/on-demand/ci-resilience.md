@@ -102,4 +102,4 @@ caller and every template repository. Never patch one repo and leave the class a
 2. If the finding is true, fix the code. For a lint finding, restructure the code so no new suppression is needed.
 3. If the finding is false, fix the detector in its source repository with a test that reproduces the false positive, link that PR from the blocked one, and rerun the check after it merges.
 4. Confirm from the log that any runtime secret the check needs actually arrived; a set secret shows as `***`. An empty secret is a delivery bug to fix at its source.
-5. A blocked PR stays agent work until it merges. Never ask the operator to merge past a red check, add an approval label, or admin-merge; the operator is asked only for credential access.
+5. A blocked PR stays agent work until it merges. Never ask the operator to merge past a red check or add an approval label; the operator is asked only for credential access.
