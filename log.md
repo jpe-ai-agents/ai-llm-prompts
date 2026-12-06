@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+* **Fix (automation)**: The Pull Request Fix prompt commits and pushes with `git`, and updates a pull request
+  description when a finding identifies a mismatch with the diff.
 * **Feature (automation)**: Added the Pull Request Fix prompt for conflicts, failing checks and review feedback.
 
 ## 2026-12-05
