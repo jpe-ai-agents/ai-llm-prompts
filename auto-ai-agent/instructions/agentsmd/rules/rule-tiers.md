@@ -54,4 +54,4 @@ begin that activity.
 | Designing an agent, prompt, job or routing rule that calls a local model | `local-llm-cache.md` |
 | Merging a change to behavior, config, a name, a version, or an endpoint in any repo | the private documentation source's `docs-sync` skill — find the pages that name the changed repo or file and bring them back in line in the same session |
 
-Machine-specific instructions: the operator's own `*.local.md` files, outside version control.
+Machine-specific instructions: the operator's private skills.
