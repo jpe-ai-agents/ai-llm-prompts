@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.166.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.166.0...v1.166.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **rules:** point machine-specific instructions at private skills ([#745](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/745)) ([ee8c847](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ee8c8472b21ad5077ca006884b6078247b184658))
+
 ## [1.166.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.165.0...v1.166.0) (2026-12-06)
 
 
