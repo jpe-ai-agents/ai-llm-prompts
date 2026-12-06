@@ -51,6 +51,7 @@ in GitHub Actions on a GitHub App token — so it and the one fragment it includ
 * [Post-Merge Docs Review](ai-workflows-post-merge-docs-review.md) - Post-merge documentation quality review prompt.
 * [Post-Merge Test Coverage](ai-workflows-post-merge-tests.md) - Post-merge test-coverage improvement prompt.
 * [PR Review Responder](ai-workflows-pr-review-responder.md) - Prompt for evaluating and resolving pull-request feedback.
+* [Pull Request Fix](ai-workflows-pr-fix.md) - Prompt for making one pull request mergeable across conflicts, failing checks and review feedback.
 * [AI Provenance Footer](ai-workflows-provenance-footer.md) - Canonical provenance footer fragment for AI-created pull requests.
 * [Release Notes](ai-workflows-release-notes.md) - Release-highlight drafting prompt.
 * [Repository Orchestrator](ai-workflows-repo-orchestrator.md) - Multi-repository workflow dispatch prompt.

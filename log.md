@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-06
+
+* **Feature (automation)**: Added the Pull Request Fix prompt for conflicts, failing checks and review feedback.
+
 ## 2026-12-05
 
 * **Fix (instructions)**: The secrets method again says to read it before creating, moving, granting or consuming
