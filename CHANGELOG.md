@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.166.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.165.0...v1.166.0) (2026-12-05)
+## [1.166.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.165.0...v1.166.0) (2026-12-06)
 
 
 ### Features
@@ -11,6 +11,8 @@
 ### Bug Fixes
 
 * **review:** cap the OpenHands review at 20 tool calls with no installs ([#741](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/741)) ([989f3a7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/989f3a7296a9cf55fd77ff0198033cdcea1362c7))
+* **rules:** restore the secrets method read trigger and path exclusivity ([#743](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/743)) ([a438f1d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a438f1d78d6b91ec6773c88a413bbe5e0b7f1712))
+* **rules:** restore the secrets method's read trigger and path exclusivity ([a438f1d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a438f1d78d6b91ec6773c88a413bbe5e0b7f1712))
 
 ## [1.165.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.164.0...v1.165.0) (2026-12-05)
 
