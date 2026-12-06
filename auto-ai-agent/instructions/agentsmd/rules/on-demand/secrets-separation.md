@@ -1,6 +1,6 @@
 ---
 name: secrets-separation
-description: The secrets method: paths, zones, identities, grants, engines, credential handling.
+description: The secrets method: paths, zones, identities, grants, engines, credential handling. Read before creating, moving, granting or consuming any credential.
 type: LLM Prompt
 title: "Secrets separation"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/secrets-separation"
@@ -25,7 +25,7 @@ Services, identities and grants are private data in the estate's private documen
 
 ## One path grammar
 
-Every static secret sits at one of these shapes:
+Every static secret sits at one of these shapes, and nowhere else:
 
 ```text
 <zone>/<service>/<instance>/<access>          access = ro | rw | self
