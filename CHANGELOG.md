@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.166.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.166.1...v1.166.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci-resilience:** align the blocked-PR rule with the current merge policy ([#748](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/748)) ([0141d33](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0141d33b2ed5976ab7b89a0840bf7c68edf1e67a))
+
 ## [1.166.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.166.0...v1.166.1) (2026-12-06)
 
 
