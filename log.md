@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+* **Fix (instructions)**: The secrets method again says to read it before creating, moving, granting or consuming
+  any credential, and that a static secret sits only at the listed path shapes.
 * **Fix (autonomous agents)**: The maintenance-window prompt has agents read and write windows by asking the Vikunja
   clerk agent, and the daily-summary prompt no longer names a connector route for Vikunja.
 * **Fix (instructions)**: Non-Claude agents derive from the base prompt at the catalog's major version tag. The
