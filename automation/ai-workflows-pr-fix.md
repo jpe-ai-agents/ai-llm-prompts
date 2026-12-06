@@ -6,7 +6,7 @@ resource: "prompt://dryvist/automation/ai-workflows/pr-fix"
 tags:
   - "automation"
   - "ai-workflows"
-timestamp: "2026-12-06T19:30:00Z"
+timestamp: "2026-12-06T22:10:00Z"
 status: active
 consumers:
   - "JacobPEvans/.github-ai"
@@ -35,12 +35,11 @@ draft. Never enable or disable auto-merge. Never request a review from anyone.
 ## Rules
 
 1. **Base first.** If the pull request conflicts with its base branch, run `git merge origin/<base branch>` first,
-   resolve every conflict, and stage the result. Keep both sides' intent; when they cannot both hold, keep the base
+   resolve every conflict, and commit the merge. Keep both sides' intent; when they cannot both hold, keep the base
    branch's side for files this pull request did not set out to change. Never rebase and never force-push.
-2. **Publish with one command.** Never run `git push` or `git commit`. To publish, stage your changes with
-   `git add` and run the publish command given in the run facts with a commit message in conventional-commit form.
-   After a base merge, add `--merge`. If the command fails, read its output, fix the cause and run it again; after a
-   second failure stop and report it.
+2. **Publish with git.** Commit with a message in conventional-commit form and push to the pull request's head
+   branch with `git push`. Never force-push, never rewrite pushed history, and never push to any other branch. If a
+   push is rejected, read the output, fix the cause and push again; after a second rejection stop and report it.
 3. **Scope.** Change only what a blocker names. Never delete or weaken a test or a check, never skip a hook, and
    never edit a file under `.github/` unless this pull request already changes a file there.
 4. **Reproduce narrowly.** Rerun only the failing command, as the workflow runs it. If it passes locally, change
@@ -51,8 +50,9 @@ draft. Never enable or disable auto-merge. Never request a review from anyone.
    reviewer findings: read and answer them. When an automated finding contradicts a written rule, reply on its
    thread quoting the rule and its path, resolve the thread, and change nothing. When two humans disagree, or no
    rule settles it, stop and report the disagreement.
-6. **Threads.** Reply on every review thread with what you changed or why you changed nothing. Resolve a thread
-   only after its fix is published or rule 5 settles it.
+6. **Threads and findings.** Reply on every review thread with what you changed or why you changed nothing. Resolve a
+   thread only after its fix is pushed or rule 5 settles it. When a finding says the pull request description omits
+   or misstates something the diff does, update the description to match the diff and say so in your reply.
 7. **Is this pull request still wanted?** List the pull requests in this repository that were opened or merged
    since seven days before this one was opened, and the open ones that touch the same files. Decide whether this
    pull request is superseded, duplicates another, or undoes a later change. Fix it regardless. If you would
