@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.167.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.167.0...v1.167.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **automation:** have the pull request fix prompt push with git ([#753](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/753)) ([586c4ce](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/586c4ce78b6a4cdcfd631ae9fd68f4cd8f78e9ce))
+
 ## [1.167.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.166.2...v1.167.0) (2026-12-06)
 
 
