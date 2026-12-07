@@ -29,3 +29,11 @@ These are EXAMPLE products only; the operator's real role map is private and loa
 | secret store | Stores and serves secrets | AWS Secrets Manager |
 | credential delivery | Delivers credentials to tools and sessions | 1Password CLI |
 | notification target | Delivers notifications | Microsoft Teams |
+| operator action list | One permanent list per CLI of steps only the operator can do | Jira board per CLI |
+| operator-requests channel | Carries one pointer line per new operator row | Microsoft Teams channel |
+
+## Operator section
+
+A role map's operator section names the operator action list for each CLI, the row fields, the Push back values
+and what each one makes an agent do, the readback before a row is marked completed, and the fallback for a CLI
+with no list tool.

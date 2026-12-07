@@ -62,6 +62,10 @@ verification, related PRs as full URLs, trace line — never what was broken, an
 
 The operator's role map names each product ([example](agentsmd/docs/tool-role-map.example.md)).
 
+**Operator steps.** A step only the operator can do (phone or physical approval, owner-only credential, physical
+action, reserved decision) is one row in your CLI's permanent operator action list plus one pointer line in the
+operator-requests channel, never chat only; follow the role map's operator section.
+
 Never put an incident narrative, security finding, credential/secret detail, unprovisioned identity, internal
 topology, host name, or outage timeline in a GitHub issue, PR, comment, or commit message — "side quest" is
 not an exemption.
