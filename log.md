@@ -2,7 +2,7 @@
 
 ## 2026-12-07
 
-* **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch for models and software the principal runs, with a deployed-state ledger and one tracker task per actionable item.
+* **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch, with a deployed-state ledger and one tracker task per item.
 
 ## 2026-12-06
 
