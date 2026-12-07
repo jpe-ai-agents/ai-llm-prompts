@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.167.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.167.1...v1.167.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **routing:** state the eligibility rule and the pushing worker's credential ([#755](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/755)) ([6793f67](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6793f6720feb1a1d606627fced40c13af8365f43))
+
 ## [1.167.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.167.0...v1.167.1) (2026-12-06)
 
 
