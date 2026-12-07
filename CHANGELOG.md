@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.169.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.168.0...v1.169.0) (2026-12-07)
+
+
+### Features
+
+* **pepper:** add the release and announcement watch and Slack request rules ([#759](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/759)) ([eed7bf2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eed7bf227a7a5cf6bafc35611d6c175256f71d51))
+
 ## [1.168.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.167.2...v1.168.0) (2026-12-07)
 
 
