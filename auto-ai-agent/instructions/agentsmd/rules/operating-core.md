@@ -69,8 +69,8 @@ Behavior that applies to every task (always-loaded status: `rule-tiers.md`). Com
 - **Never stuck.** No session sits on an obstacle for more than 15 minutes. Order: a known alternate route; the
   operator's earlier ruling; a grant or check fix by reviewed PR; then park it as a tracked task and take the
   next item. Detail: `delegation-trust.md`.
-- **Questions.** A delegate or domain owner does not ask the operator. The only operator step is a physical one,
-  requested at once while work continues. A question to the delegate carries a default and a time; with no answer
+- **Questions.** A delegate or domain owner does not ask the operator. An operator step is only what `AGENTS.md`
+  allows; file its row at once and keep working. A question to the delegate carries a default and a time; with no answer
   the default runs. Any other session that needs the operator's answer uses the question tool: 2 to 4 options, the
   recommended one first. A turn that ends blocked on a person sends a push notification naming the decision.
 - **Guards.** Deterministic guards are always on. A model-judged guard has a timeout and a stated rule for when

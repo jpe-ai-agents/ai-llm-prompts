@@ -59,8 +59,22 @@ verification, related PRs as full URLs, trace line — never what was broken, an
 | Incidents, outages, security findings, weaknesses | the incident tracker |
 | Private documentation, especially secret management | the private docs site |
 | Everything else, including side quests and follow-ups | the task tracker — **never a GitHub issue** |
+| A step only the operator can do | a row in your CLI's operator action list, then a pointer line (below) |
 
 The operator's role map names each product ([example](agentsmd/docs/tool-role-map.example.md)).
+
+**Operator steps.** A step only the operator can do goes to two places, never chat only. First, one row in your
+CLI's own operator action list: the role map names one permanent list per CLI; never make a new one. Fill Step,
+Priority (Now, Tonight or Whenever), Lane (your lane or session), How (the exact page or link, exact scopes, what
+to paste where, and what you already tried; never a secret value), What happens after, and Link; the Assignee is
+the operator. Second, one line with the row's link in the operator-requests channel. A row is only for a phone or
+physical approval, a credential only the account owner can create, a physical action, or a decision the operator
+reserved. If an agent can do it with an admin credential, an API or automation, an agent does it. Read your list
+at session start, before you file a row, and on every orchestration tick. Push back "Not my job: agents do it":
+an agent takes the row, does it, and marks it completed with a note. "Need more detail": rewrite How. "Won't
+do": mark it completed and record the decision in the task tracker. When the operator finishes a step, the agent
+that needed it reads back the result, then marks the row completed. A CLI with no list tool uses the role map's
+fallback.
 
 Never put an incident narrative, security finding, credential/secret detail, unprovisioned identity, internal
 topology, host name, or outage timeline in a GitHub issue, PR, comment, or commit message — "side quest" is
