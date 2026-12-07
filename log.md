@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-07
+
+* **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch, with a deployed-state ledger and one tracker task per item.
+
 ## 2026-12-06
 
 * **Fix (automation)**: The Pull Request Fix prompt commits and pushes with `git`, and updates a pull request
