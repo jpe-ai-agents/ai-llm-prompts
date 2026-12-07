@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.168.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.167.2...v1.168.0) (2026-12-07)
+
+
+### Features
+
+* **agents:** route operator-only steps to a permanent per-CLI action list ([#757](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/757)) ([c55ef04](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/c55ef04b91c56d0f0abf37a66d5134c9f19cfcaa))
+
 ## [1.167.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.167.1...v1.167.2) (2026-12-07)
 
 
