@@ -122,3 +122,12 @@ A good brief:
 > Stop and report instead of guessing if another test fails, the fix needs a new dependency, or you need a
 > credential. Push the branch within 30 minutes, even unfinished.
 > Difficulty: mechanical, one file, low risk.
+
+### Work that must push
+
+- Tag the spawn `[needs: network] [task: code] [repo: owner/repository]`.
+- The worker starts in an empty temporary directory and clones over HTTPS.
+- It commits through the forge's API, so the commit is signed by the forge, and opens a draft pull request.
+- The lead verifies the pull request (repository, base branch, diff, checks, head SHA) before any merge.
+- A worker that emits no event in 60 seconds, or goes quiet for 5 minutes, is stopped and the task moves to the
+  next eligible executor.
