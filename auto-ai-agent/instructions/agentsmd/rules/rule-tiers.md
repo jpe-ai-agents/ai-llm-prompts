@@ -41,7 +41,7 @@ begin that activity.
 | Running a `/skill` | `skill-execution-integrity.md` |
 | Side quest, deferred work, maintenance window | `task-tracking.md` |
 | Outage or security weakness | `incident-management.md` |
-| Changing live infra | `infrastructure-conventions.md` |
+| Changing live infra or designing OpenTofu state units | `infrastructure-conventions.md` |
 | Unattended converge, credential creation/move, or "not authenticated" | `secrets-separation.md` |
 | Cloning/setting up a repo, starting a change | `workspace-conventions.md` |
 | Choosing tools/subagent types | `tool-use.md` |

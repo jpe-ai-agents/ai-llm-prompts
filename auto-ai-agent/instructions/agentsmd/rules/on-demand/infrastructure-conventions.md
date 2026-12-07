@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-22T03:07:43Z"
+timestamp: "2026-12-07T01:52:05Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -44,6 +44,32 @@ Use OpenTofu with the `tofu` command for infrastructure-as-code operations.
   10 minutes or less.
 - A full run that chains components may take longer, though ideally it does not.
 - Always build DRY, reusable modules, across repos and within each repo. Any repo may be split into several.
+
+## State units for parallel runs
+
+- One root module, one state, and one Terrakube workspace share a single lifecycle
+  and blast radius. Cut units by lifecycle and blast radius: shared foundation,
+  then service tiers, not physical host; guests can move.
+- In monorepos, independent lifecycles need separate roots and workspaces. One
+  root for unrelated guests is a defect: its state lock serializes every change.
+- Units do not use `terraform_remote_state`, cross-unit `depends_on`, or apply
+  ordering. Resolve dependencies through deterministic names, provider data
+  sources, and published contracts such as per-unit inventory objects. Read
+  another unit's resource by name.
+- Each unit reads only its own desired-state slice, so changing its inputs
+  cannot change another unit's plan. It publishes its own inventory fragment;
+  consumers merge fragments.
+- Keep OpenTofu's default `-parallelism`; separate independent lifecycles
+  instead of putting them in one `for_each`.
+- Prefer maintained providers and modules over local wrappers. Local modules
+  encode homelab policy only. Forks of upstream providers and modules live in
+  `jpe-opentofu`.
+- Name new infrastructure-as-code repos and workspaces `tf-<stack>`, or
+  `tf-proxmox-<stack>` for Proxmox-specific stacks. Rename `tofu-*` repos to
+  `tf-*` only when already changing them.
+- Move resources without destroying them: back up state, import into the new
+  unit, then remove from the old state. Require plans with zero destroys on
+  both sides.
 
 ## Never manually touch a live guest
 
