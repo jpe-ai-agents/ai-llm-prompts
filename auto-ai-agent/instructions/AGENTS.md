@@ -93,10 +93,15 @@ and brief points here and never restates an executor order.
 2. **The delegation hook places every spawn.** No session, skill, rule, agent pin or brief picks an executor by
    name. Tags beat the hook's classifier: `[class: text]` sends self-contained text work, with every input in the
    prompt, to a local model; `[task: code] [repo: owner/repository]` marks coding work in that repository.
+   An executor is eligible for a task when it may see the payload and offers everything the task needs: a local
+   workspace, repository egress, or the open web. `[needs: network]` with `[repo: owner/repository]` marks work
+   that must push to that repository; `[needs: network]` alone marks open-web work. A task that names an
+   absolute local path needs a local workspace, which no public sandbox offers.
 3. **The hook ranks dynamically.** Among the executors a task is eligible for, it picks the one with the most
    headroom against its pace, from live quota, price and peak data. No executor is a favourite in code or text;
    when the best subscription changes, nothing is edited and no person acts. Local models come first for small,
-   checkable work. A failed local call is never just abandoned: a subagent finds what went wrong and what to improve.
+   checkable work. A failed local call is never just abandoned: a subagent finds what went wrong and what to
+   improve. Headless harness rows rank last for every class.
 4. **Executor kinds.**
    - **No headless Claude.** No delegated work runs in a headless Claude Code CLI, with or without an Anthropic
      account. Tool-using work runs in an own-CLI executor below or in the lead session. Router models are reached
@@ -115,7 +120,10 @@ and brief points here and never restates an executor order.
 5. **Briefs are complete.** Follow `brief-delegates.md`, and give the full text of any file to create or test,
    plus the command that runs it. A refused or failed executor falls to the next eligible one and leaves a task.
 
-Never send secrets, credentials, inventory, or incident content to any executor. Antigravity (`agy`) is an
-eligible executor (ranked below Codex and all other subscriptions) as well as a second-opinion reviewer.
+Never send secrets, credentials, inventory, or incident content to any executor. The one exception: a worker
+that must push holds one short-lived token scoped to the repository its task names. The operator's launcher
+places it in the worker's environment; it is never written in a brief, a command argument or a file.
+Antigravity (`agy`) is an eligible executor (ranked below Codex and all other subscriptions) as well as a
+second-opinion reviewer.
 The `jpe-ai-delegation` plugin's hook and `delegation-ladder` skill implement this statement;
 [model-delegation.md](agentsmd/rules/on-demand/model-delegation.md) holds the CLI procedure.
