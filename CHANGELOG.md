@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.171.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.170.1...v1.171.0) (2026-12-08)
+
+
+### Features
+
+* **slack:** define one graded status-line scale and a fixed 0-100% axis for percentage trends ([#765](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/765)) ([eec60a6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eec60a6335c9d48cbe1cee88d7a2a7a046d3e088))
+
 ## [1.170.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.170.0...v1.170.1) (2026-12-08)
 
 
