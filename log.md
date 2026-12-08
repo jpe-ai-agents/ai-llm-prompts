@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+* **Feature (auto-ai-agent)**: Added shared Hermes self-audit, operator-waits and nightly simplify prompts with fixed Slack layouts for every agent.
+
 * **Fix (auto-ai-agent)**: Pepper can reach a listed agent in its own Slack channel when the principal asks, then report the
   answer in the principal's thread.
 
