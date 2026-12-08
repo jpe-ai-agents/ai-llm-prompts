@@ -7,7 +7,7 @@ tags:
 - slack
 - autonomous-agent
 - reporting
-timestamp: '2026-12-08T15:00:00Z'
+timestamp: '2026-12-08T13:56:50Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -21,30 +21,32 @@ source_history:
   path: auto-ai-agent/slack-reporting/metric-scale.md
   note: canonical definition; consumers load the machine-readable block from this file
 ---
-This file is the single definition of the per-metric status scale. Every Slack status writer copies the sentence below
-verbatim, and the judge test keeps those copies identical.
-
-Status lines: one component and one metric per line, each starting with one mark from this scale, worst to best: 🔴 🔺 🟥 🔸 🔶 🟧 🟠 🟨 🟡 🟩 🟢. Each metric sets its own thresholds for the marks. Example, for a share of target where 100% is ideal: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, 🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, 🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, 🟢 at or above target (when lower is better, share = target ÷ value). Lines without a value use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. Work items use 🟢 live, 🟩 merged, 🟡 in review, 🟠 in progress, 🔴 blocked, 🟣 waiting on the operator, ⚪ not started. A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap.
+This file is the single hand-edited definition of the per-metric status scale. The machine-readable block below holds
+every mark. Slack status writers include the rule with the marker `<!-- status-scale -->`; the Hermes render
+(`agents/dify-src/agent.tmpl`) builds the sentence from this block, so no copy is typed by hand.
 
 Machine-readable form:
 
 ```yaml
 metric_scale:
-  summary: "Status lines: one component and one metric per line, each starting with one mark from this scale, worst to best: 🔴 🔺 🟥 🔸 🔶 🟧 🟠 🟨 🟡 🟩 🟢. Each metric sets its own thresholds for the marks. Example, for a share of target where 100% is ideal: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, 🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, 🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, 🟢 at or above target (when lower is better, share = target ÷ value). Lines without a value use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. Work items use 🟢 live, 🟩 merged, 🟡 in review, 🟠 in progress, 🔴 blocked, 🟣 waiting on the operator, ⚪ not started. A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap."
   share: "higher is better: value / target; lower is better: target / value"
+  # Worst to best. Each metric sets its own thresholds for these marks.
   scale: ["🔴", "🔺", "🟥", "🔸", "🔶", "🟧", "🟠", "🟨", "🟡", "🟩", "🟢"]
-  example_share_of_target_bands:
-    - {from_percent: 0, mark: "🔴"}
-    - {from_percent: 1, mark: "🔺"}
-    - {from_percent: 5, mark: "🟥"}
-    - {from_percent: 10, mark: "🔸"}
-    - {from_percent: 20, mark: "🔶"}
-    - {from_percent: 30, mark: "🟧"}
-    - {from_percent: 40, mark: "🟠"}
-    - {from_percent: 50, mark: "🟨"}
-    - {from_percent: 65, mark: "🟡"}
-    - {from_percent: 80, mark: "🟩"}
-    - {from_percent: 100, mark: "🟢"}
-  unmeasured: "⚪"
+  # Example only, for a share of target where 100% is ideal: the band at index i starts at this percent and uses scale[i].
+  example_share_of_target_bands: [0, 1, 5, 10, 20, 30, 40, 50, 65, 80, 100]
+  no_value:
+    - {mark: "⚪", label: "unmeasured"}
+    - {mark: "⚫", label: "down or off"}
+    - {mark: "🟤", label: "stale data"}
+    - {mark: "🔵", label: "informational"}
+    - {mark: "🟣", label: "waiting on the operator"}
+  work_items:
+    - {mark: "🟢", label: "live"}
+    - {mark: "🟩", label: "merged"}
+    - {mark: "🟡", label: "in review"}
+    - {mark: "🟠", label: "in progress"}
+    - {mark: "🔴", label: "blocked"}
+    - {mark: "🟣", label: "waiting on the operator"}
+    - {mark: "⚪", label: "not started"}
   percent_trend_axis: [0, 100]
 ```

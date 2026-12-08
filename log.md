@@ -13,6 +13,10 @@
 * **Feature (auto-ai-agent)**: Status-line marks are one ordered scale, worst to best. Each metric sets its own
   thresholds; the 0 to 100% bands are an example only. The judge test checks the ordered scale and every copy.
 
+* **Refactor (auto-ai-agent)**: The status-line rule is generated from the machine-readable block of the metric scale
+  fragment. The Hermes render replaces a marker line in the shared Slack output and clerk prompts. The agent
+  notification rule links to the fragment. A judge test fails if a hand-edited file restates the marks.
+
 ## 2026-12-07
 
 * **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch, with a deployed-state ledger and one tracker task per item.

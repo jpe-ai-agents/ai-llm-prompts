@@ -39,11 +39,59 @@
 {{- define "prompt" -}}
   {{- test.Assert "prompt paths must name repository files under agents/" (and (strings.HasPrefix "agents/" .) (not (strings.Contains ".." .))) -}}
   {{- $text := file.Read . -}}
+  {{- $body := $text | strings.TrimSpace -}}
   {{- if strings.HasPrefix "---\n" $text -}}
     {{- $parts := strings.SplitN "\n---\n" 2 $text -}}
     {{- test.Assert "unterminated prompt frontmatter" (eq (len $parts) 2) -}}
-    {{- index $parts 1 | strings.TrimSpace -}}
-  {{- else -}}{{- $text | strings.TrimSpace -}}{{- end -}}
+    {{- $body = index $parts 1 | strings.TrimSpace -}}
+  {{- end -}}
+  {{- /* A marker line stands for the status-line rule built from the metric scale fragment. */ -}}
+  {{- if strings.Contains "<!-- status-scale -->" $body -}}
+    {{- $body = strings.ReplaceAll "<!-- status-scale -->" (tmpl.Exec "status-scale" .) $body -}}
+  {{- end -}}
+  {{- $body -}}
+{{- end -}}
+{{- /* The status-line rule, built only from the machine-readable block of the metric scale fragment. */ -}}
+{{- define "status-scale" -}}
+  {{- $text := file.Read "auto-ai-agent/slack-reporting/metric-scale.md" -}}
+  {{- $block := regexp.Find "(?s)```yaml\n.*?```" $text | strings.TrimPrefix "```yaml\n" | strings.TrimSuffix "```" | data.YAML -}}
+  {{- $scale := index $block "metric_scale" -}}
+  {{- $marks := index $scale "scale" -}}
+  {{- $starts := index $scale "example_share_of_target_bands" -}}
+  {{- $axis := index $scale "percent_trend_axis" -}}
+  {{- test.Assert "one example band per scale mark" (eq (len $starts) (len $marks)) -}}
+  {{- $last := math.Add (len $marks) -1 -}}
+  {{- $bands := "" -}}
+  {{- $plain := "" -}}
+  {{- range $i, $mark := $marks -}}
+    {{- $range := "at or above target" -}}
+    {{- if lt $i $last -}}
+      {{- $range = printf "%v to %v%%" (index $starts $i) (index $starts (math.Add $i 1)) -}}
+    {{- end -}}
+    {{- if eq $i 0 -}}
+      {{- $range = printf "under %v%%" (index $starts 1) -}}
+      {{- $bands = printf "%s %s" $mark $range -}}
+      {{- $plain = $mark -}}
+    {{- else -}}
+      {{- $bands = printf "%s, %s %s" $bands $mark $range -}}
+      {{- $plain = printf "%s %s" $plain $mark -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $noValue := tmpl.Exec "mark-labels" (index $scale "no_value") -}}
+  {{- $workItems := tmpl.Exec "mark-labels" (index $scale "work_items") -}}
+  {{- $ideal := index $starts $last -}}
+  {{- printf "Status lines: one component and one metric per line, each starting with one mark from this scale, worst to best: %s. Each metric sets its own thresholds for the marks. Example, for a share of target where %v%% is ideal: %s (when lower is better, share = target ÷ value). Lines without a value use %s. Work items use %s. A trend line of a percentage whose ideal is %v%% is drawn on a fixed %v to %v%% axis, so a flat line near 0%% still shows the gap." $plain $ideal $bands $noValue $workItems $ideal (index $axis 0) (index $axis 1) -}}
+{{- end -}}
+{{- define "mark-labels" -}}
+  {{- $out := "" -}}
+  {{- range $i, $item := . -}}
+    {{- if eq $i 0 -}}
+      {{- $out = printf "%s %s" (index $item "mark") (index $item "label") -}}
+    {{- else -}}
+      {{- $out = printf "%s, %s %s" $out (index $item "mark") (index $item "label") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $out -}}
 {{- end -}}
 {{- /* shared_prefix is one prompt path or an ordered list; bodies join with a blank line. */ -}}
 {{- define "shared-prefix" -}}

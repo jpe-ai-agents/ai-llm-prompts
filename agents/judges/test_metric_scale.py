@@ -1,4 +1,4 @@
-"""The per-metric status scale is defined once, in the shared slack-reporting fragment."""
+"""The per-metric status scale is defined once, in the shared slack-reporting fragment's machine-readable block."""
 
 from pathlib import Path
 import re
@@ -9,144 +9,119 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCALE = ROOT / "auto-ai-agent" / "slack-reporting" / "metric-scale.md"
-CANONICAL = (
-    "Status lines: one component and one metric per line, each starting with one mark from this scale, worst to best: "
-    "🔴 🔺 🟥 🔸 🔶 🟧 🟠 🟨 🟡 🟩 🟢. Each metric sets its own thresholds for the marks. "
-    "Example, for a share of target where 100% is ideal: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, "
-    "🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, 🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, "
-    "🟢 at or above target (when lower is better, share = target ÷ value). "
-    "Lines without a value use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. "
-    "Work items use 🟢 live, 🟩 merged, 🟡 in review, 🟠 in progress, 🔴 blocked, 🟣 waiting on the operator, "
-    "⚪ not started. A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, "
-    "so a flat line near 0% still shows the gap."
-)
-SCALE_ORDER = ["🔴", "🔺", "🟥", "🔸", "🔶", "🟧", "🟠", "🟨", "🟡", "🟩", "🟢"]
-EXAMPLE_BANDS = [
-    [0, "🔴"],
-    [1, "🔺"],
-    [5, "🟥"],
-    [10, "🔸"],
-    [20, "🔶"],
-    [30, "🟧"],
-    [40, "🟠"],
-    [50, "🟨"],
-    [65, "🟡"],
-    [80, "🟩"],
-    [100, "🟢"],
-]
-UNMEASURED = "⚪"
-BOUNDARY_CASES = [
-    (0, "🔴"),
-    (0.99, "🔴"),
-    (1, "🔺"),
-    (5, "🟥"),
-    (10, "🔸"),
-    (20, "🔶"),
-    (30, "🟧"),
-    (40, "🟠"),
-    (50, "🟨"),
-    (65, "🟡"),
-    (80, "🟩"),
-    (99.9, "🟩"),
-    (100, "🟢"),
-    (150, "🟢"),
-]
-CONSUMERS = [
-    ROOT / "auto-ai-agent" / "instructions" / "agentsmd" / "rules" / "agent-notifications.md",
-    ROOT / "agents" / "hermes" / "slack-output.md",
+RESOURCE = "prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale"
+MARKER = "<!-- status-scale -->"
+PROMPT_SOURCES = [
     ROOT / "agents" / "prompts" / "shared" / "slack-output.md",
-    ROOT / "agents" / "hermes" / "slack-clerk.soul.md",
     ROOT / "agents" / "prompts" / "hermes" / "slack-clerk.md",
 ]
-# agent-notifications.md carries the bold "Status lines:" label, so its sentence omits the leading words.
-LABEL_PREFIX = "Status lines: "
-# Retired scales and rules. Built from fragments so this file does not match its own guard.
-RETIRED = (
-    "🔴" + "🟠",
-    "🟡" + "🟢 75",
-    "⚫" + "⚫ unmeasured",
-    "🔴" + "🔴 under 1%",
-    "🟢 on target",
-    "one mark for the metric's share",
-)
+GENERATED = [
+    ROOT / "agents" / "hermes" / "slack-output.md",
+    ROOT / "agents" / "hermes" / "slack-clerk.soul.md",
+]
+LINKED_RULE = ROOT / "auto-ai-agent" / "instructions" / "agentsmd" / "rules" / "agent-notifications.md"
+# Generated trees: their text is the render output, and check-hermes and check-dify prove it matches the source.
+GENERATED_TREES = ("agents/hermes/", "agents/dify/")
 THIS_FILE = Path(__file__).resolve().relative_to(ROOT).as_posix()
-
-
-def normalize(text):
-    return re.sub(r"\s+", " ", text.replace("**", "")).strip()
+# Boundary inputs, as (share of target in percent, index of the band they fall in). Marks are read from the block.
+BOUNDARY_CASES = [
+    (0, 0),
+    (0.99, 0),
+    (1, 1),
+    (5, 2),
+    (10, 3),
+    (20, 4),
+    (30, 5),
+    (40, 6),
+    (50, 7),
+    (65, 8),
+    (80, 9),
+    (99.9, 9),
+    (100, 10),
+    (150, 10),
+]
 
 
 def scale_contract():
-    opening, metadata, body = SCALE.read_text().split("---\n", 2)
+    opening, metadata, body = SCALE.read_text(encoding="utf-8").split("---\n", 2)
     assert opening == "", "file must open with YAML frontmatter"
     block = re.search(r"```yaml\n(.*?)```", body, re.DOTALL)
     assert block, "machine-readable metric scale block required"
-    return yaml.safe_load(metadata), yaml.safe_load(block.group(1)), body
+    return yaml.safe_load(metadata), yaml.safe_load(block.group(1))["metric_scale"]
 
 
-def mark_for(percent, bands):
-    mark = None
-    for band in bands:
-        if percent >= band["from_percent"]:
-            mark = band["mark"]
-    return mark
+def labelled_marks(scale):
+    return [f"{item['mark']} {item['label']}" for key in ("no_value", "work_items") for item in scale[key]]
+
+
+def band_index(percent, starts):
+    index = None
+    for i, start in enumerate(starts):
+        if percent >= start:
+            index = i
+    return index
 
 
 def test_metric_scale_is_a_shared_fragment():
-    frontmatter, _, _ = scale_contract()
+    frontmatter, _ = scale_contract()
     assert frontmatter["type"] == "LLM Prompt Fragment"
-    assert frontmatter["resource"] == "prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale"
+    assert frontmatter["resource"] == RESOURCE
     assert frontmatter["render"]["frontmatter"] == "strip"
 
 
 def test_scale_is_eleven_distinct_marks_worst_to_best():
-    _, contract, _ = scale_contract()
-    scale = contract["metric_scale"]["scale"]
-    assert scale == SCALE_ORDER
-    assert len(scale) == 11
-    assert len(set(scale)) == 11
+    _, scale = scale_contract()
+    assert len(scale["scale"]) == 11
+    assert len(set(scale["scale"])) == 11
 
 
-def test_example_bands_follow_the_scale_order_and_axis_is_machine_readable():
-    _, contract, _ = scale_contract()
-    scale = contract["metric_scale"]
-    bands = scale["example_share_of_target_bands"]
-    assert [[band["from_percent"], band["mark"]] for band in bands] == EXAMPLE_BANDS
-    assert [band["mark"] for band in bands] == SCALE_ORDER
-    assert [band["from_percent"] for band in bands] == sorted(band["from_percent"] for band in bands)
-    assert scale["unmeasured"] == UNMEASURED
+def test_example_bands_are_one_per_mark_and_start_at_zero_in_order():
+    _, scale = scale_contract()
+    starts = scale["example_share_of_target_bands"]
+    assert len(starts) == len(scale["scale"])
+    assert starts[0] == 0
+    assert starts == sorted(starts) and len(set(starts)) == len(starts)
     assert scale["percent_trend_axis"] == [0, 100]
 
 
-def test_boundary_shares_map_to_one_mark_each_under_the_example_bands():
-    _, contract, _ = scale_contract()
-    bands = contract["metric_scale"]["example_share_of_target_bands"]
-    for percent, mark in BOUNDARY_CASES:
-        assert mark_for(percent, bands) == mark, f"{percent}% should be {mark}"
+def test_boundary_shares_map_to_the_scale_mark_of_their_example_band():
+    _, scale = scale_contract()
+    starts = scale["example_share_of_target_bands"]
+    for percent, index in BOUNDARY_CASES:
+        assert band_index(percent, starts) == index, f"{percent}% should fall in band {index}"
 
 
-def test_summary_is_the_canonical_sentence_and_the_body_states_it():
-    _, contract, body = scale_contract()
-    assert contract["metric_scale"]["summary"] == CANONICAL
-    assert CANONICAL in normalize(body)
+def test_prompt_sources_pull_the_rule_through_the_marker_and_the_rule_links_the_scale():
+    for path in PROMPT_SOURCES:
+        assert path.read_text(encoding="utf-8").count(MARKER) == 1, path.relative_to(ROOT)
+    assert RESOURCE in LINKED_RULE.read_text(encoding="utf-8")
 
 
-def test_each_consumer_carries_the_canonical_sentence():
-    for path in CONSUMERS:
-        text = normalize(path.read_text())
-        expected = CANONICAL.removeprefix(LABEL_PREFIX) if path.name == "agent-notifications.md" else CANONICAL
-        assert expected in text, f"{path.relative_to(ROOT)} drifted from {SCALE.name}"
+def test_generated_copies_carry_every_mark_of_the_source_block():
+    _, scale = scale_contract()
+    for path in GENERATED:
+        text = path.read_text(encoding="utf-8")
+        assert " ".join(scale["scale"]) in text, path.relative_to(ROOT)
+        for pair in labelled_marks(scale):
+            assert pair in text, f"{path.relative_to(ROOT)} lacks {pair}"
 
 
-def test_no_tracked_file_keeps_the_retired_scale_or_per_line_rule():
+def test_no_hand_edited_file_restates_the_marks_list():
+    _, scale = scale_contract()
+    marks = scale["scale"]
+    runs = [" ".join(marks[i:i + 3]) for i in range(len(marks) - 2)]
+    pairs = labelled_marks(scale)
     tracked = subprocess.run(
         ["git", "ls-files"], cwd=ROOT, check=True, capture_output=True, text=True
     ).stdout.split()
-    stale = []
+    restated = []
     for name in tracked:
         path = ROOT / name
-        if name == THIS_FILE or not path.is_file():
+        if name == THIS_FILE or name == SCALE.relative_to(ROOT).as_posix() or not path.is_file():
+            continue
+        if name.startswith(GENERATED_TREES):
             continue
         text = path.read_bytes().decode("utf-8", errors="ignore")
-        stale.extend(f"{name}: {marker}" for marker in RETIRED if marker in text)
-    assert not stale, f"retired status scale remains in {stale}"
+        restated.extend(f"{name}: {run}" for run in runs if run in text)
+        restated.extend(f"{name}: {pair}" for pair in pairs if pair in text)
+    assert not restated, f"hand-edited files restate the scale: {restated}"
