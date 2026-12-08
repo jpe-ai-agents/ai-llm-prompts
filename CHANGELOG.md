@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.174.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.2...v1.174.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* **pepper:** reach another agent in its channel when the operator asks ([#778](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/778)) ([fb36fc3](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/fb36fc3c7138feb2cfb803b9189de851f0fc66ca))
+
 ## [1.174.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.1...v1.174.2) (2026-12-08)
 
 
