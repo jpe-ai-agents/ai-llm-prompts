@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.174.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.4...v1.174.5) (2026-12-08)
+
+
+### Bug Fixes
+
+* **hermes:** fit the shared base prompt under the 1,200-character limit ([#785](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/785)) ([55b6067](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/55b60672ac3124e10ba6183746ccbd3b277459ea))
+
 ## [1.174.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.3...v1.174.4) (2026-12-08)
 
 
