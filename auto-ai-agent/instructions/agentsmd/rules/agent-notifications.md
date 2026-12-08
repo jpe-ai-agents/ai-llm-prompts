@@ -40,7 +40,10 @@ one competes for the same budget.
   [[technical-writing]] for prose.
 - **Length**: every chat post stays within 400 characters and 8 lines, never over 800 characters. Post only
   what changed since your last post. Longer detail goes in a linked page, ticket or PR; the post carries the link.
-- **Status lines**: in any multi-facet status (KPI bumps, reports, digests), put one component and one metric on each line, and start each line with 🟢 on target, 🟡 behind, or 🔴 failing or unmeasured.
+- **Status lines**: one component and one metric per line, each starting with the mark for the metric's share of its
+  target: 🔴🔴 under 1%, 🔴🟠 1 to 10%, 🟠🟠 10 to 25%, 🟠🟡 25 to 50%, 🟡🟡 50 to 75%, 🟡🟢 75 to 100%, 🟢🟢 at or above
+  target, ⚫⚫ unmeasured (when lower is better, share = target ÷ value). A trend line of a percentage whose ideal is 100%
+  is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
   `2026-12-03 09:56:34-05:00`) as the very last text, with nothing after it; exclude machine-only contracts
