@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.174.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.173.0...v1.174.0) (2026-12-08)
+
+
+### Features
+
+* **pepper:** file tracker tasks for actionable AI-news items ([#772](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/772)) ([37890c0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/37890c0e732f623584c83611284ca458517075d1))
+
 ## [1.173.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.172.0...v1.173.0) (2026-12-08)
 
 
