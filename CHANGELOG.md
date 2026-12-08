@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.174.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.1...v1.174.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **prompts:** tracker rule says a higher Vikunja priority is more urgent ([#776](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/776)) ([91d92c1](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/91d92c1c4c1ae61ac0cc461d4ef18e4531123f40))
+
 ## [1.174.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.0...v1.174.1) (2026-12-08)
 
 
