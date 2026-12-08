@@ -10,6 +10,9 @@
   🟢 at or above target) instead of paired circles. Work items and non-share states have their own marks. The
   judge test checks every copy.
 
+* **Feature (auto-ai-agent)**: Status-line marks are one ordered scale, worst to best. Each metric sets its own
+  thresholds; the 0 to 100% bands are an example only. The judge test checks the ordered scale and every copy.
+
 ## 2026-12-07
 
 * **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch, with a deployed-state ledger and one tracker task per item.

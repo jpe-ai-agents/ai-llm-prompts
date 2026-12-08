@@ -10,15 +10,18 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 SCALE = ROOT / "auto-ai-agent" / "slack-reporting" / "metric-scale.md"
 CANONICAL = (
-    "Status lines: one component and one metric per line, each starting with one mark for the metric's share of its "
-    "target: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, 🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, "
-    "🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, 🟢 at or above target (when lower is better, share = target ÷ value). "
-    "Lines without a share use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. "
+    "Status lines: one component and one metric per line, each starting with one mark from this scale, worst to best: "
+    "🔴 🔺 🟥 🔸 🔶 🟧 🟠 🟨 🟡 🟩 🟢. Each metric sets its own thresholds for the marks. "
+    "Example, for a share of target where 100% is ideal: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, "
+    "🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, 🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, "
+    "🟢 at or above target (when lower is better, share = target ÷ value). "
+    "Lines without a value use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. "
     "Work items use 🟢 live, 🟩 merged, 🟡 in review, 🟠 in progress, 🔴 blocked, 🟣 waiting on the operator, "
     "⚪ not started. A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, "
     "so a flat line near 0% still shows the gap."
 )
-BANDS = [
+SCALE_ORDER = ["🔴", "🔺", "🟥", "🔸", "🔶", "🟧", "🟠", "🟨", "🟡", "🟩", "🟢"]
+EXAMPLE_BANDS = [
     [0, "🔴"],
     [1, "🔺"],
     [5, "🟥"],
@@ -57,8 +60,15 @@ CONSUMERS = [
 ]
 # agent-notifications.md carries the bold "Status lines:" label, so its sentence omits the leading words.
 LABEL_PREFIX = "Status lines: "
-# Retired scale and per-line rule. Built from fragments so this file does not match its own guard.
-RETIRED = ("🔴" + "🟠", "🟡" + "🟢 75", "⚫" + "⚫ unmeasured", "🔴" + "🔴 under 1%", "🟢 on target")
+# Retired scales and rules. Built from fragments so this file does not match its own guard.
+RETIRED = (
+    "🔴" + "🟠",
+    "🟡" + "🟢 75",
+    "⚫" + "⚫ unmeasured",
+    "🔴" + "🔴 under 1%",
+    "🟢 on target",
+    "one mark for the metric's share",
+)
 THIS_FILE = Path(__file__).resolve().relative_to(ROOT).as_posix()
 
 
@@ -89,17 +99,28 @@ def test_metric_scale_is_a_shared_fragment():
     assert frontmatter["render"]["frontmatter"] == "strip"
 
 
-def test_metric_scale_bands_axis_and_unmeasured_are_machine_readable():
+def test_scale_is_eleven_distinct_marks_worst_to_best():
+    _, contract, _ = scale_contract()
+    scale = contract["metric_scale"]["scale"]
+    assert scale == SCALE_ORDER
+    assert len(scale) == 11
+    assert len(set(scale)) == 11
+
+
+def test_example_bands_follow_the_scale_order_and_axis_is_machine_readable():
     _, contract, _ = scale_contract()
     scale = contract["metric_scale"]
-    assert [[band["from_percent"], band["mark"]] for band in scale["bands"]] == BANDS
+    bands = scale["example_share_of_target_bands"]
+    assert [[band["from_percent"], band["mark"]] for band in bands] == EXAMPLE_BANDS
+    assert [band["mark"] for band in bands] == SCALE_ORDER
+    assert [band["from_percent"] for band in bands] == sorted(band["from_percent"] for band in bands)
     assert scale["unmeasured"] == UNMEASURED
     assert scale["percent_trend_axis"] == [0, 100]
 
 
-def test_boundary_shares_map_to_one_mark_each():
+def test_boundary_shares_map_to_one_mark_each_under_the_example_bands():
     _, contract, _ = scale_contract()
-    bands = contract["metric_scale"]["bands"]
+    bands = contract["metric_scale"]["example_share_of_target_bands"]
     for percent, mark in BOUNDARY_CASES:
         assert mark_for(percent, bands) == mark, f"{percent}% should be {mark}"
 
