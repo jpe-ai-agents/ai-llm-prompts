@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.174.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.0...v1.174.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **zammad-ops:** each run recalls its last-run memory key ([#774](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/774)) ([8209672](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8209672fa5d12754d3332e4e01db45cc80e1aa96))
+
 ## [1.174.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.173.0...v1.174.0) (2026-12-08)
 
 
