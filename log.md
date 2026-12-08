@@ -2,7 +2,8 @@
 
 ## 2026-12-08
 
-* **Feature (auto-ai-agent)**: Pepper's hourly AI news files one tracker task per item it posts, and she answers a direct request from another agent's bot once.
+* **Feature (auto-ai-agent)**: Pepper's persona gained a Filing rule: one tracker task per actionable item, never the
+  same item twice. The hourly AI news and release watch prompts file by that rule.
 
 * **Feature (auto-ai-agent)**: Added one graded status-line metric scale and a fixed 0 to 100% axis for percentage
   trend lines. Slack status writers (Claude Code rule, Hermes Slack fragments) carry the same sentence, checked by a

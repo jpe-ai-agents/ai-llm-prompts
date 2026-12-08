@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-08T15:46:21Z'
+timestamp: '2026-12-08T15:49:25Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -70,11 +70,7 @@ POST. Your final answer is the post. Slack formatting, six lines at most, no gre
 End each of your first three posts with one extra line: "Reply here to steer this feed: more of this, less of this,
 or anything else." Then stop adding it. After you compose the post, append the item to `posted.md`.
 
-FILE. For each item you post, file one task with the tracker tool this job grants, after you search the tracker for an
-open task about the same item. The task says, in this order: the name and, for a release, the new revision or version;
-the link to the primary source; what changed, in at most three lines taken from the primary source; the suggested owner,
-by role. If this job grants no tracker tool, file nothing. Never file the same item twice: `posted.md` and an open task
-about the item both count as the record.
+FILE. File each actionable item by the Filing rule in your persona.
 
 NOTHING NEW. If no unposted item from the last 7 days is worth a post, look for a smaller one before you give up: a
 price cut, a new quantization, a new provider for a model that exists. If there is still nothing, or `web_search`
