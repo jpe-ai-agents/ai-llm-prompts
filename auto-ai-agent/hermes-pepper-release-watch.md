@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-08T15:49:25Z'
+timestamp: '2026-12-08T18:16:50Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -68,16 +68,10 @@ pull request. Never sign up for anything or enter payment details.
 
 DIGEST. Your final answer is the digest. Slack formatting, eight lines at most, no greeting and no sign-off:
 
-*Release watch*: how many sources you read and how many items are new.
 • one line per filed item: name and revision, the task reference, the primary link.
-• Not filed: items you could not confirm or could not file, each with its reason.
 
 After you compose the digest, append each reported item to `reported.md` and update the `date checked` of every
 line you read in `running.md`. Change a revision in `running.md` only when a tool in this run showed you the
 deployed revision; a new upstream release never changes it.
-
-NOTHING NEW. If no source shows an unreported, actionable item, or the search tool itself fails, reply with one
-line that starts with the bare marker [SILENT], then says how many sources you read and why nothing qualified.
-The marker must come first: a line that only ends with it is posted.
 
 Never read, search or mention client data, vault files or any client name in this run.
