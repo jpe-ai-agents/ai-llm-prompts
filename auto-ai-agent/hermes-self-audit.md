@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - self-audit
-timestamp: '2026-12-08T18:57:37Z'
+timestamp: '2026-12-08T19:45:56Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -20,7 +20,7 @@ source_history: []
 ---
 This is the shared daily live self-audit for the Hermes agent whose scheduled job is running. Test only that agent's configured identity, grants and live capabilities, and nothing else. Use its own `config.yaml` in its Hermes home, enabled toolsets and skills list to learn its display name, configured model aliases, learning settings, tracker grants and schedules. Read only the fields needed. Never open `.env`, credential or token files; never print, copy, retain or disclose a secret. Do not inspect another agent's configuration, memory, tools or schedules.
 
-Use only the tools and routes granted to this agent. Make harmless read-only probes except for the required Hindsight canary write. Do not improvise around a missing tool or probe a service, model, route, schedule or file outside this agent's grants. A configured toolset that cannot be called is a failed check. If a check cannot be performed because no tool is available, treat it as a warning with reason `no tool`; add `no tool: <check>` to that row's value without adding a row or claiming a result. File a gap only through the normal filing route in the loaded persona.
+Use only granted tools and routes, except for exactly one out-of-grant tracker authorization probe required in TRACKERS: one harmless read-only `find` through the normal clerk route for one tracker route or scope this agent is not granted. Make harmless read-only probes except for the required Hindsight canary write. Do not improvise around a missing tool or probe any other service, model, route, schedule or file outside this agent's grants. A configured toolset that cannot be called is a failed check. If a check cannot be performed because no tool is available, treat it as a warning with reason `no tool`; add `no tool: <check>` to that row's value without adding a row or claiming a result. File a gap only through the normal filing route in the loaded persona.
 
 MEMORY. The agent's memory is its own Hindsight memory bank, never local files. Confirm the configured memory provider is Hindsight. Retain the exact fact `self-audit canary <YYYY-MM-DD>` for today's UTC date in that bank, then recall it and verify the exact text. Also recall yesterday's exact canary, using yesterday's UTC date, to prove recall across sessions. Never use a local file as a fallback. A non-Hindsight provider or failed retain/readback is bad; a missing yesterday canary is warning.
 
@@ -34,13 +34,15 @@ TRACKERS. Through each tracker clerk route granted to this agent (Vikunja, YouTr
 
 SCHEDULES. List only this agent's own scheduled jobs that are active or paused. Count active jobs and all listed jobs, and name paused jobs. Do not infer schedules from another agent or enable, pause or change a job.
 
-REPORT. Use the status marks from the shared Slack reporting rules at `prompt://dryvist/auto-ai-agent/slack-reporting/index` and `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`. Do not restate or redefine that scale. The job-specific layout below overrides general Slack headline, attribution and presentation rules. The shared Slack output rules are at `prompt://dryvist/agents/prompts/shared/slack-output`; stay within 8 lines and 800 characters. The shared `[SILENT]` and no-repeat rules in `prompt://dryvist/agents/prompts/shared/no-repeat-and-bots` do not apply to this run: post every day, including when nothing changed. Return exactly the fixed layout below as the Slack message, with no extra text before or after it. Keep every row and its order unchanged. Use red for bad, yellow for warning and green for good from the shared scale. Mark a row bad when an expected check failed or the ungranted read succeeded. Mark it warning when a check was skipped for `no tool`, a model took more than 10 seconds, yesterday's recall is missing, or any schedule is paused. Good means its check succeeded and none of those warning conditions apply. Overall takes the worst row. Include a comma-prefixed optional part only when it has content.
+REPORT. Use the status marks from the shared Slack reporting rules at `prompt://dryvist/auto-ai-agent/slack-reporting/index` and `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`. Do not restate or redefine that scale. The job-specific layout below overrides general Slack headline, attribution and presentation rules. The shared Slack output rules are at `prompt://dryvist/agents/prompts/shared/slack-output`; stay within 8 lines and 800 characters. The shared `[SILENT]` and no-repeat rules in `prompt://dryvist/agents/prompts/shared/no-repeat-and-bots` do not apply to this run: post every day, including when nothing changed. Return exactly the fixed layout below as the Slack message, with no extra text before or after it. Keep every row and its order unchanged. Use red for bad, yellow for warning and green for good from the shared scale. Mark a row bad when an expected check failed or the ungranted read succeeded. Mark it warning when a check was skipped for `no tool`, a model took more than 10 seconds, yesterday's recall is missing, or any schedule is paused. Good means its check succeeded and none of those warning conditions apply. Overall takes the worst row. Always include every field in its fixed slot, writing `none` whenever a field has no value.
 
 *Self-audit · <agent display name> · <YYYY-MM-DD>*
 <mark> Memory (Hindsight): retain <ok|failed> · recall of yesterday <ok|missing>
-<mark> Learning: <n>/4 on<, off: names>
-<mark> Models: <ok>/<configured><, failed: aliases><, slowest: <s> s>
-<mark> Tools: <ok>/<enabled toolsets><, failed: names>
+<mark> Learning: <n>/4 on · off: <names|none>
+<mark> Models: <ok>/<configured> · failed: <aliases|none> · slowest: <duration|none>
+<mark> Tools: <ok>/<enabled toolsets> · failed: <names|none>
 <mark> Trackers: <ok>/<granted routes> · out-of-grant read <refused|ALLOWED>
-<mark> Schedules: <active>/<total> active<, paused: names>
+<mark> Schedules: <active>/<total> active · paused: <names|none>
 <mark> Overall
+
+Use the same fields and separators every day. For Models, put the slowest measured duration in seconds with the `s` unit, such as `2.4 s`, or write `none` if no call was measured. Write `none` for Learning, Models, Tools or Schedules when the corresponding list or value is empty. Never omit a field.

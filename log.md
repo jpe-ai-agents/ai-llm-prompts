@@ -2,6 +2,9 @@
 
 ## 2026-12-08
 
+* **Fix (auto-ai-agent)**: Hermes reports keep fixed daily rows and placeholders. Self-audit permits only its required tracker
+  authorization probe outside grants.
+
 * **Feature (auto-ai-agent)**: Added shared Hermes self-audit, operator-waits and nightly simplify prompts with fixed Slack layouts for every agent.
 
 * **Fix (auto-ai-agent)**: Pepper can reach a listed agent in its own Slack channel when the principal asks, then report the
