@@ -125,6 +125,10 @@
   named project and any assignment other than its own claim. A refusal has status `refused`, `ids` names only the
   tasks the request is about, open means not done, and a done task is not a duplicate.
 
+* **Feature (auto-ai-agent)**: `hermes-zammad-ops-hourly`, `hermes-zammad-ops-morning`, `hermes-zammad-ops-midday`,
+  `hermes-zammad-ops-evening` and `hermes-zammad-ops-nightly` are the fixed prompts of the five scheduled runs of the
+  Hermes `zammad-ops` incident-tracker profile. Each posts only on change and records its posts in memory for 24 hours.
+
 ## 2026-11-28
 
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` is active. Its consumer is the OpenHands Canvas event
