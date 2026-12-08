@@ -2,7 +2,7 @@
   {
     "name": "base",
     "path": "agents/hermes/base.md",
-    "sha256": "70b914a5cd201087623e2b092c25ea3d265945492317d66b55ef7edc7400a34b"
+    "sha256": "e0f0546127172f27014c3c89f0afaa81ebf8558efbf9b96b2395e26f41eb6448"
   },
   {
     "name": "clerk-envelope-schema",

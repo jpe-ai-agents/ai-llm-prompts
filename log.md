@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+* **Fix (agents)**: Compressed the shared Hermes base under 1,150 characters without dropping its rules; regenerated the prompt pack.
+
 * **Fix (agents)**: The shared Hermes base tells every agent to report missing or failed tools as unavailable in one
   line, file the gap through its filing route, never request credentials, and never open credential or environment files.
 
