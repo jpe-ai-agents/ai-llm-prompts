@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.173.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.172.0...v1.173.0) (2026-12-08)
+
+
+### Features
+
+* **hermes:** add zammad-ops scheduled-run prompts ([#770](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/770)) ([c5bc66a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/c5bc66a70fdc3a2d7ecfed1b8bf53085063b1299))
+
 ## [1.172.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.171.0...v1.172.0) (2026-12-08)
 
 
