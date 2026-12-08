@@ -10,6 +10,11 @@
     "sha256": "b392fc1aac34e2d40b4b753f139dcee228013d8ef5dfbd5c920bab188980de3c"
   },
   {
+    "name": "no-repeat-and-bots",
+    "path": "agents/hermes/no-repeat-and-bots.md",
+    "sha256": "33cba170e0dff6f320963996d3c20613d1dbc0005aacee1b74a8deb6ae74774a"
+  },
+  {
     "name": "slack-clerk",
     "path": "agents/hermes/slack-clerk.soul.md",
     "sha256": "e0ae8af94239704f5083eef39b41c4c11246d7b04b9ab843e6cdc1f9ae44ddaf"

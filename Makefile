@@ -166,7 +166,7 @@ render-hermes:
 					'{name: $$name, path: $$path, sha256: $$sha256}' >> "$$output/entries.jsonl"; \
 			fi; \
 		done < "$$output/definitions.jsonl"; \
-		for part in base slack-output; do \
+		for part in base slack-output no-repeat-and-bots; do \
 			gomplate -t dify="$(CURDIR)/agents/dify-src/agent.tmpl" \
 				-i '{{ tmpl.Exec "prompt" "agents/prompts/shared/'"$$part"'.md" }}{{ "\n" }}' \
 				-o "$(abspath $(HERMES_OUTPUT))/$$part.md"; \
