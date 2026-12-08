@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.174.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.3...v1.174.4) (2026-12-08)
+
+
+### Bug Fixes
+
+* **shared:** agents never ask for credentials ([#781](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/781)) ([bf85afe](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/bf85afef5911e61907776da289cd4f292e593a51))
+
 ## [1.174.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.2...v1.174.3) (2026-12-08)
 
 
