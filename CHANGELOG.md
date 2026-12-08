@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.170.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.170.0...v1.170.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **hermes:** keep a no-change cron reply to a bare [SILENT] ([#763](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/763)) ([28d1f29](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/28d1f2917b1c873619c2249e450e3991f9a498bf))
+
 ## [1.170.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.169.0...v1.170.0) (2026-12-08)
 
 
