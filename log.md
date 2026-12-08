@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-08
+
+* **Feature (auto-ai-agent)**: Added one graded status-line metric scale and a fixed 0 to 100% axis for percentage
+  trend lines. Slack status writers (Claude Code rule, Hermes Slack fragments) carry the same sentence, checked by a
+  judge test.
+
 ## 2026-12-07
 
 * **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch, with a deployed-state ledger and one tracker task per item.

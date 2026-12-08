@@ -30,6 +30,10 @@ Prompts for continuously running local agents, shared autonomous behavior, monit
 * [Reporting](hermes-reporting/index.md) - Status digests, capacity reports, and ordered hourly stats fragments.
 * [Splunk](hermes-splunk/index.md) - Health, parsing, security, and investigation prompts.
 
+## Slack reporting
+
+* [Slack reporting](slack-reporting/index.md) - Shared status-line metric scale for every Slack status writer.
+
 ## Claude Code
 
 * [Claude Code subagents](claude-code/agents/index.md) - Subagent definitions delivered into every Claude Code session.

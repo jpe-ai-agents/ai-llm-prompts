@@ -17,12 +17,12 @@
   {
     "name": "slack-clerk",
     "path": "agents/hermes/slack-clerk.soul.md",
-    "sha256": "e0ae8af94239704f5083eef39b41c4c11246d7b04b9ab843e6cdc1f9ae44ddaf"
+    "sha256": "850a4b1d5757ea4b5a4f1b72b104794777c0e3a4aa79e1ae2e7167445b8a8061"
   },
   {
     "name": "slack-output",
     "path": "agents/hermes/slack-output.md",
-    "sha256": "4e854f25ad6c5c4d5464e2c4f632f5d2fa822b8cdc51e70e848870eec80b5c31"
+    "sha256": "906359410c686eedb815e9976b5be5e2ee965fcd46a89b28714a1bedd3b3f061"
   },
   {
     "name": "vikunja-clerk",
