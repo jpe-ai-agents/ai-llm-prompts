@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.172.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.171.0...v1.172.0) (2026-12-08)
+
+
+### Features
+
+* **rules:** mark status lines with one graded symbol per share band ([#767](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/767)) ([304ec91](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/304ec915daa5809938b798cf0fc27c6209d78aa8))
+
 ## [1.171.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.170.1...v1.171.0) (2026-12-08)
 
 
