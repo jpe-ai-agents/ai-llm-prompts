@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+* **Fix (auto-ai-agent)**: The Zammad hourly, morning, and nightly prompts recall their saved run-state memory keys before filtering or comparing tickets.
+
 * **Feature (auto-ai-agent)**: Pepper's persona gained a Filing rule: one tracker task per actionable item, never the
   same item twice. The hourly AI news and release watch prompts file by that rule.
 
