@@ -69,8 +69,18 @@ FIRST_SENTENCES = {
 }
 
 
+STATUS_MARKER = "<!-- status-scale -->"
+
+
+def _status_sentence() -> str:
+    # The rendered Slack fragment carries the sentence that replaces the marker; check-hermes proves it matches the scale.
+    rendered = (ROOT / "agents/hermes/slack-output.md").read_text(encoding="utf-8")
+    return next(line[2:] for line in rendered.splitlines() if line.startswith("- Status lines:"))
+
+
 def _body(path: str) -> str:
-    return (ROOT / path).read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
+    body = (ROOT / path).read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
+    return body.replace(STATUS_MARKER, _status_sentence())
 
 
 @pytest.mark.parametrize("name", CLERKS + CONNECTOR_CLERKS)
