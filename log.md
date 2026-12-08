@@ -2,6 +2,9 @@
 
 ## 2026-12-08
 
+* **Fix (agents)**: The shared Hermes base tells every agent to report missing or failed tools as unavailable in one
+  line, file the gap through its filing route, never request credentials, and never open credential or environment files.
+
 * **Fix (auto-ai-agent)**: Pepper can reach a listed agent in its own Slack channel when the principal asks, then report the
   answer in the principal's thread.
 
