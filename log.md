@@ -6,6 +6,10 @@
   trend lines. Slack status writers (Claude Code rule, Hermes Slack fragments) carry the same sentence, checked by a
   judge test.
 
+* **Feature (auto-ai-agent)**: Status lines now start with one graded mark per share band (🔴 under 1% through
+  🟢 at or above target) instead of paired circles. Work items and non-share states have their own marks. The
+  judge test checks every copy.
+
 ## 2026-12-07
 
 * **Feature (auto-ai-agent)**: Added Pepper's release and announcement watch, with a deployed-state ledger and one tracker task per item.
