@@ -7,7 +7,7 @@ tags:
 - slack
 - autonomous-agent
 - reporting
-timestamp: '2026-12-08T11:00:00Z'
+timestamp: '2026-12-08T13:40:08Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -24,22 +24,26 @@ source_history:
 This file is the single definition of the per-metric status scale. Every Slack status writer copies the sentence below
 verbatim, and the judge test keeps those copies identical.
 
-Status lines: one component and one metric per line, each starting with the mark for the metric's share of its target: 🔴🔴 under 1%, 🔴🟠 1 to 10%, 🟠🟠 10 to 25%, 🟠🟡 25 to 50%, 🟡🟡 50 to 75%, 🟡🟢 75 to 100%, 🟢🟢 at or above target, ⚫⚫ unmeasured (when lower is better, share = target ÷ value). A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap.
+Status lines: one component and one metric per line, each starting with one mark for the metric's share of its target: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, 🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, 🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, 🟢 at or above target (when lower is better, share = target ÷ value). Lines without a share use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. Work items use 🟢 live, 🟩 merged, 🟡 in review, 🟠 in progress, 🔴 blocked, 🟣 waiting on the operator, ⚪ not started. A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap.
 
 Machine-readable form:
 
 ```yaml
 metric_scale:
-  summary: "Status lines: one component and one metric per line, each starting with the mark for the metric's share of its target: 🔴🔴 under 1%, 🔴🟠 1 to 10%, 🟠🟠 10 to 25%, 🟠🟡 25 to 50%, 🟡🟡 50 to 75%, 🟡🟢 75 to 100%, 🟢🟢 at or above target, ⚫⚫ unmeasured (when lower is better, share = target ÷ value). A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap."
+  summary: "Status lines: one component and one metric per line, each starting with one mark for the metric's share of its target: 🔴 under 1%, 🔺 1 to 5%, 🟥 5 to 10%, 🔸 10 to 20%, 🔶 20 to 30%, 🟧 30 to 40%, 🟠 40 to 50%, 🟨 50 to 65%, 🟡 65 to 80%, 🟩 80 to 100%, 🟢 at or above target (when lower is better, share = target ÷ value). Lines without a share use ⚪ unmeasured, ⚫ down or off, 🟤 stale data, 🔵 informational, 🟣 waiting on the operator. Work items use 🟢 live, 🟩 merged, 🟡 in review, 🟠 in progress, 🔴 blocked, 🟣 waiting on the operator, ⚪ not started. A trend line of a percentage whose ideal is 100% is drawn on a fixed 0 to 100% axis, so a flat line near 0% still shows the gap."
   share: "higher is better: value / target; lower is better: target / value"
   bands:
-    - {from_percent: 0, mark: "🔴🔴"}
-    - {from_percent: 1, mark: "🔴🟠"}
-    - {from_percent: 10, mark: "🟠🟠"}
-    - {from_percent: 25, mark: "🟠🟡"}
-    - {from_percent: 50, mark: "🟡🟡"}
-    - {from_percent: 75, mark: "🟡🟢"}
-    - {from_percent: 100, mark: "🟢🟢"}
-  unmeasured: "⚫⚫"
+    - {from_percent: 0, mark: "🔴"}
+    - {from_percent: 1, mark: "🔺"}
+    - {from_percent: 5, mark: "🟥"}
+    - {from_percent: 10, mark: "🔸"}
+    - {from_percent: 20, mark: "🔶"}
+    - {from_percent: 30, mark: "🟧"}
+    - {from_percent: 40, mark: "🟠"}
+    - {from_percent: 50, mark: "🟨"}
+    - {from_percent: 65, mark: "🟡"}
+    - {from_percent: 80, mark: "🟩"}
+    - {from_percent: 100, mark: "🟢"}
+  unmeasured: "⚪"
   percent_trend_axis: [0, 100]
 ```
