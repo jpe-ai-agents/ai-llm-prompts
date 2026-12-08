@@ -17,7 +17,7 @@
   {
     "name": "slack-clerk",
     "path": "agents/hermes/slack-clerk.soul.md",
-    "sha256": "0e422466444d50dcc6abf71a8b25da5512cf53d3924c2b4e2c8c020cc402675c"
+    "sha256": "a963fe5a4e70c6b0e42dc9b6d1703769cc172561f1cde423a5cc36aeb80bd688"
   },
   {
     "name": "slack-output",
@@ -27,7 +27,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.soul.md",
-    "sha256": "70629c7fc7f8a27ec8e70b44a6c7dc77b0571892fe83b188c344cd86113cac3a",
+    "sha256": "a2b442fa16c38a526210288d5c4acca00db9aac6938b2cf553bb3d2111fa7874",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -62,7 +62,7 @@
   {
     "name": "vikunja-deleter",
     "path": "agents/hermes/vikunja-deleter.soul.md",
-    "sha256": "beeb6473645b68cbba905a1688981f60e61587dff3a7ff6913ca0609e10e67b5",
+    "sha256": "54e2a5199c1f12ee3cff9c727d62fd242cc04249cd9f8b46981cb94340727c8e",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -94,7 +94,7 @@
   {
     "name": "vikunja-nightly",
     "path": "agents/hermes/vikunja-nightly.soul.md",
-    "sha256": "e6d7e7017843ab121b31065a723d23608d2fcfe420b68e1415f8e6d1365de5d0",
+    "sha256": "a38320eeb7777014785091b967941f3d1475032d0d63e551c4452969e93da09d",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -127,7 +127,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.soul.md",
-    "sha256": "2d58fd445ce4755abd4a437ce2a26d9e8241caa3a79e1190c7b04c556b322849",
+    "sha256": "6ba08a7f57375e546807e8ed3eaf15562189b43439d966fe9edd2c5d05b43592",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -155,7 +155,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.soul.md",
-    "sha256": "e3c93d6185031624622a5c4dd15fb8f36d0b449a7fc6533daaa1c6ad90829753",
+    "sha256": "2a61fc09aa66d02987294c9441fbf94a059b93b1fe3952e3386053a6961f45ab",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -182,11 +182,11 @@
   {
     "name": "youtrack-clerk",
     "path": "agents/hermes/youtrack-clerk.soul.md",
-    "sha256": "3c4441a846d2f266bb2c53d2e8b75915fbe7b4e03bd61305d69852458943449e"
+    "sha256": "45b830186ca3ea6928eb2eccf7f725dcd0cd38d992571a5d39ce6edc3aefe429"
   },
   {
     "name": "zammad-clerk",
     "path": "agents/hermes/zammad-clerk.soul.md",
-    "sha256": "9c0c79492c4ae12e4f5070c0387b201e0e930bc4d6a3c40215a293328d30f494"
+    "sha256": "0bd04a5f8bef845ed9c1699e2cdc8a96a74ef79b15a2958eb6b7981332e81ed3"
   }
 ]
