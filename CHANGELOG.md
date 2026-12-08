@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.170.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.169.0...v1.170.0) (2026-12-08)
+
+
+### Features
+
+* **hermes:** shared no-repeat and bot-reply rules for every agent ([#761](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/761)) ([98b70a0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/98b70a0d46161bce74a4b636060cad0c42e3edf0))
+
 ## [1.169.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.168.0...v1.169.0) (2026-12-07)
 
 
