@@ -102,7 +102,7 @@ def test_soul_keeps_the_clerk_contract(name):
 
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
-        ["base", "clerk-envelope-schema", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "vikunja-triage", "vikunja-nightly",
+        ["base", "clerk-envelope-schema", "no-repeat-and-bots", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "vikunja-triage", "vikunja-nightly",
          "vikunja-windows", "vikunja-deleter"]
     )
     for entry in MANIFEST:
@@ -121,6 +121,13 @@ def test_slack_output_entry_is_the_shared_fragment_body():
     assert [entry["path"] for entry in entries] == ["agents/hermes/slack-output.md"]
     rendered = (ROOT / "agents/hermes/slack-output.md").read_text(encoding="utf-8")
     assert rendered == _body("agents/prompts/shared/slack-output.md") + "\n"
+
+
+def test_no_repeat_and_bots_entry_is_the_shared_fragment_body():
+    entries = [entry for entry in MANIFEST if entry["name"] == "no-repeat-and-bots"]
+    assert [entry["path"] for entry in entries] == ["agents/hermes/no-repeat-and-bots.md"]
+    rendered = (ROOT / "agents/hermes/no-repeat-and-bots.md").read_text(encoding="utf-8")
+    assert rendered == _body("agents/prompts/shared/no-repeat-and-bots.md") + "\n"
 
 
 def test_rendered_base_is_at_most_1200_characters():
