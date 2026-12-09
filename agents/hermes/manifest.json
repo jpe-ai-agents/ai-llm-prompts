@@ -20,6 +20,30 @@
     "sha256": "a963fe5a4e70c6b0e42dc9b6d1703769cc172561f1cde423a5cc36aeb80bd688"
   },
   {
+    "name": "slack-nightly",
+    "path": "agents/hermes/slack-nightly.soul.md",
+    "sha256": "251a8b8eab9dda0e999d9faa481187a0c4dcfc407dd20b0a8848a023827c0a4a",
+    "tools": [
+      "slack.search_messages",
+      "slack.get_message",
+      "slack.get_channel_history",
+      "slack.get_thread_replies",
+      "slack.post_message"
+    ],
+    "write_tools": [
+      "slack.post_message"
+    ],
+    "caps": {
+      "deletes": 0,
+      "direct_messages": 0,
+      "lookback_hours": 24,
+      "needs_more_attention_recommendations": 5,
+      "posts_outside_report_target": 0,
+      "summarize_more_recommendations": 5,
+      "talkers_per_report": 10
+    }
+  },
+  {
     "name": "slack-output",
     "path": "agents/hermes/slack-output.md",
     "sha256": "7c7e897a7fcec6d2662745a8a65577e76a743e6cfc8fb5739719264fce170a05"

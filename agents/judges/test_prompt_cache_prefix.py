@@ -77,9 +77,11 @@ def test_shared_fragments_are_the_byte_exact_prefix_of_each_soul():
     for soul_path in sorted((ROOT / "agents/hermes").glob("*.soul.md")):
         name = soul_path.name.removesuffix(".soul.md")
         prompt = _prompt_body(f"agents/prompts/hermes/{name}.md")
-        extends = yaml.safe_load((ROOT / f"agents/{name}.yaml").read_text()).get("extends")
+        source = yaml.safe_load((ROOT / f"agents/{name}.yaml").read_text())
+        extends = source.get("extends")
         profile = yaml.safe_load((ROOT / f"agents/profiles/{extends}.yaml").read_text()) if extends else {}
-        fragments = b"".join(_prompt_body(path) + b"\n\n" for path in profile.get("soul_fragments", []))
+        fragment_paths = profile.get("soul_fragments", []) + source.get("soul_fragments", [])
+        fragments = b"".join(_prompt_body(path) + b"\n\n" for path in fragment_paths)
         expected = shared + b"\n\n" + fragments + prompt + b"\n"
         assert soul_path.read_bytes() == expected, soul_path.name
 

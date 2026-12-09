@@ -1,0 +1,43 @@
+name: slack-nightly
+extends: connector
+description: |
+  Use when: the nightly Slack schedule needs a bounded review of non-human message volume, repeated low-signal posts,
+  and unanswered critical alerts.
+  Do not use when: asked to delete or edit a message, message a person or bot, or post outside the scheduled report target.
+  Prompt: agents/prompts/hermes/slack-nightly.md
+home_platform: hermes
+tier: 2
+triggers:
+  - kind: rotation
+    every: 1d
+reader: Slack through the declared Slack Clerk tools
+acted_signal: one report posted and verified in the scheduled status-channel target
+connectors: [slack-clerk]
+mcp_servers: [slack]
+tools:
+  - slack.search_messages
+  - slack.get_message
+  - slack.get_channel_history
+  - slack.get_thread_replies
+  - slack.post_message
+identity: agent-slack-nightly
+api_key_ref: openbao://agent-key/slack-nightly
+soul_fragments:
+  - agents/prompts/shared/slack-output.md
+hermes:
+  tools:
+    - slack.search_messages
+    - slack.get_message
+    - slack.get_channel_history
+    - slack.get_thread_replies
+    - slack.post_message
+  write_tools:
+    - slack.post_message
+  caps:
+    lookback_hours: 24
+    talkers_per_report: 10
+    summarize_more_recommendations: 5
+    needs_more_attention_recommendations: 5
+    deletes: 0
+    posts_outside_report_target: 0
+    direct_messages: 0
