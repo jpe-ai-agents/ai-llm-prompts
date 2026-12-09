@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-08T15:49:25Z'
+timestamp: '2026-12-08T18:16:50Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -73,9 +73,7 @@ or anything else." Then stop adding it. After you compose the post, append the i
 FILE. File each actionable item by the Filing rule in your persona.
 
 NOTHING NEW. If no unposted item from the last 7 days is worth a post, look for a smaller one before you give up: a
-price cut, a new quantization, a new provider for a model that exists. If there is still nothing, or `web_search`
-itself fails, reply with one line that starts with the bare marker [SILENT], then says what you searched and why
-nothing qualified. The marker must come first: a line that only ends with it is posted.
+price cut, a new quantization, a new provider for a model that exists.
 
 SEED for `preferences.md` (the principal's stated starting interests; the file grows from here):
 
