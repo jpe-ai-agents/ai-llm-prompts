@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.176.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.175.0...v1.176.0) (2026-12-09)
+
+
+### Features
+
+* **agents:** add the shared agent hierarchy fragment ([#787](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/787)) ([9f8ccd9](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9f8ccd96de3540d7eb51155ad724b0a80a58f162))
+
 ## [1.175.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.5...v1.175.0) (2026-12-09)
 
 
