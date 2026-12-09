@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.177.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.176.0...v1.177.0) (2026-12-09)
+
+
+### Features
+
+* **hermes:** self-audit, operator-waits and nightly simplify prompts for every agent ([#791](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/791)) ([c38d2f6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/c38d2f69b869c3caa96c2338553369986cf88ec0))
+
+
+### Bug Fixes
+
+* **pepper:** scheduled runs stay silent when nothing changed ([#792](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/792)) ([df18359](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/df183596afde5948d6daddfc6342e404c5724c60))
+
 ## [1.176.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.175.0...v1.176.0) (2026-12-09)
 
 
