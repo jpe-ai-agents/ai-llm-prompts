@@ -41,6 +41,15 @@ def metadata(runtime, export):
     return export["state" if runtime == "sim" else "data"]["metadata"]
 
 
+def rendered_system_prompt(runtime, export):
+    if runtime == "sim":
+        body = export["state"]["blocks"]["router"]["subBlocks"]["body"]["value"]
+        request = json.loads(body)
+        return request["messages"][0]["content"]
+    node = export["data"]["nodes"][1]["data"]["node"]
+    return node["template"]["system_message"]["value"]
+
+
 @pytest.mark.parametrize("runtime", RUNTIMES)
 def test_committed_exports_match_definitions_and_fresh_render(tmp_path, runtime):
     result = run_make(f"render-{runtime}", f"SHADOW_OUTPUT={tmp_path}")
@@ -53,9 +62,14 @@ def test_committed_exports_match_definitions_and_fresh_render(tmp_path, runtime)
     committed = ROOT / "agents" / runtime
     assert {p.name for p in tmp_path.iterdir()} == expected
     assert {p.name for p in committed.iterdir()} == expected
+    hierarchy_text = (
+        ROOT / "agents/prompts/shared/agent-hierarchy.md"
+    ).read_text(encoding="utf-8")
+    hierarchy = hierarchy_text.split("\n---\n", 1)[1].strip()
     for name in expected:
         assert (tmp_path / name).read_bytes() == (committed / name).read_bytes()
         export = json.loads((tmp_path / name).read_text())
+        assert hierarchy not in rendered_system_prompt(runtime, export), name
         definition = resolved_definition(name.removesuffix(".json"))
         meta = metadata(runtime, export)
         assert meta["agent"] == definition["name"]

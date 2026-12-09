@@ -1,5 +1,7 @@
 {{- /* One Hermes profile SOUL.md: static shared fragments first, then the agent's Hermes prompt. The deployment's
      base text is not part of a soul: it ships as its own base.md for the deployment to put first in every soul. */ -}}
+{{- tmpl.Exec "prompt" "agents/prompts/shared/agent-hierarchy.md" }}{{ "\n\n" }}
+
 {{- tmpl.Exec "prompt" "agents/prompts/shared/trackers.md" }}
 
 {{ tmpl.Exec "prompt" "agents/prompts/shared/clerk-envelope.md" }}

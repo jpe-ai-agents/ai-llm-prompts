@@ -14,6 +14,7 @@ from definitions import resolved_records
 ROOT = Path(__file__).resolve().parents[2]
 STRICT = True
 TRACKER_PROFILE_PREFIX = "tracker-"
+HIERARCHY_PATH = "agents/prompts/shared/agent-hierarchy.md"
 
 
 def prompt_body(path):
@@ -83,6 +84,8 @@ def test_tracker_agents_share_one_prefix_and_only_their_prompt():
     ]
     assert cases, "no agent extends a tracker profile"
     report(prefix_problems(cases), STRICT)
+    hierarchy = prompt_body(HIERARCHY_PATH)
+    assert all(hierarchy not in text for _, _, _, rendered in cases for text in rendered)
 
 
 def test_strict_mode_fails_on_a_mismatch():

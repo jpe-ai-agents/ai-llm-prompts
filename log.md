@@ -1,9 +1,17 @@
 # Change Log
 
+## 2026-12-09
+
+* **Fix (agents)**: Restrict the shared hierarchy fragment to Hermes souls and regenerate the Dify, Sim, and Langflow renders.
+
 ## 2026-12-08
 
 * **Feature (auto-ai-agent)**: Added a scheduled Slack noise review with bounded reads, repeat detection,
   unanswered critical-alert recommendations, and one status-channel report.
+
+* **Feature (agents)**: Composed the shared hierarchy into Dify profiles and every Hermes soul; tracker and app clerks share one operator-class caller rule.
+
+* **Feature (agents)**: Added one compact hierarchy for agent tiers, caller treatment, and Slack routing.
 
 * **Fix (agents)**: Compressed the shared Hermes base under 1,150 characters without dropping its rules; regenerated the prompt pack.
 
