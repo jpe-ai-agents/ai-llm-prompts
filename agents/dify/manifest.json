@@ -5,7 +5,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/action-extractor.dsl.yml",
-    "sha256": "34b1190820637dddc0a27293dffa5ecd742a0b82fca1ad3c0f5b809186e3d456"
+    "sha256": "de4569dd99251d9d941f61c4257d7cf03ec4de5358a89e7e603601dbc65c0cf6"
   },
   {
     "name": "agent-audit",
@@ -13,7 +13,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/agent-audit.dsl.yml",
-    "sha256": "41f1eeb443ea4719709898a1ce01a14301c622af3f7a20940ff5d86eb6fd8bb9"
+    "sha256": "a596e440225065c26b418c3e5ca5a4608f34d4b2ec55378c667095afed7897ea"
   },
   {
     "name": "ai-news",
@@ -21,7 +21,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/ai-news.dsl.yml",
-    "sha256": "2cfbc2f3d78306c60f75d36888052949d43381051f32532560a94b0cd8d79324"
+    "sha256": "6b71d5b746d0ab4eec5d0b6801c8dcece91225c8fa8045fce864a4ae2932d6d1"
   },
   {
     "name": "alert-triage",
@@ -29,7 +29,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/alert-triage.dsl.yml",
-    "sha256": "aed92f1f961cebfa070cc7285c055835c7b5bc9cd09e985293f09126c70447f8"
+    "sha256": "05c12b5c33392ef4211ac48aa58bb1a162b44bc535264225f1257c155f4194a2"
   },
   {
     "name": "code-simplifier",
@@ -37,7 +37,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/code-simplifier.dsl.yml",
-    "sha256": "dd85aabe484274d5a89590d2e3653fde0ac3732e15b715e34bcb0afdca24dff8"
+    "sha256": "5dcf38aaa28506ce223638c68956f84956ae9882d1fabc5b5f793b76b17df369"
   },
   {
     "name": "commit-grouper",
@@ -45,7 +45,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/commit-grouper.dsl.yml",
-    "sha256": "4ad1ec130fe1b42b9198a7e03368331273990a825a5dafd1ef45374844e91681"
+    "sha256": "91a70d8ee0444c25bce67500892fad9abcde85cd2bf470347c0a5ba0ba7a2db4"
   },
   {
     "name": "credential-steward",
@@ -53,7 +53,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/credential-steward.dsl.yml",
-    "sha256": "7b834a7901df037b880cbdc3d8145002a6546636f280fe86bd1914f8c5f3aabe"
+    "sha256": "a47612111c434cd186ea64faa773bf4960932b310e482a3b016492a3317b2d5f"
   },
   {
     "name": "daily-innovation",
@@ -61,7 +61,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/daily-innovation.dsl.yml",
-    "sha256": "09c38706107eebb1637caa9ba6ee61915d58bf773a5d06715cdc185032a3a253"
+    "sha256": "d1c3365d704dbe30b44d63a8856958bf55c35f69da63f0f7fccd6309784a6114"
   },
   {
     "name": "dep-review",
@@ -69,7 +69,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/dep-review.dsl.yml",
-    "sha256": "6ea2e0857998ded02ae274310eedbda1b31e856884b24fa661da9c5f11eee120"
+    "sha256": "f1ae0c2ccfcbe545bebf54079fd1d87f7687408f975788ddcd12705a50e50319"
   },
   {
     "name": "doc-contradiction-finder",
@@ -77,7 +77,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/doc-contradiction-finder.dsl.yml",
-    "sha256": "e68a2046168a2aa87ed253e5d0749495ca2628fa5eeb1cfa345d2f4c55277be9"
+    "sha256": "32aec180b219921a4552f2a6495a5afbd4fe0704cfdbdf57bb7290c22a8dfdee"
   },
   {
     "name": "docs-drift",
@@ -85,7 +85,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/docs-drift.dsl.yml",
-    "sha256": "6f3c8cda49a36e7147da3fab4be631a57f96cda476e18eca014aea50a39dba88"
+    "sha256": "0e45f06e228a78f5e33762a037117130cff27c06a6e89b2f2d4a10c507dcbebc"
   },
   {
     "name": "docs-updater",
@@ -93,7 +93,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/docs-updater.dsl.yml",
-    "sha256": "1704e47d6427fcac607574aa2df84a00de98f5f982311762f37c835c0be97e28"
+    "sha256": "ad31b2cd07bf3bca298ff692039074ff674cdf5bf744deb7f84fb61bee1a7b37"
   },
   {
     "name": "donna-evening-wrap",
@@ -101,7 +101,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/donna-evening-wrap.dsl.yml",
-    "sha256": "dfa9779e5a627ed5560af509b305e1c094b2451aa92cd4323af79d3180477efa"
+    "sha256": "dffc2c2940068ca1b53440d558832737cdf04f2c86562827d4f0e42decee1531"
   },
   {
     "name": "donna-morning-brief",
@@ -109,7 +109,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/donna-morning-brief.dsl.yml",
-    "sha256": "e03b6418f57f8654e49f485ad6cc6ee03d2d9520723b2fba26270d3c451a2e7a"
+    "sha256": "5a5c4a63987b903f9c6978e34b78243592e3478888b9a9e17b0b5eb586ce6137"
   },
   {
     "name": "donna-research",
@@ -117,7 +117,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/donna-research.dsl.yml",
-    "sha256": "60bccab31dc8e94c1d5b1747086e0a367a95339146700f31c9ccef176b7ebef7"
+    "sha256": "9f4e4e01ff1aec74e83edcc58588167a4b226ba020a9ccc608e5a1bf87eeeb1c"
   },
   {
     "name": "donna-weekly-review",
@@ -125,7 +125,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/donna-weekly-review.dsl.yml",
-    "sha256": "3e410c9a68ec4adb7c9d0dc665b108dbc188d7fc1f06f4999bcc1e7c2c932230"
+    "sha256": "e70c0dafd360e681ee070ece9cada239ce06d8a9ec3c37c374d04ed4bd311896"
   },
   {
     "name": "github-clerk",
@@ -133,7 +133,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/github-clerk.dsl.yml",
-    "sha256": "dfe3af9e82826ed05d0e272e909f85c582172cbe654fce5d3e150f9302ad9c74"
+    "sha256": "737a7385392a0fed76d84ded13e3c382c16397ea961148ef1518f1e43f93492e"
   },
   {
     "name": "langfuse-clerk",
@@ -141,7 +141,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/langfuse-clerk.dsl.yml",
-    "sha256": "ac400c2051c4d49906331d751a409714ce2aaba39ac29f695907261a80dad67f"
+    "sha256": "94f7c941ca3a3ab87dd3ff999c1c4c5817150fab2b32d2e4001f3bc029093cf6"
   },
   {
     "name": "merge-steward",
@@ -149,7 +149,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/merge-steward.dsl.yml",
-    "sha256": "569a1e4f4815279448fc9cb09ef5d5ba18f0ee2a6b7126e169fe7930f434a56c"
+    "sha256": "8b46efe792969ba29a7eac7626bb073ebad04e1a1c1ad9fa4846cff6aacce65c"
   },
   {
     "name": "model-benchmarker",
@@ -157,7 +157,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/model-benchmarker.dsl.yml",
-    "sha256": "d67f2e4ccd592845a1d9a16a236c1f0026ea32cd0e9095d82f693538498eab1d"
+    "sha256": "0e2f3aff2d2aef178193117863eb2a6854ad344fee446dc7a03e37751caee261"
   },
   {
     "name": "model-scout",
@@ -165,7 +165,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/model-scout.dsl.yml",
-    "sha256": "05da82c59f91750851041192ec83813d8bc6fda5abcbda9630a011b4525447de"
+    "sha256": "5ca28c672750156bb50a974bb50812ff6388041685f9ab241caa156ea90d2366"
   },
   {
     "name": "openbao-clerk",
@@ -173,7 +173,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/openbao-clerk.dsl.yml",
-    "sha256": "a6b1078461c2513363651d2b97132ff026f29e4b3bef347cccf28dfa1378f42c"
+    "sha256": "14ccc32c00730169692fec92735da1f146778c6739747f406bfaea47f53b9ccd"
   },
   {
     "name": "plain-rewriter",
@@ -181,7 +181,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/plain-rewriter.dsl.yml",
-    "sha256": "2f41fa2d6a967bb5795f4cf69e936a6bdae32f73bc77643cf32b90c7ddb031c2"
+    "sha256": "3d72b4745aee2f326255f7fe6a4c57fd057e8ce7ce35cccbc9b2803e10f7047d"
   },
   {
     "name": "plan-reconciler",
@@ -189,7 +189,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/plan-reconciler.dsl.yml",
-    "sha256": "a4f3d632975b74d94285e2a631daa61be811029aa9d728fe3f8d8d52764f63e2"
+    "sha256": "8052ffb01b62056c725a30d93a40e949de2a729cad5ec3505f8a6e20bd0ceac9"
   },
   {
     "name": "pr-keeper",
@@ -197,7 +197,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/pr-keeper.dsl.yml",
-    "sha256": "f6c05314927fc9c9e31c71987a3b6b99167321986d903875b5c28e4581ca7d9a"
+    "sha256": "7f4c202c3ce5c988e35b7295e2f4082dd0c39cbe455211dd373aa97d4b40a8f0"
   },
   {
     "name": "promotion-review",
@@ -205,7 +205,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/promotion-review.dsl.yml",
-    "sha256": "705042661f4ac2c94e84707d72170bf70c1c09aabaa3f14fa8024e80d3532ed2"
+    "sha256": "ce5ec94ece797abe7f07691fb1b258eafbc7319bee5d9736d7b1a73e585e420f"
   },
   {
     "name": "proxmox-clerk",
@@ -213,7 +213,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/proxmox-clerk.dsl.yml",
-    "sha256": "27e7a542c2da6a4a45d30a0ddc827f2daa4d9ab0ded7fd1515d5a8956fb60af7"
+    "sha256": "f372d6546997c6a12ee6ee980e8f03906ac267ab470ed8083250a90913c2a266"
   },
   {
     "name": "release-digest",
@@ -221,7 +221,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/release-digest.dsl.yml",
-    "sha256": "84b7098f004a483ec4f1faef83ee246218c64aced5d7d5d8aae25bcde46fb44d"
+    "sha256": "688ed90ae7e86e75b23c965d5e5adabc61130b8589373f50ffac944d381e366c"
   },
   {
     "name": "release-promoter",
@@ -229,7 +229,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/release-promoter.dsl.yml",
-    "sha256": "c18d707d37b86cb351b6dd11dfaeb20dc3f39501806c036a60df9ba92ad33610"
+    "sha256": "19ac6b53ebf416a17ad6075aa83aa097a38d1b57c443e2309c5c3c29d9d83b2d"
   },
   {
     "name": "repo-janitor",
@@ -237,7 +237,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/repo-janitor.dsl.yml",
-    "sha256": "2468cfe821110102a40b79b17dcdf88e7b47553a8b2dbf5168595ec53755c97d"
+    "sha256": "75b03558a84f054ec5da9f84930ea794ba84d412d74cfc8e4cf9a5f938914260"
   },
   {
     "name": "semaphore-clerk",
@@ -245,7 +245,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/semaphore-clerk.dsl.yml",
-    "sha256": "29733ca0a7e350ffe205050b77a1ea1c0476c001b1a74412e714cc93604d0789"
+    "sha256": "75932fc48798fa9dc953568bef5042d856e783e152d1d7f0b4a54187b11ab35c"
   },
   {
     "name": "session-closer",
@@ -253,7 +253,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/session-closer.dsl.yml",
-    "sha256": "c6ab0f30010058b48cdf1ac1269fecbfb823d0651946c4a2724c3dfe4b0c889e"
+    "sha256": "5ac3828ea2bcd92e93add2494d6694dfc957ef79c9b6891191827584dc02f191"
   },
   {
     "name": "ship-runner",
@@ -261,7 +261,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/ship-runner.dsl.yml",
-    "sha256": "caa226c0d23fa09e48988cd07503aecfe93babce6a2a639110eb2dfe2c299034"
+    "sha256": "cf72e251d56d473222976a661a4b015699e334db84279ad1cb4b3d9e4dad9de3"
   },
   {
     "name": "slack-clerk",
@@ -269,7 +269,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/slack-clerk.dsl.yml",
-    "sha256": "d29365b4a4c7d87cd0621cc70d65d498cc23253b6dc08703cf3e289ecf5a9b7c"
+    "sha256": "cb66ed6d5373cdcd534d61cd4a20b840f7bb468b6d6337ab655105f51549033a"
   },
   {
     "name": "splunk-clerk",
@@ -277,7 +277,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/splunk-clerk.dsl.yml",
-    "sha256": "b48fa114984456479a69ae481969c38cf60aaafbc8965d06decf8a040c7f78e0"
+    "sha256": "81d3f6665505868fda9ff0997ad510dad9b0da14f59492d305be4dda0ab23c72"
   },
   {
     "name": "splunk-deepdive",
@@ -285,7 +285,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/splunk-deepdive.dsl.yml",
-    "sha256": "d38a8e2b3beef89a11a83466cb0ca3ac1f1499a7a233680bc79922b6d9316171"
+    "sha256": "b25c880738eb4c06129b91086a13f5c204cdf9279e2c26132b67ef296e12e84a"
   },
   {
     "name": "style-gate",
@@ -293,7 +293,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/style-gate.dsl.yml",
-    "sha256": "d043dd1c06c32691730088cfa36378873e3ca9e01d289246c7c4eb3e7ccc99ba"
+    "sha256": "f3d5860fbbd8b6692619c1bb439980eb227aacfc62b0670cea09948171da25dc"
   },
   {
     "name": "tag-suggester",
@@ -301,7 +301,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/tag-suggester.dsl.yml",
-    "sha256": "0c8e87c7a409c72ff674e61e6b801ec79bc5a36bcde1cd88620770c79511942b"
+    "sha256": "2d818a8f8091e1e012389f656aebb7d9b8cc4ab964b7ab55609908cfef9bcc06"
   },
   {
     "kind": "driver",
@@ -317,7 +317,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/vikunja-clerk.dsl.yml",
-    "sha256": "668f7e158e6baac65913966df43ad5c8574273a1e984f1e221ca6c7681c44095"
+    "sha256": "7120671e261145a0eef61f4c3359f3012bb641858c9be8f3c7a7072a74a0d023"
   },
   {
     "name": "vikunja-triage",
@@ -325,7 +325,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/vikunja-triage.dsl.yml",
-    "sha256": "e0b47b59541b1c9441da89c798232991997e29565ceee86439008a8637f3739d"
+    "sha256": "36e9e90b27b57b13cc78b1d40d1eb52e6534c2aa65826446f4a14f482c06be38"
   },
   {
     "name": "voice-learn",
@@ -333,7 +333,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/voice-learn.dsl.yml",
-    "sha256": "c10bde0ab7bd9f9301cecfa4bc7f0ab4f2db466f88809d6f13c588fa2be2ba28"
+    "sha256": "3e8048277b1c05f7d70307a399b0e61a8600a7c96b03a93fc05df33548f1ee43"
   },
   {
     "name": "youtrack-clerk",
@@ -341,7 +341,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/youtrack-clerk.dsl.yml",
-    "sha256": "92c0fc9296d62736024bf17e4f257cea32d50649781f9ecc6b02095e7375975b"
+    "sha256": "ea2789c92df4e855b5ee8d13ffc2b37245df35fa237c6ae745b13c0c25eed49f"
   },
   {
     "name": "zammad-clerk",
@@ -349,7 +349,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/zammad-clerk.dsl.yml",
-    "sha256": "e8c4c01aa65e282141621b22d094a64d7fabe628f8bb713a1cc304e3c610ded4"
+    "sha256": "8a32b48e5e61df819aab9c1a824adcadb7706358d3c04bce6c250d14eff86c0a"
   },
   {
     "name": "zammad-triage",
@@ -357,6 +357,6 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/zammad-triage.dsl.yml",
-    "sha256": "3858fd11cc715154b8298f927315b043398729a8c2ba395936f98fe9dbbae1cc"
+    "sha256": "2c4c51e6c8ac6ea91b2a10d4b76b7b4fb5dfd24417f985f98e1f257289f2415b"
   }
 ]

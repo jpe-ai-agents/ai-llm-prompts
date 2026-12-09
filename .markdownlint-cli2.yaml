@@ -23,6 +23,7 @@ ignores:
   - "agents/hermes/base.md"
   - "agents/hermes/slack-output.md"
   - "agents/hermes/no-repeat-and-bots.md"
+  - "agents/hermes/agent-hierarchy.md"
 
 overrides:
   - filter:

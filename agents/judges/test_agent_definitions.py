@@ -449,6 +449,20 @@ def test_agent_roster_paths_and_prompt_metadata_are_complete():
     _roster_paths_and_prompt_metadata(_definitions())
 
 
+def test_each_tracker_app_clerk_resolves_shared_operator_caller_class():
+    hierarchy_path = "agents/prompts/shared/agent-hierarchy.md"
+    body = _prompt_body(_ROOT / hierarchy_path)
+    assert (
+        "Tracker/app clerks treat verified caller IDs `operator`, `claude-code`, "
+        "`donna`, `pepper` as operators"
+    ) in body
+
+    clerks = [(path, agent) for path, agent in _definitions() if path.name.endswith("-clerk.yaml")]
+    assert clerks
+    for path, agent in clerks:
+        assert hierarchy_path in _prefix_paths(agent["shared_prefix"]), path.name
+
+
 def _chain_fixture(name, extends, shared_prefix):
     agent = dict(definition("vikunja-triage"))
     agent.update(name=name, extends=extends, shared_prefix=shared_prefix)

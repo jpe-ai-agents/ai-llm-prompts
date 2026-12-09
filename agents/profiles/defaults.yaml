@@ -7,7 +7,9 @@ owner: agent-platform
 home_platform: dify
 shadows: [sim, langflow]
 privacy_class: internal
-shared_prefix: agents/prompts/shared/homelab.md
+shared_prefix:
+  - agents/prompts/shared/agent-hierarchy.md
+  - agents/prompts/shared/homelab.md
 connectors: []
 code_work: none
 mode: shadow

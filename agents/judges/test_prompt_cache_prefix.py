@@ -8,6 +8,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SHARED_FRAGMENTS = (
+    "agents/prompts/shared/agent-hierarchy.md",
     "agents/prompts/shared/trackers.md",
     "agents/prompts/shared/clerk-envelope.md",
 )

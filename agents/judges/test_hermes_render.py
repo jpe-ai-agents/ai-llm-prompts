@@ -102,11 +102,12 @@ def _body(path: str) -> str:
 @pytest.mark.parametrize("name", CLERKS + CONNECTOR_CLERKS)
 def test_soul_is_shared_prefix_then_prompt(name):
     soul = (ROOT / f"agents/hermes/{name}.soul.md").read_text(encoding="utf-8")
+    hierarchy = _body("agents/prompts/shared/agent-hierarchy.md")
     trackers = _body("agents/prompts/shared/trackers.md")
     prompt = _body(f"agents/prompts/hermes/{name}.md")
     envelope = _body("agents/prompts/shared/clerk-envelope.md")
     slack_output = _body("agents/prompts/shared/slack-output.md")
-    assert soul.startswith(trackers)
+    assert soul.startswith(hierarchy + "\n\n" + trackers)
     assert soul.index(envelope) < soul.index(prompt)
     assert soul.endswith(prompt + "\n")
     # A clerk replies only with the envelope; Slack formatting rules pull its first line out of it.
@@ -128,7 +129,7 @@ def test_soul_keeps_the_clerk_contract(name):
 
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
-        ["base", "clerk-envelope-schema", "no-repeat-and-bots", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "slack-nightly", "vikunja-triage", "vikunja-nightly",
+        ["agent-hierarchy", "base", "clerk-envelope-schema", "no-repeat-and-bots", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "slack-nightly", "vikunja-triage", "vikunja-nightly",
          "vikunja-windows", "vikunja-deleter"]
     )
     for entry in MANIFEST:
@@ -154,6 +155,23 @@ def test_no_repeat_and_bots_entry_is_the_shared_fragment_body():
     assert [entry["path"] for entry in entries] == ["agents/hermes/no-repeat-and-bots.md"]
     rendered = (ROOT / "agents/hermes/no-repeat-and-bots.md").read_text(encoding="utf-8")
     assert rendered == _body("agents/prompts/shared/no-repeat-and-bots.md") + "\n"
+
+
+def test_agent_hierarchy_entry_is_the_shared_fragment_within_size_limit():
+    source = ROOT / "agents/prompts/shared/agent-hierarchy.md"
+    assert source.is_file()
+    entries = [entry for entry in MANIFEST if entry["name"] == "agent-hierarchy"]
+    assert len(entries) == 1
+    assert entries[0]["path"] == "agents/hermes/agent-hierarchy.md"
+    rendered = (ROOT / entries[0]["path"]).read_text(encoding="utf-8")
+    assert rendered == _body("agents/prompts/shared/agent-hierarchy.md") + "\n"
+    assert len(rendered) <= 900
+
+    fragment = rendered.encode("utf-8")
+    souls = sorted((ROOT / "agents/hermes").glob("*.soul.md"))
+    assert souls
+    for soul in souls:
+        assert soul.read_bytes().startswith(fragment), soul.name
 
 
 def test_rendered_base_is_at_most_1200_characters():

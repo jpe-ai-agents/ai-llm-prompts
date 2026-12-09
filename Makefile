@@ -140,9 +140,8 @@ check-index:
 		diff -u "$(AGENTS_ROOT)/agents/index.md" "$$output/index.md"; \
 		diff -u "$(AGENTS_ROOT)/agents/prompts/index.md" "$$output/prompts.md"
 
-# Hermes profile souls: every definition with agents/prompts/hermes/<name>.md, plus the shared base text
-# (agents/hermes/base.md) and the envelope schema, each listed with its sha256 so a deployment pins a commit and
-# verifies every file it downloads.
+# Hermes profile souls: every definition with agents/prompts/hermes/<name>.md, plus the shared base, fragments and
+# envelope schema, each listed with its sha256 so a deployment pins a commit and verifies every file it downloads.
 render-hermes:
 	@mkdir -p "$(HERMES_OUTPUT)"
 	@set -eu; output=$$(mktemp -d "$${TMPDIR:-/tmp}/hermes.XXXXXX"); trap 'rm -rf "$$output"' EXIT; \
@@ -166,7 +165,7 @@ render-hermes:
 					'{name: $$name, path: $$path, sha256: $$sha256}' >> "$$output/entries.jsonl"; \
 			fi; \
 		done < "$$output/definitions.jsonl"; \
-		for part in base slack-output no-repeat-and-bots; do \
+		for part in base slack-output no-repeat-and-bots agent-hierarchy; do \
 			gomplate -t dify="$(CURDIR)/agents/dify-src/agent.tmpl" \
 				-i '{{ tmpl.Exec "prompt" "agents/prompts/shared/'"$$part"'.md" }}{{ "\n" }}' \
 				-o "$(abspath $(HERMES_OUTPUT))/$$part.md"; \
