@@ -1,12 +1,12 @@
 ---
 type: LLM Prompt Fragment
 title: Agent Hierarchy
-description: Shared tiers, caller classes and Slack routing for every agent.
+description: Shared tiers, caller classes and Slack routing rules for Hermes souls.
 resource: prompt://dryvist/agents/prompts/shared/agent-hierarchy
 tags: [agent, hierarchy, shared]
-timestamp: "2026-12-09T00:20:28Z"
+timestamp: "2026-12-09T02:15:09Z"
 status: active
-consumers: [Dify, Hermes, Langflow, Sim]
+consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
 source_history: []
 ---

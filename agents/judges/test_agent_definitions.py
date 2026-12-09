@@ -449,18 +449,18 @@ def test_agent_roster_paths_and_prompt_metadata_are_complete():
     _roster_paths_and_prompt_metadata(_definitions())
 
 
-def test_each_tracker_app_clerk_resolves_shared_operator_caller_class():
+def test_agent_hierarchy_is_only_composed_into_hermes_souls():
     hierarchy_path = "agents/prompts/shared/agent-hierarchy.md"
-    body = _prompt_body(_ROOT / hierarchy_path)
-    assert (
-        "Tracker/app clerks treat verified caller IDs `operator`, `claude-code`, "
-        "`donna`, `pepper` as operators"
-    ) in body
+    prompt = (_ROOT / hierarchy_path).read_text(encoding="utf-8")
+    metadata = yaml.safe_load(prompt.split("\n---\n", 1)[0].removeprefix("---\n"))
+    assert metadata["consumers"] == ["Hermes"]
 
-    clerks = [(path, agent) for path, agent in _definitions() if path.name.endswith("-clerk.yaml")]
-    assert clerks
-    for path, agent in clerks:
-        assert hierarchy_path in _prefix_paths(agent["shared_prefix"]), path.name
+    dify_agents = [
+        (path, agent) for path, agent in _definitions() if agent["home_platform"] == "dify"
+    ]
+    assert dify_agents
+    for path, agent in dify_agents:
+        assert hierarchy_path not in _prefix_paths(agent["shared_prefix"]), path.name
 
 
 def _chain_fixture(name, extends, shared_prefix):

@@ -77,6 +77,10 @@ def render_checkout(tmp_path):
 def test_committed_outputs_match_shared_template(tmp_path):
     result = run_make("render-dify", f"DIFY_OUTPUT={tmp_path}")
     assert result.returncode == 0, result.stderr
+    hierarchy_text = (
+        ROOT / "agents/prompts/shared/agent-hierarchy.md"
+    ).read_text(encoding="utf-8")
+    hierarchy = hierarchy_text.split("\n---\n", 1)[1].strip()
     expected = {
         f"{path.stem}.dsl.yml"
         for path, agent in definitions()
@@ -90,6 +94,7 @@ def test_committed_outputs_match_shared_template(tmp_path):
         committed = (ROOT / "agents" / "dify" / name).read_text()
         assert generated.startswith("# Generated from agents/")
         assert generated == committed, name
+        assert hierarchy not in generated, name
     assert not list((ROOT / "agents" / "dify-src").glob("*/*.dsl.yml.tmpl"))
 
 

@@ -3,7 +3,7 @@
 
 * [Shared homelab context](shared/homelab.md) - Static safety and routing context composed into agent prompts.
 * [Shared Slack output rules](shared/slack-output.md) - Static reporting rules for a Hermes profile whose output goes straight to Slack.
-* [Agent hierarchy](shared/agent-hierarchy.md) - Shared tiers, caller classes and Slack routing rules.
+* [Agent hierarchy](shared/agent-hierarchy.md) - Shared tiers, caller classes and Slack routing rules for Hermes souls.
 
 * [action-extractor](action-extractor.md)
 * [agent-audit](agent-audit.md)

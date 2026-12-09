@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-09
+
+* **Fix (agents)**: Restrict the shared hierarchy fragment to Hermes souls and regenerate the Dify, Sim, and Langflow renders.
+
 ## 2026-12-08
 
 * **Feature (auto-ai-agent)**: Added a scheduled Slack noise review with bounded reads, repeat detection,
