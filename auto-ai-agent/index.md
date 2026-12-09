@@ -13,6 +13,8 @@ Prompts for continuously running local agents, shared autonomous behavior, monit
 * [Hermes Surface](hermes.md) - Canonical Hermes identity, scheduled report contract,
   tools, investigation discipline, escalation routing, homelab constraints, and model
   fabric.
+* [Hermes operator waits](hermes-operator-waits.md) - Daily list of the operator's pending approvals, answers and actions.
+* [Hermes nightly simplify](hermes-nightly-simplify.md) - Overnight cleanup of each agent's own skills, memory, notes and todos.
 * [Large-Tier Surface](large-tier.md) - Deep-reasoning and synthesis delta for a staged large-model serving tier.
 * [Maintenance Windows](maintenance-windows.md) - Shared homelab hands-off state as Vikunja tasks, checked before touching live infrastructure.
 * [Model Delegation](model-delegation.md) - Offloading bounded subtasks to a shared model router at the cheapest capable tier, with router-enforced budgets.

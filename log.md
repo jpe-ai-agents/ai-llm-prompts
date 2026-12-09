@@ -18,6 +18,11 @@
 * **Fix (agents)**: The shared Hermes base tells every agent to report missing or failed tools as unavailable in one
   line, file the gap through its filing route, never request credentials, and never open credential or environment files.
 
+* **Fix (auto-ai-agent)**: Hermes reports keep fixed daily rows and placeholders. Self-audit permits only its required tracker
+  authorization probe outside grants.
+
+* **Feature (auto-ai-agent)**: Added three Hermes prompts; self-audit and operator-waits post daily; simplify stays silent at zero trims and proposals.
+
 * **Fix (auto-ai-agent)**: Pepper can reach a listed agent in its own Slack channel when the principal asks, then report the
   answer in the principal's thread.
 
