@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.175.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.5...v1.175.0) (2026-12-09)
+
+
+### Features
+
+* **agents:** add the nightly Slack noise review ([#788](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/788)) ([10eda57](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/10eda57f402252c9a2e0cd8c72a3eab4b03722f3))
+
 ## [1.174.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.174.4...v1.174.5) (2026-12-08)
 
 
