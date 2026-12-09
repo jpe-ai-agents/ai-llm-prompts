@@ -21,6 +21,8 @@
 * **Fix (auto-ai-agent)**: Pepper can reach a listed agent in its own Slack channel when the principal asks, then report the
   answer in the principal's thread.
 
+* **Fix (auto-ai-agent)**: Pepper's scheduled runs reuse shared silence, post confirmed reader-relevant changes, and file blocking tool failures as tasks.
+
 * **Fix (agents)**: The shared tracker prompt lists Vikunja priorities from 0 unset to 5 DO NOW, with higher numbers more urgent.
 
 * **Fix (auto-ai-agent)**: The Zammad hourly, morning, and nightly prompts recall their saved run-state memory keys before filtering or comparing tickets.
