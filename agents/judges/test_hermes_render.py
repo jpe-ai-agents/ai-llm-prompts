@@ -12,6 +12,22 @@ MANIFEST = json.loads((ROOT / "agents/hermes/manifest.json").read_text(encoding=
 CLERKS = ["vikunja-clerk", "youtrack-clerk", "zammad-clerk"]
 # Clerks for apps that are not trackers: same shared prefix and envelope, their own app rules.
 CONNECTOR_CLERKS = ["slack-clerk"]
+SLACK_NIGHTLY_TOOLS = {
+    "tools": [
+        "slack.search_messages", "slack.get_message", "slack.get_channel_history",
+        "slack.get_thread_replies", "slack.post_message",
+    ],
+    "write_tools": ["slack.post_message"],
+    "caps": {
+        "lookback_hours": 24,
+        "talkers_per_report": 10,
+        "summarize_more_recommendations": 5,
+        "needs_more_attention_recommendations": 5,
+        "deletes": 0,
+        "posts_outside_report_target": 0,
+        "direct_messages": 0,
+    },
+}
 VIKUNJA_AGENTS = {
     "vikunja-clerk",
     "vikunja-triage",
@@ -112,7 +128,7 @@ def test_soul_keeps_the_clerk_contract(name):
 
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
-        ["base", "clerk-envelope-schema", "no-repeat-and-bots", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "vikunja-triage", "vikunja-nightly",
+        ["base", "clerk-envelope-schema", "no-repeat-and-bots", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "slack-nightly", "vikunja-triage", "vikunja-nightly",
          "vikunja-windows", "vikunja-deleter"]
     )
     for entry in MANIFEST:
@@ -166,7 +182,7 @@ def test_tracker_clerk_soul_states_the_first_numbered_convention(name):
     assert convention in soul
 
 
-def test_vikunja_manifest_entries_include_exact_tool_grants_and_caps():
+def test_manifest_entries_include_exact_tool_grants_and_caps():
     entries = {entry["name"]: entry for entry in MANIFEST}
     assert VIKUNJA_AGENTS <= entries.keys()
     for name, expected in VIKUNJA_TOOLS.items():
@@ -184,7 +200,11 @@ def test_vikunja_manifest_entries_include_exact_tool_grants_and_caps():
         assert not {"tasks_delete", "projects_create", "projects_update", "projects_delete",
                     "labels_create", "labels_update", "labels_delete"} & set(entry["tools"])
     for entry in MANIFEST:
-        if entry["name"] not in VIKUNJA_AGENTS | {"vikunja-deleter"}:
+        if entry["name"] == "slack-nightly":
+            assert {"tools", "write_tools", "caps"} <= entry.keys()
+            assert {key: entry[key] for key in SLACK_NIGHTLY_TOOLS} == SLACK_NIGHTLY_TOOLS
+            assert set(entry["write_tools"]) == {"slack.post_message"}
+        elif entry["name"] not in VIKUNJA_AGENTS | {"vikunja-deleter"}:
             assert set(entry) == {"name", "path", "sha256"}
 
 

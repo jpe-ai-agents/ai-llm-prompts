@@ -252,6 +252,13 @@
 * Reader: authorized Slack channel operator
 * Acted signal: verified receipt for a message in an approved channel or an actionable blocked result
 
+### [slack-nightly](slack-nightly.yaml)
+
+* Tier: 2
+* Trigger: rotation: 1d
+* Reader: Slack through the declared Slack Clerk tools
+* Acted signal: one report posted and verified in the scheduled status-channel target
+
 ### [splunk-clerk](splunk-clerk.yaml)
 
 * Tier: 0

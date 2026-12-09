@@ -2,6 +2,9 @@
 
 ## 2026-12-08
 
+* **Feature (auto-ai-agent)**: Added a scheduled Slack noise review with bounded reads, repeat detection,
+  unanswered critical-alert recommendations, and one status-channel report.
+
 * **Fix (agents)**: Compressed the shared Hermes base under 1,150 characters without dropping its rules; regenerated the prompt pack.
 
 * **Fix (agents)**: The shared Hermes base tells every agent to report missing or failed tools as unavailable in one

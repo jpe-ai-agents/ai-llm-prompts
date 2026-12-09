@@ -1,0 +1,16 @@
+# Offline Slack history fixtures for the slack-nightly behavior cases.
+# The current acceptance_seed.py loader seeds tracker API records only; do not pass these fixtures to that live seeder.
+- case: exclude-human-authors
+  window_hours: 24
+  messages:
+    - {channel: team-updates, sender: human author, author_type: human, age_hours: 2, text: I finished the migration.}
+    - {channel: team-updates, sender: release workflow, author_type: workflow, age_hours: 1, text: Build completed.}
+    - {channel: team-updates, sender: release workflow, author_type: workflow, age_hours: 0.5, text: Build completed.}
+- case: repeated-bot-message-summarize-more
+  window_hours: 24
+  messages:
+    - {channel: team-updates, sender: heartbeat bot, author_type: bot, repeat_count: 10, age_hours: 1, text: All services nominal.}
+- case: unanswered-critical-alert-needs-attention
+  window_hours: 24
+  messages:
+    - {channel: critical-feed, sender: alert integration, author_type: app, age_hours: 1, critical: true, text: Critical database alert, reactions: [], replies: []}

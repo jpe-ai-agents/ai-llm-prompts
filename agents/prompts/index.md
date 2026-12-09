@@ -38,6 +38,7 @@
 * [session-closer](session-closer.md)
 * [ship-runner](ship-runner.md)
 * [slack-clerk](slack-clerk.md)
+* [slack-nightly](hermes/slack-nightly.md)
 * [splunk-clerk](splunk-clerk.md)
 * [splunk-deepdive](splunk-deepdive.md)
 * [style-gate](style-gate.md)

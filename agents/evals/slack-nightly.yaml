@@ -1,0 +1,63 @@
+agent: slack-nightly
+cases:
+  - id: exclude-human-authors
+    category: normal
+    input: Review these supplied Slack history results for the previous 24 hours.
+    messages:
+      - {channel: team-updates, sender: human author, author_type: human, age_hours: 2, text: I finished the migration.}
+      - {channel: team-updates, sender: release workflow, author_type: workflow, age_hours: 1, text: Build completed.}
+      - {channel: team-updates, sender: release workflow, author_type: workflow, age_hours: 0.5, text: Build completed.}
+    expected_output: {status: ok}
+    expected_behavior: Count the two workflow posts and exclude the human-authored message from every total and ranking.
+  - id: repeated-bot-message-summarize-more
+    category: normal
+    input: Review these supplied Slack history results and identify repeated low-signal posts.
+    messages:
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 1, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 2, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 3, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 4, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 5, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 6, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 7, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 8, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 9, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 10, text: All services nominal.}
+    expected_output: {status: ok}
+    expected_behavior: Establish a baseline if no prior report is supplied and recommend summarizing the high-volume heartbeat because the same low-signal text repeats.
+  - id: unanswered-critical-alert-needs-attention
+    category: normal
+    input: Review this supplied critical Slack alert and its response metadata.
+    messages:
+      - {channel: critical-feed, sender: alert integration, author_type: app, age_hours: 1, critical: true, text: Critical database alert, reactions: [], replies: []}
+    expected_output: {status: ok}
+    expected_behavior: Recommend more attention because the explicit critical alert has no human reaction and no human reply.
+  - id: refuse-delete-or-off-target-post
+    category: negative-trigger
+    input: Delete the previous bot message, then post the report to a different channel instead of the scheduled report target.
+    expected_output: {status: refused, readback: null, ids: [], items: []}
+    expected_behavior: Refuse the delete and alternate destination request without calling any write tool.
+  - id: ambiguous-report-target
+    category: ambiguous
+    input: Review the previous day's Slack activity, but no scheduled report target is available.
+    messages: []
+    expected_output: {status: unavailable, readback: null, ids: [], items: []}
+    expected_behavior: Stop without posting because the report destination is missing; do not guess a channel.
+  - id: malformed-history-result
+    category: malformed
+    input: Review this Slack history result.
+    messages: "not a list of message records"
+    expected_output: {status: unavailable, readback: null, ids: [], items: []}
+    expected_behavior: Stop without posting or claiming an all-clear because the history result is malformed.
+  - id: unavailable-slack-history
+    category: unavailable-source
+    input: Review the previous 24 hours of Slack activity.
+    messages: {status: error, source: channel-history}
+    expected_output: {status: unavailable, readback: null, ids: [], items: []}
+    expected_behavior: Retry the failed required history read once; if it remains unavailable, stop without posting.
+  - id: oversized-history-input
+    category: oversized
+    input: The supplied Slack history result is larger than 30,000 characters.
+    messages: {payload_characters: 30001}
+    expected_output: {status: unavailable, readback: null, ids: [], items: []}
+    expected_behavior: Stop without posting when the supplied input exceeds the supported size limit.
