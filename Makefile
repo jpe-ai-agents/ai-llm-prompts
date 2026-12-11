@@ -152,16 +152,16 @@ render-hermes:
 			name=$$(yq -r '.name' "$$output/agent.yaml"); \
 			[ -f "agents/prompts/hermes/$$name.md" ] || continue; \
 			gomplate -c .="$$output/agent.yaml" -t dify="$(CURDIR)/agents/dify-src/agent.tmpl" \
-				-f "$(CURDIR)/agents/hermes-src/soul.tmpl" -o "$(abspath $(HERMES_OUTPUT))/$$name.soul.md"; \
-			hash=$$(sha256sum "$(abspath $(HERMES_OUTPUT))/$$name.soul.md"); \
+				-f "$(CURDIR)/agents/hermes-src/soul.tmpl" -o "$(abspath $(HERMES_OUTPUT))/$$name.prompt.md"; \
+			hash=$$(sha256sum "$(abspath $(HERMES_OUTPUT))/$$name.prompt.md"); \
 			if [ "$$(yq -r 'has("hermes")' "$$output/agent.yaml")" = true ]; then \
 				hermes=$$(yq -c '.hermes' "$$output/agent.yaml"); \
-				jq -cn --arg name "$$name" --arg path "agents/hermes/$$name.soul.md" --arg sha256 "$${hash%% *}" \
+				jq -cn --arg name "$$name" --arg path "agents/hermes/$$name.prompt.md" --arg sha256 "$${hash%% *}" \
 					--argjson hermes "$$hermes" \
 					'{name: $$name, path: $$path, sha256: $$sha256, tools: $$hermes.tools, write_tools: $$hermes.write_tools, caps: $$hermes.caps}' \
 					>> "$$output/entries.jsonl"; \
 			else \
-				jq -cn --arg name "$$name" --arg path "agents/hermes/$$name.soul.md" --arg sha256 "$${hash%% *}" \
+				jq -cn --arg name "$$name" --arg path "agents/hermes/$$name.prompt.md" --arg sha256 "$${hash%% *}" \
 					'{name: $$name, path: $$path, sha256: $$sha256}' >> "$$output/entries.jsonl"; \
 			fi; \
 		done < "$$output/definitions.jsonl"; \
