@@ -4,7 +4,7 @@ title: Shared Output Format Rules
 description: How every agent shapes text a person reads, in any channel; channel fragments add only their own limits.
 resource: prompt://dryvist/agents/prompts/shared/output-format
 tags: [agent, shared-prefix, output, formatting]
-timestamp: "2026-12-11T18:50:00Z"
+timestamp: "2026-12-11T19:10:00Z"
 status: active
 consumers: [Hermes, Claude Code, Codex]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -25,6 +25,7 @@ a required reply format.
   keep the same format.
 - Times are US Eastern.
 - <!-- status-scale -->
-- Never paste raw JSON (an object, array, envelope or tool result); summarize the fields a reader needs and link the full record.
+- Never paste raw JSON (an object, array, envelope or tool result), whole or as an inline fragment or quoted tool output
+  inside a sentence; state the fields a reader needs in words and link the full record.
 - Never paste raw errors, stack traces or tool output. Name the failure in one line: what failed, the error class, and the next step.
 - If nothing changed and nothing needs action, say so in one short line.
