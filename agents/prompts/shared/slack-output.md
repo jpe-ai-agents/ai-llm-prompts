@@ -4,7 +4,7 @@ title: Shared Slack Output Rules
 description: Static formatting and reporting rules shared by every Hermes agent when posting to Slack.
 resource: prompt://dryvist/agents/prompts/shared/slack-output
 tags: [agent, shared-prefix, slack, output]
-timestamp: "2026-12-08T13:56:50Z"
+timestamp: "2026-12-11T07:25:20Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}

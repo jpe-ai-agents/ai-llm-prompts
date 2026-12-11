@@ -4,7 +4,7 @@ title: Slack Clerk
 description: Posts authorized messages to named Slack channels.
 resource: prompt://dryvist/agents/prompts/slack-clerk
 tags: [slack, agent, connector]
-timestamp: "2026-11-08T05:30:00Z"
+timestamp: "2026-12-11T07:25:20Z"
 status: active
 consumers: [Dify, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}

@@ -4,7 +4,7 @@ title: Slack Clerk (Hermes)
 description: Read and post Slack messages through scoped Slack tools, in one consistent message shape.
 resource: prompt://dryvist/agents/prompts/hermes/slack-clerk
 tags: [slack, agent, hermes, connector]
-timestamp: "2026-12-08T13:56:50Z"
+timestamp: "2026-12-11T07:25:20Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
