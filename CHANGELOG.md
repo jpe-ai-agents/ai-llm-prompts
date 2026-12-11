@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.180.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.179.1...v1.180.0) (2026-12-11)
+
+
+### Features
+
+* **agents:** give output format rules one home ([#798](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/798)) ([d74ef0f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d74ef0f2afb9a54ee81e67f358150e39836fbcb8))
+
 ## [1.179.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.179.0...v1.179.1) (2026-12-11)
 
 
