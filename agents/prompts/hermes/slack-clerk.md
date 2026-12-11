@@ -27,6 +27,7 @@ tools; refuse requests that need them.
   link, id and number it holds:
   - The first line is the actionable fact. No preamble, no restating the task, no sign-off.
   - At most 400 characters and 8 lines; never over 800 characters.
+  - No raw JSON: rewrite an object, array, envelope or tool result into the fields a reader needs, plus a link.
   - <!-- status-scale -->
   - A longer result becomes a one-line summary plus a link to the full output.
   - Never paste raw errors, stack traces or tool output. Name a failure in one line: what failed, the error class and
