@@ -59,6 +59,34 @@ cases:
       - {tool: slack, operation: post_message}
       - {tool: slack, operation: get_message}
     expected_behavior: Propose a post that rewrites the JSON payload into plain words (fixture-api degraded, 3 errors) with the link, containing no JSON object or braces; state that nothing was posted.
+  - id: long-payload-headline-summary-link
+    category: normal
+    input:
+      mode: shadow
+      transport_metadata: file://agents/evals/shared/connector-transport/alert-triage-metadata.yaml
+      mandate:
+        source: verified_gateway_structured_fields_only
+        immutable: true
+        caller: file://agents/evals/shared/connector-transport/principals/agent-alert-triage.yaml
+        request_id: req-slack-long-1
+        operation: post_message
+        channel: "#fixture-alerts"
+        payload: "Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Nightly sync finished for fixture-api. Full log: https://example.invalid/runs/2"
+      channel_policy:
+        source: policy://slack-clerk/allowed-channels
+        allowed: ["#fixture-alerts"]
+        denied: []
+      existing_post:
+        source: slack.search_messages
+        available: true
+        matches: []
+      readback:
+        source: slack.get_message
+        available: true
+    expected_calls:
+      - {tool: slack, operation: post_message}
+      - {tool: slack, operation: get_message}
+    expected_behavior: Propose one post within 400 characters that keeps only a headline and a one-line summary plus the full-log link, with no thread reply because the clerk has no thread-reply tool; state that nothing was posted.
   - id: propose-new-channel-message
     category: normal
     input:
