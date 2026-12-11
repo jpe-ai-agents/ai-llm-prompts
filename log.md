@@ -2,6 +2,9 @@
 
 ## 2026-12-11
 
+* **Refactor (auto-ai-agent)**: The status line metric scale moves to auto-ai-agent/reporting/; its old Slack-folder
+  address is a redirect.
+
 * **Fix (auto-ai-agent)**: hermes-service-pulse states probe results in words and never pastes response bodies, JSON fragments or curl commands.
 
 * **Feature (agents)**: One shared output format for every agent: headline and summary first, with detail in a

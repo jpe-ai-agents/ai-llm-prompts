@@ -1,4 +1,4 @@
-"""The per-metric status scale is defined once, in the shared slack-reporting fragment's machine-readable block."""
+"""The per-metric status scale is defined once, in the shared reporting fragment's machine-readable block."""
 
 from pathlib import Path
 import re
@@ -8,8 +8,8 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SCALE = ROOT / "auto-ai-agent" / "slack-reporting" / "metric-scale.md"
-RESOURCE = "prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale"
+SCALE = ROOT / "auto-ai-agent" / "reporting" / "metric-scale.md"
+RESOURCE = "prompt://dryvist/auto-ai-agent/reporting/metric-scale"
 MARKER = "<!-- status-scale -->"
 PROMPT_SOURCES = [
     ROOT / "agents" / "prompts" / "shared" / "output-format.md",

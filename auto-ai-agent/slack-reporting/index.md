@@ -1,3 +1,3 @@
 # Slack reporting prompts
 
-* [Status line metric scale](metric-scale.md) - Shared graded colour scale for per-metric status lines and the fixed axis for percentage trend lines.
+* [Status line metric scale (moved)](metric-scale.md) - Redirect to the reporting folder's status line metric scale.

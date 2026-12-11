@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-11T22:00:00Z"
+timestamp: "2026-12-11T23:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -39,7 +39,7 @@ one competes for the same budget.
   the Slack rules. Read both, with the status-line scale filled in, in the prompt catalog's rendered
   `agents/hermes/slack-output.md`. Match urgency to severity; follow [[technical-writing]] for prose. Post only
   what changed since your last post. Status line marks come from
-  `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
+  `prompt://dryvist/auto-ai-agent/reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
   `2026-12-03 09:56:34-05:00`) as the very last text, with nothing after it; exclude machine-only contracts
