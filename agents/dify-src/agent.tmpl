@@ -57,7 +57,7 @@
 {{- end -}}
 {{- /* The status-line rule, built only from the machine-readable block of the metric scale fragment. */ -}}
 {{- define "status-scale" -}}
-  {{- $text := file.Read "auto-ai-agent/slack-reporting/metric-scale.md" -}}
+  {{- $text := file.Read "auto-ai-agent/reporting/metric-scale.md" -}}
   {{- $block := regexp.Find "(?s)```yaml\n.*?```" $text | strings.TrimPrefix "```yaml\n" | strings.TrimSuffix "```" | data.YAML -}}
   {{- $scale := index $block "metric_scale" -}}
   {{- $marks := index $scale "scale" -}}

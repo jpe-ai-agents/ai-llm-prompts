@@ -34,7 +34,8 @@ Prompts for continuously running local agents, shared autonomous behavior, monit
 
 ## Slack reporting
 
-* [Slack reporting](slack-reporting/index.md) - Shared status-line metric scale for every Slack status writer.
+* [Reporting](reporting/index.md) - Shared status-line metric scale for every status writer.
+* [Slack reporting](slack-reporting/index.md) - Redirect for the moved status-line metric scale.
 * [Hermes Slack nightly noise review](hermes-slack-nightly-maintenance.md) - Daily non-human message ranking and changed noise or critical-alert findings.
 
 ## Claude Code
