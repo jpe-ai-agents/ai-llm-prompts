@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.179.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.179.0...v1.179.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **prompts:** state service-pulse probe results in words ([#799](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/799)) ([e0858b0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e0858b013269ea22c4cf7fac24a72fb1c9c86375))
+
 ## [1.179.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.178.0...v1.179.0) (2026-12-11)
 
 
