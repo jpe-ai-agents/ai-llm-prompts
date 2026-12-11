@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-11T05:33:46Z"
+timestamp: "2026-12-11T17:40:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -40,6 +40,12 @@ one competes for the same budget.
   [[technical-writing]] for prose.
 - **Length**: every chat post stays within 400 characters and 8 lines, never over 800 characters. Post only
   what changed since your last post. Longer detail goes in a linked page, ticket or PR; the post carries the link.
+- **Parent and thread**: anything longer than one short paragraph is a headline plus a one-line summary in the
+  parent post, with every detail in a thread reply, like a news title and subtitle before the article.
+- **Field order**: a post about a named thing (model, product, listing, ticket) gives its name first, then its most
+  critical fields in descending order, with the source link last in the parent.
+- **Recommendation lists**: one bullet per item, price first, then a clean link; omit any item that has no link.
+  Reminders keep the same format.
 - **No raw JSON**: a Slack post is prose or a short list for a person; never paste a JSON object, array, envelope or tool result. Summarize the fields a reader needs; link the full record.
 - **Status lines**: one component and one metric per line, each starting with one mark from the scale in `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
