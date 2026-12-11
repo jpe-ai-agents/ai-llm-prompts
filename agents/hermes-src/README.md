@@ -5,14 +5,14 @@
 the shared reply envelope fragment `agents/prompts/shared/clerk-envelope.md`, then the fragments its profile or agent definition lists in
 `soul_fragments` (the `deleter` profile adds `agents/prompts/shared/deleter.md`), then that Hermes prompt. Every part
 is static text, so the whole soul can stay in a model's prompt cache. These agents reply only with the envelope, so the
-Slack output fragment `agents/prompts/shared/slack-output.md` is not part of their souls; a profile or agent definition whose output goes
-straight to Slack lists it in `soul_fragments`.
+Slack output fragment `agents/prompts/shared/slack-output.md` is not part of any soul. A deployment applies the one
+rendered copy described below to every Slack turn, so no profile or agent definition lists it in `soul_fragments`.
 
 The shared base text `agents/prompts/shared/base.md` is not part of any soul. `render-hermes` also writes it to
 `agents/hermes/base.md` as its own manifest entry so a deployment can prepend one short base text to every agent
 soul and share a single prompt cache across all of them. It writes the Slack output fragment the same way, to
-`agents/hermes/slack-output.md` as the `slack-output` entry, so a deployment can apply one copy of the Slack rules to
-every profile's Slack replies.
+`agents/hermes/slack-output.md` as the `slack-output` entry. A deployment appends that one copy to the system prompt
+of every Slack turn, chat and scheduled alike, after the soul and tools.
 
 ## Installation
 
