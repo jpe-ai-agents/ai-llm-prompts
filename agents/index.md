@@ -256,8 +256,8 @@
 
 * Tier: 2
 * Trigger: rotation: 1d
-* Reader: Slack through the declared Slack Clerk tools
-* Acted signal: one report posted and verified in the scheduled status-channel target
+* Reader: operator, via the nightly report in the scheduled status channel
+* Acted signal: The operator summarizes a listed noisy sender or answers a listed unanswered critical alert.
 
 ### [splunk-clerk](splunk-clerk.yaml)
 
