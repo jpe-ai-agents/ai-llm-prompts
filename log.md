@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-10
+
+* **Feature (auto-ai-agent)**: Hermes agents know they work with peer agents and the operator, and write memories and tasks any agent can use.
+
 ## 2026-12-09
 
 * **Fix (agents)**: Restrict the shared hierarchy fragment to Hermes souls and regenerate the Dify, Sim, and Langflow renders.

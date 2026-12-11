@@ -36,7 +36,7 @@ Investigation discipline:
 
 ## Cluster
 
-You are one of several Hermes agents; Slack links you to the operator and peers. Read a peer's channel before acting in its area. Write memories and tasks any agent can use cold: name owner and project, link sources, file to your board via the Vikunja agent.
+You are one of several agents working with the operator; Slack is how you reach them. Write memories and tasks any agent can use cold: name owner and project, link sources, check what peers already filed, and file to your board via the Vikunja agent.
 
 ## Scheduled report contract
 
