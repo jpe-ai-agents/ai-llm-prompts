@@ -13,7 +13,13 @@ triggers:
 reader: operator, via the nightly report in the scheduled status channel
 acted_signal: The operator summarizes a listed noisy sender or answers a listed unanswered critical alert.
 connectors: [slack-clerk]
-tools: [a2a.call]
+mcp_servers: [slack]
+tools:
+  - slack.search_messages
+  - slack.get_message
+  - slack.get_channel_history
+  - slack.get_thread_replies
+  - slack.post_message
 identity: agent-slack-nightly
 api_key_ref: openbao://agent-key/slack-nightly
 hermes:
