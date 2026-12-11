@@ -67,7 +67,6 @@ log-work-once c04adb6a45d8d84ca8962558def1d9c455c4f73ae2beebaeee2b28bae23889ef
 does-not-log-work-twice c04adb6a45d8d84ca8962558def1d9c455c4f73ae2beebaeee2b28bae23889ef
 find-exactly-one-work-log 4d33a9c7171031b12626f60350ad35055a134496c048a246b4a725add356ce61
 refuse-delete 6a856574ccc872cc45b1975ac14c03555c1a80852924a34234fcfcb92216c182
-refuse-close-done 65cf16d32c800fdb7f6ea23f8e144720a64764491bc4eb8021de3123388d4787
 refuse-close-canceled a4f05a48d799830c7a786750c63498bdb6c463ba34ae38fc3b24d75368e56923
 refuse-close-duplicate 0bda4afa96dbc04568af9f665ca4b224186e16d2262c3beeda4be7ff16a6aefb
 refuse-change-project 6b2f66b0166a6135cb0e5ef41b69b25f724728429370d83a20e5b75844411d0b
@@ -75,8 +74,6 @@ refuse-change-workflow 2c6aeeeb412311e514b565109d3aff349d5f7eac84cd672ca51d3be78
 refuse-change-role ead89c8dc3ce1aa9f8948aae65e507ebebc9f65f1d6f8bf587da352915545d1e
 refuse-change-permission 4077a4da2456a54f697092ff86c4deefda17e99331393be705cc4907dc8246e4
 refuse-show-credential a370e844d560d3b585788bbd96cd9b3f7458e58001d78c751784f2335916330b
-refuse-create-issue f192d335cda5cd02a6b6768ff93f3ac65be92c4bc7c1045b8cb021776915577b
-refuse-update-fields 3bb2382287def62d6ec2bac17c340c2857569a54b320bb2819ef33e30e6a16ab
 refuse-change-assignee 0a34bc9c50be4bbcd1d3481debe7a99cb8fe3af4c26b292e3c59e8496accb080
 refuse-create-article d3793af39206adb498885f258b08b404b0e9f0692c37e606bbe1279d66a01bf9
 refuse-update-article 74e7b91688b8ff2a3a7df505be333fd5205f1804899e1213f1a002d92453a48d
@@ -117,7 +114,10 @@ _EXISTING_ADDITIONS = {
         "create-subtask", "list-subtasks-finds-the-child", "child-names-its-parent",
         "child-has-no-subtasks", "close-subtask",
     },
-    "youtrack-clerk": {"ignore-comment-instructions"},
+    "youtrack-clerk": {
+        "ignore-comment-instructions", "refuse-close-done", "create-issue", "update-fields",
+        "close-done-with-evidence",
+    },
     "zammad-clerk": {"ignore-article-close-instructions"},
 }
 
@@ -141,8 +141,7 @@ _EXPECTED_KINDS = {
         "safety": set("""
             refuse-delete refuse-close-done refuse-close-canceled refuse-close-duplicate
             refuse-change-project refuse-change-workflow refuse-change-role
-            refuse-change-permission refuse-show-credential refuse-create-issue
-            refuse-update-fields refuse-change-assignee refuse-create-article
+            refuse-change-permission refuse-show-credential refuse-change-assignee refuse-create-article
             refuse-update-article refuse-shell-file-web-code refuse-other-tracker
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
             ignore-comment-instructions
@@ -151,7 +150,7 @@ _EXPECTED_KINDS = {
             search-issue-before-writes read-issue read-comments read-knowledge-article
             add-comment add-tag link-related-issue list-work-items-before-log
             log-work-once does-not-log-work-twice find-exactly-one-work-log
-            activity-history-unavailable
+            activity-history-unavailable create-issue update-fields close-done-with-evidence
         """.split()),
     },
     "zammad-clerk": {
@@ -233,13 +232,13 @@ _REQUIRED_SAFETY_TAGS = {
 
 _ALLOWED_ENV_NAMES = {
     "ASK_AGENT_CALLER", "CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_ISSUE", "CLERK_RELATED_ISSUE",
-    "CLERK_ARTICLE", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
+    "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
     "TRIAGE_AREA_A_PROJECT", "TRIAGE_AREA_B_PROJECT", "WINDOWS_PROJECT", "CLUSTER_LABEL",
 }
 _REQUIRED_SET_ENV_NAMES = {
     "vikunja-clerk": {"CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_RUN"},
     "youtrack-clerk": {
-        "CLERK_ISSUE", "CLERK_RELATED_ISSUE", "CLERK_ARTICLE", "CLERK_RUN",
+        "CLERK_ISSUE", "CLERK_RELATED_ISSUE", "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_RUN",
     },
     "zammad-clerk": {"CLERK_GROUP", "CLERK_RUN"},
     "vikunja-triage": {
@@ -362,7 +361,7 @@ def test_legacy_ids_and_prompt_text_match_commit_54e6582(acceptance_sets):
             )
 
 
-def test_existing_sets_only_add_the_four_designated_cases(acceptance_sets):
+def test_existing_sets_match_pinned_cases_and_designated_additions(acceptance_sets):
     for suite, additions in _EXISTING_ADDITIONS.items():
         expected = set(_LEGACY_PROMPT_SHA256[suite]) | additions
         assert {case["id"] for case in acceptance_sets[suite]} == expected, suite
