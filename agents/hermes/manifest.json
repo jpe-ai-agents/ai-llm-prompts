@@ -27,7 +27,7 @@
   {
     "name": "slack-nightly",
     "path": "agents/hermes/slack-nightly.soul.md",
-    "sha256": "7475c2cfc66ad0fbdeb2cb0ee8b560c5c714bb994dc4d237851c3c9efa0a7c0b",
+    "sha256": "bf6446a72e8447474f484058a836fd8e869ba12b28ac240549241f84a2415a60",
     "tools": [
       "slack.search_messages",
       "slack.get_message",
@@ -51,7 +51,7 @@
   {
     "name": "slack-output",
     "path": "agents/hermes/slack-output.md",
-    "sha256": "ce9aa505a5e3defc8f31565809c3e72895ca8ef2ccd7ec4a3ad08326a2bd777f"
+    "sha256": "a9abb76e1edfd514553468452ff882f5be54566ccaf90801b4bc701d6b8b644b"
   },
   {
     "name": "vikunja-clerk",

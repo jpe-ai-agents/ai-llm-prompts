@@ -45,6 +45,10 @@
     {{- test.Assert "unterminated prompt frontmatter" (eq (len $parts) 2) -}}
     {{- $body = index $parts 1 | strings.TrimSpace -}}
   {{- end -}}
+  {{- /* A marker line stands for the shared output format fragment, its one home. */ -}}
+  {{- if strings.Contains "<!-- output-format -->" $body -}}
+    {{- $body = strings.ReplaceAll "<!-- output-format -->" (tmpl.Exec "prompt" "agents/prompts/shared/output-format.md") $body -}}
+  {{- end -}}
   {{- /* A marker line stands for the status-line rule built from the metric scale fragment. */ -}}
   {{- if strings.Contains "<!-- status-scale -->" $body -}}
     {{- $body = strings.ReplaceAll "<!-- status-scale -->" (tmpl.Exec "status-scale" .) $body -}}

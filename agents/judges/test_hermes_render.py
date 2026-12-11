@@ -94,8 +94,13 @@ def _status_sentence() -> str:
     return next(line[2:] for line in rendered.splitlines() if line.startswith("- Status lines:"))
 
 
+OUTPUT_FORMAT_MARKER = "<!-- output-format -->"
+
+
 def _body(path: str) -> str:
     body = (ROOT / path).read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
+    if OUTPUT_FORMAT_MARKER in body:
+        body = body.replace(OUTPUT_FORMAT_MARKER, _body("agents/prompts/shared/output-format.md"))
     return body.replace(STATUS_MARKER, _status_sentence())
 
 

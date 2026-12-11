@@ -35,19 +35,11 @@ one competes for the same budget.
   not a DM; never tighter cadence than the event changes — see [[loop-cadence]] for the rate-limit pattern.
 - **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
   the default. Never send a "just checking in" or heartbeat message with no actionable content.
-- **Tone**: actionable fact first, no preamble, no filler acknowledgments, no restating the question, no "I've
-  gone ahead and...". See [[soul]] for the interactive-session equivalent. Match urgency to severity; follow
-  [[technical-writing]] for prose.
-- **Length**: every chat post stays within 400 characters and 8 lines, never over 800 characters. Post only
-  what changed since your last post. Longer detail goes in a linked page, ticket or PR; the post carries the link.
-- **Parent and thread**: anything longer than one short paragraph is a headline plus a one-line summary in the
-  parent post, with every detail in a thread reply, like a news title and subtitle before the article.
-- **Field order**: a post about a named thing (model, product, listing, ticket) gives its name first, then its most
-  critical fields in descending order, with the source link last in the parent.
-- **Recommendation lists**: one bullet per item, price first, then a clean link; omit any item that has no link.
-  Reminders keep the same format.
-- **No raw JSON**: a Slack post is prose or a short list for a person; never paste a JSON object, array, envelope or tool result. Summarize the fields a reader needs; link the full record.
-- **Status lines**: one component and one metric per line, each starting with one mark from the scale in `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
+- **Format**: every message a person reads follows the shared output format rules,
+  `prompt://dryvist/agents/prompts/shared/output-format`; a Slack post also follows the Slack limits,
+  `prompt://dryvist/agents/prompts/shared/slack-output`. Match urgency to severity; follow [[technical-writing]]
+  for prose. Post only what changed since your last post. Status line marks come from
+  `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
   `2026-12-03 09:56:34-05:00`) as the very last text, with nothing after it; exclude machine-only contracts

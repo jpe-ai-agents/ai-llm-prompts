@@ -5,6 +5,7 @@
 * **Fix (auto-ai-agent)**: hermes-service-pulse states probe results in words and never pastes response bodies, JSON fragments or curl commands.
 
 * **Feature (agents)**: Long Slack posts put a headline and summary in the parent and the detail in a thread; posts about a named thing lead with its name and critical fields; recommendation lists put the price first and a link on every item.
+* **Feature (agents)**: One shared output format for every agent: headline and summary first with detail in a follow-up (a thread reply in Slack), named things lead with their name and critical fields, recommendation lists put the price first and a link on every item, and times are US Eastern.
 * **Feature (agents)**: Agents never paste raw JSON in Slack; they summarize the fields a reader needs and link the full record.
 
 ## 2026-12-10

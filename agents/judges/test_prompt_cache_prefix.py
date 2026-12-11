@@ -44,6 +44,8 @@ def _status_sentence() -> bytes:
 
 def _prompt_body(path: str) -> bytes:
     body = (ROOT / path).read_bytes().split(b"\n---\n", 1)[1].strip()
+    if b"<!-- output-format -->" in body:
+        body = body.replace(b"<!-- output-format -->", _prompt_body("agents/prompts/shared/output-format.md"))
     return body.replace(b"<!-- status-scale -->", _status_sentence())
 
 
