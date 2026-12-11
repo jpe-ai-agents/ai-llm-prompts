@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.178.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.177.0...v1.178.0) (2026-12-11)
+
+
+### Features
+
+* **hermes:** tell every Hermes agent it works in a cluster of peers ([#794](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/794)) ([b22c518](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b22c518bde1f5409d932ada5db84a0cda19b1575))
+
 ## [1.177.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.176.0...v1.177.0) (2026-12-09)
 
 
