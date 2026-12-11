@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-08T13:56:50Z"
+timestamp: "2026-12-11T05:33:46Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -40,6 +40,7 @@ one competes for the same budget.
   [[technical-writing]] for prose.
 - **Length**: every chat post stays within 400 characters and 8 lines, never over 800 characters. Post only
   what changed since your last post. Longer detail goes in a linked page, ticket or PR; the post carries the link.
+- **No raw JSON**: a Slack post is prose or a short list for a person; never paste a JSON object, array, envelope or tool result. Summarize the fields a reader needs; link the full record.
 - **Status lines**: one component and one metric per line, each starting with one mark from the scale in `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,

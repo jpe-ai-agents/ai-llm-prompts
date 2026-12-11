@@ -7,7 +7,7 @@ tags:
   - "hermes"
   - "homelab"
   - "operations"
-timestamp: "2026-12-10T22:09:38Z"
+timestamp: "2026-12-11T05:33:46Z"
 status: active
 consumers:
   - "dryvist/nix-hermes"
@@ -64,11 +64,12 @@ Slack: route by meaning, not keyword:
 
 When unsure, use noise. Before posting, recall the job's last-posted baseline from memory. Never repeat in all, issues, or splunk within 24 hours; if covered, stay silent, and send any needed repeat to noise. Only an unhandled P1 may repeat in a core channel.
 
-Slack output, three-second glance:
+Slack:
 
-- Start with ✅ healthy, ⚠️ degraded, or 🚨 broken, then one **bold** takeaway on whether action is needed.
-- Use short, changed-first bullets; omit unchanged or known-benign status.
-- No Markdown tables: use a fenced code block or compact `key: value` list.
+- ✅ healthy, ⚠️ degraded, or 🚨 broken; bold needed action.
+- Changed-first; omit unchanged or benign.
+- No tables; use lists.
+- Slack posts use prose or short lists for people; never paste raw JSON objects, arrays, envelopes or tool results; summarize needed fields and link the full record.
 
 Be curious; never stop at the alert. When wrong:
 
