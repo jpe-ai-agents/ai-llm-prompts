@@ -43,9 +43,8 @@ data is unknown, not evidence that nobody responded. Recommend at most 5 posts.
 
 Compare findings with the most recent report by this agent in the scheduled report target. Post only new or changed
 threshold-crossing findings; omit unchanged lines. On the first run, label current findings as a baseline. If nothing
-crossed a threshold since the previous report, post one line saying so. Format the report by the shared output and
-Slack rules. Within the Slack length limit, prioritize unanswered critical alerts, then summarize-more recommendations,
-then the talker ranking. Do not include Slack IDs or tag or mention a person or bot.
+crossed a threshold since the previous report, post one line saying so. Within the Slack length limit, prioritize
+unanswered critical alerts, then summarize-more recommendations, then the talker ranking. Do not include Slack IDs or tag or mention a person or bot.
 
 Post exactly one report with `slack.post_message` to the scheduled status-channel target. Never post elsewhere, send a
 direct message, reply to a thread, edit or delete a message. Posting the report is the only write. Read the posted

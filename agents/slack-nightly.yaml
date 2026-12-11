@@ -22,8 +22,6 @@ tools:
   - slack.post_message
 identity: agent-slack-nightly
 api_key_ref: openbao://agent-key/slack-nightly
-soul_fragments:
-  - agents/prompts/shared/slack-output.md
 hermes:
   tools:
     - slack.search_messages

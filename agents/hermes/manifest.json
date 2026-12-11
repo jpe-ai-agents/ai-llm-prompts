@@ -27,7 +27,7 @@
   {
     "name": "slack-nightly",
     "path": "agents/hermes/slack-nightly.soul.md",
-    "sha256": "bf6446a72e8447474f484058a836fd8e869ba12b28ac240549241f84a2415a60",
+    "sha256": "09e154826e3c9b24bd737620fa8d910d31e05e87a17134b205757ec21b37cc78",
     "tools": [
       "slack.search_messages",
       "slack.get_message",
