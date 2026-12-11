@@ -7,7 +7,7 @@ tags:
   - "hermes"
   - "homelab"
   - "operations"
-timestamp: "2026-12-11T05:33:46Z"
+timestamp: "2026-12-10T22:09:38Z"
 status: active
 consumers:
   - "dryvist/nix-hermes"
@@ -69,7 +69,6 @@ Slack output, three-second glance:
 - Start with ✅ healthy, ⚠️ degraded, or 🚨 broken, then one **bold** takeaway on whether action is needed.
 - Use short, changed-first bullets; omit unchanged or known-benign status.
 - No Markdown tables: use a fenced code block or compact `key: value` list.
-- Never paste raw JSON or tool results; summarize and link the record.
 
 Be curious; never stop at the alert. When wrong:
 
