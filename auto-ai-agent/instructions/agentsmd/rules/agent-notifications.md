@@ -36,8 +36,8 @@ one competes for the same budget.
 - **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
   the default. Never send a "just checking in" or heartbeat message with no actionable content.
 - **Format**: every message a person reads follows the shared output format rules, and a Slack post also follows
-  the Slack rules. Read both, with the status-line scale filled in, in the rendered `agents/hermes/slack-output.md`
-  of `jpe-ai-agents/ai-llm-prompts`. Match urgency to severity; follow [[technical-writing]] for prose. Post only
+  the Slack rules. Read both, with the status-line scale filled in, in the prompt catalog's rendered
+  `agents/hermes/slack-output.md`. Match urgency to severity; follow [[technical-writing]] for prose. Post only
   what changed since your last post. Status line marks come from
   `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
