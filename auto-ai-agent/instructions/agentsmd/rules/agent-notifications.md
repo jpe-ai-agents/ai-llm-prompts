@@ -35,10 +35,10 @@ one competes for the same budget.
   not a DM; never tighter cadence than the event changes — see [[loop-cadence]] for the rate-limit pattern.
 - **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
   the default. Never send a "just checking in" or heartbeat message with no actionable content.
-- **Format**: every message a person reads follows the shared output format rules,
-  `prompt://dryvist/agents/prompts/shared/output-format`; a Slack post also follows the Slack limits,
-  `prompt://dryvist/agents/prompts/shared/slack-output`. Match urgency to severity; follow [[technical-writing]]
-  for prose. Post only what changed since your last post. Status line marks come from
+- **Format**: every message a person reads follows the shared output format rules, and a Slack post also follows
+  the Slack rules. Read both, with the status-line scale filled in, in the rendered `agents/hermes/slack-output.md`
+  of `jpe-ai-agents/ai-llm-prompts`. Match urgency to severity; follow [[technical-writing]] for prose. Post only
+  what changed since your last post. Status line marks come from
   `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,

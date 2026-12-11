@@ -4,9 +4,9 @@ title: Shared Output Format Rules
 description: How every agent shapes text a person reads, in any channel; channel fragments add only their own limits.
 resource: prompt://dryvist/agents/prompts/shared/output-format
 tags: [agent, shared-prefix, output, formatting]
-timestamp: "2026-12-11T19:10:00Z"
+timestamp: "2026-12-11T20:00:00Z"
 status: active
-consumers: [Hermes, Claude Code, Codex]
+consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
 source_history: []
 ---
