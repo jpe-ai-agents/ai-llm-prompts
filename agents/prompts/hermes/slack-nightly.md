@@ -4,7 +4,7 @@ title: Slack Nightly Noise Review (Hermes)
 description: Rank non-human Slack message volume and surface repeated noise and unanswered critical alerts.
 resource: prompt://dryvist/agents/prompts/hermes/slack-nightly
 tags: [slack, agent, hermes, nightly, noise-review]
-timestamp: "2026-12-11T18:20:00Z"
+timestamp: "2026-12-11T22:00:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
