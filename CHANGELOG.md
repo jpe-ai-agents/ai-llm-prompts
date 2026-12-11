@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.179.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.178.0...v1.179.0) (2026-12-11)
+
+
+### Features
+
+* **rules:** agents never post raw JSON in Slack ([#796](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/796)) ([9b8e1c5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9b8e1c5c6f076e498cbe886c8fa23629365c5dc9))
+
 ## [1.178.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.177.0...v1.178.0) (2026-12-11)
 
 
