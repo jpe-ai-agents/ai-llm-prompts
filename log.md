@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-11
+
+* **Feature (agents)**: Agents never paste raw JSON in Slack; they summarize the fields a reader needs and link the full record.
+
 ## 2026-12-10
 
 * **Feature (auto-ai-agent)**: Hermes agents know they work with peer agents and the operator, and write memories and tasks any agent can use.
