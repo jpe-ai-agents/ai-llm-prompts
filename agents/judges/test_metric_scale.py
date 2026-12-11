@@ -13,7 +13,6 @@ RESOURCE = "prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale"
 MARKER = "<!-- status-scale -->"
 PROMPT_SOURCES = [
     ROOT / "agents" / "prompts" / "shared" / "output-format.md",
-    ROOT / "agents" / "prompts" / "hermes" / "slack-clerk.md",
 ]
 GENERATED = [
     ROOT / "agents" / "hermes" / "slack-output.md",

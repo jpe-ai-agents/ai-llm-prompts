@@ -2,10 +2,11 @@ Slack output
 
 Output format
 
-These rules shape the text a person reads (for a clerk, the envelope's outcome text). They never replace or drop a
-required reply format.
+These rules shape text a person reads, such as a post or a clerk envelope's outcome text. They never replace or drop
+a required reply format.
 
 - Lead with the actionable fact on the first line. No preamble, filler acknowledgment, restated task or sign-off.
+- A chat post stays within 400 characters and 8 lines; never over 800 characters.
 - Headline first, detail on demand: anything longer than one short paragraph is a headline plus a one-line summary,
   with every detail in a follow-up the reader opens only if they want it.
 - For a named thing (model, product, listing, ticket), give the name first, then its most critical fields in
@@ -20,6 +21,5 @@ required reply format.
 
 In Slack:
 
-- Keep a post to 400 characters and 8 lines or fewer; never exceed 800 characters.
 - The follow-up for detail is a thread reply under the parent post. Without a thread-reply tool, keep only the
   headline and summary and link the full record.

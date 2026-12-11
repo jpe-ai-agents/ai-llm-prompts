@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from prompt_body import prompt_body
+
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = json.loads((ROOT / "agents/hermes/manifest.json").read_text(encoding="utf-8"))
 CLERKS = ["vikunja-clerk", "youtrack-clerk", "zammad-clerk"]
@@ -85,23 +87,7 @@ FIRST_SENTENCES = {
 }
 
 
-STATUS_MARKER = "<!-- status-scale -->"
-
-
-def _status_sentence() -> str:
-    # The rendered Slack fragment carries the sentence that replaces the marker; check-hermes proves it matches the scale.
-    rendered = (ROOT / "agents/hermes/slack-output.md").read_text(encoding="utf-8")
-    return next(line[2:] for line in rendered.splitlines() if line.startswith("- Status lines:"))
-
-
-OUTPUT_FORMAT_MARKER = "<!-- output-format -->"
-
-
-def _body(path: str) -> str:
-    body = (ROOT / path).read_text(encoding="utf-8").split("\n---\n", 1)[1].strip()
-    if OUTPUT_FORMAT_MARKER in body:
-        body = body.replace(OUTPUT_FORMAT_MARKER, _body("agents/prompts/shared/output-format.md"))
-    return body.replace(STATUS_MARKER, _status_sentence())
+_body = prompt_body
 
 
 @pytest.mark.parametrize("name", CLERKS + CONNECTOR_CLERKS)

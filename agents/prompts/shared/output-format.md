@@ -4,7 +4,7 @@ title: Shared Output Format Rules
 description: How every agent shapes text a person reads, in any channel; channel fragments add only their own limits.
 resource: prompt://dryvist/agents/prompts/shared/output-format
 tags: [agent, shared-prefix, output, formatting]
-timestamp: "2026-12-11T18:05:00Z"
+timestamp: "2026-12-11T18:50:00Z"
 status: active
 consumers: [Hermes, Claude Code, Codex]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -12,10 +12,11 @@ source_history: []
 ---
 Output format
 
-These rules shape the text a person reads (for a clerk, the envelope's outcome text). They never replace or drop a
-required reply format.
+These rules shape text a person reads, such as a post or a clerk envelope's outcome text. They never replace or drop
+a required reply format.
 
 - Lead with the actionable fact on the first line. No preamble, filler acknowledgment, restated task or sign-off.
+- A chat post stays within 400 characters and 8 lines; never over 800 characters.
 - Headline first, detail on demand: anything longer than one short paragraph is a headline plus a one-line summary,
   with every detail in a follow-up the reader opens only if they want it.
 - For a named thing (model, product, listing, ticket), give the name first, then its most critical fields in
