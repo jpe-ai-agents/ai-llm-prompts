@@ -22,5 +22,5 @@ a required reply format.
 
 In Slack:
 
-- The follow-up for detail is a thread reply under the parent post. Without a thread-reply tool, keep only the
-  headline and summary and link the full record.
+- The follow-up for detail is a thread reply under the parent post. When you have no thread-reply tool or your
+  instructions forbid thread replies, keep only the headline and summary and link the full record.
