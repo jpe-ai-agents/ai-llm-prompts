@@ -4,6 +4,11 @@
 
 * **Fix (auto-ai-agent)**: hermes-service-pulse states probe results in words and never pastes response bodies, JSON fragments or curl commands.
 
+* **Feature (agents)**: One shared output format for every agent: headline and summary first, with detail in a
+  follow-up (a thread reply in Slack) or, when no follow-up can be sent, a link to the full record. Named things lead
+  with their name and critical fields, lists of things to buy put the price first with a link on every item, times
+  are US Eastern, each status line carries exactly one mark, and raw JSON never appears, whole or as an inline
+  fragment.
 * **Feature (agents)**: Agents never paste raw JSON in Slack; they summarize the fields a reader needs and link the full record.
 
 ## 2026-12-10

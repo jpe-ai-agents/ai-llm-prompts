@@ -45,6 +45,10 @@
     {{- test.Assert "unterminated prompt frontmatter" (eq (len $parts) 2) -}}
     {{- $body = index $parts 1 | strings.TrimSpace -}}
   {{- end -}}
+  {{- /* A marker line stands for the shared output format fragment, its one home. */ -}}
+  {{- if strings.Contains "<!-- output-format -->" $body -}}
+    {{- $body = strings.ReplaceAll "<!-- output-format -->" (tmpl.Exec "prompt" "agents/prompts/shared/output-format.md") $body -}}
+  {{- end -}}
   {{- /* A marker line stands for the status-line rule built from the metric scale fragment. */ -}}
   {{- if strings.Contains "<!-- status-scale -->" $body -}}
     {{- $body = strings.ReplaceAll "<!-- status-scale -->" (tmpl.Exec "status-scale" .) $body -}}
@@ -80,7 +84,7 @@
   {{- $noValue := tmpl.Exec "mark-labels" (index $scale "no_value") -}}
   {{- $workItems := tmpl.Exec "mark-labels" (index $scale "work_items") -}}
   {{- $ideal := index $starts $last -}}
-  {{- printf "Status lines: one component and one metric per line, each starting with one mark from this scale, worst to best: %s. Each metric sets its own thresholds for the marks. Example, for a share of target where %v%% is ideal: %s (when lower is better, share = target ÷ value). Lines without a value use %s. Work items use %s. A trend line of a percentage whose ideal is %v%% is drawn on a fixed %v to %v%% axis, so a flat line near 0%% still shows the gap." $plain $ideal $bands $noValue $workItems $ideal (index $axis 0) (index $axis 1) -}}
+  {{- printf "Status lines: one component and one metric per line, each starting with exactly one mark from this scale, worst to best: %s. Never put two marks on one line. Each metric sets its own thresholds for the marks. Example, for a share of target where %v%% is ideal: %s (when lower is better, share = target ÷ value). Lines without a value use %s. Work items use %s. A trend line of a percentage whose ideal is %v%% is drawn on a fixed %v to %v%% axis, so a flat line near 0%% still shows the gap." $plain $ideal $bands $noValue $workItems $ideal (index $axis 0) (index $axis 1) -}}
 {{- end -}}
 {{- define "mark-labels" -}}
   {{- $out := "" -}}

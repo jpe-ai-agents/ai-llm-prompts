@@ -6,6 +6,8 @@ import re
 
 import yaml
 
+from prompt_body import prompt_body
+
 ROOT = Path(__file__).resolve().parents[2]
 SHARED_FRAGMENTS = (
     "agents/prompts/shared/agent-hierarchy.md",
@@ -36,15 +38,8 @@ IPV4 = re.compile(
 )
 
 
-def _status_sentence() -> bytes:
-    # The status-line marker is replaced by the sentence in the rendered Slack fragment; check-hermes proves it matches.
-    rendered = (ROOT / "agents/hermes/slack-output.md").read_bytes().decode("utf-8")
-    return next(line[2:] for line in rendered.splitlines() if line.startswith("- Status lines:")).encode("utf-8")
-
-
 def _prompt_body(path: str) -> bytes:
-    body = (ROOT / path).read_bytes().split(b"\n---\n", 1)[1].strip()
-    return body.replace(b"<!-- status-scale -->", _status_sentence())
+    return prompt_body(path).encode("utf-8")
 
 
 def _findings(path: Path) -> Counter[tuple[str, str, str]]:

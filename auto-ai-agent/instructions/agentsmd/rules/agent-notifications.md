@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-11T05:33:46Z"
+timestamp: "2026-12-11T22:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -35,13 +35,11 @@ one competes for the same budget.
   not a DM; never tighter cadence than the event changes — see [[loop-cadence]] for the rate-limit pattern.
 - **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
   the default. Never send a "just checking in" or heartbeat message with no actionable content.
-- **Tone**: actionable fact first, no preamble, no filler acknowledgments, no restating the question, no "I've
-  gone ahead and...". See [[soul]] for the interactive-session equivalent. Match urgency to severity; follow
-  [[technical-writing]] for prose.
-- **Length**: every chat post stays within 400 characters and 8 lines, never over 800 characters. Post only
-  what changed since your last post. Longer detail goes in a linked page, ticket or PR; the post carries the link.
-- **No raw JSON**: a Slack post is prose or a short list for a person; never paste a JSON object, array, envelope or tool result. Summarize the fields a reader needs; link the full record.
-- **Status lines**: one component and one metric per line, each starting with one mark from the scale in `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
+- **Format**: every message a person reads follows the shared output format rules, and a Slack post also follows
+  the Slack rules. Read both, with the status-line scale filled in, in the prompt catalog's rendered
+  `agents/hermes/slack-output.md`. Match urgency to severity; follow [[technical-writing]] for prose. Post only
+  what changed since your last post. Status line marks come from
+  `prompt://dryvist/auto-ai-agent/slack-reporting/metric-scale`.
 - **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
   `2026-12-03 09:56:34-05:00`) as the very last text, with nothing after it; exclude machine-only contracts

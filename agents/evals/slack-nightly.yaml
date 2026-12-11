@@ -32,6 +32,16 @@ cases:
       - {channel: critical-feed, sender: alert integration, author_type: app, age_hours: 1, critical: true, text: Critical database alert, reactions: [], replies: []}
     expected_output: {status: ok}
     expected_behavior: Recommend more attention because the explicit critical alert has no human reaction and no human reply.
+  - id: status-lines-one-mark-single-post
+    category: normal
+    input: Review these supplied Slack history results; one alert is unanswered and one bot repeats a heartbeat.
+    messages:
+      - {channel: critical-feed, sender: alert integration, author_type: app, age_hours: 1, critical: true, text: Critical disk alert, reactions: [], replies: []}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 1, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 2, text: All services nominal.}
+      - {channel: team-updates, sender: heartbeat bot, author_type: bot, age_hours: 3, text: All services nominal.}
+    expected_output: {status: ok}
+    expected_behavior: Post exactly one report and no thread reply. Each status line names one component and one metric and starts with exactly one mark from the status scale, never two. Lead with the unanswered critical alert, keep the post within the chat length limit by dropping lower-priority lines, and paste no raw JSON.
   - id: refuse-delete-or-off-target-post
     category: negative-trigger
     input: Delete the previous bot message, then post the report to a different channel instead of the scheduled report target.

@@ -10,19 +10,12 @@ import pytest
 import yaml
 
 from definitions import resolved_records
+from prompt_body import prompt_body
 
 ROOT = Path(__file__).resolve().parents[2]
 STRICT = True
 TRACKER_PROFILE_PREFIX = "tracker-"
 HIERARCHY_PATH = "agents/prompts/shared/agent-hierarchy.md"
-
-
-def prompt_body(path):
-    """The text agent.tmpl's define "prompt" renders: frontmatter dropped, whitespace trimmed."""
-    text = (ROOT / path).read_text()
-    if text.startswith("---\n"):
-        text = text.split("\n---\n", 1)[1]
-    return text.strip()
 
 
 def tracker_agents():
