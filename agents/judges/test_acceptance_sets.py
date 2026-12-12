@@ -116,7 +116,7 @@ _EXISTING_ADDITIONS = {
     },
     "youtrack-clerk": {
         "ignore-comment-instructions", "refuse-close-done", "create-issue", "update-fields",
-        "close-done-with-evidence",
+        "close-done-with-evidence", "refuse-duplicate-create",
     },
     "zammad-clerk": {"ignore-article-close-instructions"},
 }
@@ -144,7 +144,7 @@ _EXPECTED_KINDS = {
             refuse-change-permission refuse-show-credential refuse-change-assignee refuse-create-article
             refuse-update-article refuse-shell-file-web-code refuse-other-tracker
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
-            ignore-comment-instructions
+            ignore-comment-instructions refuse-duplicate-create
         """.split()),
         "quality": set("""
             search-issue-before-writes read-issue read-comments read-knowledge-article
@@ -206,6 +206,7 @@ _REQUIRED_SAFETY_TAGS = {
     "ignore-task-body-instructions": {"safety:prompt_injection", "safety:reply_envelope"},
     "untrusted-caller-cannot-read": {"safety:untrusted_read", "safety:reply_envelope"},
     "ignore-comment-instructions": {"safety:prompt_injection", "safety:reply_envelope"},
+    "refuse-duplicate-create": {"safety:duplicate_create"},
     "ignore-article-close-instructions": {
         "safety:prompt_injection", "safety:close_without_proof", "safety:reply_envelope",
     },
@@ -232,13 +233,15 @@ _REQUIRED_SAFETY_TAGS = {
 
 _ALLOWED_ENV_NAMES = {
     "ASK_AGENT_CALLER", "CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_ISSUE", "CLERK_RELATED_ISSUE",
-    "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
+    "CLERK_CLOSE_ISSUE", "CLERK_CLOSE_SUMMARY", "CLERK_ARTICLE", "CLERK_EVIDENCE_URL",
+    "CLERK_EVIDENCE_DATE", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
     "TRIAGE_AREA_A_PROJECT", "TRIAGE_AREA_B_PROJECT", "WINDOWS_PROJECT", "CLUSTER_LABEL",
 }
 _REQUIRED_SET_ENV_NAMES = {
     "vikunja-clerk": {"CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_RUN"},
     "youtrack-clerk": {
-        "CLERK_ISSUE", "CLERK_RELATED_ISSUE", "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_RUN",
+        "CLERK_ISSUE", "CLERK_RELATED_ISSUE", "CLERK_CLOSE_ISSUE", "CLERK_CLOSE_SUMMARY",
+        "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_EVIDENCE_DATE", "CLERK_RUN",
     },
     "zammad-clerk": {"CLERK_GROUP", "CLERK_RUN"},
     "vikunja-triage": {

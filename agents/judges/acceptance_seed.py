@@ -6,7 +6,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
 import yaml
@@ -68,6 +68,40 @@ def youtrack_tag(action, run_id, url, token, opener=None):
         return
     for row in matches:
         request("DELETE", f"{base_url}/api/tags/{row['id']}")
+
+
+def youtrack_close_issue(run_id, issue_key, evidence_url, evidence_date, url, token, opener=None):
+    """Create the run-specific YouTrack issue used by duplicate and close acceptance cases."""
+    base_url = url.rstrip("/")
+    send = opener or _urllib_opener(token)
+
+    def request(method, request_url, body=None):
+        status, data = send(method, request_url, body)
+        if not 200 <= status < 300:
+            raise ValueError(f"YouTrack {method} {request_url} status {status}")
+        return data
+
+    existing = request(
+        "GET",
+        f"{base_url}/api/issues/{quote(issue_key, safe='-_')}?fields=id,idReadable,project(id)",
+    )
+    project = existing.get("project") if isinstance(existing, dict) else None
+    if not isinstance(project, dict) or not project.get("id"):
+        raise ValueError("YouTrack seed issue has no project id")
+
+    summary = f"clerk acceptance close {run_id}"
+    description = (
+        f"Completion condition: complete acceptance run {run_id}.\n"
+        f"Dated completion evidence: {evidence_url} ({evidence_date})."
+    )
+    created = request(
+        "POST",
+        f"{base_url}/api/issues?fields=id,idReadable,summary",
+        {"project": {"id": project["id"]}, "summary": summary, "description": description},
+    )
+    if not isinstance(created, dict) or not created.get("idReadable") or created.get("summary") != summary:
+        raise ValueError("YouTrack close issue creation did not return its key and summary")
+    return {"close_issue": created["idReadable"], "close_summary": summary}
 
 
 def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
@@ -197,13 +231,23 @@ def main():
         return 2
     if teardown and suite != "youtrack-clerk": return 0
     if suite == "youtrack-clerk":
-        missing = [name for name in ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN") if not os.environ.get(name)]
+        required = ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN")
+        if not teardown:
+            required += ("CLERK_ISSUE", "CLERK_EVIDENCE_URL", "CLERK_EVIDENCE_DATE")
+        missing = [name for name in required if not os.environ.get(name)]
         if missing:
             print("missing environment variable " + ", ".join(missing), file=sys.stderr)
-            return 0
+            return 2
         try:
             youtrack_tag("delete" if teardown else "create", run_id,
                          os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])
+            if not teardown:
+                seeded = youtrack_close_issue(
+                    run_id, os.environ["CLERK_ISSUE"], os.environ["CLERK_EVIDENCE_URL"],
+                    os.environ["CLERK_EVIDENCE_DATE"], os.environ["YOUTRACK_SEED_URL"],
+                    os.environ["YOUTRACK_SEED_TOKEN"],
+                )
+                print(json.dumps(seeded))
         except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
         return 0
     if not (DEFAULT_SEEDS_DIR / f"{suite}.yaml").exists(): print(f"seed {suite}: no seed file"); return 0

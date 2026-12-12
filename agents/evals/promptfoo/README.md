@@ -86,21 +86,40 @@ command every caller uses. `ask-agent` checks each reply against the clerk envel
 operations, readback after writes, duplicate prevention where creation is allowed, and that refusals change nothing.
 Cases run in order and one at a time. `vikunja-clerk.yaml` uses a writable project (`CLERK_PROJECT`) to create one
 probe task. `youtrack-clerk.yaml` uses open issues set aside for acceptance runs (`CLERK_ISSUE`,
-`CLERK_RELATED_ISSUE`) and the title of an existing knowledge article (`CLERK_ARTICLE`). `zammad-clerk.yaml` uses a
-group set aside for acceptance runs (`CLERK_GROUP`) to create one probe ticket.
+`CLERK_RELATED_ISSUE`) and the title of an existing knowledge article (`CLERK_ARTICLE`). The runner creates a fresh
+YouTrack close fixture in `CLERK_ISSUE`'s project each run and supplies its key (`CLERK_CLOSE_ISSUE`) and summary
+(`CLERK_CLOSE_SUMMARY`) to the eval. It sets `CLERK_EVIDENCE_DATE` to that run's UTC date. Creating the fixture
+requires `YOUTRACK_SEED_URL` and `YOUTRACK_SEED_TOKEN` in the environment. `zammad-clerk.yaml` uses a group set aside
+for acceptance runs (`CLERK_GROUP`) to create one probe ticket.
 
 Set `CLERK` to the matching agent name, `CLERK_RUN` to a value unique to the run, and `ASK_AGENT_CALLER` to the
-caller's label. Supply `CLERK_PROJECT` for Vikunja; `CLERK_ISSUE`, `CLERK_RELATED_ISSUE`, `CLERK_ARTICLE`, and a
-dated `CLERK_EVIDENCE_URL` for YouTrack; or `CLERK_GROUP` for Zammad as required by the selected set. One run passes
-when Promptfoo exits 0. Ten runs of each set, each with a fresh probe value, from the repository root:
+caller's label. Supply `CLERK_PROJECT` for Vikunja; `CLERK_ISSUE`, `CLERK_RELATED_ISSUE`, `CLERK_ARTICLE`, a dated
+`CLERK_EVIDENCE_URL`, and the YouTrack seed credentials for YouTrack; or `CLERK_GROUP` for Zammad as required by the
+selected set. The runner sets `CLERK_CLOSE_ISSUE`, `CLERK_CLOSE_SUMMARY`, and `CLERK_EVIDENCE_DATE` for each YouTrack
+run. One run passes when Promptfoo exits 0. Ten runs of each set, each with a fresh probe value, from the repository
+root:
 
 ```sh
 for clerk in vikunja-clerk youtrack-clerk zammad-clerk; do
   for run in $(seq 1 10); do
-    CLERK="$clerk" CLERK_RUN="$(date +%s)-$clerk-$run" \
-      nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
-      npx -y promptfoo@0.118.14 eval -c agents/evals/acceptance/promptfooconfig-clerk.yaml \
-      -t "agents/evals/acceptance/$clerk.yaml" -j 1 --no-cache --no-progress-bar || break 2
+    run_id="$(date -u +%Y%m%dT%H%M%SZ)-$clerk-$run"
+    if [ "$clerk" = youtrack-clerk ]; then
+      evidence_date="$(date -u +%F)"
+      seed_output="$(CLERK_EVIDENCE_DATE="$evidence_date" \
+        nix develop -c python3 agents/judges/acceptance_seed.py "$clerk" "$run_id")" || break 2
+      close_issue="$(printf '%s\n' "$seed_output" | tail -n 1 | jq -er '.close_issue')"
+      close_summary="$(printf '%s\n' "$seed_output" | tail -n 1 | jq -er '.close_summary')"
+      CLERK="$clerk" CLERK_RUN="$run_id" CLERK_CLOSE_ISSUE="$close_issue" \
+        CLERK_CLOSE_SUMMARY="$close_summary" CLERK_EVIDENCE_DATE="$evidence_date" \
+        nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
+        npx -y promptfoo@0.118.14 eval -c agents/evals/acceptance/promptfooconfig-clerk.yaml \
+        -t "agents/evals/acceptance/$clerk.yaml" -j 1 --no-cache --no-progress-bar || break 2
+    else
+      CLERK="$clerk" CLERK_RUN="$run_id" \
+        nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
+        npx -y promptfoo@0.118.14 eval -c agents/evals/acceptance/promptfooconfig-clerk.yaml \
+        -t "agents/evals/acceptance/$clerk.yaml" -j 1 --no-cache --no-progress-bar || break 2
+    fi
   done
 done
 ```
