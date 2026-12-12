@@ -86,3 +86,4 @@ in GitHub Actions on a GitHub App token — so it and the one fragment it includ
 * [Pre-Commit Bump](precommit-bump.md) - Retired 2026-08-06. Estate-wide pre-commit hook update routine prompt.
 * [Repository Audit](repo-audit.md) - Retired 2026-08-06. Rotating estate-wide repository audit routine prompt.
 * [Sub-Issue Closer](sub-issue-closer.md) - Recursively closes parent issues after every tracked sub-issue is complete.
+* [ZCode Preflight Hello](agent-sandbox-zcode-preflight.md) - One-line preflight prompt that proves the ZCode model path answers before a sandbox job starts.

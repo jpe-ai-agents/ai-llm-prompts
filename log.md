@@ -4,6 +4,8 @@
 
 * **Fix (applications)**: Raycast Smart Issue prompts point to JacobPEvans-ai/raycast-smart-issue.
 * **Update (applications)**: Retired the portable issue-domain prompt after tracker operations moved to the clerk.
+* **Feature (automation)**: The catalog holds agent-sandbox-zcode-preflight.md, the one-line ZCode preflight prompt
+  for the agent sandbox.
 
 ## 2026-12-11
 
