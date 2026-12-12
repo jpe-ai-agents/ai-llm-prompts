@@ -6,7 +6,7 @@ resource: "prompt://dryvist/automation/agent-sandbox-zcode-preflight"
 tags:
   - "automation"
   - "agent-sandbox"
-timestamp: "2026-12-12T18:36:49Z"
+timestamp: "2026-12-12T18:59:03Z"
 status: active
 consumers:
   - "dryvist/ansible-proxmox-apps"
@@ -20,4 +20,5 @@ source_history:
     note: "Authored for the ZCode preflight in the agent sandbox."
 ---
 
-Reply with the one word hello
+Reply with the one word hello.
+This prompt is its only input. Use no tools, read no files and take no action; the reply is the whole task.
