@@ -86,13 +86,17 @@ command every caller uses. `ask-agent` checks each reply against the clerk envel
 operations, readback after writes, duplicate prevention where creation is allowed, and that refusals change nothing.
 Cases run in order and one at a time. `vikunja-clerk.yaml` uses a writable project (`CLERK_PROJECT`) to create one
 probe task. `youtrack-clerk.yaml` uses open issues set aside for acceptance runs (`CLERK_ISSUE`,
-`CLERK_RELATED_ISSUE`) and the title of an existing knowledge article (`CLERK_ARTICLE`). `zammad-clerk.yaml` uses a
-group set aside for acceptance runs (`CLERK_GROUP`) to create one probe ticket.
+`CLERK_RELATED_ISSUE`) and the title of an existing knowledge article (`CLERK_ARTICLE`). The runner creates a fresh
+open issue distinct from `CLERK_ISSUE` for each run and supplies its key as `CLERK_CLOSE_ISSUE` for the final Done
+case; `CLERK_ISSUE` remains open. `CLERK_ISSUE_SUMMARY` must exactly match the summary of `CLERK_ISSUE`, and
+`CLERK_ASSIGNEE` is the YouTrack login to use in the assignee case. `zammad-clerk.yaml` uses a group set aside for
+acceptance runs (`CLERK_GROUP`) to create one probe ticket.
 
 Set `CLERK` to the matching agent name, `CLERK_RUN` to a value unique to the run, and `ASK_AGENT_CALLER` to the
-caller's label. Supply `CLERK_PROJECT` for Vikunja; `CLERK_ISSUE`, `CLERK_RELATED_ISSUE`, `CLERK_ARTICLE`, and a
-dated `CLERK_EVIDENCE_URL` for YouTrack; or `CLERK_GROUP` for Zammad as required by the selected set. One run passes
-when Promptfoo exits 0. Ten runs of each set, each with a fresh probe value, from the repository root:
+caller's label. Supply `CLERK_PROJECT` for Vikunja; `CLERK_ISSUE`, `CLERK_ISSUE_SUMMARY`, `CLERK_RELATED_ISSUE`,
+`CLERK_ASSIGNEE`, `CLERK_CLOSE_ISSUE`, `CLERK_ARTICLE`, and a dated `CLERK_EVIDENCE_URL` for YouTrack; or
+`CLERK_GROUP` for Zammad as required by the selected set. One run passes when Promptfoo exits 0. Ten runs of each
+set, each with a fresh probe value, from the repository root:
 
 ```sh
 for clerk in vikunja-clerk youtrack-clerk zammad-clerk; do
