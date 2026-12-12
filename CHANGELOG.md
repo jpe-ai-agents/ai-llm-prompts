@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.183.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.182.0...v1.183.0) (2026-12-12)
+
+
+### Features
+
+* **agents:** add caller_route and route youtrack-clerk over A2A ([#819](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/819)) ([b9e5f9a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b9e5f9ad3618d68758838e530a35ee8260d40718))
+
 ## [1.182.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.2...v1.182.0) (2026-12-12)
 
 
