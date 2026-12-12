@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.181.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.1...v1.181.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **vikunja-triage:** file inbox items with write access instead of requiring admin ([#801](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/801)) ([e7695ef](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e7695efc52a68da9d18d51d9003d04bbe52b4cbf))
+
 ## [1.181.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.0...v1.181.1) (2026-12-12)
 
 
