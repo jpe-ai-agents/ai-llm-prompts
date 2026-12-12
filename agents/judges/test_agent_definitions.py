@@ -69,6 +69,11 @@ def test_retired_eval_agent_has_no_definition_prompt_evals_or_fragments():
         assert not path.exists(), path.relative_to(_ROOT)
 
 
+def test_agent_caller_route_uses_supported_values():
+    for path, agent in _definitions():
+        assert agent.get("caller_route", "router") in {"router", "a2a"}, path.name
+
+
 def test_agent_home_platforms_use_supported_values():
     for path, agent in _definitions():
         assert agent["home_platform"] in _HOME_PLATFORMS, path.name
