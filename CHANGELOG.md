@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.181.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.0...v1.181.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** never invent fields; Done needs a stated condition; dedupe creates ([#808](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/808)) ([6b807d7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6b807d79d0f2e457e988ada069afa93a2abc09e4))
+
 ## [1.181.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.180.0...v1.181.0) (2026-12-12)
 
 
