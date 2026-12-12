@@ -20,7 +20,9 @@ Run the targets inside the repository dev shell, which provides gomplate, yq and
 
 ## Usage
 
-- `make render-hermes` writes `agents/hermes/<name>.soul.md` and `agents/hermes/manifest.json`.
+- `make render-hermes` writes `agents/hermes/<name>.prompt.md` and `agents/hermes/manifest.json`.
+- The rendered files are named `<name>.prompt.md`; a deployment finds each one by its manifest entry and installs it
+  in its own prompt slot (Hermes calls that slot SOUL.md).
 - `make check-hermes` renders again and fails on any drift, missing file or extra file. `make test` runs it.
 
 The manifest is sorted by name. Entries without Hermes-specific tool metadata contain `{name, path, sha256}`. An
