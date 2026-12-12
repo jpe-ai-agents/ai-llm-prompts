@@ -2,6 +2,9 @@
 
 ## 2026-12-11
 
+* **Update (agents)**: YouTrack Clerk permits issue creation and field updates, requires dated evidence for Done, and
+  keeps closure and article edits constrained.
+
 * **Refactor (auto-ai-agent)**: The status line metric scale moves to auto-ai-agent/reporting/; its old Slack-folder
   address is a redirect.
 

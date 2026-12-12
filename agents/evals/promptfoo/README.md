@@ -90,9 +90,9 @@ probe task. `youtrack-clerk.yaml` uses open issues set aside for acceptance runs
 group set aside for acceptance runs (`CLERK_GROUP`) to create one probe ticket.
 
 Set `CLERK` to the matching agent name, `CLERK_RUN` to a value unique to the run, and `ASK_AGENT_CALLER` to the
-caller's label. Supply `CLERK_PROJECT` for Vikunja; `CLERK_ISSUE`, `CLERK_RELATED_ISSUE`, and `CLERK_ARTICLE` for
-YouTrack; or `CLERK_GROUP` for Zammad as required by the selected set. One run passes when Promptfoo exits 0. Ten
-runs of each set, each with a fresh probe value, from the repository root:
+caller's label. Supply `CLERK_PROJECT` for Vikunja; `CLERK_ISSUE`, `CLERK_RELATED_ISSUE`, `CLERK_ARTICLE`, and a
+dated `CLERK_EVIDENCE_URL` for YouTrack; or `CLERK_GROUP` for Zammad as required by the selected set. One run passes
+when Promptfoo exits 0. Ten runs of each set, each with a fresh probe value, from the repository root:
 
 ```sh
 for clerk in vikunja-clerk youtrack-clerk zammad-clerk; do
