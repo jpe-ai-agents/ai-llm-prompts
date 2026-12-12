@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.181.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.180.0...v1.181.0) (2026-12-12)
+
+
+### Features
+
+* **youtrack-clerk:** add YouTrack working rules ([#805](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/805)) ([06dcbb7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/06dcbb7b26abed1b07dd4d0cf1961ba9493d7b1d))
+
 ## [1.180.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.179.1...v1.180.0) (2026-12-11)
 
 
