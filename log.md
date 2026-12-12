@@ -2,8 +2,8 @@
 
 ## 2026-12-12
 
-* **Feature (automation)**: The agent sandbox's ZCode preflight prompt lives in the catalog as
-  agent-sandbox-zcode-preflight.md; the sandbox reads it instead of carrying the text itself.
+* **Feature (automation)**: The catalog holds agent-sandbox-zcode-preflight.md, the one-line ZCode preflight prompt
+  for the agent sandbox.
 
 ## 2026-12-11
 
