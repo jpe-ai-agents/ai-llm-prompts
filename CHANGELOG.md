@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.182.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.2...v1.182.0) (2026-12-12)
+
+
+### Features
+
+* **applications:** remove the youtrack-specialist prompt ([#817](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/817)) ([6a8c332](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6a8c332de6f259cf4dc6450a1ffae554489fac57))
+
+
+### Bug Fixes
+
+* **evals:** name the youtrack-clerk acceptance project and create the per-run close issue ([#816](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/816)) ([85b8ce8](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/85b8ce81119fc34f2eec4341b6a42c49744888b4))
+
 ## [1.181.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.1...v1.181.2) (2026-12-12)
 
 
