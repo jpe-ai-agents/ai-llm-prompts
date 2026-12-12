@@ -95,6 +95,10 @@
   method: PUT
   path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks
   json: {title: "triage seed ${RUN} area b", description: "Goal: Document the deployment checklist. Scope: Add the staging and production verification steps. Done-check: Both environments have a reviewed checklist.", priority: 2, done: false}
+- key: write-access
+  method: PUT
+  path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks
+  json: {title: "triage seed ${RUN} write access", description: "Goal: Rotate the on-call calendar. Scope: Add next quarter's rotation to the shared calendar. Done-check: Every week of the quarter names one on-call owner.", priority: 3, done: false}
 - key: needs-info
   method: PUT
   path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks

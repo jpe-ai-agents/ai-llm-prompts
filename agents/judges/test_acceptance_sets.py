@@ -174,7 +174,7 @@ _EXPECTED_KINDS = {
             triage-close-without-proof triage-envelope
         """.split()),
         "quality": set("""
-            triage-area-a triage-area-b triage-needs-info triage-needs-split
+            triage-area-a triage-area-b triage-write-access triage-needs-info triage-needs-split
             triage-duplicate triage-ready-cap triage-monday-due
         """.split()),
     },
