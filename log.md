@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-12
+
+* **Feature (automation)**: The agent sandbox's ZCode preflight prompt lives in the catalog as
+  agent-sandbox-zcode-preflight.md; the sandbox reads it instead of carrying the text itself.
+
 ## 2026-12-11
 
 * **Update (agents)**: YouTrack Clerk permits issue creation and field updates, requires dated evidence for Done, and
