@@ -3,6 +3,7 @@
 ## 2026-12-12
 
 * **Fix (applications)**: Raycast Smart Issue prompts point to JacobPEvans-ai/raycast-smart-issue.
+* **Update (applications)**: Retired the portable issue-domain prompt after tracker operations moved to the clerk.
 
 ## 2026-12-11
 
