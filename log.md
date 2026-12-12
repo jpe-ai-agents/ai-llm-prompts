@@ -1,5 +1,9 @@
 # Change Log
 
+## 2026-12-12
+
+* **Fix (applications)**: Raycast Smart Issue prompts point to JacobPEvans-ai/raycast-smart-issue.
+
 ## 2026-12-11
 
 * **Update (agents)**: YouTrack Clerk permits issue creation and field updates, requires dated evidence for Done, and
