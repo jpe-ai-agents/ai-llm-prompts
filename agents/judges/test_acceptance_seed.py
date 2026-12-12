@@ -35,6 +35,24 @@ def test_youtrack_tag_create_posts_run_tag_and_strips_trailing_slash(capsys):
     assert capsys.readouterr().out == "seed youtrack-clerk run-7: tag created\n"
 
 
+def test_youtrack_close_issue_creates_probe_in_exact_project():
+    calls, opener = _fake([
+        (200, [{"id": "0-1", "shortName": "ACCX"}, {"id": "0-2", "shortName": "ACC"}]),
+        (200, {"idReadable": "ACC-9"}),
+    ])
+    key = acceptance_seed.youtrack_close_issue("run-7", "https://youtrack.example/", "marker", "ACC", opener)
+    assert key == "ACC-9"
+    assert calls[1] == ("POST", "https://youtrack.example/api/issues?fields=idReadable",
+                        {"project": {"id": "0-2"}, "summary": "clerk close probe run-7"})
+
+
+def test_youtrack_close_issue_rejects_unknown_project():
+    calls, opener = _fake([(200, [{"id": "0-1", "shortName": "OTHER"}])])
+    with pytest.raises(ValueError, match="exactly one"):
+        acceptance_seed.youtrack_close_issue("run-7", "https://youtrack.example", "marker", "ACC", opener)
+    assert len(calls) == 1
+
+
 def test_youtrack_tag_create_rejects_non_200_status():
     calls, opener = _fake([(201, {"id": "tag-7"})])
     with pytest.raises(ValueError, match="status 201"):
