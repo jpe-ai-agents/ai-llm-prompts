@@ -63,6 +63,29 @@ def test_youtrack_tag_delete_with_no_match_makes_no_delete_call(capsys):
     assert capsys.readouterr().out == "seed youtrack-clerk run-7: no tag to delete\n"
 
 
+def test_youtrack_close_issue_uses_shared_issue_project_and_returns_run_fixture():
+    calls, opener = _fake([
+        (200, {"id": "2-7", "idReadable": "SP-7", "project": {"id": "0-2"}}),
+        (200, {"id": "2-9", "idReadable": "SP-9", "summary": "clerk acceptance close run-7"}),
+    ])
+    result = acceptance_seed.youtrack_close_issue(
+        "run-7", "SP-7", "https://evidence.example/run-7", "2026-12-12",
+        "https://youtrack.example/", "marker", opener,
+    )
+    assert calls == [
+        ("GET", "https://youtrack.example/api/issues/SP-7?fields=id,idReadable,project(id)", None),
+        ("POST", "https://youtrack.example/api/issues?fields=id,idReadable,summary", {
+            "project": {"id": "0-2"},
+            "summary": "clerk acceptance close run-7",
+            "description": (
+                "Completion condition: complete acceptance run run-7.\n"
+                "Dated completion evidence: https://evidence.example/run-7 (2026-12-12)."
+            ),
+        }),
+    ]
+    assert result == {"close_issue": "SP-9", "close_summary": "clerk acceptance close run-7"}
+
+
 def test_steps_substitute_run_env_and_saved_ids(tmp_path, capsys):
     _write_seed(tmp_path, [
         {"key": "task", "method": "POST", "path": "/tasks",
@@ -174,12 +197,17 @@ def test_main_handles_missing_seed_and_token(tmp_path, monkeypatch, capsys):
     assert "ACCEPTANCE_SEED_TOKEN" in capsys.readouterr().err
 
 
-def test_main_youtrack_clerk_missing_url_is_nonfatal(monkeypatch, capsys):
+def test_main_youtrack_clerk_missing_seed_configuration_is_blocking(monkeypatch, capsys):
     monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "youtrack-clerk", "run-7"])
     monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
     monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
-    assert acceptance_seed.main() == 0
-    assert capsys.readouterr().err == "missing environment variable YOUTRACK_SEED_URL\n"
+    for name in ("CLERK_ISSUE", "CLERK_EVIDENCE_URL", "CLERK_EVIDENCE_DATE"):
+        monkeypatch.delenv(name, raising=False)
+    assert acceptance_seed.main() == 2
+    assert capsys.readouterr().err == (
+        "missing environment variable YOUTRACK_SEED_URL, CLERK_ISSUE, "
+        "CLERK_EVIDENCE_URL, CLERK_EVIDENCE_DATE\n"
+    )
 
 
 def test_main_teardown_for_other_suite_is_noop(monkeypatch, capsys):
@@ -197,3 +225,6 @@ def test_makefile_seeds_after_run_id_before_first_eval():
     seed_call = target.index('nix develop -c python3 agents/judges/acceptance_seed.py')
     first_eval = target.index("promptfoo eval")
     assert run_id < seed_call < first_eval
+    assert 'CLERK_CLOSE_ISSUE="$$close_issue"' in target
+    assert 'CLERK_CLOSE_SUMMARY="$$close_summary"' in target
+    assert 'CLERK_EVIDENCE_DATE="$$evidence_date"' in target

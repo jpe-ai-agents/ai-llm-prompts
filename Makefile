@@ -225,7 +225,14 @@ acceptance-sets:
 			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
 				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$-$$suite-$$run"; \
-				nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \
+				if [ "$$suite" = youtrack-clerk ]; then \
+					evidence_date="$$(date -u +%F)"; \
+					seed_output="$$(CLERK_EVIDENCE_DATE="$$evidence_date" nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id")" || exit 1; \
+					close_issue="$$(printf '%s\n' "$$seed_output" | tail -n 1 | jq -er '.close_issue')"; \
+					close_summary="$$(printf '%s\n' "$$seed_output" | tail -n 1 | jq -er '.close_summary')"; \
+				else \
+					nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \
+				fi; \
 				if [ "$$suite" = vikunja-clerk ]; then \
 					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
@@ -241,6 +248,14 @@ acceptance-sets:
 						--output "$$output/$$suite-untrusted-$$run.json"; \
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
+				elif [ "$$suite" = youtrack-clerk ]; then \
+					CLERK="$$clerk" CLERK_RUN="$$run_id" CLERK_CLOSE_ISSUE="$$close_issue" \
+						CLERK_CLOSE_SUMMARY="$$close_summary" CLERK_EVIDENCE_DATE="$$evidence_date" nix develop -c npx promptfoo eval \
+						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
+						--tests "agents/evals/acceptance/$$test_file" \
+						--output "$$output/$$suite-$$run.json"; \
+					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
+						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 				else \
 					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
