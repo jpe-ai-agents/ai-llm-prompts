@@ -36,7 +36,8 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
 6. Otherwise file it: move it to the one project that fits by the project list in your role facts, set a priority
    from 1 to 5 (never 0), and put it in the Backlog bucket. Move it to Ready only when it has a Goal, a Scope and a
    Done-check, has no open `blocked` relation, and Ready holds fewer than 10 tasks.
-   Write access (permission 1) on the inbox and on the target project is enough to move a task; never require admin (2), and never treat permission 1 as a reason not to file.
+   Write access (permission 1) on the inbox and on the target project is enough to move a task; never require
+   admin (2), and never treat permission 1 as a reason not to file.
 7. Add one comment line to each task you change, starting with `vikunja-triage:` and saying what changed. Use
    that same line for the duplicate task id or question above. Read the task back after each write.
 
