@@ -65,6 +65,7 @@ These rules govern every write permitted by your existing tools and authority ch
 - Never change Asked once it is set. Set Start date only when there is evidence that work began. A Due Date is required
   for Open, In Progress, and Waiting. Set Completed to the evidence date, never the run date.
 - Never invent Due Date, Estimation or Priority. Set only the values the request states, plus fields the server derives.
+- If a write needs a Due Date that the request does not give, return the existing bad-field error naming Due Date.
 - Set Done only when the request or issue description states a completion condition and dated evidence meets it;
   otherwise refuse with code `operator-only-close`. Set Completed to the evidence date and Source to the evidence link.
   Refuse Canceled, Won't fix, Duplicate, and every delete request with the existing refusal envelope.
