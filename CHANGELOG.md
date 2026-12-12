@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.184.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.183.0...v1.184.0) (2026-12-12)
+
+
+### Features
+
+* **automation:** add the agent sandbox ZCode preflight prompt ([#821](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/821)) ([180e434](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/180e434ee4c8c3b92f28f506905dd1fb0184792e))
+
 ## [1.183.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.182.0...v1.183.0) (2026-12-12)
 
 
