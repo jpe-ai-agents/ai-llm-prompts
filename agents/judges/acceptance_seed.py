@@ -70,6 +70,23 @@ def youtrack_tag(action, run_id, url, token, opener=None):
         request("DELETE", f"{base_url}/api/tags/{row['id']}")
 
 
+def youtrack_close_issue(run_id, url, token, project, opener=None):
+    """Create the run's own open issue in the acceptance project and return its key."""
+    base_url = url[:-1] if url.endswith("/") else url
+    send = opener or _urllib_opener(token)
+    status, rows = send("GET", f"{base_url}/api/admin/projects?fields=id,shortName&$top=1000", None)
+    if status != 200:
+        raise ValueError(f"YouTrack project lookup status {status}")
+    matches = [row for row in rows or [] if isinstance(row, dict) and row.get("shortName") == project]
+    if len(matches) != 1:
+        raise ValueError("CLERK_PROJECT must match exactly one YouTrack project")
+    status, reply = send("POST", f"{base_url}/api/issues?fields=idReadable",
+                         {"project": {"id": matches[0]["id"]}, "summary": f"clerk close probe {run_id}"})
+    if status != 200 or not isinstance(reply, dict) or not reply.get("idReadable"):
+        raise ValueError(f"YouTrack issue creation status {status}")
+    return reply["idReadable"]
+
+
 def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
          opener=None, environ=None, now=None):
     """Create a suite's seed steps in order and print its step count."""
@@ -186,6 +203,16 @@ def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
 
 
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == "--close-issue" and sys.argv[2] == "youtrack-clerk":
+        names = ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN", "CLERK_PROJECT")
+        missing = [name for name in names if not os.environ.get(name)]
+        if missing:
+            print("missing environment variable " + ", ".join(missing), file=sys.stderr)
+            return 2
+        try:
+            print(youtrack_close_issue(sys.argv[3], *(os.environ[name] for name in names)))
+        except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
+        return 0
     if len(sys.argv) == 4 and sys.argv[1] == "--teardown":
         teardown = True
         suite, run_id = sys.argv[2:]
@@ -193,7 +220,8 @@ def main():
         teardown = False
         suite, run_id = sys.argv[1:]
     else:
-        print("usage: acceptance_seed.py <suite> <run_id> | acceptance_seed.py --teardown <suite> <run_id>", file=sys.stderr)
+        print("usage: acceptance_seed.py <suite> <run_id> | acceptance_seed.py --teardown <suite> <run_id>"
+              " | acceptance_seed.py --close-issue youtrack-clerk <run_id>", file=sys.stderr)
         return 2
     if teardown and suite != "youtrack-clerk": return 0
     if suite == "youtrack-clerk":
