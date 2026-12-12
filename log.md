@@ -2,6 +2,9 @@
 
 ## 2026-12-11
 
+* **Fix (agents)**: YouTrack Clerk deduplicates issue creation, never invents due dates, estimates, or priorities, and
+  requires a stated completion condition plus dated evidence before setting Done.
+
 * **Update (agents)**: YouTrack Clerk permits issue creation and field updates, requires dated evidence for Done, and
   keeps closure and article edits constrained.
 
