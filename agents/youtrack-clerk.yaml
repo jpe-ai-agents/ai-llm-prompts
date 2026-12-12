@@ -10,6 +10,7 @@ acted_signal: readback-verified issue receipt or actionable refusal
 privacy_class: private
 identity: agent-youtrack-clerk
 api_key_ref: openbao://agent-key/youtrack-clerk
+caller_route: a2a
 tier: 1
 mcp_servers: [youtrack]
 tools:
