@@ -2,6 +2,12 @@
 
 ## 2026-12-13
 
+* **Feature (automation)**: The queue-hygiene group adds four portable, tool-neutral prompts: one shared difficulty
+  scale with exactly four levels, applied as `difficulty: <level>` on tracker items and pull requests alike, plus
+  skills that find duplicates (search titles, key terms and linked items; link the pair and close the newer against
+  the older), categorize and label items (type, area, difficulty), and close stale items with required evidence and
+  a fixed comment shape.
+
 * **Fix (agents)**: Keep tracker reads strictly read-only and do not add audit comments.
 
 * **Fix (agents)**: Include every required field in the shared clerk reply example.
