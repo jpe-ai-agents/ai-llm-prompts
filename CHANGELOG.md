@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.185.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.185.0...v1.185.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* complete clerk envelopes and read-only tracker reads ([#825](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/825)) ([19ec75b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/19ec75bc36e326620104266899ffbf0cf8550244))
+
 ## [1.185.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.184.0...v1.185.0) (2026-12-13)
 
 
