@@ -16,7 +16,7 @@ PROMPT_SOURCES = [
 ]
 GENERATED = [
     ROOT / "agents" / "hermes" / "slack-output.md",
-    ROOT / "agents" / "hermes" / "slack-clerk.soul.md",
+    ROOT / "agents" / "hermes" / "slack-clerk.prompt.md",
 ]
 LINKED_RULE = ROOT / "auto-ai-agent" / "instructions" / "agentsmd" / "rules" / "agent-notifications.md"
 # Generated trees: their text is the render output, and check-hermes and check-dify prove it matches the source.

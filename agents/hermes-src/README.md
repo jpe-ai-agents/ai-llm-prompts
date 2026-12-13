@@ -1,6 +1,6 @@
 # Hermes profile souls
 
-`soul.tmpl` renders one `SOUL.md` for each agent definition that has a Hermes prompt at
+`soul.tmpl` renders one `<name>.prompt.md` file for each agent definition that has a Hermes prompt at
 `agents/prompts/hermes/<name>.md`. A soul is the shared tracker fragment `agents/prompts/shared/trackers.md`, then
 the shared reply envelope fragment `agents/prompts/shared/clerk-envelope.md`, then the fragments its profile or agent definition lists in
 `soul_fragments` (the `deleter` profile adds `agents/prompts/shared/deleter.md`), then that Hermes prompt. Every part
@@ -20,7 +20,9 @@ Run the targets inside the repository dev shell, which provides gomplate, yq and
 
 ## Usage
 
-- `make render-hermes` writes `agents/hermes/<name>.soul.md` and `agents/hermes/manifest.json`.
+- `make render-hermes` writes `agents/hermes/<name>.prompt.md` and `agents/hermes/manifest.json`.
+- The rendered files are named `<name>.prompt.md`; a deployment finds each one by its manifest entry and installs it
+  in its own prompt slot (Hermes calls that slot SOUL.md).
 - `make check-hermes` renders again and fails on any drift, missing file or extra file. `make test` runs it.
 
 The manifest is sorted by name. Entries without Hermes-specific tool metadata contain `{name, path, sha256}`. An

@@ -70,8 +70,8 @@ def _findings(path: Path) -> Counter[tuple[str, str, str]]:
 
 def test_shared_fragments_are_the_byte_exact_prefix_of_each_soul():
     shared = b"\n\n".join(_prompt_body(path) for path in SHARED_FRAGMENTS)
-    for soul_path in sorted((ROOT / "agents/hermes").glob("*.soul.md")):
-        name = soul_path.name.removesuffix(".soul.md")
+    for soul_path in sorted((ROOT / "agents/hermes").glob("*.prompt.md")):
+        name = soul_path.name.removesuffix(".prompt.md")
         prompt = _prompt_body(f"agents/prompts/hermes/{name}.md")
         source = yaml.safe_load((ROOT / f"agents/{name}.yaml").read_text())
         extends = source.get("extends")
@@ -95,7 +95,7 @@ def test_souls_have_no_new_run_specific_literals():
         expected[(entry["path"], entry["kind"], entry["match"])] += 1
 
     actual: Counter[tuple[str, str, str]] = Counter()
-    for soul_path in sorted((ROOT / "agents/hermes").glob("*.soul.md")):
+    for soul_path in sorted((ROOT / "agents/hermes").glob("*.prompt.md")):
         actual.update(_findings(soul_path))
 
     new = actual - expected
