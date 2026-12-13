@@ -26,6 +26,7 @@ in GitHub Actions on a GitHub App token — so it and the one fragment it includ
 * [Thread Triage](ai-workflows-thread-triage.prompt.yml) - Pull-request review-thread triage.
 * [Testing Agents](testing/index.md) - Portable instruction bodies for specialized browser and UI-testing agents.
 * [CI Workbook](ci-workbook/index.md) - Known CI failure signatures with their class, match pattern and fix recipe.
+* [Queue Hygiene](queue-hygiene/index.md) - Portable, tool-neutral skills for duplicate, label, and stale-item hygiene on any tracker queue.
 * [DRY Enforcer Agent](ai-workflows-agent-dry-enforcer.md) - Dormant Copilot agent profile for code simplification and DRY enforcement.
 * [Issue Analyst Agent](ai-workflows-agent-issue-analyst.md) - Dormant Copilot agent profile for issue-intent analysis.
 * [Label Expert Agent](ai-workflows-agent-label-expert.md) - Dormant Copilot agent profile for canonical issue labeling.
