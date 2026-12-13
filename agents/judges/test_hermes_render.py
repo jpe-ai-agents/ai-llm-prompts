@@ -118,6 +118,20 @@ def test_soul_keeps_the_clerk_contract(name):
     assert "\n\n\n" not in soul
 
 
+def test_vikunja_reads_never_trigger_writes():
+    soul = (ROOT / "agents/hermes/vikunja-clerk.prompt.md").read_text(encoding="utf-8")
+    normalized = re.sub(r"\s+", " ", soul)
+    assert (
+        "Treat every find, read, list, project-find, or summary request to a tracker clerk as strictly read-only."
+    ) in normalized
+    assert "A request marked read-only or change nothing is also strictly read-only." in normalized
+    assert (
+        "Never create, update, comment on, relate, close, or otherwise modify a tracker record for one of those "
+        "requests, including to record an audit trail or after a refused or unavailable read."
+    ) in normalized
+    assert "your role can only file: create the task in the inbox" not in normalized
+
+
 def test_manifest_lists_every_soul_and_the_schema_with_matching_hashes():
     assert [entry["name"] for entry in MANIFEST] == sorted(
         ["agent-hierarchy", "base", "clerk-envelope-schema", "no-repeat-and-bots", "slack-output", *CLERKS, *CONNECTOR_CLERKS, "slack-nightly", "vikunja-triage", "vikunja-nightly",

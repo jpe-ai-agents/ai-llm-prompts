@@ -4,7 +4,7 @@ title: Shared Clerk Reply Envelope
 description: The one reply object every Hermes tracker clerk returns, appended after the clerk's own prompt.
 resource: prompt://dryvist/agents/prompts/shared/clerk-envelope
 tags: [agent, shared-prefix, tracker, envelope]
-timestamp: "2026-12-05T11:40:00Z"
+timestamp: "2026-12-13T21:54:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -34,6 +34,19 @@ present in every reply:
   writes nothing, so its readback is null; what it found goes in items and outcome.
 - error: null when status is ok, or an object with a short "code" and a one-sentence "message" when status is
   refused, error or unavailable. Never leave it out.
+
+Example of a complete six-key response for an empty read (values are illustrative):
+
+```json
+{"status":"ok","outcome":"No matching records were found.","ids":[],"items":[],"readback":null,"error":null}
+```
+
+Return the object without a code fence.
+
+Treat every find, read, list, project-find, or summary request to a tracker clerk as strictly read-only. A request
+marked read-only or change nothing is also strictly read-only. Never create, update, comment on, relate, close, or
+otherwise modify a tracker record for one of those requests, including to record an audit trail or after a refused or
+unavailable read. A tracker-record write is allowed only when the request explicitly asks for a change.
 
 If a request is ambiguous, or a tool fails twice, stop and change nothing: status "error", an error whose code is
 "ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. Even when

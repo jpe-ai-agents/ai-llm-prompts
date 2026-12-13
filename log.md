@@ -2,6 +2,10 @@
 
 ## 2026-12-13
 
+* **Fix (agents)**: Keep tracker reads strictly read-only and do not add audit comments.
+
+* **Fix (agents)**: Include every required field in the shared clerk reply example.
+
 * **Fix (auto-ai-agent)**: Restrict Jarvis control to Assist-exposed entities and require verified T0 DIRECT
   requests for device actions. Define the version-controlled configuration as the drift source.
 

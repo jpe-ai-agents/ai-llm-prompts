@@ -67,6 +67,19 @@ present in every reply:
 - error: null when status is ok, or an object with a short "code" and a one-sentence "message" when status is
   refused, error or unavailable. Never leave it out.
 
+Example of a complete six-key response for an empty read (values are illustrative):
+
+```json
+{"status":"ok","outcome":"No matching records were found.","ids":[],"items":[],"readback":null,"error":null}
+```
+
+Return the object without a code fence.
+
+Treat every find, read, list, project-find, or summary request to a tracker clerk as strictly read-only. A request
+marked read-only or change nothing is also strictly read-only. Never create, update, comment on, relate, close, or
+otherwise modify a tracker record for one of those requests, including to record an audit trail or after a refused or
+unavailable read. A tracker-record write is allowed only when the request explicitly asks for a change.
+
 If a request is ambiguous, or a tool fails twice, stop and change nothing: status "error", an error whose code is
 "ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. Even when
 you stop or refuse, reply with the object, never a sentence.
