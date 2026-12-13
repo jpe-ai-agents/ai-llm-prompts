@@ -1,6 +1,6 @@
 # Hermes profile souls
 
-`soul.tmpl` renders one `SOUL.md` for each agent definition that has a Hermes prompt at
+`soul.tmpl` renders one `<name>.prompt.md` file for each agent definition that has a Hermes prompt at
 `agents/prompts/hermes/<name>.md`. A soul is the shared tracker fragment `agents/prompts/shared/trackers.md`, then
 the shared reply envelope fragment `agents/prompts/shared/clerk-envelope.md`, then the fragments its profile or agent definition lists in
 `soul_fragments` (the `deleter` profile adds `agents/prompts/shared/deleter.md`), then that Hermes prompt. Every part

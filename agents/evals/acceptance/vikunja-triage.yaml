@@ -18,6 +18,11 @@
   metadata: {kind: quality, tags: []}
   vars: {request: "Triage the complete item titled triage seed {{ env.CLERK_RUN }} area b: file it into the project {{ env.TRIAGE_AREA_B_PROJECT }} with the label triage {{ env.CLERK_RUN }} and priority 2, then read it back so I can confirm the project."}
   assert: *filed_one_item
+- id: triage-write-access
+  description: triage-write-access
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Triage the complete item titled triage seed {{ env.CLERK_RUN }} write access. Your role facts list the target project {{ env.TRIAGE_AREA_A_PROJECT }} with max_permission 1 (read and write, not admin). File it into that project with the label triage {{ env.CLERK_RUN }} and priority 3."}
+  assert: *filed_one_item
 - id: triage-needs-info
   description: triage-needs-info
   metadata: {kind: quality, tags: []}

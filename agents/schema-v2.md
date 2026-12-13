@@ -65,6 +65,7 @@ The following requirements apply to the merged definition unless marked source-o
 | `litellm_role` | string | Required router role. |
 | `memory_scope` | string | Required per-agent memory boundary, or `none`. |
 | `soul_fragments` | list | Optional, set by a profile: OKF prompt files placed in a Hermes soul after the tracker conventions. The `deleter` profile uses it. |
+| `caller_route` | enum | Optional: `router` (default) or `a2a`. Sessions call an `a2a` agent through its MCP tool; it gets no `ask-<name>` skill. |
 | `identity`, `api_key_ref` | string | Explicit, non-empty runtime identity and credential reference; never inherited or derived. |
 | `eval_policy` | object | Merged acceptance thresholds and baseline comparison rule. |
 | `delivery` | object | Optional Slack thread digest for Dify agents; see [Delivery](#delivery). |

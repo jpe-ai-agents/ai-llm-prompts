@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-12
+
+* **Fix (applications)**: Raycast Smart Issue prompts point to JacobPEvans-ai/raycast-smart-issue.
+* **Update (applications)**: Retired the portable issue-domain prompt after tracker operations moved to the clerk.
+* **Feature (automation)**: The catalog holds agent-sandbox-zcode-preflight.md, the one-line ZCode preflight prompt
+  for the agent sandbox.
+
 ## 2026-12-11
 
 * **Update (agents)**: YouTrack Clerk permits issue creation and field updates, requires dated evidence for Done, and

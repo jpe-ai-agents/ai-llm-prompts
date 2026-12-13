@@ -1,5 +1,45 @@
 # Changelog
 
+## [1.184.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.183.0...v1.184.0) (2026-12-12)
+
+
+### Features
+
+* **automation:** add the agent sandbox ZCode preflight prompt ([#821](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/821)) ([180e434](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/180e434ee4c8c3b92f28f506905dd1fb0184792e))
+
+## [1.183.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.182.0...v1.183.0) (2026-12-12)
+
+
+### Features
+
+* **agents:** add caller_route and route youtrack-clerk over A2A ([#819](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/819)) ([b9e5f9a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b9e5f9ad3618d68758838e530a35ee8260d40718))
+
+## [1.182.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.2...v1.182.0) (2026-12-12)
+
+
+### Features
+
+* **applications:** remove the youtrack-specialist prompt ([#817](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/817)) ([6a8c332](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6a8c332de6f259cf4dc6450a1ffae554489fac57))
+
+
+### Bug Fixes
+
+* **evals:** name the youtrack-clerk acceptance project and create the per-run close issue ([#816](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/816)) ([85b8ce8](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/85b8ce81119fc34f2eec4341b6a42c49744888b4))
+
+## [1.181.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.1...v1.181.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **vikunja-triage:** file inbox items with write access instead of requiring admin ([#801](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/801)) ([e7695ef](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e7695efc52a68da9d18d51d9003d04bbe52b4cbf))
+
+## [1.181.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.181.0...v1.181.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** never invent fields; Done needs a stated condition; dedupe creates ([#808](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/808)) ([6b807d7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6b807d79d0f2e457e988ada069afa93a2abc09e4))
+
 ## [1.181.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.180.0...v1.181.0) (2026-12-12)
 
 
