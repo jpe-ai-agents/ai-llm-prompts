@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-13
+
+* **Feature (auto-ai-agent)**: Added the Jarvis smart-home administrator persona and the Hermes jarvis card; the shared
+  agent hierarchy names Jarvis among the personal agents.
+
 ## 2026-12-12
 
 * **Fix (applications)**: Raycast Smart Issue prompts point to JacobPEvans-ai/raycast-smart-issue.
