@@ -1,5 +1,13 @@
 # Change Log
 
+## 2026-12-13
+
+* **Fix (auto-ai-agent)**: Restrict Jarvis control to Assist-exposed entities and require verified T0 DIRECT
+  requests for device actions. Define the version-controlled configuration as the drift source.
+
+* **Feature (auto-ai-agent)**: Added the Jarvis smart-home administrator persona and the Hermes Jarvis card; the shared
+  agent hierarchy names Jarvis among the personal agents.
+
 ## 2026-12-12
 
 * **Fix (applications)**: Raycast Smart Issue prompts point to JacobPEvans-ai/raycast-smart-issue.

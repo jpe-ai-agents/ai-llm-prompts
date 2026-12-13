@@ -7,6 +7,7 @@ Prompts for continuously running local agents, shared autonomous behavior, monit
 * [Autonomous Agent Base](autonomous-base.md) - Shared behavioral base for autonomous engineering agents.
 * [Donna Surface](donna.md) - Donna identity and operating tone: executive-assistant archetype, response shapes, and interaction boundaries.
 * [Pepper Surface](pepper.md) - Project manager identity, issue-scoped evidence review, and interaction boundaries.
+* [Jarvis Surface](jarvis.md) - Smart-home administrator identity, hub access and reporting, and interaction boundaries.
 * [GitHub specialist](github-specialist.md) - Platform-neutral GitHub operations prompt with tiered authority and verified results.
 * [Hermes direct-cron reporting footer](hermes-direct-cron-footer.md) - Evidence and report-shape contract appended to every direct-cron prompt.
 * [Hermes direct-cron footer, quiet when healthy](hermes-direct-cron-footer-quiet.md) - Same contract for a job whose all-clear goes to a quiet channel.
