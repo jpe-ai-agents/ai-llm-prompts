@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.185.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.184.0...v1.185.0) (2026-12-13)
+
+
+### Features
+
+* **agents:** document the Jarvis smart-home assistant ([#823](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/823)) ([543b292](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/543b2925f4a93034f18966388e2ae112e7afb5e2))
+
 ## [1.184.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.183.0...v1.184.0) (2026-12-12)
 
 
