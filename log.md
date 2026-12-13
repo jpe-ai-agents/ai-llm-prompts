@@ -2,6 +2,9 @@
 
 ## 2026-12-13
 
+* **Fix (auto-ai-agent)**: Restrict Jarvis control to Assist-exposed entities and require verified T0 DIRECT
+  requests for device actions. Define the version-controlled configuration as the drift source.
+
 * **Feature (auto-ai-agent)**: Added the Jarvis smart-home administrator persona and the Hermes jarvis card; the shared
   agent hierarchy names Jarvis among the personal agents.
 
