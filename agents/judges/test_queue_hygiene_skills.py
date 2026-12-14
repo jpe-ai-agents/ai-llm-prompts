@@ -11,6 +11,12 @@ ROOT = Path(__file__).resolve().parents[2]
 GROUP = ROOT / "automation" / "queue-hygiene"
 SCALE = "difficulty-scale.md"
 LEVELS = ("trivial", "easy", "moderate", "hard")
+SCALE_DEFINITIONS = {
+    "trivial": "One mechanical step with nothing to decide, finished in a few minutes.",
+    "easy": "One small change in one place, with a clear way to check it.",
+    "moderate": "A few coordinated changes in more than one place, each checkable on its own.",
+    "hard": "Design work, or a change whose full extent stays unknown until the work starts.",
+}
 REQUIRED_FIELDS = (
     "type", "title", "description", "resource", "tags", "timestamp",
     "status", "consumers", "render", "source_history",
@@ -46,7 +52,7 @@ def test_scale_defines_exactly_the_four_levels_with_a_definition_and_an_example(
     rows = re.findall(r"^\| `difficulty: ([a-z]+)` \| (.*?) \| (.*?) \|$", body, re.M)
     assert tuple(row[0] for row in rows) == LEVELS
     for level, definition, example in rows:
-        assert definition.endswith("."), level
+        assert definition == SCALE_DEFINITIONS[level], (level, definition)
         assert example.endswith("."), level
         assert "difficulty" not in definition.lower(), f"{level} defines itself with the label form"
 
