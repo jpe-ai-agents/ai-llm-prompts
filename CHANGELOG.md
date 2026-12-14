@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.188.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.187.0...v1.188.0) (2026-12-14)
+
+
+### Features
+
+* **routing:** name the untrusted-job sandbox runner ([#840](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/840)) ([c26617d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/c26617d4fa71bac19ec52eac03c316ee5e9cf910))
+
 ## [1.187.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.3...v1.187.0) (2026-12-14)
 
 
