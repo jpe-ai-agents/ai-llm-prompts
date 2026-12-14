@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.186.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.185.1...v1.186.0) (2026-12-14)
+
+
+### Features
+
+* **automation:** harden queue-hygiene skills with per-run limits and stricter duplicate evidence ([#830](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/830)) ([a12667c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a12667c802fc2438013a836c72fd5195234f0280))
+
 ## [1.185.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.185.0...v1.185.1) (2026-12-13)
 
 
