@@ -1,0 +1,44 @@
+description: Tracker clerk acceptance through the A2A HTTP endpoint
+prompts:
+  - "{{request}}"
+providers:
+  - id: https
+    label: a2a
+    config:
+      url: "{{env.ASK_AGENT_A2A_URL}}"
+      method: POST
+      headers:
+        A2A-Version: "1.0"
+        Content-Type: application/json
+        Authorization: "{{env.ASK_AGENT_A2A_AUTHORIZATION}}"
+      body:
+        jsonrpc: "2.0"
+        id: "1"
+        method: SendMessage
+        params:
+          message:
+            role: ROLE_USER
+            messageId: "{{messageId}}"
+            parts:
+              - text: "{{prompt}}"
+          configuration:
+            returnImmediately: false
+      transformResponse: |
+        (json) => {
+          const messageText = json?.result?.task?.status?.message?.parts?.[0]?.text;
+          if (typeof messageText === "string") return messageText;
+          const artifactParts = json?.result?.task?.artifacts?.[0]?.parts ?? [];
+          const artifactText = artifactParts
+            .filter((part) => typeof part?.text === "string")
+            .map((part) => part.text)
+            .join("\n");
+          if (artifactText) return artifactText;
+          return JSON.stringify(json?.error ?? json);
+defaultTest:
+  options:
+    transformVars: "{ ...vars, messageId: context.uuid }"
+evaluateOptions:
+  maxConcurrency: 5
+  timeoutMs: 240000
+sharing: false
+writeLatestResults: false
