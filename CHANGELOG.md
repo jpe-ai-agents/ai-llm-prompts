@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.186.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.2...v1.186.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **acceptance:** youtrack-clerk suite for the closure policy, per-run fixtures and A2A transport ([#836](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/836)) ([3b9b89f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3b9b89fec2bcdb7a966cd4d72394d36f18fbd021))
+
 ## [1.186.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.1...v1.186.2) (2026-12-14)
 
 
