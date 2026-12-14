@@ -119,6 +119,8 @@ def test_duplicates_search_and_close_contract():
     assert "never close the original" in lowered
     assert "duplicate relation" in lowered, "the pair is linked before closing"
     assert "comment on the newer item" in lowered, "the close references the older item"
+    assert "read both items" in lowered, "nothing closes before both items are read"
+    assert "evidence for the match" in lowered, "the closing comment records why the pair matches"
 
 
 def test_stale_closure_contract():

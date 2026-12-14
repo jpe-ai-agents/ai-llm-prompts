@@ -49,12 +49,22 @@ the other, are related, not duplicates: relate them and change nothing else.
 
 When several older items match, the oldest open one is the original and every other match is a duplicate of it.
 
+## Read both items before anything closes
+
+Read both items in full before you act on a pair: the candidate original and the candidate duplicate. Search
+snippets and titles only nominate a pair; the match stands on what the two bodies, comments and links say. If
+either read leaves the match in doubt, the pair is related, not duplicates.
+
+Record the evidence for the match in the comment the close leaves: what each item says that shows both describe
+the same single underlying thing. Close nothing without that evidence in place.
+
 ## Link, then close the newer one
 
 1. Move onto the original what the newer item holds and the original lacks: details, steps to reproduce,
    reporter context. Say on the newer item what was moved.
 2. Link the two with the tracker's duplicate relation, from the newer item to the original, so both show it.
-3. Comment on the newer item, naming the original and saying in one line why this is a duplicate.
+3. Comment on the newer item, naming the original and giving the evidence for the match: what each item says
+   that shows both describe the same underlying thing.
 4. Close the newer item with that comment as its close note. Never close the original. When two items about one
    problem look equal in age, close neither and report both to the caller.
 
