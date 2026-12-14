@@ -100,9 +100,8 @@ and brief points here and never restates an executor order.
    An executor is eligible for a task when it may see the payload and offers everything the task needs: a local
    workspace, repository egress, or the open web. `[needs: network]` with `[repo: owner/repository]` marks work
    that must push to that repository; `[needs: network]` alone marks open-web work. A public sandbox takes a
-   brief whose whole text, shared boilerplate included, uses repository-relative paths and none of the words auth,
-   secret, credential, token, password or key. Work that must name a local path or touch credentials goes to a
-   local-workspace executor.
+   brief whose full text, boilerplate included, has repository-relative paths and no auth, secret, credential,
+   token, password or key; other work goes to a local-workspace executor.
 3. **The hook ranks dynamically.** Among the executors a task is eligible for, it picks the one with the most
    headroom against its pace, from live quota, price and peak data. No executor is a favourite in code or text;
    when the best subscription changes, nothing is edited and no person acts. Local models come first for small,
