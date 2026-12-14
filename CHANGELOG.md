@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.186.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.0...v1.186.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **evals:** ask for a Priority value the YouTrack projects define ([#832](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/832)) ([5f5e467](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5f5e467011e1782c7cbe960acd34bd72debc8eca))
+
 ## [1.186.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.185.1...v1.186.0) (2026-12-14)
 
 
