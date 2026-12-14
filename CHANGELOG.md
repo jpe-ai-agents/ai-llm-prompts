@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.187.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.3...v1.187.0) (2026-12-14)
+
+
+### Features
+
+* **jarvis:** control grouped devices only through their group ([#838](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/838)) ([7ad1f3e](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7ad1f3e20c1c4f46f92f4b018067f79663eea6dc))
+
 ## [1.186.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.2...v1.186.3) (2026-12-14)
 
 
