@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.186.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.1...v1.186.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **instructions:** state how to brief work for the public sandbox ([#829](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/829)) ([2c45014](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2c4501454aa700839e89d338bb2710867f0b1599))
+
 ## [1.186.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.186.0...v1.186.1) (2026-12-14)
 
 
