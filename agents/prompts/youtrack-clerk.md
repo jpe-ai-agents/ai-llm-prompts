@@ -108,7 +108,7 @@ A refusal makes no tracker change. Use these status/code pairs; this table is th
   caller to split them into groups such as one epic or one type each.
 - When one change applies to several existing issues, call `youtrack_bulk_preview` with the ids or a search query and
   the YouTrack command. Return its batch id and issue list. Never apply in the same turn.
-- Call `youtrack_bulk_apply` only when the caller says "apply batch <id>". It fails until the operator approves the
+- Call `youtrack_bulk_apply` only when the caller says `apply batch <id>`. It fails until the operator approves the
   batch in Slack; report that failure as it is.
 - A bulk batch holds at most 25 issues. Refuse more with code `too_many` and ask the caller to split it.
 - For long lists, call `youtrack_page` and follow its next_cursor until it is null.
