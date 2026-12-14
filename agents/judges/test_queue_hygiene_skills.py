@@ -92,11 +92,14 @@ def test_okf_frontmatter_matches_the_group_layout_with_unique_resources():
         resources.add(meta["resource"])
 
 
-def test_skills_name_no_product_and_refer_to_the_tracker():
+def test_skills_name_no_product():
     for path in [*prompts(), GROUP / "index.md"]:
         text = path.read_text(encoding="utf-8").casefold()
         for product in PRODUCTS:
             assert product not in text, f"{path.name} names {product}"
+
+
+def test_skills_refer_to_the_tracker():
     for path in prompts():
         assert "tracker" in contract(path)[1].casefold(), path.name
 

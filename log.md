@@ -6,8 +6,8 @@
   scale with exactly four levels, applied as `difficulty: <level>` on tracker items and pull requests alike, plus
   skills that find duplicates (search titles, key terms and linked items; read both items, record the evidence for
   the match, link the pair and close the newer against the older), categorize and label items (type, area,
-  difficulty), and close stale items with required evidence and a fixed comment shape. Each write skill changes at most 10 items per run and stops with a report when it reaches
-  the limit.
+  difficulty), and close stale items with required evidence and a fixed comment shape. Each write skill changes at
+  most 10 items per run and stops with a report when it reaches the limit.
 
 * **Fix (agents)**: Keep tracker reads strictly read-only and do not add audit comments.
 
