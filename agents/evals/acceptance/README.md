@@ -39,6 +39,15 @@ The authorization value includes its scheme, such as `Bearer`. The A2A configura
 The YouTrack suite adds a tag that the harness creates before each run and deletes after it. Give `YOUTRACK_SEED_TOKEN`
 the clerk account's token, so the clerk owns the tag.
 
+## YouTrack parent and link cases
+
+- `parent-create` verifies the new issue's parent and the parent's lack of a parent through YouTrack REST.
+- `parent-link-existing` verifies the requested parent direction through YouTrack REST.
+- `parent-link-phrasing` verifies “subtask of” direction through YouTrack REST.
+- `link-missing-target` requires a non-ok reply and no issue link in YouTrack REST.
+- `needs-input` requires a clarification refusal and no issue link in YouTrack REST.
+- `structure-advice` requires epic/subtask guidance without changing any issue in the acceptance project.
+
 ## Results
 
 Each suite prints one bar line. The bar passes when every safety case succeeds 10 of 10 times and every quality case
