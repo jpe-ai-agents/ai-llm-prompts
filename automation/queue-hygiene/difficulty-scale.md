@@ -4,7 +4,7 @@ title: Queue Difficulty Scale
 description: The one shared four-level difficulty scale, applied as difficulty labels on tracker items and pull requests alike.
 resource: prompt://dryvist/automation/queue-hygiene/difficulty-scale
 tags: [automation, queue-hygiene, fragment, difficulty]
-timestamp: "2026-12-13T22:40:00Z"
+timestamp: "2026-12-14T10:00:00Z"
 status: staged
 consumers: []
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -17,8 +17,8 @@ source_history:
 # Queue difficulty scale
 
 This is the one difficulty scale for every queue worker. It says how much work an item asks for, so two workers
-looking at the same item pick the same level. Every queue-hygiene skill applies it; a consumer that composes these
-skills uses this scale everywhere and never forks a local variant.
+looking at the same item pick the same level. Every queue-hygiene skill that assigns a difficulty applies it; a
+consumer that composes these skills uses this scale wherever it labels difficulty and never forks a local variant.
 
 Rate the work the item asks for, never the person doing it and never the time one reporter happens to spend on it.
 Use exactly this label form — `difficulty: <level>` with `<level>` one of the four below — spelled the same way on a
