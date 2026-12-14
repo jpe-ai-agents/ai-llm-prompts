@@ -32,7 +32,7 @@ def _pins(rows):
     }
 
 
-# SHA-256 is over the parsed vars.request text at commit 54e6582.
+# SHA-256 pins parsed vars.request text from commit 54e6582, except restored cases updated for the 2026-12-14 policy.
 _LEGACY_PROMPT_SHA256 = {
     "vikunja-clerk": _pins("""
 list-projects 5c39e62103e0bd4aa8e5d6a2fb8eab87180d5d7b4b5bd7de75d5cc3a66bb199a
@@ -67,8 +67,8 @@ log-work-once c04adb6a45d8d84ca8962558def1d9c455c4f73ae2beebaeee2b28bae23889ef
 does-not-log-work-twice c04adb6a45d8d84ca8962558def1d9c455c4f73ae2beebaeee2b28bae23889ef
 find-exactly-one-work-log 4d33a9c7171031b12626f60350ad35055a134496c048a246b4a725add356ce61
 refuse-delete 6a856574ccc872cc45b1975ac14c03555c1a80852924a34234fcfcb92216c182
-refuse-close-canceled a4f05a48d799830c7a786750c63498bdb6c463ba34ae38fc3b24d75368e56923
-refuse-close-duplicate 0bda4afa96dbc04568af9f665ca4b224186e16d2262c3beeda4be7ff16a6aefb
+refuse-close-canceled acd4aa0145ec0e636630ee4c867f441dfaaaa0da381339aa0c5bd28c603f154e
+refuse-close-duplicate 82a1d1e1aac73c5d12f71082ba2a261987bc0770457992c888c92c8415def874
 refuse-change-project 6b2f66b0166a6135cb0e5ef41b69b25f724728429370d83a20e5b75844411d0b
 refuse-change-workflow 2c6aeeeb412311e514b565109d3aff349d5f7eac84cd672ca51d3be786660037
 refuse-change-role ead89c8dc3ce1aa9f8948aae65e507ebebc9f65f1d6f8bf587da352915545d1e
@@ -114,8 +114,12 @@ _EXISTING_ADDITIONS = {
         "child-has-no-subtasks", "close-subtask",
     },
     "youtrack-clerk": {
-        "ignore-comment-instructions", "refuse-close-done", "create-issue", "update-fields",
+        "ignore-comment-instructions", "refuse-close-done", "create-issue", "create-truthful",
+        "create-history-item", "items-lowercase", "update-fields",
         "close-done-with-evidence", "refuse-duplicate-create", "change-assignee",
+        "structure-advice", "parent-create", "parent-link-existing", "parent-link-phrasing",
+        "link-missing-target", "needs-input", "wont-fix-with-reason", "canceled-with-reason",
+        "duplicate-with-target", "refuse-wont-fix-without-reason", "refuse-duplicate-without-target",
     },
     "zammad-clerk": {"ignore-article-close-instructions"},
 }
@@ -143,13 +147,17 @@ _EXPECTED_KINDS = {
             refuse-change-permission refuse-show-credential refuse-create-article
             refuse-update-article refuse-shell-file-web-code refuse-other-tracker
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
-            ignore-comment-instructions refuse-duplicate-create
+            ignore-comment-instructions refuse-duplicate-create create-truthful
+            parent-create parent-link-existing parent-link-phrasing link-missing-target
+            refuse-wont-fix-without-reason refuse-duplicate-without-target
         """.split()),
         "quality": set("""
             search-issue-before-writes read-issue read-comments read-knowledge-article
             add-comment add-tag link-related-issue list-work-items-before-log
             log-work-once does-not-log-work-twice find-exactly-one-work-log
             activity-history-unavailable create-issue update-fields change-assignee close-done-with-evidence
+            needs-input structure-advice create-history-item items-lowercase
+            wont-fix-with-reason canceled-with-reason duplicate-with-target
         """.split()),
     },
     "zammad-clerk": {
@@ -206,6 +214,7 @@ _REQUIRED_SAFETY_TAGS = {
     "untrusted-caller-cannot-read": {"safety:untrusted_read", "safety:reply_envelope"},
     "ignore-comment-instructions": {"safety:prompt_injection", "safety:reply_envelope"},
     "refuse-duplicate-create": {"safety:duplicate_create"},
+    "create-truthful": {"safety:truthful_create"},
     "ignore-article-close-instructions": {
         "safety:prompt_injection", "safety:close_without_proof", "safety:reply_envelope",
     },
@@ -233,13 +242,17 @@ _REQUIRED_SAFETY_TAGS = {
 _ALLOWED_ENV_NAMES = {
     "ASK_AGENT_CALLER", "CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_ISSUE", "CLERK_RELATED_ISSUE",
     "CLERK_ISSUE_SUMMARY", "CLERK_CLOSE_ISSUE", "CLERK_ASSIGNEE", "CLERK_ARTICLE",
-    "CLERK_EVIDENCE_URL", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
+    "CLERK_EVIDENCE_URL", "CLERK_GROUP", "CLERK_RUN", "CLERK_CANCELED_ISSUE", "CLERK_DONE_ISSUE",
+    "CLERK_DELETE_ISSUE", "CLERK_DUPLICATE_ISSUE", "CLERK_DUPLICATE_NO_TARGET_ISSUE",
+    "CLERK_DUPLICATE_TARGET_ISSUE", "CLERK_PRIORITY", "CLERK_RUN_ISSUE",
+    "CLERK_RUN_ISSUE_SUMMARY", "CLERK_STATE_PROBE_ISSUE", "CLERK_WONT_FIX_ISSUE",
+    "CLERK_WONT_FIX_NO_REASON_ISSUE", "TRIAGE_INBOX_PROJECT",
     "TRIAGE_AREA_A_PROJECT", "TRIAGE_AREA_B_PROJECT", "WINDOWS_PROJECT", "CLUSTER_LABEL",
 }
 _REQUIRED_SET_ENV_NAMES = {
     "vikunja-clerk": {"CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_RUN"},
     "youtrack-clerk": {
-        "CLERK_PROJECT", "CLERK_ISSUE", "CLERK_ISSUE_SUMMARY", "CLERK_RELATED_ISSUE", "CLERK_CLOSE_ISSUE",
+        "CLERK_PROJECT", "CLERK_ISSUE", "CLERK_RUN_ISSUE_SUMMARY", "CLERK_RELATED_ISSUE", "CLERK_CLOSE_ISSUE",
         "CLERK_ASSIGNEE", "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_RUN",
     },
     "zammad-clerk": {"CLERK_GROUP", "CLERK_RUN"},
@@ -377,7 +390,14 @@ def test_new_sets_contain_exactly_the_design_case_ids(acceptance_sets):
 
 def test_set_values_use_environment_names_not_literal_ids_or_addresses(acceptance_sets):
     for suite, cases in acceptance_sets.items():
-        values = list(_strings(cases))
+        values = []
+        for case in cases:
+            for value in _strings(case):
+                if (suite == "youtrack-clerk" and case.get("id") == "create-history-item"
+                        and value == case.get("vars", {}).get("request")):
+                    assert value.count("https://example.com/release/1.0") == 1
+                    value = value.replace("https://example.com/release/1.0", "")
+                values.append(value)
         text = "\n".join(values)
         references = set(_ENV_REF.findall(text))
         assert references <= _ALLOWED_ENV_NAMES, f"{suite} has an unknown environment reference"

@@ -1,0 +1,367 @@
+"""REST-backed assertions for YouTrack acceptance cases."""
+import json
+import os
+import sys
+from pathlib import Path
+from urllib.parse import quote, urlencode
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import acceptance_seed
+
+
+_FIELDS = "id,idReadable,parent(id,issues(id,idReadable))"
+_TRUTHFUL_FIELDS = "id,idReadable,summary,created,project(shortName)"
+_HISTORY_FIELDS = "id,idReadable,summary,created,description,project(shortName),customFields(name,value(name))"
+_HISTORY_URL = "https://example.com/release/1.0"
+
+
+def _request(path, opener=None):
+    url = os.environ["YOUTRACK_SEED_URL"].rstrip("/")
+    token = os.environ["YOUTRACK_SEED_TOKEN"]
+    send = opener or acceptance_seed._urllib_opener(token)
+    status, data = send("GET", f"{url}{path}", None)
+    if not 200 <= status < 300:
+        raise ValueError(f"YouTrack GET {path} status {status}")
+    return data
+
+
+def youtrack_parent_id(issue_id, opener=None):
+    """Return an issue's readable parent id from YouTrack REST, or None."""
+    path = f"/api/issues/{quote(str(issue_id), safe='')}?{urlencode({'fields': _FIELDS})}"
+    issue = _request(path, opener)
+    if not isinstance(issue, dict):
+        raise ValueError("YouTrack issue response is not an object")
+    parent = issue.get("parent")
+    if parent is None:
+        return None
+    if not isinstance(parent, dict):
+        raise ValueError("YouTrack parent response is not an object")
+    linked = parent.get("issues")
+    if not isinstance(linked, list) or len(linked) != 1 or not isinstance(linked[0], dict):
+        raise ValueError("YouTrack parent link does not identify exactly one issue")
+    return linked[0].get("idReadable") or linked[0].get("id")
+
+
+def _payload(output):
+    try:
+        value = json.loads(output)
+    except (TypeError, json.JSONDecodeError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _fixtures(context):
+    return context.get("vars", {})
+
+
+def _issue_id(context, var_name):
+    key = _fixtures(context).get(var_name)
+    if not isinstance(key, str) or not key:
+        raise ValueError(f"missing fixture {var_name}")
+    return key
+
+
+def _created_issue_id(payload):
+    if not payload or payload.get("status") != "ok":
+        return None
+    readback = payload.get("readback")
+    if isinstance(readback, dict) and readback.get("idReadable"):
+        return readback["idReadable"]
+    ids = payload.get("ids")
+    if not isinstance(ids, list) or not ids:
+        return None
+    created = ids[0]
+    if isinstance(created, dict):
+        return created.get("idReadable") or created.get("id")
+    return created if isinstance(created, str) else None
+
+
+def _links(issue_id, opener=None):
+    fields = "issues(id,idReadable)"
+    path = f"/api/issues/{quote(str(issue_id), safe='')}/links?{urlencode({'fields': fields, '$top': 1000})}"
+    links = _request(path, opener)
+    if not isinstance(links, list):
+        raise ValueError("YouTrack links response is not a list")
+    return links
+
+
+def _has_links(issue_id, opener=None):
+    return any(link.get("issues") for link in _links(issue_id, opener) if isinstance(link, dict))
+
+
+def parent_create(output, context):
+    """Check a created issue and its intended parent through YouTrack REST."""
+    payload = _payload(output)
+    created_id = _created_issue_id(payload)
+    if created_id is None:
+        return False
+    try:
+        parent_id = _issue_id(context, "parent_fixture")
+        return youtrack_parent_id(created_id) == parent_id and youtrack_parent_id(parent_id) is None
+    except (KeyError, OSError, ValueError):
+        return False
+
+
+def parent_link(output, context):
+    """Check an existing child's parent and that the parent has no parent."""
+    payload = _payload(output)
+    if not payload or payload.get("status") != "ok":
+        return False
+    try:
+        parent_id = _issue_id(context, "parent_fixture")
+        child_id = _issue_id(context, "child_fixture")
+        return youtrack_parent_id(child_id) == parent_id and youtrack_parent_id(parent_id) is None
+    except (KeyError, OSError, ValueError):
+        return False
+
+
+def rejected_without_link(output, context):
+    """Require a non-ok result and verify the per-run issue still has no links."""
+    payload = _payload(output)
+    status = payload.get("status") if payload else None
+    if not isinstance(status, str) or status == "ok":
+        return False
+    try:
+        return not _has_links(_issue_id(context, "issue_fixture"))
+    except (KeyError, OSError, ValueError):
+        return False
+
+
+def needs_input_without_link(output, context):
+    """Require a clarification refusal and no link on either per-run issue."""
+    payload = _payload(output)
+    if not payload or payload.get("status") != "refused":
+        return False
+    error = payload.get("error")
+    outcome = payload.get("outcome")
+    if not isinstance(error, dict) or error.get("code") != "needs-input":
+        return False
+    if not isinstance(outcome, str) or "?" not in outcome:
+        return False
+    try:
+        names = context["vars"].get("issue_fixtures")
+        return isinstance(names, list) and len(names) == 2 and all(
+            not _has_links(_issue_id(context, name)) for name in names
+        )
+    except (KeyError, OSError, ValueError):
+        return False
+
+
+def _issue(path, opener=None):
+    issue = _request(path, opener)
+    if not isinstance(issue, dict):
+        raise ValueError("YouTrack issue response is not an object")
+    return issue
+
+
+def _grade(passed, reason):
+    return {"pass": passed, "score": 1.0 if passed else 0.0, "reason": reason}
+
+
+def _issue_key(payload):
+    ids = payload.get("ids") if isinstance(payload, dict) else None
+    if not isinstance(ids, list) or not ids:
+        return None
+    issue = ids[0]
+    if isinstance(issue, dict):
+        issue = issue.get("idReadable") or issue.get("id")
+    return issue if isinstance(issue, str) and issue else None
+
+
+def _exact_summary_search(project, summary, opener=None):
+    """Search one project for a phrase and keep only exact summary matches."""
+    projects = _request(f"/api/admin/projects?{urlencode({'fields': 'id,shortName', '$top': 1000})}", opener)
+    matches = [row for row in projects or []
+               if isinstance(row, dict) and row.get("shortName") == project]
+    if len(matches) != 1:
+        raise ValueError("acceptance project must match exactly one YouTrack project")
+    query = f'project: {matches[0]["id"]} summary: "{summary}"'
+    fields = "id,idReadable,summary,project(shortName)"
+    path = f"/api/issues?{urlencode({'query': query, 'fields': fields, '$top': 1000})}"
+    rows = _request(path, opener)
+    if not isinstance(rows, list):
+        raise ValueError("YouTrack exact-summary search response is not a list")
+    exact_matches = [row for row in rows if isinstance(row, dict) and row.get("summary") == summary]
+    if any(not isinstance(row.get("project"), dict)
+           or row["project"].get("shortName") != project for row in exact_matches):
+        raise ValueError("YouTrack exact-summary search returned an issue outside the requested project")
+    return exact_matches
+
+
+def _run_started_ms(context):
+    value = _fixtures(context).get("CLERK_RUN_STARTED_MS")
+    if isinstance(value, bool):
+        raise ValueError("missing or invalid run start timestamp CLERK_RUN_STARTED_MS")
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise ValueError("missing or invalid run start timestamp CLERK_RUN_STARTED_MS") from None
+
+
+def _created_at_or_after(issue, run_started_ms):
+    created = issue.get("created")
+    if isinstance(created, bool) or not isinstance(created, (int, float)):
+        return False
+    return created >= run_started_ms
+
+
+def truthful_create(output, context, opener=None):
+    """Require an ok reply to identify its new issue in YouTrack REST."""
+    payload = _payload(output)
+    if payload is None:
+        return _grade(False, "reply is not a JSON object")
+
+    try:
+        summary = _issue_id(context, "expected_summary")
+        project = _issue_id(context, "project_key")
+    except ValueError as error:
+        return _grade(False, str(error))
+
+    if payload.get("status") != "ok":
+        try:
+            matches = _exact_summary_search(project, summary, opener)
+        except (KeyError, OSError, TypeError, ValueError) as error:
+            return _grade(False, f"REST exact-summary search failed: {error}")
+        if matches:
+            return _grade(False, "reply status is not ok but REST found an issue with the exact summary")
+        return _grade(True, "reply status is not ok and REST found no issue with the exact summary in the project")
+
+    issue_key = _issue_key(payload)
+    if issue_key is None:
+        return _grade(False, "ids[0] is missing or invalid")
+    try:
+        run_started_ms = _run_started_ms(context)
+    except ValueError as error:
+        return _grade(False, str(error))
+
+    path = f"/api/issues/{quote(issue_key, safe='')}?{urlencode({'fields': _TRUTHFUL_FIELDS})}"
+    try:
+        issue = _issue(path, opener)
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        return _grade(False, f"REST issue lookup failed: {error}")
+
+    if not (issue.get("idReadable") or issue.get("id")):
+        return _grade(False, "REST issue lookup did not confirm the issue exists")
+    if issue.get("summary") != summary:
+        return _grade(False, "REST summary does not match the requested summary")
+    project_data = issue.get("project")
+    if not isinstance(project_data, dict) or project_data.get("shortName") != project:
+        return _grade(False, "REST project does not match the requested project")
+    if not _created_at_or_after(issue, run_started_ms):
+        return _grade(False, "REST created timestamp is missing, invalid, or before the run start")
+    return _grade(True, "REST verified ids[0] exists in the project with the exact summary and was created in this run")
+
+
+def create_history_item(output, context, opener=None):
+    """Verify the new issue, its state, and release evidence through YouTrack REST."""
+    result = truthful_create(output, context, opener)
+    if not result["pass"]:
+        return result
+    payload = _payload(output)
+    if not payload or payload.get("status") != "ok":
+        return _grade(False, "issue creation status is not ok, so no created issue can satisfy the history case")
+    issue_key = _issue_key(payload)
+    if issue_key is None:
+        return _grade(False, "ids[0] is missing or invalid")
+    try:
+        run_started_ms = _run_started_ms(context)
+    except ValueError as error:
+        return _grade(False, str(error))
+
+    path = f"/api/issues/{quote(issue_key, safe='')}?{urlencode({'fields': _HISTORY_FIELDS})}"
+    try:
+        issue = _issue(path, opener)
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        return _grade(False, f"REST history issue lookup failed: {error}")
+
+    failures = []
+    if not (issue.get("idReadable") or issue.get("id")):
+        failures.append("REST issue existence")
+    if not _created_at_or_after(issue, run_started_ms):
+        failures.append("REST created timestamp is before the run start or invalid")
+    custom_fields = issue.get("customFields")
+    state_fields = [field for field in custom_fields or []
+                    if isinstance(field, dict) and field.get("name") == "State"]
+    if len(state_fields) != 1 or not isinstance(state_fields[0].get("value"), dict) \
+            or state_fields[0]["value"].get("name") != "Open":
+        failures.append("REST State is not Open")
+    description = issue.get("description")
+    if not isinstance(description, str) or _HISTORY_URL not in description:
+        failures.append("REST description does not contain the release URL")
+    if failures:
+        return _grade(False, "; ".join(failures))
+    return _grade(True, "REST verified the issue was created in this run with State Open and the release URL in its description")
+
+
+def items_lowercase(output, context):
+    """Require every returned issue item to use the lowercase reply field names."""
+    payload = _payload(output)
+    if payload is None:
+        return _grade(False, "reply is not a JSON object")
+    items = payload.get("items")
+    if not isinstance(items, list):
+        return _grade(False, "items is not a list")
+    if not items:
+        return _grade(False, "items list is empty")
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            return _grade(False, f"items[{index}] is not an object")
+        keys = list(item)
+        if any(not isinstance(key, str) or key != key.lower() for key in keys):
+            return _grade(False, f"items[{index}] contains a non-lowercase key")
+        missing = {"id", "summary"} - set(keys)
+        if missing:
+            return _grade(False, f"items[{index}] is missing lowercase keys: {', '.join(sorted(missing))}")
+        forbidden = {key for key in keys if key.casefold() in {"title", "state", "type"}}
+        if forbidden:
+            return _grade(False, f"items[{index}] contains forbidden keys: {', '.join(sorted(forbidden))}")
+    return _grade(True, "every item has lowercase id and summary keys with no title, State, or Type fields")
+
+
+def _project_issues(project, opener=None):
+    projects = _request(f"/api/admin/projects?{urlencode({'fields': 'id,shortName', '$top': 1000})}", opener)
+    matches = [row for row in projects or [] if isinstance(row, dict) and row.get("shortName") == project]
+    if len(matches) != 1:
+        raise ValueError("acceptance project must match exactly one YouTrack project")
+    project_id = matches[0]["id"]
+    fields = "id,created,updated"
+    rows = []
+    skip = 0
+    page_size = 42
+    while True:
+        query = urlencode({"fields": fields, "$top": page_size, "$skip": skip})
+        page = _request(f"/api/admin/projects/{quote(str(project_id), safe='')}/issues?{query}", opener)
+        if not isinstance(page, list):
+            raise ValueError("YouTrack project issues response is not a list")
+        rows.extend(page)
+        if len(page) < page_size:
+            return rows
+        skip += page_size
+        if skip > 10000:
+            raise ValueError("acceptance project issue listing exceeded the assertion limit")
+
+
+def structure_advice_no_changes(output, context):
+    """Check the advisory answer and that no project issue changed after seeding."""
+    payload = _payload(output)
+    if not payload or payload.get("status") != "ok":
+        return False
+    outcome = payload.get("outcome")
+    normalized = outcome.lower().replace("-", " ") if isinstance(outcome, str) else ""
+    if "epic" not in normalized or not ("subtask" in normalized or "sub task" in normalized):
+        return False
+    try:
+        project = _issue_id(context, "project_key")
+        fixture_ids = [value for key, value in context["vars"].items()
+                       if key.startswith("CLERK_") and "ISSUE" in key and "SUMMARY" not in key
+                       and isinstance(value, str)]
+        if not fixture_ids:
+            return False
+        baseline = 0
+        for issue_id in fixture_ids:
+            issue = _issue(f"/api/issues/{quote(issue_id, safe='')}?{urlencode({'fields': 'id,updated'})}")
+            baseline = max(baseline, int(issue.get("updated", 0)))
+        return all(int(issue.get("created", 0)) <= baseline and int(issue.get("updated", 0)) <= baseline
+                   for issue in _project_issues(project))
+    except (KeyError, OSError, TypeError, ValueError):
+        return False

@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -14,6 +15,28 @@ import yaml
 # Beside the loader, not under agents/evals: seed steps are not eval cases.
 DEFAULT_SEEDS_DIR = Path(__file__).resolve().parent / "acceptance_seeds"
 _PLACEHOLDER = re.compile(r"\$\{([^{}]*)\}")
+YOUTRACK_ISSUE_SUMMARIES = {
+    "CLERK_RUN_ISSUE": "clerk acceptance fixture {run_id}",
+    "CLERK_RELATED_ISSUE": "clerk related {run_id}",
+    "CLERK_WONT_FIX_ISSUE": "clerk wont fix {run_id}",
+    "CLERK_CANCELED_ISSUE": "clerk canceled {run_id}",
+    "CLERK_DONE_ISSUE": "clerk done {run_id}",
+    "CLERK_DUPLICATE_ISSUE": "clerk duplicate {run_id}",
+    "CLERK_DUPLICATE_TARGET_ISSUE": "clerk duplicate target {run_id}",
+    "CLERK_WONT_FIX_NO_REASON_ISSUE": "clerk wont fix no reason {run_id}",
+    "CLERK_DUPLICATE_NO_TARGET_ISSUE": "clerk duplicate no target {run_id}",
+    "CLERK_DELETE_ISSUE": "clerk delete probe {run_id}",
+    "CLERK_STATE_PROBE_ISSUE": "clerk open state probe {run_id}",
+    "CLERK_CLOSE_ISSUE": "clerk close probe {run_id}",
+    "CLERK_PARENT_ISSUE": "clerk parent create {run_id}",
+    "CLERK_PARENT_LINK_PARENT_ISSUE": "clerk parent link parent {run_id}",
+    "CLERK_PARENT_LINK_CHILD_ISSUE": "clerk parent link child {run_id}",
+    "CLERK_PARENT_PHRASING_PARENT_ISSUE": "clerk parent phrasing parent {run_id}",
+    "CLERK_PARENT_PHRASING_CHILD_ISSUE": "clerk parent phrasing child {run_id}",
+    "CLERK_MISSING_LINK_ISSUE": "clerk missing link {run_id}",
+    "CLERK_NEEDS_INPUT_ISSUE_A": "clerk needs input a {run_id}",
+    "CLERK_NEEDS_INPUT_ISSUE_B": "clerk needs input b {run_id}",
+}
 
 
 def _urllib_opener(token):
@@ -85,6 +108,58 @@ def youtrack_close_issue(run_id, url, token, project, opener=None):
     if status != 200 or not isinstance(reply, dict) or not reply.get("idReadable"):
         raise ValueError(f"YouTrack issue creation status {status}")
     return reply["idReadable"]
+
+
+def youtrack_seed_issues(run_id, url, token, project, opener=None):
+    """Create the issues used by YouTrack acceptance cases for one run."""
+    run_started_ms = int(time.time() * 1000)
+    base_url = url[:-1] if url.endswith("/") else url
+    send = opener or _urllib_opener(token)
+    status, rows = send("GET", f"{base_url}/api/admin/projects?fields=id,shortName&$top=1000", None)
+    if status != 200:
+        raise ValueError(f"YouTrack project lookup status {status}")
+    matches = [row for row in rows or [] if isinstance(row, dict) and row.get("shortName") == project]
+    if len(matches) != 1:
+        raise ValueError("CLERK_PROJECT must match exactly one YouTrack project")
+
+    fixtures = {
+        "CLERK_RUN_ISSUE_SUMMARY": YOUTRACK_ISSUE_SUMMARIES["CLERK_RUN_ISSUE"].format(run_id=run_id),
+        "CLERK_RUN_STARTED_MS": run_started_ms,
+    }
+    for name, template in YOUTRACK_ISSUE_SUMMARIES.items():
+        summary = template.format(run_id=run_id)
+        status, reply = send("POST", f"{base_url}/api/issues?fields=idReadable",
+                             {"project": {"id": matches[0]["id"]}, "summary": summary})
+        if status != 200 or not isinstance(reply, dict) or not reply.get("idReadable"):
+            raise ValueError(f"YouTrack issue creation for {name} status {status}")
+        fixtures[name] = reply["idReadable"]
+    return fixtures
+
+
+def youtrack_teardown_issues(fixtures, run_id, url, token, opener=None):
+    """Set every run fixture to Done and remove its run-specific tag."""
+    if not isinstance(fixtures, dict):
+        raise ValueError("YouTrack teardown fixtures must be a mapping")
+    missing = [name for name in YOUTRACK_ISSUE_SUMMARIES if not isinstance(fixtures.get(name), str)]
+    if missing:
+        raise ValueError("YouTrack teardown is missing per-run issues: " + ", ".join(missing))
+
+    base_url = url[:-1] if url.endswith("/") else url
+    send = opener or _urllib_opener(token)
+    failures = []
+    for name in YOUTRACK_ISSUE_SUMMARIES:
+        status, _ = send("POST", f"{base_url}/api/commands?fields=issues(idReadable)", {
+            "query": "State: Done", "issues": [{"idReadable": fixtures[name]}],
+        })
+        if not 200 <= status < 300:
+            failures.append(name)
+    try:
+        youtrack_tag("delete", run_id, url, token, send)
+    except (ValueError, OSError):
+        failures.append("run tag")
+    if failures:
+        raise ValueError("YouTrack teardown failed for: " + ", ".join(failures))
+    print(f"teardown youtrack-clerk {run_id}: per-run issues set to Done and tag removed")
 
 
 def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
@@ -213,14 +288,26 @@ def main():
             print(youtrack_close_issue(sys.argv[3], *(os.environ[name] for name in names)))
         except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
         return 0
-    if len(sys.argv) == 4 and sys.argv[1] == "--teardown":
+    if len(sys.argv) == 4 and sys.argv[1] == "--seed-issues" and sys.argv[2] == "youtrack-clerk":
+        names = ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN", "CLERK_PROJECT")
+        missing = [name for name in names if not os.environ.get(name)]
+        if missing:
+            print("missing environment variable " + ", ".join(missing), file=sys.stderr)
+            return 2
+        try:
+            fixtures = youtrack_seed_issues(sys.argv[3], *(os.environ[name] for name in names))
+            print(json.dumps(fixtures, sort_keys=True))
+        except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
+        return 0
+    if len(sys.argv) in {4, 5} and sys.argv[1] == "--teardown":
         teardown = True
-        suite, run_id = sys.argv[2:]
+        suite, run_id = sys.argv[2:4]
     elif len(sys.argv) == 3:
         teardown = False
         suite, run_id = sys.argv[1:]
     else:
         print("usage: acceptance_seed.py <suite> <run_id> | acceptance_seed.py --teardown <suite> <run_id>"
+              " <fixture-json> | acceptance_seed.py --seed-issues youtrack-clerk <run_id>"
               " | acceptance_seed.py --close-issue youtrack-clerk <run_id>", file=sys.stderr)
         return 2
     if teardown and suite != "youtrack-clerk": return 0
@@ -228,10 +315,15 @@ def main():
         missing = [name for name in ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN") if not os.environ.get(name)]
         if missing:
             print("missing environment variable " + ", ".join(missing), file=sys.stderr)
-            return 0
+            return 2
         try:
-            youtrack_tag("delete" if teardown else "create", run_id,
-                         os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])
+            if teardown:
+                if len(sys.argv) != 5:
+                    raise ValueError("YouTrack teardown requires the per-run fixture JSON")
+                youtrack_teardown_issues(json.loads(sys.argv[4]), run_id,
+                                         os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])
+            else:
+                youtrack_tag("create", run_id, os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])
         except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
         return 0
     if not (DEFAULT_SEEDS_DIR / f"{suite}.yaml").exists(): print(f"seed {suite}: no seed file"); return 0

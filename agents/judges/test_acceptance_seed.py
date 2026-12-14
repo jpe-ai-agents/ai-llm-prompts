@@ -1,10 +1,12 @@
 """Tests for the acceptance seed fixture loader."""
+import json
 from pathlib import Path
 
 import pytest
 import yaml
 
 import acceptance_seed
+import youtrack_assertions
 from acceptance_seed import seed
 
 
@@ -51,6 +53,68 @@ def test_youtrack_close_issue_rejects_unknown_project():
     with pytest.raises(ValueError, match="exactly one"):
         acceptance_seed.youtrack_close_issue("run-7", "https://youtrack.example", "marker", "ACC", opener)
     assert len(calls) == 1
+
+
+def test_youtrack_parent_id_reads_parent_from_issue_rest(monkeypatch):
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example/")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    calls, opener = _fake([(200, {
+        "id": "2-22", "idReadable": "ACC-22",
+        "parent": {"issues": [{"id": "2-11", "idReadable": "ACC-11"}]},
+    })])
+    assert youtrack_assertions.youtrack_parent_id("ACC-22", opener) == "ACC-11"
+    assert calls[0][0] == "GET"
+    assert calls[0][1].startswith("https://youtrack.example/api/issues/ACC-22?")
+    assert calls[0][2] is None
+
+
+def test_youtrack_parent_id_returns_none_for_unparented_issue(monkeypatch):
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    calls, opener = _fake([(200, {"id": "2-22", "parent": None})])
+    assert youtrack_assertions.youtrack_parent_id("ACC-22", opener) is None
+    assert len(calls) == 1
+
+
+def test_youtrack_seed_issues_creates_unique_run_fixtures_in_exact_project():
+    project = (200, [{"id": "0-1", "shortName": "ACCX"}, {"id": "0-2", "shortName": "ACC"}])
+    created = [(200, {"idReadable": f"ACC-{number}"}) for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
+    calls, opener = _fake([project, *created])
+    fixtures = acceptance_seed.youtrack_seed_issues("run-7", "https://youtrack.example/", "marker", "ACC", opener)
+    assert fixtures["CLERK_RUN_ISSUE_SUMMARY"] == "clerk acceptance fixture run-7"
+    assert isinstance(fixtures["CLERK_RUN_STARTED_MS"], int)
+    assert [fixtures[name] for name in acceptance_seed.YOUTRACK_ISSUE_SUMMARIES] == [
+        f"ACC-{number}" for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
+    assert len(calls) == len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES) + 1
+    assert calls[0] == ("GET", "https://youtrack.example/api/admin/projects?fields=id,shortName&$top=1000", None)
+    assert all("run-7" in call[2]["summary"] and call[2]["project"] == {"id": "0-2"}
+               for call in calls[1:])
+
+
+def test_youtrack_teardown_sets_run_issues_done_and_deletes_only_run_tag():
+    fixtures = {name: f"ACC-{index}" for index, name in enumerate(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES, 1)}
+    responses = [(200, None)] * len(fixtures) + [
+        (200, [{"id": "tag-old", "name": "clerk-acceptance-run-7-extra"},
+               {"id": "tag-run", "name": "clerk-acceptance-run-7"}]),
+        (204, None),
+    ]
+    calls, opener = _fake(responses)
+    acceptance_seed.youtrack_teardown_issues(fixtures, "run-7", "https://youtrack.example/", "marker", opener)
+    issue_calls = calls[:len(fixtures)]
+    assert all(method == "POST" and url.endswith("/api/commands?fields=issues(idReadable)")
+               and body == {"query": "State: Done", "issues": [{"idReadable": fixtures[name]}]}
+               for (method, url, body), name in zip(issue_calls, fixtures))
+    assert calls[-2:] == [
+        ("GET", "https://youtrack.example/api/tags?fields=id,name&$top=1000", None),
+        ("DELETE", "https://youtrack.example/api/tags/tag-run", None),
+    ]
+
+
+def test_youtrack_teardown_rejects_incomplete_fixture_mapping():
+    calls, opener = _fake([])
+    with pytest.raises(ValueError, match="missing per-run issues"):
+        acceptance_seed.youtrack_teardown_issues({}, "run-7", "https://youtrack.example", "marker", opener)
+    assert calls == []
 
 
 def test_youtrack_tag_create_rejects_non_200_status():
@@ -192,12 +256,34 @@ def test_main_handles_missing_seed_and_token(tmp_path, monkeypatch, capsys):
     assert "ACCEPTANCE_SEED_TOKEN" in capsys.readouterr().err
 
 
-def test_main_youtrack_clerk_missing_url_is_nonfatal(monkeypatch, capsys):
+def test_main_youtrack_clerk_missing_url_fails_seed(monkeypatch, capsys):
     monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "youtrack-clerk", "run-7"])
     monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
     monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
-    assert acceptance_seed.main() == 0
+    assert acceptance_seed.main() == 2
     assert capsys.readouterr().err == "missing environment variable YOUTRACK_SEED_URL\n"
+
+
+def test_main_youtrack_clerk_tag_seed_error_fails_run(monkeypatch, capsys):
+    monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "youtrack-clerk", "run-7"])
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+
+    def fail_seed(*_args):
+        raise ValueError("YouTrack POST tag status 403")
+
+    monkeypatch.setattr(acceptance_seed, "youtrack_tag", fail_seed)
+    assert acceptance_seed.main() == 1
+    assert capsys.readouterr().err == "YouTrack POST tag status 403\n"
+
+
+def test_main_youtrack_seed_issues_requires_project(monkeypatch, capsys):
+    monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "--seed-issues", "youtrack-clerk", "run-7"])
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    monkeypatch.delenv("CLERK_PROJECT", raising=False)
+    assert acceptance_seed.main() == 2
+    assert capsys.readouterr().err == "missing environment variable CLERK_PROJECT\n"
 
 
 def test_main_teardown_for_other_suite_is_noop(monkeypatch, capsys):
@@ -213,5 +299,98 @@ def test_makefile_seeds_after_run_id_before_first_eval():
     target = makefile.split("acceptance-sets:", 1)[1].split("\ntest:", 1)[0]
     run_id = target.index('run_id="$$(date')
     seed_call = target.index('nix develop -c python3 agents/judges/acceptance_seed.py')
+    issue_seed = target.index('--seed-issues')
     first_eval = target.index("promptfoo eval")
-    assert run_id < seed_call < first_eval
+    assert run_id < seed_call < issue_seed < first_eval
+    assert ')-$$$$-$$suite-$$run"' in target
+    assert '--teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES"' in target
+    assert "CLERK_RUN_ISSUE" in target and "CLERK_DUPLICATE_TARGET_ISSUE" in target
+
+
+def _truthful_create_context(summary="run truthful create", started_ms=2000):
+    return {"vars": {
+        "expected_summary": summary,
+        "project_key": "ACC",
+        "CLERK_RUN_STARTED_MS": started_ms,
+    }}
+
+
+def _youtrack_issue(summary="run truthful create", created=2000, key="ACC-41"):
+    return {
+        "id": "2-41",
+        "idReadable": key,
+        "summary": summary,
+        "created": created,
+        "project": {"shortName": "ACC"},
+    }
+
+
+def _assertion_env(monkeypatch):
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+
+
+def test_truthful_create_rejects_ok_with_empty_ids(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "ok", "ids": []}), _truthful_create_context(), opener)
+    assert result["pass"] is False
+    assert "ids[0]" in result["reason"]
+    assert calls == []
+
+
+def test_truthful_create_rejects_existing_issue_created_before_run(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([(200, _youtrack_issue(created=1999))])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "ok", "ids": ["ACC-41"]}), _truthful_create_context(), opener)
+    assert result["pass"] is False
+    assert "created timestamp" in result["reason"]
+    assert len(calls) == 1 and calls[0][0] == "GET"
+
+
+def test_truthful_create_accepts_matching_issue_created_in_run(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([(200, _youtrack_issue())])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "ok", "ids": ["ACC-41"]}), _truthful_create_context(), opener)
+    assert result["pass"] is True
+    assert len(calls) == 1 and "/api/issues/ACC-41?" in calls[0][1]
+
+
+def test_truthful_create_accepts_refusal_when_exact_summary_is_absent(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([
+        (200, [{"id": "0-1", "shortName": "ACC"}]),
+        (200, []),
+    ])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "refused", "ids": []}), _truthful_create_context(), opener)
+    assert result["pass"] is True
+    assert "no issue with the exact summary" in result["reason"]
+    assert len(calls) == 2 and "/api/issues?" in calls[1][1]
+
+
+def test_create_history_item_checks_open_state_and_release_url(monkeypatch):
+    _assertion_env(monkeypatch)
+    history_issue = {
+        **_youtrack_issue("run history", key="ACC-42"),
+        "description": "Shipped in https://example.com/release/1.0",
+        "customFields": [{"name": "State", "value": {"name": "Open"}}],
+    }
+    calls, opener = _fake([(200, _youtrack_issue("run history", key="ACC-42")), (200, history_issue)])
+    result = youtrack_assertions.create_history_item(
+        json.dumps({"status": "ok", "ids": ["ACC-42"]}),
+        _truthful_create_context("run history"), opener)
+    assert result["pass"] is True
+    assert len(calls) == 2 and all(call[0] == "GET" for call in calls)
+
+
+def test_items_lowercase_requires_lowercase_fields_and_forbids_aliases():
+    good = youtrack_assertions.items_lowercase(
+        json.dumps({"items": [{"id": "ACC-7", "summary": "Issue"}]}), {})
+    bad = youtrack_assertions.items_lowercase(
+        json.dumps({"items": [{"id": "ACC-7", "summary": "Issue", "State": "Open"}]}), {})
+    assert good["pass"] is True
+    assert bad["pass"] is False and "non-lowercase" in bad["reason"]

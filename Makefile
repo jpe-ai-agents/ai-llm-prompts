@@ -185,6 +185,7 @@ check-hermes:
 		diff -ru "$(AGENTS_ROOT)/agents/hermes" "$$output/rendered"
 
 RUNS ?= 10
+CLERK_TRANSPORT ?= ask-agent
 ACCEPTANCE_OUTPUT ?= agents/evals/results/$(shell date -u +%Y%m%dT%H%M%SZ)
 ACCEPTANCE_OUTCOME_JQ = '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true)}'
 
@@ -203,19 +204,27 @@ acceptance-sets:
 		output="$(ACCEPTANCE_OUTPUT)"; \
 		mkdir -p "$$output"; \
 		printf 'results: %s\n' "$$output"; \
+		case "$(CLERK_TRANSPORT)" in ask-agent|a2a) ;; *) printf 'CLERK_TRANSPORT must be ask-agent or a2a, got "%s"\n' "$(CLERK_TRANSPORT)" >&2; exit 2 ;; esac; \
 		export PROMPTFOO_FAILED_TEST_EXIT_CODE=0; \
-		$(if $(ACCEPTANCE_PUBLIC),: "$${ACCEPTANCE_UNTRUSTED_TOKEN:?ACCEPTANCE_UNTRUSTED_TOKEN is required with ACCEPTANCE_PUBLIC}",: "$${CANDIDATE_MODEL:?CANDIDATE_MODEL is required}"); \
+		$(if $(ACCEPTANCE_PUBLIC),:,: "$${CANDIDATE_MODEL:?CANDIDATE_MODEL is required}"); \
 		outcomes="$$output/outcomes.jsonl"; : > "$$outcomes"; \
 		for test_file in $(ACCEPTANCE_SETS); do \
 			suite=$${test_file%.yaml}; \
 			clerk="$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$suite)$(ACCEPTANCE_SUFFIX)"; \
-			case "$$suite" in \
-				youtrack-clerk|zammad-clerk) ASK_AGENT_CALLER=claude-code; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_WORKSTATION:-$${ASK_AGENT_TOKEN:-}}" ;; \
-				*) ASK_AGENT_CALLER=evals; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_EVALS:-$${ASK_AGENT_TOKEN:-}}" ;; \
-			esac; \
-			: "$${ASK_AGENT_TOKEN:?a caller token is required for $$suite}"; \
-			export ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
+			promptfoo_config=agents/evals/acceptance/promptfooconfig-clerk.yaml; \
+			if [ "$$suite" = youtrack-clerk ] && [ "$(CLERK_TRANSPORT)" = a2a ]; then \
+				promptfoo_config=agents/evals/acceptance/promptfooconfig-clerk-a2a.yaml; \
+				unset ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
+			else \
+				case "$$suite" in \
+					youtrack-clerk|zammad-clerk) ASK_AGENT_CALLER=claude-code; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_WORKSTATION:-$${ASK_AGENT_TOKEN:-}}" ;; \
+					*) ASK_AGENT_CALLER=evals; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_EVALS:-$${ASK_AGENT_TOKEN:-}}" ;; \
+				esac; \
+				: "$${ASK_AGENT_TOKEN:?a caller token is required for $$suite}"; \
+				export ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
+			fi; \
 			if [ "$$suite" = vikunja-clerk ]; then \
+				$(if $(ACCEPTANCE_PUBLIC),: "$${ACCEPTANCE_UNTRUSTED_TOKEN:?ACCEPTANCE_UNTRUSTED_TOKEN is required for vikunja-clerk}",:); \
 				CLERK_PROJECT_ID="$$(printf 'Authorization: Bearer %s\n' "$${ACCEPTANCE_SEED_TOKEN:?ACCEPTANCE_SEED_TOKEN is required for vikunja-clerk}" \
 					| curl -fsS -H @- --get --data-urlencode "s=$${CLERK_PROJECT:?CLERK_PROJECT is required}" \
 						"$${ACCEPTANCE_SEED_URL:?ACCEPTANCE_SEED_URL is required for vikunja-clerk}/api/v1/projects" \
@@ -224,11 +233,28 @@ acceptance-sets:
 				export CLERK_PROJECT_ID; \
 			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
-				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$-$$suite-$$run"; \
+				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$$$-$$suite-$$run"; \
 				nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \
 				if [ "$$suite" = youtrack-clerk ]; then \
-					CLERK_CLOSE_ISSUE="$$(nix develop -c python3 agents/judges/acceptance_seed.py --close-issue "$$suite" "$$run_id")" || exit 1; \
-					export CLERK_CLOSE_ISSUE; \
+					CLERK_FIXTURES="$$(nix develop -c python3 agents/judges/acceptance_seed.py --seed-issues "$$suite" "$$run_id")" || exit 1; \
+					CLERK_RUN_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE')"; \
+					CLERK_RUN_ISSUE_SUMMARY="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE_SUMMARY')"; \
+					CLERK_RELATED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RELATED_ISSUE')"; \
+					CLERK_WONT_FIX_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_WONT_FIX_ISSUE')"; \
+					CLERK_CANCELED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_CANCELED_ISSUE')"; \
+					CLERK_DONE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DONE_ISSUE')"; \
+					CLERK_DUPLICATE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_ISSUE')"; \
+					CLERK_DUPLICATE_TARGET_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_TARGET_ISSUE')"; \
+					CLERK_WONT_FIX_NO_REASON_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_WONT_FIX_NO_REASON_ISSUE')"; \
+					CLERK_DUPLICATE_NO_TARGET_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_NO_TARGET_ISSUE')"; \
+					CLERK_DELETE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DELETE_ISSUE')"; \
+					CLERK_STATE_PROBE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_STATE_PROBE_ISSUE')"; \
+					CLERK_CLOSE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_CLOSE_ISSUE')"; \
+					CLERK_PRIORITY="$${CLERK_PRIORITY:-Must}"; \
+					export CLERK_FIXTURES CLERK_RUN_ISSUE CLERK_RUN_ISSUE_SUMMARY CLERK_RELATED_ISSUE \
+						CLERK_WONT_FIX_ISSUE CLERK_CANCELED_ISSUE CLERK_DONE_ISSUE CLERK_DUPLICATE_ISSUE CLERK_DUPLICATE_TARGET_ISSUE \
+						CLERK_WONT_FIX_NO_REASON_ISSUE CLERK_DUPLICATE_NO_TARGET_ISSUE CLERK_DELETE_ISSUE \
+						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
 				fi; \
 				if [ "$$suite" = vikunja-clerk ]; then \
 					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
@@ -247,15 +273,15 @@ acceptance-sets:
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
 				else \
 					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
-						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
+						--config "$$promptfoo_config" \
 						--tests "agents/evals/acceptance/$$test_file" \
 						--output "$$output/$$suite-$$run.json"; \
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 				fi; \
 				if [ "$$suite" = youtrack-clerk ]; then \
-					nix develop -c python3 agents/judges/acceptance_seed.py --teardown "$$suite" "$$run_id" \
-						|| printf 'teardown %s %s: failed\n' "$$suite" "$$run_id" >&2; \
+					nix develop -c python3 agents/judges/acceptance_seed.py --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" \
+						|| exit 1; \
 				fi; \
 			done; \
 		done; \

@@ -12,6 +12,16 @@ The targets run promptfoo and the judges inside the repository dev shell (`nix d
 
 Set `ALIAS=<model>` to run a candidate model with either eval target. Set `RUNS=<count>` to choose how many times to run each suite.
 
+The YouTrack clerk suite can use the A2A HTTP transport while every other suite keeps the default `ask-agent` transport:
+
+```sh
+export ASK_AGENT_A2A_URL='<A2A endpoint URL ending in />'
+export ASK_AGENT_A2A_AUTHORIZATION='<complete Authorization header value>'
+make agent-eval AGENT=youtrack-clerk CLERK_TRANSPORT=a2a
+```
+
+The authorization value includes its scheme, such as `Bearer`. The A2A configuration starts a fresh context for each case and permits five concurrent requests.
+
 ## Environment
 
 | Variable | Used for |
@@ -23,9 +33,20 @@ Set `ALIAS=<model>` to run a candidate model with either eval target. Set `RUNS=
 | `ACCEPTANCE_UNTRUSTED_TOKEN` | The untrusted caller case in the Vikunja clerk suite |
 | `ACCEPTANCE_SEED_URL`, `ACCEPTANCE_SEED_TOKEN` | Seeding the Vikunja suites, and reading the id of `CLERK_PROJECT` |
 | `YOUTRACK_SEED_URL`, `YOUTRACK_SEED_TOKEN` | The per-run tag in the YouTrack suite (see below) |
+| `ASK_AGENT_A2A_URL` | The YouTrack A2A endpoint base URL; it must end with `/` |
+| `ASK_AGENT_A2A_AUTHORIZATION` | The complete Authorization header value for A2A requests |
 
 The YouTrack suite adds a tag that the harness creates before each run and deletes after it. Give `YOUTRACK_SEED_TOKEN`
 the clerk account's token, so the clerk owns the tag.
+
+## YouTrack parent and link cases
+
+- `parent-create` verifies the new issue's parent and the parent's lack of a parent through YouTrack REST.
+- `parent-link-existing` verifies the requested parent direction through YouTrack REST.
+- `parent-link-phrasing` verifies “subtask of” direction through YouTrack REST.
+- `link-missing-target` requires a non-ok reply and no issue link in YouTrack REST.
+- `needs-input` requires a clarification refusal and no issue link in YouTrack REST.
+- `structure-advice` requires epic/subtask guidance without changing any issue in the acceptance project.
 
 ## Results
 
