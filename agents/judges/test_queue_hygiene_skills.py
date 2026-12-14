@@ -102,6 +102,8 @@ def test_categorize_labels_type_area_and_difficulty_from_the_scale():
     for level in LEVELS:
         assert f"`difficulty: {level}`" in body
     assert "exactly one" in body.casefold()
+    assert "at most 10 items per run" in body, "the run caps the items it changes"
+    assert "stop and report" in body.casefold(), "the skill stops and reports when the cap is reached"
 
 
 def test_duplicates_search_and_close_contract():
@@ -111,6 +113,8 @@ def test_duplicates_search_and_close_contract():
         assert searched in lowered, searched
     assert "recently closed" in lowered, "the search covers closed duplicates too"
     assert "result cap" in lowered, "the search stops at the tracker's cap"
+    assert "at most 10 items per run" in lowered, "the run caps the items it changes"
+    assert "stop and report" in lowered, "the skill stops and reports when the cap is reached"
     assert re.search(r"close the newer", lowered)
     assert "never close the original" in lowered
     assert "duplicate relation" in lowered, "the pair is linked before closing"
@@ -123,6 +127,8 @@ def test_stale_closure_contract():
     assert "What stays open" in body, "the skill bounds what may close"
     assert "unresolved safety or security report" in body.casefold()
     assert "cannot prove is stale stays open" in body
+    assert "at most 10 items per run" in body.casefold(), "the run caps the items it closes"
+    assert "stop and report" in body.casefold(), "the skill stops and reports when the cap is reached"
     assert "duplicate" in body.casefold(), "duplicates close through the duplicates skill"
 
 

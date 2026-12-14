@@ -4,7 +4,7 @@ title: Categorize and Label Queue Items
 description: Skill for setting exactly one type, one area and one difficulty label on each tracker item, the difficulty from the shared scale.
 resource: prompt://dryvist/automation/queue-hygiene/categorize-and-label
 tags: [automation, queue-hygiene, labels, triage]
-timestamp: "2026-12-13T22:40:00Z"
+timestamp: "2026-12-14T10:00:00Z"
 status: staged
 consumers: []
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -22,6 +22,12 @@ a label, a priority change, or a close.
 
 Label only open items. Preserve a label a person set unless the item's content contradicts it, and keep whatever
 the caller already chose in a group.
+
+## Per-run limit
+
+Label at most 10 items per run; an item counts as labeled once you set or change any of its labels. Reads never
+count toward the limit. Stop and report as soon as the limit is reached: name the items already labeled and the
+items still waiting, so the next run picks them up.
 
 ## Type: exactly one
 
