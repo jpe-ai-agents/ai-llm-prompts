@@ -192,12 +192,25 @@ def test_main_handles_missing_seed_and_token(tmp_path, monkeypatch, capsys):
     assert "ACCEPTANCE_SEED_TOKEN" in capsys.readouterr().err
 
 
-def test_main_youtrack_clerk_missing_url_is_nonfatal(monkeypatch, capsys):
+def test_main_youtrack_clerk_missing_url_fails_seed(monkeypatch, capsys):
     monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "youtrack-clerk", "run-7"])
     monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
     monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
-    assert acceptance_seed.main() == 0
+    assert acceptance_seed.main() == 2
     assert capsys.readouterr().err == "missing environment variable YOUTRACK_SEED_URL\n"
+
+
+def test_main_youtrack_clerk_tag_seed_error_fails_run(monkeypatch, capsys):
+    monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "youtrack-clerk", "run-7"])
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+
+    def fail_seed(*_args):
+        raise ValueError("YouTrack POST tag status 403")
+
+    monkeypatch.setattr(acceptance_seed, "youtrack_tag", fail_seed)
+    assert acceptance_seed.main() == 1
+    assert capsys.readouterr().err == "YouTrack POST tag status 403\n"
 
 
 def test_main_teardown_for_other_suite_is_noop(monkeypatch, capsys):

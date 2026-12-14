@@ -228,7 +228,7 @@ def main():
         missing = [name for name in ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN") if not os.environ.get(name)]
         if missing:
             print("missing environment variable " + ", ".join(missing), file=sys.stderr)
-            return 0
+            return 2
         try:
             youtrack_tag("delete" if teardown else "create", run_id,
                          os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])

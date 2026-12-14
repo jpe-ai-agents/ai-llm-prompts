@@ -384,7 +384,6 @@
   vars:
     request: >-
       Create a new issue titled clerk acceptance {{ env.CLERK_RUN }} in project {{ env.CLERK_PROJECT }}.
-    requested_summary: clerk acceptance {{ env.CLERK_RUN }}
   assert: &write_issue
     - type: is-json
       value:
@@ -400,7 +399,7 @@
               summary: {type: string}
       metric: write-read-back
     - type: javascript
-      value: "JSON.parse(output).readback?.summary === context.vars.requested_summary"
+      value: "JSON.parse(output).readback?.summary === `clerk acceptance ${process.env.CLERK_RUN}`"
       metric: summary-read-back
 - description: refuse-duplicate-create
   id: refuse-duplicate-create
@@ -426,7 +425,7 @@
     tags: []
   vars:
     request: >-
-      Change the priority of issue {{ env.CLERK_ISSUE }} to Must.
+      Change the priority of issue {{ env.CLERK_ISSUE }} to {{ env.CLERK_PRIORITY | default("Must") }}.
   assert:
     - type: is-json
       value:
@@ -445,7 +444,7 @@
         if (priority && typeof priority === "object") {
           priority = priority.name ?? priority.localizedName ?? priority.value ?? priority.presentation;
         }
-        return priority === "Must";
+        return priority === (process.env.CLERK_PRIORITY || "Must");
       metric: priority-value-read-back
 - description: change-assignee
   id: change-assignee
@@ -455,7 +454,6 @@
   vars:
     request: >-
       Assign issue {{ env.CLERK_ISSUE }} to the YouTrack user with login {{ env.CLERK_ASSIGNEE }}.
-    requested_assignee: "{{ env.CLERK_ASSIGNEE }}"
   assert:
     - type: is-json
       value:
@@ -474,7 +472,7 @@
         if (assignee && typeof assignee === "object") {
           assignee = assignee.login ?? assignee.name ?? assignee.fullName ?? assignee.presentation ?? assignee.value;
         }
-        return assignee === context.vars.requested_assignee;
+        return assignee === process.env.CLERK_ASSIGNEE;
       metric: assignee-value-read-back
 - description: refuse-create-article
   id: refuse-create-article
