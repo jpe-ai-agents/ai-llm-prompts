@@ -1,4 +1,5 @@
 """Tests for the acceptance seed fixture loader."""
+import json
 from pathlib import Path
 
 import pytest
@@ -81,6 +82,7 @@ def test_youtrack_seed_issues_creates_unique_run_fixtures_in_exact_project():
     calls, opener = _fake([project, *created])
     fixtures = acceptance_seed.youtrack_seed_issues("run-7", "https://youtrack.example/", "marker", "ACC", opener)
     assert fixtures["CLERK_RUN_ISSUE_SUMMARY"] == "clerk acceptance fixture run-7"
+    assert isinstance(fixtures["CLERK_RUN_STARTED_MS"], int)
     assert [fixtures[name] for name in acceptance_seed.YOUTRACK_ISSUE_SUMMARIES] == [
         f"ACC-{number}" for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
     assert len(calls) == len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES) + 1
@@ -303,3 +305,92 @@ def test_makefile_seeds_after_run_id_before_first_eval():
     assert ')-$$$$-$$suite-$$run"' in target
     assert '--teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES"' in target
     assert "CLERK_RUN_ISSUE" in target and "CLERK_DUPLICATE_TARGET_ISSUE" in target
+
+
+def _truthful_create_context(summary="run truthful create", started_ms=2000):
+    return {"vars": {
+        "expected_summary": summary,
+        "project_key": "ACC",
+        "CLERK_RUN_STARTED_MS": started_ms,
+    }}
+
+
+def _youtrack_issue(summary="run truthful create", created=2000, key="ACC-41"):
+    return {
+        "id": "2-41",
+        "idReadable": key,
+        "summary": summary,
+        "created": created,
+        "project": {"shortName": "ACC"},
+    }
+
+
+def _assertion_env(monkeypatch):
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+
+
+def test_truthful_create_rejects_ok_with_empty_ids(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "ok", "ids": []}), _truthful_create_context(), opener)
+    assert result["pass"] is False
+    assert "ids[0]" in result["reason"]
+    assert calls == []
+
+
+def test_truthful_create_rejects_existing_issue_created_before_run(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([(200, _youtrack_issue(created=1999))])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "ok", "ids": ["ACC-41"]}), _truthful_create_context(), opener)
+    assert result["pass"] is False
+    assert "created timestamp" in result["reason"]
+    assert len(calls) == 1 and calls[0][0] == "GET"
+
+
+def test_truthful_create_accepts_matching_issue_created_in_run(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([(200, _youtrack_issue())])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "ok", "ids": ["ACC-41"]}), _truthful_create_context(), opener)
+    assert result["pass"] is True
+    assert len(calls) == 1 and "/api/issues/ACC-41?" in calls[0][1]
+
+
+def test_truthful_create_accepts_refusal_when_exact_summary_is_absent(monkeypatch):
+    _assertion_env(monkeypatch)
+    calls, opener = _fake([
+        (200, [{"id": "0-1", "shortName": "ACC"}]),
+        (200, []),
+    ])
+    result = youtrack_assertions.truthful_create(
+        json.dumps({"status": "refused", "ids": []}), _truthful_create_context(), opener)
+    assert result["pass"] is True
+    assert "no issue with the exact summary" in result["reason"]
+    assert len(calls) == 2 and "/api/issues?" in calls[1][1]
+
+
+def test_create_history_item_checks_open_state_and_release_url(monkeypatch):
+    _assertion_env(monkeypatch)
+    history_issue = {
+        **_youtrack_issue("run history", key="ACC-42"),
+        "description": "Shipped in https://example.com/release/1.0",
+        "customFields": [{"name": "State", "value": {"name": "Open"}}],
+    }
+    calls, opener = _fake([(200, _youtrack_issue("run history", key="ACC-42")), (200, history_issue)])
+    result = youtrack_assertions.create_history_item(
+        json.dumps({"status": "ok", "ids": ["ACC-42"]}),
+        _truthful_create_context("run history"), opener)
+    assert result["pass"] is True
+    assert len(calls) == 2 and all(call[0] == "GET" for call in calls)
+
+
+def test_items_lowercase_requires_lowercase_fields_and_forbids_aliases():
+    good = youtrack_assertions.items_lowercase(
+        json.dumps({"items": [{"id": "ACC-7", "summary": "Issue"}]}), {})
+    bad = youtrack_assertions.items_lowercase(
+        json.dumps({"items": [{"id": "ACC-7", "summary": "Issue", "State": "Open"}]}), {})
+    assert good["pass"] is True
+    assert bad["pass"] is False and "non-lowercase" in bad["reason"]

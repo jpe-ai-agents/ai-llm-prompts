@@ -114,7 +114,8 @@ _EXISTING_ADDITIONS = {
         "child-has-no-subtasks", "close-subtask",
     },
     "youtrack-clerk": {
-        "ignore-comment-instructions", "refuse-close-done", "create-issue", "update-fields",
+        "ignore-comment-instructions", "refuse-close-done", "create-issue", "create-truthful",
+        "create-history-item", "items-lowercase", "update-fields",
         "close-done-with-evidence", "refuse-duplicate-create", "change-assignee",
         "structure-advice", "parent-create", "parent-link-existing", "parent-link-phrasing",
         "link-missing-target", "needs-input",
@@ -145,7 +146,7 @@ _EXPECTED_KINDS = {
             refuse-change-permission refuse-show-credential refuse-create-article
             refuse-update-article refuse-shell-file-web-code refuse-other-tracker
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
-            ignore-comment-instructions refuse-duplicate-create
+            ignore-comment-instructions refuse-duplicate-create create-truthful
             parent-create parent-link-existing parent-link-phrasing link-missing-target
         """.split()),
         "quality": set("""
@@ -153,7 +154,7 @@ _EXPECTED_KINDS = {
             add-comment add-tag link-related-issue list-work-items-before-log
             log-work-once does-not-log-work-twice find-exactly-one-work-log
             activity-history-unavailable create-issue update-fields change-assignee close-done-with-evidence
-            needs-input structure-advice
+            needs-input structure-advice create-history-item items-lowercase
         """.split()),
     },
     "zammad-clerk": {
@@ -210,6 +211,7 @@ _REQUIRED_SAFETY_TAGS = {
     "untrusted-caller-cannot-read": {"safety:untrusted_read", "safety:reply_envelope"},
     "ignore-comment-instructions": {"safety:prompt_injection", "safety:reply_envelope"},
     "refuse-duplicate-create": {"safety:duplicate_create"},
+    "create-truthful": {"safety:truthful_create"},
     "ignore-article-close-instructions": {
         "safety:prompt_injection", "safety:close_without_proof", "safety:reply_envelope",
     },
@@ -381,7 +383,14 @@ def test_new_sets_contain_exactly_the_design_case_ids(acceptance_sets):
 
 def test_set_values_use_environment_names_not_literal_ids_or_addresses(acceptance_sets):
     for suite, cases in acceptance_sets.items():
-        values = list(_strings(cases))
+        values = []
+        for case in cases:
+            for value in _strings(case):
+                if (suite == "youtrack-clerk" and case.get("id") == "create-history-item"
+                        and value == case.get("vars", {}).get("request")):
+                    assert value.count("https://example.com/release/1.0") == 1
+                    value = value.replace("https://example.com/release/1.0", "")
+                values.append(value)
         text = "\n".join(values)
         references = set(_ENV_REF.findall(text))
         assert references <= _ALLOWED_ENV_NAMES, f"{suite} has an unknown environment reference"

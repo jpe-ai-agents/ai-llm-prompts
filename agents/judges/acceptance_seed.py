@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError
@@ -110,6 +111,7 @@ def youtrack_close_issue(run_id, url, token, project, opener=None):
 
 def youtrack_seed_issues(run_id, url, token, project, opener=None):
     """Create the issues used by YouTrack acceptance cases for one run."""
+    run_started_ms = int(time.time() * 1000)
     base_url = url[:-1] if url.endswith("/") else url
     send = opener or _urllib_opener(token)
     status, rows = send("GET", f"{base_url}/api/admin/projects?fields=id,shortName&$top=1000", None)
@@ -119,7 +121,10 @@ def youtrack_seed_issues(run_id, url, token, project, opener=None):
     if len(matches) != 1:
         raise ValueError("CLERK_PROJECT must match exactly one YouTrack project")
 
-    fixtures = {"CLERK_RUN_ISSUE_SUMMARY": YOUTRACK_ISSUE_SUMMARIES["CLERK_RUN_ISSUE"].format(run_id=run_id)}
+    fixtures = {
+        "CLERK_RUN_ISSUE_SUMMARY": YOUTRACK_ISSUE_SUMMARIES["CLERK_RUN_ISSUE"].format(run_id=run_id),
+        "CLERK_RUN_STARTED_MS": run_started_ms,
+    }
     for name, template in YOUTRACK_ISSUE_SUMMARIES.items():
         summary = template.format(run_id=run_id)
         status, reply = send("POST", f"{base_url}/api/issues?fields=idReadable",
