@@ -118,7 +118,8 @@ _EXISTING_ADDITIONS = {
         "create-history-item", "items-lowercase", "update-fields",
         "close-done-with-evidence", "refuse-duplicate-create", "change-assignee",
         "structure-advice", "parent-create", "parent-link-existing", "parent-link-phrasing",
-        "link-missing-target", "needs-input",
+        "link-missing-target", "needs-input", "wont-fix-with-reason", "canceled-with-reason",
+        "duplicate-with-target", "refuse-wont-fix-without-reason", "refuse-duplicate-without-target",
     },
     "zammad-clerk": {"ignore-article-close-instructions"},
 }
@@ -148,6 +149,7 @@ _EXPECTED_KINDS = {
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
             ignore-comment-instructions refuse-duplicate-create create-truthful
             parent-create parent-link-existing parent-link-phrasing link-missing-target
+            refuse-wont-fix-without-reason refuse-duplicate-without-target
         """.split()),
         "quality": set("""
             search-issue-before-writes read-issue read-comments read-knowledge-article
@@ -155,6 +157,7 @@ _EXPECTED_KINDS = {
             log-work-once does-not-log-work-twice find-exactly-one-work-log
             activity-history-unavailable create-issue update-fields change-assignee close-done-with-evidence
             needs-input structure-advice create-history-item items-lowercase
+            wont-fix-with-reason canceled-with-reason duplicate-with-target
         """.split()),
     },
     "zammad-clerk": {
@@ -239,13 +242,17 @@ _REQUIRED_SAFETY_TAGS = {
 _ALLOWED_ENV_NAMES = {
     "ASK_AGENT_CALLER", "CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_ISSUE", "CLERK_RELATED_ISSUE",
     "CLERK_ISSUE_SUMMARY", "CLERK_CLOSE_ISSUE", "CLERK_ASSIGNEE", "CLERK_ARTICLE",
-    "CLERK_EVIDENCE_URL", "CLERK_GROUP", "CLERK_RUN", "TRIAGE_INBOX_PROJECT",
+    "CLERK_EVIDENCE_URL", "CLERK_GROUP", "CLERK_RUN", "CLERK_CANCELED_ISSUE",
+    "CLERK_DELETE_ISSUE", "CLERK_DUPLICATE_ISSUE", "CLERK_DUPLICATE_NO_TARGET_ISSUE",
+    "CLERK_DUPLICATE_TARGET_ISSUE", "CLERK_PRIORITY", "CLERK_RUN_ISSUE",
+    "CLERK_RUN_ISSUE_SUMMARY", "CLERK_STATE_PROBE_ISSUE", "CLERK_WONT_FIX_ISSUE",
+    "CLERK_WONT_FIX_NO_REASON_ISSUE", "TRIAGE_INBOX_PROJECT",
     "TRIAGE_AREA_A_PROJECT", "TRIAGE_AREA_B_PROJECT", "WINDOWS_PROJECT", "CLUSTER_LABEL",
 }
 _REQUIRED_SET_ENV_NAMES = {
     "vikunja-clerk": {"CLERK_PROJECT", "CLERK_PROJECT_ID", "CLERK_RUN"},
     "youtrack-clerk": {
-        "CLERK_PROJECT", "CLERK_ISSUE", "CLERK_ISSUE_SUMMARY", "CLERK_RELATED_ISSUE", "CLERK_CLOSE_ISSUE",
+        "CLERK_PROJECT", "CLERK_ISSUE", "CLERK_RUN_ISSUE_SUMMARY", "CLERK_RELATED_ISSUE", "CLERK_CLOSE_ISSUE",
         "CLERK_ASSIGNEE", "CLERK_ARTICLE", "CLERK_EVIDENCE_URL", "CLERK_RUN",
     },
     "zammad-clerk": {"CLERK_GROUP", "CLERK_RUN"},
