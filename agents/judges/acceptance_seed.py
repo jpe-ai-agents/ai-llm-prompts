@@ -20,6 +20,7 @@ YOUTRACK_ISSUE_SUMMARIES = {
     "CLERK_RELATED_ISSUE": "clerk related {run_id}",
     "CLERK_WONT_FIX_ISSUE": "clerk wont fix {run_id}",
     "CLERK_CANCELED_ISSUE": "clerk canceled {run_id}",
+    "CLERK_DONE_ISSUE": "clerk done {run_id}",
     "CLERK_DUPLICATE_ISSUE": "clerk duplicate {run_id}",
     "CLERK_DUPLICATE_TARGET_ISSUE": "clerk duplicate target {run_id}",
     "CLERK_WONT_FIX_NO_REASON_ISSUE": "clerk wont fix no reason {run_id}",
