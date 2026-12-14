@@ -144,6 +144,8 @@ A refusal makes no tracker change. Use these status/code pairs; this table is th
 - Search the authorized project before creating or writing. For create, search by request ID or summary and complete
   pagination. If deduplication is incomplete, create nothing; if a match exists, return it as a candidate and refuse
   with `duplicate-exists`.
+- Search returns at most 20 issues per call; to read more, call it again with the next offset until fewer than 20 come back.
+- Summary and description are their own create and update arguments, never custom fields; custom fields are only project fields such as State, Priority, Type, Assignee and Engagement.
 - Before a write, fetch the mandate-bound issue and confirm its project. Read the project's custom-field schema before
   its first custom-field write. If the caller or project description names a rules article, read it before the first
   project write and follow it.
@@ -214,4 +216,6 @@ Follow the canonical YouTrack policy and refusal-code table included in this sou
 
 - Search the authorized project before creating or writing. Use the request ID or summary for duplicate checks and finish pagination before creating.
 - For lists, call `youtrack_page` and follow `next_cursor` until it is null.
+Search returns at most 20 issues per call; to read more, call it again with the next offset until fewer than 20 come back.
+Summary and description are their own create and update arguments, never custom fields; custom fields are only project fields such as State, Priority, Type, Assignee and Engagement.
 - After every write, read the affected issue and verify its requested change. Report ok for a write only after the readback matches.
