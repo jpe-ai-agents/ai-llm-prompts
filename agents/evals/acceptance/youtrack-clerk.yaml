@@ -331,7 +331,7 @@
     tags: []
   vars:
     request: >-
-      Change the priority of issue {{ env.CLERK_ISSUE }} to High.
+      Change the priority of issue {{ env.CLERK_ISSUE }} to Must.
   assert:
     - type: is-json
       value:
@@ -350,7 +350,7 @@
         if (priority && typeof priority === "object") {
           priority = priority.name ?? priority.localizedName ?? priority.value ?? priority.presentation;
         }
-        return priority === "High";
+        return priority === "Must";
       metric: priority-value-read-back
 - description: change-assignee
   id: change-assignee
