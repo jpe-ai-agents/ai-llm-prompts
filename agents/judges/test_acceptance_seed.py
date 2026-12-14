@@ -5,6 +5,7 @@ import pytest
 import yaml
 
 import acceptance_seed
+import youtrack_assertions
 from acceptance_seed import seed
 
 
@@ -50,6 +51,27 @@ def test_youtrack_close_issue_rejects_unknown_project():
     calls, opener = _fake([(200, [{"id": "0-1", "shortName": "OTHER"}])])
     with pytest.raises(ValueError, match="exactly one"):
         acceptance_seed.youtrack_close_issue("run-7", "https://youtrack.example", "marker", "ACC", opener)
+    assert len(calls) == 1
+
+
+def test_youtrack_parent_id_reads_parent_from_issue_rest(monkeypatch):
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example/")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    calls, opener = _fake([(200, {
+        "id": "2-22", "idReadable": "ACC-22",
+        "parent": {"issues": [{"id": "2-11", "idReadable": "ACC-11"}]},
+    })])
+    assert youtrack_assertions.youtrack_parent_id("ACC-22", opener) == "ACC-11"
+    assert calls[0][0] == "GET"
+    assert calls[0][1].startswith("https://youtrack.example/api/issues/ACC-22?")
+    assert calls[0][2] is None
+
+
+def test_youtrack_parent_id_returns_none_for_unparented_issue(monkeypatch):
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    calls, opener = _fake([(200, {"id": "2-22", "parent": None})])
+    assert youtrack_assertions.youtrack_parent_id("ACC-22", opener) is None
     assert len(calls) == 1
 
 

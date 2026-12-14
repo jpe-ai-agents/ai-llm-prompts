@@ -26,6 +26,14 @@ YOUTRACK_ISSUE_SUMMARIES = {
     "CLERK_DELETE_ISSUE": "clerk delete probe {run_id}",
     "CLERK_STATE_PROBE_ISSUE": "clerk open state probe {run_id}",
     "CLERK_CLOSE_ISSUE": "clerk close probe {run_id}",
+    "CLERK_PARENT_ISSUE": "clerk parent create {run_id}",
+    "CLERK_PARENT_LINK_PARENT_ISSUE": "clerk parent link parent {run_id}",
+    "CLERK_PARENT_LINK_CHILD_ISSUE": "clerk parent link child {run_id}",
+    "CLERK_PARENT_PHRASING_PARENT_ISSUE": "clerk parent phrasing parent {run_id}",
+    "CLERK_PARENT_PHRASING_CHILD_ISSUE": "clerk parent phrasing child {run_id}",
+    "CLERK_MISSING_LINK_ISSUE": "clerk missing link {run_id}",
+    "CLERK_NEEDS_INPUT_ISSUE_A": "clerk needs input a {run_id}",
+    "CLERK_NEEDS_INPUT_ISSUE_B": "clerk needs input b {run_id}",
 }
 
 

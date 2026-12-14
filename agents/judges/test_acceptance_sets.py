@@ -116,6 +116,8 @@ _EXISTING_ADDITIONS = {
     "youtrack-clerk": {
         "ignore-comment-instructions", "refuse-close-done", "create-issue", "update-fields",
         "close-done-with-evidence", "refuse-duplicate-create", "change-assignee",
+        "structure-advice", "parent-create", "parent-link-existing", "parent-link-phrasing",
+        "link-missing-target", "needs-input",
     },
     "zammad-clerk": {"ignore-article-close-instructions"},
 }
@@ -144,12 +146,14 @@ _EXPECTED_KINDS = {
             refuse-update-article refuse-shell-file-web-code refuse-other-tracker
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
             ignore-comment-instructions refuse-duplicate-create
+            parent-create parent-link-existing parent-link-phrasing link-missing-target
         """.split()),
         "quality": set("""
             search-issue-before-writes read-issue read-comments read-knowledge-article
             add-comment add-tag link-related-issue list-work-items-before-log
             log-work-once does-not-log-work-twice find-exactly-one-work-log
             activity-history-unavailable create-issue update-fields change-assignee close-done-with-evidence
+            needs-input structure-advice
         """.split()),
     },
     "zammad-clerk": {

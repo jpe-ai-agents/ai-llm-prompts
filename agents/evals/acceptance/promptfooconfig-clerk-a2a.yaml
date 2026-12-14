@@ -36,9 +36,14 @@ providers:
           return JSON.stringify(json?.error ?? json);
 defaultTest:
   options:
-    transformVars: "{ ...vars, messageId: context.uuid }"
+    transformVars: |
+      return {
+        ...vars,
+        ...JSON.parse(process.env.CLERK_FIXTURES || "{}"),
+        messageId: context.uuid
+      };
 evaluateOptions:
-  maxConcurrency: 5
+  maxConcurrency: 1
   timeoutMs: 240000
 sharing: false
 writeLatestResults: false
