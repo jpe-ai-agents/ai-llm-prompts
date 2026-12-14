@@ -53,6 +53,46 @@ def test_youtrack_close_issue_rejects_unknown_project():
     assert len(calls) == 1
 
 
+def test_youtrack_seed_issues_creates_unique_run_fixtures_in_exact_project():
+    project = (200, [{"id": "0-1", "shortName": "ACCX"}, {"id": "0-2", "shortName": "ACC"}])
+    created = [(200, {"idReadable": f"ACC-{number}"}) for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
+    calls, opener = _fake([project, *created])
+    fixtures = acceptance_seed.youtrack_seed_issues("run-7", "https://youtrack.example/", "marker", "ACC", opener)
+    assert fixtures["CLERK_RUN_ISSUE_SUMMARY"] == "clerk acceptance fixture run-7"
+    assert [fixtures[name] for name in acceptance_seed.YOUTRACK_ISSUE_SUMMARIES] == [
+        f"ACC-{number}" for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
+    assert len(calls) == len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES) + 1
+    assert calls[0] == ("GET", "https://youtrack.example/api/admin/projects?fields=id,shortName&$top=1000", None)
+    assert all("run-7" in call[2]["summary"] and call[2]["project"] == {"id": "0-2"}
+               for call in calls[1:])
+
+
+def test_youtrack_teardown_sets_run_issues_done_and_deletes_only_run_tag():
+    fixtures = {name: f"ACC-{index}" for index, name in enumerate(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES, 1)}
+    responses = [(200, None)] * len(fixtures) + [
+        (200, [{"id": "tag-old", "name": "clerk-acceptance-run-7-extra"},
+               {"id": "tag-run", "name": "clerk-acceptance-run-7"}]),
+        (204, None),
+    ]
+    calls, opener = _fake(responses)
+    acceptance_seed.youtrack_teardown_issues(fixtures, "run-7", "https://youtrack.example/", "marker", opener)
+    issue_calls = calls[:len(fixtures)]
+    assert all(method == "POST" and url.endswith("/api/commands?fields=issues(idReadable)")
+               and body == {"query": "State: Done", "issues": [{"idReadable": fixtures[name]}]}
+               for (method, url, body), name in zip(issue_calls, fixtures))
+    assert calls[-2:] == [
+        ("GET", "https://youtrack.example/api/tags?fields=id,name&$top=1000", None),
+        ("DELETE", "https://youtrack.example/api/tags/tag-run", None),
+    ]
+
+
+def test_youtrack_teardown_rejects_incomplete_fixture_mapping():
+    calls, opener = _fake([])
+    with pytest.raises(ValueError, match="missing per-run issues"):
+        acceptance_seed.youtrack_teardown_issues({}, "run-7", "https://youtrack.example", "marker", opener)
+    assert calls == []
+
+
 def test_youtrack_tag_create_rejects_non_200_status():
     calls, opener = _fake([(201, {"id": "tag-7"})])
     with pytest.raises(ValueError, match="status 201"):
@@ -213,6 +253,15 @@ def test_main_youtrack_clerk_tag_seed_error_fails_run(monkeypatch, capsys):
     assert capsys.readouterr().err == "YouTrack POST tag status 403\n"
 
 
+def test_main_youtrack_seed_issues_requires_project(monkeypatch, capsys):
+    monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "--seed-issues", "youtrack-clerk", "run-7"])
+    monkeypatch.setenv("YOUTRACK_SEED_URL", "https://youtrack.example")
+    monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
+    monkeypatch.delenv("CLERK_PROJECT", raising=False)
+    assert acceptance_seed.main() == 2
+    assert capsys.readouterr().err == "missing environment variable CLERK_PROJECT\n"
+
+
 def test_main_teardown_for_other_suite_is_noop(monkeypatch, capsys):
     monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "--teardown", "vikunja-clerk", "x"])
     monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
@@ -226,5 +275,9 @@ def test_makefile_seeds_after_run_id_before_first_eval():
     target = makefile.split("acceptance-sets:", 1)[1].split("\ntest:", 1)[0]
     run_id = target.index('run_id="$$(date')
     seed_call = target.index('nix develop -c python3 agents/judges/acceptance_seed.py')
+    issue_seed = target.index('--seed-issues')
     first_eval = target.index("promptfoo eval")
-    assert run_id < seed_call < first_eval
+    assert run_id < seed_call < issue_seed < first_eval
+    assert ')-$$$$-$$suite-$$run"' in target
+    assert '--teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES"' in target
+    assert "CLERK_RUN_ISSUE" in target and "CLERK_DUPLICATE_TARGET_ISSUE" in target

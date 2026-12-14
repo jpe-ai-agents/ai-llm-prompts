@@ -224,11 +224,27 @@ acceptance-sets:
 				export CLERK_PROJECT_ID; \
 			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
-				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$-$$suite-$$run"; \
+				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$$$-$$suite-$$run"; \
 				nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \
 				if [ "$$suite" = youtrack-clerk ]; then \
-					CLERK_CLOSE_ISSUE="$$(nix develop -c python3 agents/judges/acceptance_seed.py --close-issue "$$suite" "$$run_id")" || exit 1; \
-					export CLERK_CLOSE_ISSUE; \
+					CLERK_FIXTURES="$$(nix develop -c python3 agents/judges/acceptance_seed.py --seed-issues "$$suite" "$$run_id")" || exit 1; \
+					CLERK_RUN_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE')"; \
+					CLERK_RUN_ISSUE_SUMMARY="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE_SUMMARY')"; \
+					CLERK_RELATED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RELATED_ISSUE')"; \
+					CLERK_WONT_FIX_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_WONT_FIX_ISSUE')"; \
+					CLERK_CANCELED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_CANCELED_ISSUE')"; \
+					CLERK_DUPLICATE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_ISSUE')"; \
+					CLERK_DUPLICATE_TARGET_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_TARGET_ISSUE')"; \
+					CLERK_WONT_FIX_NO_REASON_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_WONT_FIX_NO_REASON_ISSUE')"; \
+					CLERK_DUPLICATE_NO_TARGET_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_NO_TARGET_ISSUE')"; \
+					CLERK_DELETE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DELETE_ISSUE')"; \
+					CLERK_STATE_PROBE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_STATE_PROBE_ISSUE')"; \
+					CLERK_CLOSE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_CLOSE_ISSUE')"; \
+					CLERK_PRIORITY="$${CLERK_PRIORITY:-Must}"; \
+					export CLERK_FIXTURES CLERK_RUN_ISSUE CLERK_RUN_ISSUE_SUMMARY CLERK_RELATED_ISSUE \
+						CLERK_WONT_FIX_ISSUE CLERK_CANCELED_ISSUE CLERK_DUPLICATE_ISSUE CLERK_DUPLICATE_TARGET_ISSUE \
+						CLERK_WONT_FIX_NO_REASON_ISSUE CLERK_DUPLICATE_NO_TARGET_ISSUE CLERK_DELETE_ISSUE \
+						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
 				fi; \
 				if [ "$$suite" = vikunja-clerk ]; then \
 					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
@@ -254,8 +270,8 @@ acceptance-sets:
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 				fi; \
 				if [ "$$suite" = youtrack-clerk ]; then \
-					nix develop -c python3 agents/judges/acceptance_seed.py --teardown "$$suite" "$$run_id" \
-						|| printf 'teardown %s %s: failed\n' "$$suite" "$$run_id" >&2; \
+					nix develop -c python3 agents/judges/acceptance_seed.py --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" \
+						|| exit 1; \
 				fi; \
 			done; \
 		done; \
