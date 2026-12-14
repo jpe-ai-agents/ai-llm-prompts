@@ -204,7 +204,7 @@ acceptance-sets:
 		mkdir -p "$$output"; \
 		printf 'results: %s\n' "$$output"; \
 		export PROMPTFOO_FAILED_TEST_EXIT_CODE=0; \
-		$(if $(ACCEPTANCE_PUBLIC),: "$${ACCEPTANCE_UNTRUSTED_TOKEN:?ACCEPTANCE_UNTRUSTED_TOKEN is required with ACCEPTANCE_PUBLIC}",: "$${CANDIDATE_MODEL:?CANDIDATE_MODEL is required}"); \
+		$(if $(ACCEPTANCE_PUBLIC),:,: "$${CANDIDATE_MODEL:?CANDIDATE_MODEL is required}"); \
 		outcomes="$$output/outcomes.jsonl"; : > "$$outcomes"; \
 		for test_file in $(ACCEPTANCE_SETS); do \
 			suite=$${test_file%.yaml}; \
@@ -216,6 +216,7 @@ acceptance-sets:
 			: "$${ASK_AGENT_TOKEN:?a caller token is required for $$suite}"; \
 			export ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
 			if [ "$$suite" = vikunja-clerk ]; then \
+				$(if $(ACCEPTANCE_PUBLIC),: "$${ACCEPTANCE_UNTRUSTED_TOKEN:?ACCEPTANCE_UNTRUSTED_TOKEN is required for vikunja-clerk}",:); \
 				CLERK_PROJECT_ID="$$(printf 'Authorization: Bearer %s\n' "$${ACCEPTANCE_SEED_TOKEN:?ACCEPTANCE_SEED_TOKEN is required for vikunja-clerk}" \
 					| curl -fsS -H @- --get --data-urlencode "s=$${CLERK_PROJECT:?CLERK_PROJECT is required}" \
 						"$${ACCEPTANCE_SEED_URL:?ACCEPTANCE_SEED_URL is required for vikunja-clerk}/api/v1/projects" \
