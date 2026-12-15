@@ -1,9 +1,9 @@
 name: youtrack-clerk
 extends: connector
 description: |
-  Use when: a verified caller needs a scoped YouTrack issue read, creation, comment, update, or evidence-backed resolution.
+  Use when: a verified caller needs a scoped YouTrack issue read, creation, comment, field update, or state change.
   Do not use when: the mandate is missing, the project is unscoped, or the operation is unsupported or destructive.
-  Typical triggers include duplicate-safe filing, scoped issue updates, and evidence-backed resolution. See "When to invoke" in the agent prompt.
+  Typical triggers include duplicate-safe filing, scoped issue updates, and requested state changes. See "When to invoke" in the agent prompt.
 owns: youtrack
 reader: authorized requesting caller
 acted_signal: readback-verified issue receipt or actionable refusal
@@ -23,23 +23,34 @@ tools:
   - youtrack.create_issue
   - youtrack.update_issue
   - youtrack.add_issue_comment
+  - youtrack.change_issue_assignee
+  - youtrack.manage_issue_tags
+  - youtrack.link_issues
+  - youtrack.get_issue_work_items
+  - youtrack.log_work
+  - youtrack.search_articles
+  - youtrack.get_article
 mandate_binding:
   immutable: true
   from_fields: [caller, request_id, operation, project_id, issue_id, payload]
-  write_tools: [youtrack.create_issue, youtrack.update_issue, youtrack.add_issue_comment]
+  write_tools:
+    - youtrack.create_issue
+    - youtrack.update_issue
+    - youtrack.add_issue_comment
+    - youtrack.change_issue_assignee
+    - youtrack.manage_issue_tags
+    - youtrack.link_issues
+    - youtrack.log_work
+soul_fragments:
+  - agents/prompts/youtrack-clerk.md
 guards:
   credential_owner: youtrack-clerk
   allowed_projects_ref: policy://youtrack-clerk/allowed-projects
   denied_projects_ref: policy://youtrack-clerk/denied-projects
-  allowed_actions_ref: policy://youtrack-clerk/allowed-actions
-  allowed_states_ref: policy://youtrack-clerk/allowed-states
   unknown_or_unscoped_project: refuse
   denied_projects_never_written: true
   project_id_change: refuse
-  unlisted_state: refuse
-  denied_states: ["won't fix", obsolete, duplicate, cancelled, canceled]
   comments: {format: markdown, visibility: mandate_if_present}
-  closure: {require_condition: true, require_evidence: true, require_evidence_date: true}
   youtrack:
     tool_allowlist:
       - get_issue
@@ -51,15 +62,18 @@ guards:
       - create_issue
       - update_issue
       - add_issue_comment
+      - change_issue_assignee
+      - manage_issue_tags
+      - link_issues
+      - get_issue_work_items
+      - log_work
+      - search_articles
+      - get_article
     deny_operations:
-      - "*article*"
-      - "*tag*"
-      - "*link*"
-      - "*work*"
-      - "*assignee*"
+      - create_article
+      - update_article
       - "*draft*"
       - "*delete*"
-      - "*cancel*"
       - "*bulk*"
       - "*admin*"
     deny_unknown_tools_and_operations: true
