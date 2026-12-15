@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.188.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.188.0...v1.188.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** fit structural policy in Hermes soul ([#835](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/835)) ([294cf7d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/294cf7d78d3746c79fb670b0456bcd9407968204))
+
 ## [1.188.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.187.0...v1.188.0) (2026-12-14)
 
 
