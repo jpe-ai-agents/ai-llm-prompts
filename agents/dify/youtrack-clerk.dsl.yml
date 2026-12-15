@@ -131,7 +131,7 @@ workflow:
                   pagination. If deduplication is incomplete, create nothing; if a match exists, return it as a candidate and refuse
                   with `duplicate-exists`.
                 - Search returns at most 20 issues per call; to read more, call it again with the next offset until fewer than 20 come back.
-                - Summary and description are their own create and update arguments, never custom fields; custom fields are only project fields such as State, Priority, Type, Assignee and Engagement.
+                - Summary and description are create/update arguments, not custom fields; custom fields are project fields like State, Priority, Type, Assignee and Engagement.
                 - Before a write, fetch the mandate-bound issue and confirm its project. Read the project's custom-field schema before
                   its first custom-field write. If the caller or project description names a rules article, read it before the first
                   project write and follow it.
