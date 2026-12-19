@@ -91,3 +91,28 @@ def test_parallel_contexts_reject_another_issue_or_summary_but_not_a_longer_id()
     conversations, result = fresh()
     conversations[0]["turn2"] = _envelope("You asked about TEST-1 (not TEST-20); your marker word is MARKER1.")
     assert youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_require_the_exact_issue_id_and_summary():
+    def fresh():
+        conversations = [
+            _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+            for index in range(1, 6)
+        ]
+        return conversations, {"a2a_case": "parallel-contexts", "conversations": conversations}
+
+    conversations, result = fresh()
+    conversations[0]["turn1"] = _envelope(
+        "Read TEST-10.", items=[{"id": "TEST-10", "summary": "Fixture 1", "state": "Open"}]
+    )
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+    conversations, result = fresh()
+    conversations[0]["turn1"] = _envelope(
+        "Read TEST-1.", items=[{"id": "TEST-1", "summary": "Fixture 1 extra", "state": "Open"}]
+    )
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+    conversations, result = fresh()
+    conversations[0]["turn2"] = _envelope("You asked about TEST-10; your marker word is MARKER1.")
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})

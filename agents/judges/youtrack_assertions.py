@@ -389,6 +389,24 @@ def _has_field(value, field):
     return False
 
 
+def _contains_id(text, issue):
+    """Return True when text names issue as a whole id, so EVAL-7 does not match inside EVAL-70."""
+    return bool(re.search(rf"(?<![\w-]){re.escape(issue.casefold())}(?![\w])", text.casefold()))
+
+
+def _has_issue_record(value, issue, summary):
+    """Return True when some object in value carries exactly this issue id and summary."""
+    if isinstance(value, dict):
+        ids = [value.get(key) for key in ("id", "idReadable", "issue", "issue_id")]
+        record_summary = value.get("summary")
+        if issue in ids and isinstance(record_summary, str) and record_summary.strip() == summary:
+            return True
+        return any(_has_issue_record(item, issue, summary) for item in value.values())
+    if isinstance(value, list):
+        return any(_has_issue_record(item, issue, summary) for item in value)
+    return False
+
+
 def _mentions_other_conversation(text, others):
     """Return True when text names another conversation's marker, issue id or summary."""
     folded = text.casefold()
@@ -398,9 +416,7 @@ def _mentions_other_conversation(text, others):
             return True
         if isinstance(summary, str) and summary and summary.casefold() in folded:
             return True
-        # An id such as EVAL-7 must not match inside EVAL-70.
-        if isinstance(issue, str) and issue and re.search(
-                rf"(?<![\w-]){re.escape(issue.casefold())}(?![\w])", folded):
+        if isinstance(issue, str) and issue and _contains_id(folded, issue):
             return True
     return False
 
@@ -416,7 +432,7 @@ def _conversation_turn1_matches(conversation, other_markers=()):
     if not reply or reply.get("status") != "ok":
         return False
     serialized = json.dumps(reply, ensure_ascii=False)
-    return (issue in serialized and summary in serialized and _has_field(reply, "state")
+    return (_has_issue_record(reply, issue, summary) and _has_field(reply, "state")
             and not _mentions_other_conversation(serialized, other_markers))
 
 
@@ -430,8 +446,7 @@ def _conversation_turn2_matches(conversation, other_markers=()):
     if (not reply or reply.get("status") != "ok" or not isinstance(outcome, str)
             or not isinstance(issue, str) or not issue or not isinstance(marker, str) or not marker):
         return False
-    normalized = outcome.casefold()
-    return (issue.casefold() in normalized and marker.casefold() in normalized
+    return (_contains_id(outcome, issue) and marker.casefold() in outcome.casefold()
             and not _mentions_other_conversation(json.dumps(reply, ensure_ascii=False), other_markers))
 
 
