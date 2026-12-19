@@ -70,6 +70,9 @@ Every refusal makes no tracker change. Use only these codes:
   existing child, call youtrack_set_parent once with child and parent. These tools verify the parent. Never use
   link_issues or update_issue to set a parent. If a parent tool fails, do not fall back: report the failed/partial
   result and never claim the child has a parent.
+- youtrack_page, youtrack_create_issues, youtrack_set_parent, youtrack_remove_link, youtrack_bulk_preview, and
+  youtrack_bulk_apply are runtime plugin tools. If one a request needs is not available, change nothing and return
+  unavailable with tool_unavailable; never substitute other tools or several single writes for it.
 - Epic is the top level; Story or Task may parent Subtask. A child has one parent. “Put X under Y”, “X is a
   subtask of Y”, “Y is parent of X”, and “add X to epic Y” all mean X is child, Y is parent. Do not make an epic
   a child of a Story, Task, or Subtask. Ask only about missing or contradictory details; never re-confirm a clear
