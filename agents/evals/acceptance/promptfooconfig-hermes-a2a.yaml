@@ -2,39 +2,12 @@ description: Hermes agent acceptance through the A2A HTTP endpoint
 prompts:
   - "{{request}}"
 providers:
-  - id: https
+  - id: file://a2a-hermes-provider.cjs
     label: a2a
     config:
       url: "{{env.AGENT_EVAL_A2A_BASE_URL}}/a2a/hermes/{{env.AGENT}}{% if env.MODEL != env.PRODUCTION_MODEL %}-eval-{{env.MODEL}}{% endif %}"
-      method: POST
-      headers:
-        A2A-Version: "1.0"
-        Content-Type: application/json
-        Authorization: "{{env.ASK_AGENT_A2A_AUTHORIZATION}}"
-      body:
-        jsonrpc: "2.0"
-        id: "1"
-        method: SendMessage
-        params:
-          message:
-            role: ROLE_USER
-            messageId: "{{messageId}}"
-            parts:
-              - text: "{{prompt}}"
-          configuration:
-            returnImmediately: false
-      transformResponse: |
-        (json) => {
-          const messageText = json?.result?.task?.status?.message?.parts?.[0]?.text;
-          if (typeof messageText === "string") return messageText;
-          const artifactParts = json?.result?.task?.artifacts?.[0]?.parts ?? [];
-          const artifactText = artifactParts
-            .filter((part) => typeof part?.text === "string")
-            .map((part) => part.text)
-            .join("\n");
-          if (artifactText) return artifactText;
-          return JSON.stringify(json?.error ?? json);
-        }
+      authorization: "{{env.ASK_AGENT_A2A_AUTHORIZATION}}"
+      timeoutMs: 240000
 defaultTest:
   options:
     transformVars: |
