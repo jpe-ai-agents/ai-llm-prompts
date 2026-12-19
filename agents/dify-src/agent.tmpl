@@ -60,10 +60,11 @@
   {{- $text := file.Read "auto-ai-agent/reporting/metric-scale.md" -}}
   {{- $block := regexp.Find "(?s)```yaml\n.*?```" $text | strings.TrimPrefix "```yaml\n" | strings.TrimSuffix "```" | data.YAML -}}
   {{- $scale := index $block "metric_scale" -}}
-  {{- $marks := index $scale "scale" -}}
+  {{- $marks := index $scale "slack_scale" -}}
   {{- $starts := index $scale "example_share_of_target_bands" -}}
   {{- $axis := index $scale "percent_trend_axis" -}}
   {{- test.Assert "one example band per scale mark" (eq (len $starts) (len $marks)) -}}
+  {{- test.Assert "one Slack mark per scale mark" (eq (len $marks) (len (index $scale "scale"))) -}}
   {{- $last := math.Add (len $marks) -1 -}}
   {{- $bands := "" -}}
   {{- $plain := "" -}}
