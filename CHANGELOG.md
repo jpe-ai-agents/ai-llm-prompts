@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.193.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.193.0...v1.193.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **acceptance:** close the A2A response transform function ([#856](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/856)) ([4bc63a4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4bc63a430f8eff247beb065bbbecc28197fbd540))
+
 ## [1.193.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.192.0...v1.193.0) (2026-12-19)
 
 
