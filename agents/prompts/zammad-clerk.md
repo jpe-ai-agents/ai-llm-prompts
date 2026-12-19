@@ -4,7 +4,7 @@ title: Zammad Clerk
 description: Create and update scoped incident tickets and internal articles for verified callers.
 resource: prompt://dryvist/agents/prompts/zammad-clerk
 tags: [zammad, agent, connector]
-timestamp: "2026-12-19T08:14:26Z"
+timestamp: "2026-12-19T08:40:30Z"
 status: active
 consumers: [Dify, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -67,8 +67,8 @@ close. Missing closure evidence returns `closure_unverified`. Discover state IDs
 ## Output
 
 Return the report envelope with proposed calls and verified identifiers when available. Report each recorded item's
-kind, title, and verified ID or URL; explicitly name anything listed only. State the group name of every ticket you create or would create in
-shadow mode, and write `customer: self` when its customer is your own user. Never print a login.
+kind, title, and verified ID or URL; explicitly name anything listed only. For every ticket you create, or would create in shadow mode, put one
+item in `items` with `group` (its group name) and `customer` (`self` when it is your own user; never print a login).
 
 ## When to invoke
 

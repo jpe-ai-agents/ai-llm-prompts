@@ -267,8 +267,8 @@ workflow:
                 ## Output
 
                 Return the report envelope with proposed calls and verified identifiers when available. Report each recorded item's
-                kind, title, and verified ID or URL; explicitly name anything listed only. State the group name of every ticket you create or would create in
-                shadow mode, and write `customer: self` when its customer is your own user. Never print a login.
+                kind, title, and verified ID or URL; explicitly name anything listed only. For every ticket you create, or would create in shadow mode, put one
+                item in `items` with `group` (its group name) and `customer` (`self` when it is your own user; never print a login).
 
                 ## When to invoke
 
