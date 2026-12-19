@@ -31,12 +31,14 @@ Every static secret sits at one of these shapes, and nowhere else:
 <zone>/<service>/<instance>/<access>          access = ro | rw | self
 admin/<zone>/<service>/<instance>/<scope>     scope  = admin | management | owner | root
 config/<service>/<instance>                   non-secret settings
+config/<zone>/<service>/<instance>/<access>   settings of the thing one secret leaf authenticates
 ```
 
 - **`ro`** reads, **`rw`** writes, **`self`** holds what only the service itself reads.
 - **One leaf, one access level.** Read and write keys never share a leaf.
 - **`<instance>`** is the consumer, or the deployment for a service-owned credential. Across deployments: `<deployment>-<consumer>`. Two consumers never share an instance.
 - **One zone per pair.** A service/instance pair exists in exactly one zone.
+- **Mirrored config.** Settings of the thing one secret leaf authenticates, such as a device's serial number and host name, sit at `config/` plus that leaf's exact path, the way `admin/` mirrors a leaf.
 
 ## Field names are derived, never chosen
 
@@ -45,6 +47,7 @@ Field names are uppercase and built from the path:
 ```text
 <SERVICE>_<INSTANCE>_<ACCESS>_<KIND>          ACCESS is the access or, under admin/, the scope
 <SERVICE>_<INSTANCE>_<SETTING>                config leaves
+<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>       mirrored config leaves
 ```
 
 - Each segment becomes uppercase; each `-` becomes `_`.
