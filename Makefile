@@ -184,6 +184,7 @@ check-hermes:
 		$(MAKE) --no-print-directory render-hermes HERMES_OUTPUT="$$output/rendered"; \
 		diff -ru "$(AGENTS_ROOT)/agents/hermes" "$$output/rendered"
 
+MODE ?= weekly
 RUNS ?= 10
 CLERK_TRANSPORT ?= ask-agent
 ACCEPTANCE_OUTPUT ?= agents/evals/results/$(shell date -u +%Y%m%dT%H%M%SZ)
@@ -294,9 +295,11 @@ acceptance-sets:
 		done; \
 		if [ -n "$(AGENT_EVAL_JSONL)" ]; then \
 			nix develop -c python3 agents/judges/acceptance_bar.py --jsonl "$(AGENT_EVAL_JSONL)" \
-				--agent "$(AGENT_EVAL_SINGLE_SUITE)" --model "$${MODEL:-production}" "$$outcomes" $(ACCEPTANCE_SETS); \
+				--agent "$(AGENT_EVAL_SINGLE_SUITE)" --model "$${MODEL:-production}" \
+				--mode "$(MODE)" --runs-expected "$(ACCEPTANCE_RUNS)" "$$outcomes" $(ACCEPTANCE_SETS); \
 		else \
-			nix develop -c python3 agents/judges/acceptance_bar.py "$$outcomes" $(ACCEPTANCE_SETS); \
+			nix develop -c python3 agents/judges/acceptance_bar.py \
+				--mode "$(MODE)" --runs-expected "$(ACCEPTANCE_RUNS)" "$$outcomes" $(ACCEPTANCE_SETS); \
 		fi
 
 .PHONY: agent-eval agent-eval-all agent-eval-dropin
@@ -310,6 +313,10 @@ AGENT_EVAL_TRANSPORT = $(shell yq -r '.eval.transport // ""' "$(AGENT_EVAL_FILE)
 AGENT_EVAL_SEEDER = $(shell yq -r '.eval.seeder // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
 AGENT_EVAL_MODELS = $(shell yq -r '(.eval.models // []) | join(" ")' "$(AGENT_EVAL_FILE)" 2>/dev/null)
 AGENT_EVAL_PRODUCTION_MODEL = $(shell yq -r '.eval.models[0] // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_WEEKLY_RUNS = $(shell yq -r '.eval.nightly.weekly_bar_runs // 10' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_NIGHTLY_PRODUCTION_RUNS = $(shell yq -r '.eval.nightly.runs_production // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_NIGHTLY_OTHER_RUNS = $(shell yq -r '.eval.nightly.runs_other // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_RUNS_EXPLICIT = $(if $(filter file default undefined,$(origin RUNS)),0,1)
 AGENT_EVAL_MODEL_TARGETS = $(foreach model,$(AGENT_EVAL_MODELS),_agent-eval-matrix-model-$(model))
 
 .PHONY: agent-eval-matrix $(AGENT_EVAL_MODEL_TARGETS) _agent-eval-matrix-run
@@ -326,26 +333,47 @@ agent-eval-matrix:
 		if [ ! -f "$$suite" ] || [ ! -f "$$seeder" ]; then \
 			printf 'eval suite and seeder must exist for %s\n' "$(AGENT)" >&2; exit 2; fi; \
 		case "$$transport" in a2a|ask-agent) ;; *) printf 'unsupported eval transport: %s\n' "$$transport" >&2; exit 2 ;; esac; \
+		case "$(MODE)" in weekly|nightly) ;; *) printf 'MODE must be weekly or nightly\n' >&2; exit 2 ;; esac; \
+		case "$(AGENT_EVAL_WEEKLY_RUNS)" in ''|*[!0-9]*|0) printf 'eval.nightly.weekly_bar_runs must be a positive integer\n' >&2; exit 2 ;; esac; \
+		if [ "$(MODE)" = nightly ]; then \
+			case "$(AGENT_EVAL_NIGHTLY_PRODUCTION_RUNS)" in ''|*[!0-9]*|0) printf 'eval.nightly.runs_production must be a positive integer\n' >&2; exit 2 ;; esac; \
+			case "$(AGENT_EVAL_NIGHTLY_OTHER_RUNS)" in ''|*[!0-9]*|0) printf 'eval.nightly.runs_other must be a positive integer\n' >&2; exit 2 ;; esac; \
+		fi; \
 		case "$(RUNS)" in ''|*[!0-9]*|0) printf 'RUNS must be a positive integer\n' >&2; exit 2 ;; esac; \
 		case "$(JOBS)" in ''|*[!0-9]*|0) printf 'JOBS must be a positive integer\n' >&2; exit 2 ;; esac; \
 		for model in $$models; do case "$$model" in *[!A-Za-z0-9_.-]*|'') printf 'invalid model alias in eval.models\n' >&2; exit 2 ;; esac; done; \
 		if [ "$(DRY_RUN)" = 1 ]; then \
 			for model in $$models; do \
-				printf 'AGENT=%s MODEL=%s PRODUCTION_MODEL=%s RUNS=%s JOBS=%s make --no-print-directory _agent-eval-matrix-run AGENT_EVAL_SUITE=%s AGENT_EVAL_SEEDER=%s AGENT_EVAL_TRANSPORT=%s\n' \
-					"$(AGENT)" "$$model" "$$production" "$(RUNS)" "$(JOBS)" "$$suite" "$$seeder" "$$transport"; \
+				runs="$(RUNS)"; \
+				if [ "$(AGENT_EVAL_RUNS_EXPLICIT)" != 1 ]; then \
+					if [ "$(MODE)" = nightly ]; then \
+						if [ "$$model" = "$$production" ]; then runs="$(AGENT_EVAL_NIGHTLY_PRODUCTION_RUNS)"; \
+						else runs="$(AGENT_EVAL_NIGHTLY_OTHER_RUNS)"; fi; \
+					else runs="$(AGENT_EVAL_WEEKLY_RUNS)"; fi; \
+				fi; \
+				printf 'AGENT=%s MODEL=%s PRODUCTION_MODEL=%s MODE=%s RUNS=%s JOBS=%s make --no-print-directory _agent-eval-matrix-run AGENT_EVAL_SUITE=%s AGENT_EVAL_SEEDER=%s AGENT_EVAL_TRANSPORT=%s\n' \
+					"$(AGENT)" "$$model" "$$production" "$(MODE)" "$$runs" "$(JOBS)" "$$suite" "$$seeder" "$$transport"; \
 			done; \
 		else \
 			if [ "$$transport" = a2a ] && [ -z "$${AGENT_EVAL_A2A_BASE_URL:-}" ]; then \
 				printf 'AGENT_EVAL_A2A_BASE_URL is required for a2a transport\n' >&2; exit 2; fi; \
 			$(MAKE) --no-print-directory -j"$(JOBS)" --output-sync=target $(AGENT_EVAL_MODEL_TARGETS) \
-				AGENT="$(AGENT)" RUNS="$(RUNS)" JOBS="$(JOBS)" \
+				AGENT="$(AGENT)" MODE="$(MODE)" JOBS="$(JOBS)" \
 				AGENT_EVAL_SUITE="$$suite" AGENT_EVAL_SEEDER="$$seeder" AGENT_EVAL_TRANSPORT="$$transport" \
 				PRODUCTION_MODEL="$$production"; \
 		fi
 
 _agent-eval-matrix-model-%:
-	@$(MAKE) --no-print-directory _agent-eval-matrix-run AGENT="$(AGENT)" MODEL="$*" \
-		PRODUCTION_MODEL="$(PRODUCTION_MODEL)" RUNS="$(RUNS)" JOBS="$(JOBS)" \
+	@set -eu; \
+		runs="$(RUNS)"; \
+		if [ "$(AGENT_EVAL_RUNS_EXPLICIT)" != 1 ]; then \
+			if [ "$(MODE)" = nightly ]; then \
+				if [ "$*" = "$(PRODUCTION_MODEL)" ]; then runs="$(AGENT_EVAL_NIGHTLY_PRODUCTION_RUNS)"; \
+				else runs="$(AGENT_EVAL_NIGHTLY_OTHER_RUNS)"; fi; \
+			else runs="$(AGENT_EVAL_WEEKLY_RUNS)"; fi; \
+		fi; \
+		$(MAKE) --no-print-directory _agent-eval-matrix-run AGENT="$(AGENT)" MODEL="$*" \
+			PRODUCTION_MODEL="$(PRODUCTION_MODEL)" MODE="$(MODE)" RUNS="$$runs" JOBS="$(JOBS)" \
 		AGENT_EVAL_SUITE="$(AGENT_EVAL_SUITE)" AGENT_EVAL_SEEDER="$(AGENT_EVAL_SEEDER)" \
 		AGENT_EVAL_TRANSPORT="$(AGENT_EVAL_TRANSPORT)"
 

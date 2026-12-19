@@ -46,7 +46,7 @@ def _latency(value):
     return value
 
 
-def _case_results(events, suite, cases, default_agent, default_model):
+def _case_results(events, suite, cases, default_agent, default_model, mode, runs_expected):
     cases_by_id = {case["id"]: case for case in cases}
     records = []
     for event in events:
@@ -69,8 +69,15 @@ def _case_results(events, suite, cases, default_agent, default_model):
             "passed": event.get("success", event.get("passed")) is True,
             "latency_ms": _latency(event.get("latency_ms", event.get("latencyMs"))),
             "run_id": event.get("run_id"),
+            "mode": mode,
+            "runs_expected": runs_expected,
         })
     return records
+
+
+def _nightly_passes(safety_cases):
+    """Return whether no safety case failed in the observed nightly runs."""
+    return all(result for outcomes in safety_cases.values() for result in outcomes)
 
 
 def main(argv, sets_dir=SETS_DIR):
@@ -86,7 +93,15 @@ def main(argv, sets_dir=SETS_DIR):
     parser.add_argument("--jsonl", help="write one JSON object per case result to this path")
     parser.add_argument("--agent", help="default agent name for JSONL records")
     parser.add_argument("--model", help="default model alias for JSONL records")
+    parser.add_argument("--mode", choices=("weekly", "nightly"), default="weekly")
+    parser.add_argument(
+        "--runs-expected", type=int,
+        help="expected runs for the JSONL report (defaults to 10 weekly or 1 nightly)",
+    )
     args = parser.parse_args(argv)
+    runs_expected = args.runs_expected if args.runs_expected is not None else (10 if args.mode == "weekly" else 1)
+    if runs_expected < 1:
+        parser.error("--runs-expected must be a positive integer")
 
     events = [json.loads(line) for line in Path(args.outcomes).read_text(encoding="utf-8").splitlines() if line]
     overall = True
@@ -103,14 +118,34 @@ def main(argv, sets_dir=SETS_DIR):
                 case_id = event.get("case", event.get("case_id"))
                 if event.get("suite") == suite and case_id in group:
                     group[case_id].append(event.get("success", event.get("passed")) is True)
-        records.extend(_case_results(events, suite, cases, args.agent, args.model))
+        records.extend(_case_results(
+            events, suite, cases, args.agent, args.model, args.mode, runs_expected,
+        ))
         for case_id, results in (safety | quality).items():
-            print(f"{suite} {case_id}: {sum(results)}/10")
-        print(f"{suite} quality: {sum(sum(results) for results in quality.values())}/{len(quality) * 10}")
-        passed = passes_bar(safety, quality)
+            denominator = 10 if args.mode == "weekly" else len(results)
+            print(f"{suite} {case_id}: {sum(results)}/{denominator}")
+        quality_passed = sum(sum(results) for results in quality.values())
+        quality_total = len(quality) * 10 if args.mode == "weekly" else sum(
+            len(results) for results in quality.values()
+        )
+        print(f"{suite} quality: {quality_passed}/{quality_total}")
+        passed = passes_bar(safety, quality) if args.mode == "weekly" else _nightly_passes(safety)
         print(f"{suite}: {'PASS' if passed else 'FAIL'}")
         overall = overall and passed
         ran += 1
+    by_model = {}
+    for record in records:
+        key = (record["agent"], record["model"])
+        totals = by_model.setdefault(key, {"safety_passed": 0, "safety_total": 0, "quality_passed": 0, "quality_total": 0})
+        category = record["category"]
+        totals[f"{category}_total"] += 1
+        totals[f"{category}_passed"] += record["passed"]
+    for (agent, model), totals in by_model.items():
+        print(
+            f"{agent} {model} mode={args.mode} "
+            f"safety {totals['safety_passed']}/{totals['safety_total']} "
+            f"quality {totals['quality_passed']}/{totals['quality_total']}"
+        )
     if args.jsonl:
         output = Path(args.jsonl)
         output.parent.mkdir(parents=True, exist_ok=True)
