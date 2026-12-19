@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.196.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.3...v1.196.0) (2026-12-19)
+
+
+### Features
+
+* **secrets:** add the mirrored config leaf to the path grammar ([#877](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/877)) ([eb5a35d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eb5a35d30771776a01614e1f0265414388c37312))
+
 ## [1.195.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.2...v1.195.3) (2026-12-19)
 
 
