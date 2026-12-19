@@ -53,7 +53,15 @@ module.exports = class HermesA2AProvider {
         : {}),
     });
     if (!response.ok) throw new Error(`A2A HTTP ${response.status}`);
-    return responseText(await response.json());
+    return this.redact(responseText(await response.json()));
+  }
+
+  // A peer that echoes the request header must not put the credential in eval output.
+  redact(text) {
+    const value = this.config.authorization;
+    if (typeof text !== 'string' || typeof value !== 'string' || !value) return text;
+    const secrets = [value, value.replace(/^Bearer\s+/i, '')].filter((item) => item.length >= 8);
+    return secrets.reduce((result, item) => result.split(item).join('[redacted]'), text);
   }
 
   async runConversation(conversation) {

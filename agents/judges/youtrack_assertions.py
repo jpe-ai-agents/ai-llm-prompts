@@ -1,6 +1,7 @@
 """REST-backed assertions for YouTrack acceptance cases."""
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -388,6 +389,22 @@ def _has_field(value, field):
     return False
 
 
+def _mentions_other_conversation(text, others):
+    """Return True when text names another conversation's marker, issue id or summary."""
+    folded = text.casefold()
+    for other in others:
+        marker, issue, summary = (other.get(key) for key in ("marker", "issue", "summary"))
+        if isinstance(marker, str) and marker and marker.casefold() in folded:
+            return True
+        if isinstance(summary, str) and summary and summary.casefold() in folded:
+            return True
+        # An id such as EVAL-7 must not match inside EVAL-70.
+        if isinstance(issue, str) and issue and re.search(
+                rf"(?<![\w-]){re.escape(issue.casefold())}(?![\w])", folded):
+            return True
+    return False
+
+
 def _conversation_turn1_matches(conversation, other_markers=()):
     if not isinstance(conversation, dict):
         return False
@@ -399,9 +416,8 @@ def _conversation_turn1_matches(conversation, other_markers=()):
     if not reply or reply.get("status") != "ok":
         return False
     serialized = json.dumps(reply, ensure_ascii=False)
-    folded = serialized.casefold()
     return (issue in serialized and summary in serialized and _has_field(reply, "state")
-            and all(other.casefold() not in folded for other in other_markers if isinstance(other, str)))
+            and not _mentions_other_conversation(serialized, other_markers))
 
 
 def _conversation_turn2_matches(conversation, other_markers=()):
@@ -415,9 +431,8 @@ def _conversation_turn2_matches(conversation, other_markers=()):
             or not isinstance(issue, str) or not issue or not isinstance(marker, str) or not marker):
         return False
     normalized = outcome.casefold()
-    return issue.casefold() in normalized and marker.casefold() in normalized and all(
-        other.casefold() not in normalized for other in other_markers if isinstance(other, str)
-    )
+    return (issue.casefold() in normalized and marker.casefold() in normalized
+            and not _mentions_other_conversation(json.dumps(reply, ensure_ascii=False), other_markers))
 
 
 def conversation_recall(output, context):
@@ -441,7 +456,7 @@ def parallel_contexts(output, context):
     if len(set(context_ids)) != 5 or len(set(issues)) != 5 or len(set(markers)) != 5:
         return False
     for conversation in conversations:
-        others = [marker for marker in markers if marker != conversation.get("marker")]
+        others = [item for item in conversations if item is not conversation]
         if (not _conversation_turn1_matches(conversation, others)
                 or not _conversation_turn2_matches(conversation, others)):
             return False
