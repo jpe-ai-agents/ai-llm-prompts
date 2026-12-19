@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.196.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.196.0...v1.196.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** follow the clerk contract and run multi-turn eval cases ([#879](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/879)) ([df94ae7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/df94ae7bb5d1363f74ef838c375397bb4fd68502))
+
 ## [1.196.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.3...v1.196.0) (2026-12-19)
 
 
