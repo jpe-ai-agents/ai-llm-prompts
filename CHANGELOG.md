@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.194.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.0...v1.194.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **agents:** default the zammad clerk incident group and customer ([#853](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/853)) ([20d5af3](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/20d5af31ed787202db2e2831e6b5d1e5ae5920e7))
+
 ## [1.194.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.193.1...v1.194.0) (2026-12-19)
 
 
