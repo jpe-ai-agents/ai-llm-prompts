@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.194.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.2...v1.194.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** state the readback, summary, items, link and tag rules the clerk missed ([#862](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/862)) ([babfe90](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/babfe90c9aa647a3fbd73b429b491712adaf1941))
+
 ## [1.194.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.1...v1.194.2) (2026-12-19)
 
 
