@@ -381,7 +381,14 @@ def _a2a_case_output(output, expected_case):
 
 def _contains_id(text, issue):
     """Return True when text names issue as a whole id, so EVAL-7 does not match inside EVAL-70."""
-    return bool(re.search(rf"(?<![\w-]){re.escape(issue.casefold())}(?![\w])", text.casefold()))
+    return bool(re.search(rf"(?<![\w-]){re.escape(issue.casefold())}(?![\w-])", text.casefold()))
+
+
+def _is_state_value(state):
+    """Return True for a nonblank state name or a state object with a nonblank name."""
+    if isinstance(state, dict):
+        state = state.get("name") or state.get("localizedName") or state.get("presentation")
+    return isinstance(state, str) and bool(state.strip())
 
 
 def _has_issue_record(value, issue, summary):
@@ -391,7 +398,7 @@ def _has_issue_record(value, issue, summary):
         record_summary = value.get("summary")
         state = next((item for key, item in value.items() if key.casefold() == "state"), None)
         if (issue in ids and isinstance(record_summary, str) and record_summary.strip() == summary
-                and state not in (None, "", {})):
+                and _is_state_value(state)):
             return True
         return any(_has_issue_record(item, issue, summary) for item in value.values())
     if isinstance(value, list):

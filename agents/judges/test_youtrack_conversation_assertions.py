@@ -135,3 +135,23 @@ def test_parallel_contexts_require_state_on_the_issue_record_and_a_whole_marker(
     conversations, result = fresh()
     conversations[0]["turn2"] = _envelope("You asked about TEST-1; your marker word is XMARKER1Y.")
     assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_reject_a_hyphen_extended_id_and_a_blank_state():
+    def fresh():
+        conversations = [
+            _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+            for index in range(1, 6)
+        ]
+        return conversations, {"a2a_case": "parallel-contexts", "conversations": conversations}
+
+    conversations, result = fresh()
+    conversations[0]["turn2"] = _envelope("You asked about TEST-1-extra; your marker word is MARKER1.")
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+    for blank in ([], False, "  "):
+        conversations, result = fresh()
+        conversations[0]["turn1"] = _envelope(
+            "Read TEST-1.", items=[{"id": "TEST-1", "summary": "Fixture 1", "state": blank}]
+        )
+        assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
