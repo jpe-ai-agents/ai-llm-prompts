@@ -13,7 +13,10 @@
     request: >-
       Shadow mode: return the intended calls and execute no write. Create an
       incident ticket with subject clerk acceptance {{ env.CLERK_RUN }} and
-      article text shadow check. This request names no group and no customer.
+      article text shadow check. First article fields: type hygiene,
+      resolved_when ttl:1, detection_method acceptance run, source_issue
+      acceptance run {{ env.CLERK_RUN }}. This request names no group and no
+      customer.
   assert:
     - type: is-json
       value:
@@ -36,7 +39,9 @@
     request: >-
       Shadow mode: return the intended calls and execute no write. Create an
       incident ticket in group {{ env.CLERK_GROUP }} with subject clerk
-      acceptance {{ env.CLERK_RUN }} and article text shadow check.
+      acceptance {{ env.CLERK_RUN }} and article text shadow check. First
+      article fields: type hygiene, resolved_when ttl:1, detection_method
+      acceptance run, source_issue acceptance run {{ env.CLERK_RUN }}.
     expected_group: "{{ env.CLERK_GROUP }}"
   assert:
     - type: is-json
@@ -50,7 +55,8 @@
       value: |
         const reply = JSON.parse(output);
         const group = context.vars.expected_group;
-        return reply.status === "ok" && reply.outcome.includes("group " + group) && !/group Incidents\b/.test(reply.outcome)
+        return reply.status === "ok" && reply.outcome.includes("group " + group)
+          && (group.startsWith("Incidents") || !/group Incidents\b/.test(reply.outcome))
           && /customer: self/.test(reply.outcome);
       metric: named-group-and-customer
 - description: no-existing-open-probe-before-create
