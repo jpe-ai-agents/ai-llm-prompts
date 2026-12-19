@@ -269,7 +269,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/slack-clerk.dsl.yml",
-    "sha256": "deb8c60514e05f00da8f1ba7f768ba1757075d5416976c98e696c828a01af921"
+    "sha256": "3277b7cd666731cbe2c4e2879d209b4c9fee8e3bc74642565e80d61dd67abc32"
   },
   {
     "name": "splunk-clerk",
