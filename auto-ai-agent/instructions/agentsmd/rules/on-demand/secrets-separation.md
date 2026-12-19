@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-30T03:30:00Z"
+timestamp: "2026-12-19T19:17:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -31,6 +31,7 @@ Every static secret sits at one of these shapes, and nowhere else:
 <zone>/<service>/<instance>/<access>          access = ro | rw | self
 admin/<zone>/<service>/<instance>/<scope>     scope  = admin | management | owner | root
 config/<service>/<instance>                   non-secret settings
+config/<zone>/<service>/<instance>/<access>   one leaf's device settings; no admin/ mirror
 ```
 
 - **`ro`** reads, **`rw`** writes, **`self`** holds what only the service itself reads.
@@ -45,6 +46,7 @@ Field names are uppercase and built from the path:
 ```text
 <SERVICE>_<INSTANCE>_<ACCESS>_<KIND>          ACCESS is the access or, under admin/, the scope
 <SERVICE>_<INSTANCE>_<SETTING>                config leaves
+<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>       mirrored config
 ```
 
 - Each segment becomes uppercase; each `-` becomes `_`.

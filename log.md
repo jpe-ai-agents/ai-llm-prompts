@@ -2,6 +2,9 @@
 
 ## 2026-12-19
 
+* **Feature (secrets)**: The path grammar adds the mirrored config leaf, `config/<zone>/<service>/<instance>/<access>`,
+  for settings of the thing one secret leaf authenticates, with fields named `<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>`.
+
 * **Fix (agents)**: Answer questions about the current conversation in the clerk envelope outcome with status `ok`
   and no tool call, and evaluate YouTrack conversation recall in isolated, parallel A2A contexts.
 
