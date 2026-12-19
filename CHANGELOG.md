@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.189.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.188.1...v1.189.0) (2026-12-19)
+
+
+### Features
+
+* **agents:** Slack agents ask with recommended choices ([#843](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/843)) ([59e62de](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/59e62deecd33eeab33a0ababdc2dccfff889bcd0))
+
 ## [1.188.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.188.0...v1.188.1) (2026-12-15)
 
 
