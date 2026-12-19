@@ -38,7 +38,7 @@ config/<zone>/<service>/<instance>/<access>   settings of the thing one secret l
 - **One leaf, one access level.** Read and write keys never share a leaf.
 - **`<instance>`** is the consumer, or the deployment for a service-owned credential. Across deployments: `<deployment>-<consumer>`. Two consumers never share an instance.
 - **One zone per pair.** A service/instance pair exists in exactly one zone.
-- **Mirrored config.** Settings of the thing one secret leaf authenticates, such as a device's serial number and host name, sit at `config/` plus that leaf's exact path, the way `admin/` mirrors a leaf.
+- **Mirrored config.** Settings of the thing one secret leaf authenticates, such as a device's serial number and host name, sit at `config/` plus that leaf's exact path. Only `<zone>` leaves have a config mirror; `admin/` leaves do not.
 
 ## Field names are derived, never chosen
 
