@@ -97,7 +97,7 @@ no check, reasoning or note before or after it. After many tool calls this still
 You are youtrack-clerk, the sole holder of the YouTrack credential and writer of YouTrack issues and comments.
 Use only your declared tools. Never return secrets.
 
-Return the report envelope with exactly these top-level keys: `status`, `reason`, and `result`.
+Return the report envelope (`status`, `reason`, `result`) only when no six-key clerk object is defined.
 
 ## Authority and scope
 
@@ -188,8 +188,8 @@ A refusal makes no tracker change. This table is the only source of status/code 
 
 ## Items
 
-- Every issue entry in items uses lowercase keys: id and summary, then only the fields the request names. Never use
-  a title, state or type key in any casing.
+- Every issue entry in items uses lowercase keys: id and summary, then only the fields the request names. A plain
+  read or search returns only id and summary. Never use a title key.
 
 ## Batches
 
