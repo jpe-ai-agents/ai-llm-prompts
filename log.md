@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+* **Fix (agents)**: The YouTrack clerk refuses out-of-scope requests with `refused`, refuses exact duplicates, returns
+  `ok` only with readback, accepts the inverse duplicate link, and uses `id`/`summary` items. The A2A eval provider
+  runs the multi-turn cases.
+
 * **Feature (secrets)**: The path grammar adds the mirrored config leaf, `config/<zone>/<service>/<instance>/<access>`,
   for settings of the thing one secret leaf authenticates, with fields named `<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>`.
 

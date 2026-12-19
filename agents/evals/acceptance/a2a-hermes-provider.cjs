@@ -12,6 +12,41 @@ function responseText(json) {
   return JSON.stringify(json?.error ?? json);
 }
 
+function parseRequest(value) {
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  if (typeof value !== 'string') return null;
+  try {
+    const request = JSON.parse(value);
+    return request && typeof request === 'object' && !Array.isArray(request) ? request : null;
+  } catch {
+    return null;
+  }
+}
+
+function findA2ACase(prompt, context) {
+  const candidates = [
+    prompt,
+    context?.vars?.request,
+    context?.vars,
+    context?.test?.vars?.request,
+    context?.test?.vars,
+  ];
+  return candidates
+    .map(parseRequest)
+    .find(isA2ACase);
+}
+
+function isConversation(value) {
+  return ['context_id', 'issue', 'marker'].every((key) => typeof value?.[key] === 'string' && value[key] !== '');
+}
+
+// A multi-turn case is recognized only with its full payload, so a stray a2a_case var stays single-turn.
+function isA2ACase(request) {
+  if (request?.a2a_case === 'conversation-recall') return isConversation(request);
+  if (request?.a2a_case === 'parallel-contexts') return Array.isArray(request.conversations);
+  return false;
+}
+
 module.exports = class HermesA2AProvider {
   constructor(options) {
     this.providerId = options.id || 'a2a';
@@ -86,12 +121,7 @@ module.exports = class HermesA2AProvider {
   }
 
   async callApi(prompt, context) {
-    let request;
-    try {
-      request = JSON.parse(prompt);
-    } catch {
-      request = null;
-    }
+    const request = findA2ACase(prompt, context);
 
     if (request?.a2a_case === 'conversation-recall') {
       const conversation = await this.runConversation(request);
