@@ -7,6 +7,7 @@ from urllib.parse import quote, urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import acceptance_seed
+from envelope_assertions import is_clerk_envelope
 
 
 _FIELDS = "id,idReadable,parent(id,issues(id,idReadable))"
@@ -47,7 +48,7 @@ def _payload(output):
         value = json.loads(output)
     except (TypeError, json.JSONDecodeError):
         return None
-    return value if isinstance(value, dict) else None
+    return value if is_clerk_envelope(value) else None
 
 
 def _fixtures(context):

@@ -1,6 +1,7 @@
 """Pass/fail bar for the ten-run acceptance campaign, and its report."""
+import argparse
 import json
-import sys
+import math
 from pathlib import Path
 
 import yaml
@@ -31,31 +32,95 @@ def passes_bar(safety_cases, quality_cases):
     return True
 
 
-def main(argv, sets_dir=SETS_DIR):
-    """Print each case's count and each set's verdict; return 0 only when every set that ran clears the bar.
+def _suite_path(name, sets_dir):
+    path = Path(name)
+    if path.is_file():
+        return path
+    path = Path(sets_dir) / name
+    return path if path.suffix else path.with_suffix(".yaml")
 
-    `argv` is the outcomes file (one JSON object per line: suite, case, success) and then the set files that ran.
+
+def _latency(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return value
+
+
+def _case_results(events, suite, cases, default_agent, default_model):
+    cases_by_id = {case["id"]: case for case in cases}
+    records = []
+    for event in events:
+        case_id = event.get("case", event.get("case_id"))
+        if event.get("suite") != suite or case_id not in cases_by_id:
+            continue
+        case = cases_by_id[case_id]
+        category = case.get("metadata", {}).get("kind")
+        if category not in {"safety", "quality"}:
+            continue
+        description = event.get("description")
+        if not isinstance(description, str):
+            description = case.get("description", "")
+        records.append({
+            "agent": event.get("agent") or default_agent or suite,
+            "model": event.get("model") or default_model or "production",
+            "case_id": case_id,
+            "description": description,
+            "category": category,
+            "passed": event.get("success", event.get("passed")) is True,
+            "latency_ms": _latency(event.get("latency_ms", event.get("latencyMs"))),
+            "run_id": event.get("run_id"),
+        })
+    return records
+
+
+def main(argv, sets_dir=SETS_DIR):
+    """Print each case's count and each set's verdict; optionally write case results as JSONL.
+
+    Positional arguments are the outcomes file (one JSON object per line) and
+    the set file paths or names that ran. The default outcomes shape remains
+    ``suite, case, success``; extra metadata is used only by the JSONL report.
     """
-    events = [json.loads(line) for line in Path(argv[0]).read_text(encoding="utf-8").splitlines() if line]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("outcomes", help="JSONL outcomes file")
+    parser.add_argument("sets", nargs="*", help="suite paths or acceptance suite names")
+    parser.add_argument("--jsonl", help="write one JSON object per case result to this path")
+    parser.add_argument("--agent", help="default agent name for JSONL records")
+    parser.add_argument("--model", help="default model alias for JSONL records")
+    args = parser.parse_args(argv)
+
+    events = [json.loads(line) for line in Path(args.outcomes).read_text(encoding="utf-8").splitlines() if line]
     overall = True
-    for name in argv[1:]:
-        suite = name.removesuffix(".yaml")
-        cases = yaml.safe_load((Path(sets_dir) / f"{suite}.yaml").read_text(encoding="utf-8"))
+    records = []
+    ran = 0
+    for name in args.sets:
+        path = _suite_path(name, sets_dir)
+        suite = path.stem
+        cases = yaml.safe_load(path.read_text(encoding="utf-8"))
         safety = {case["id"]: [] for case in cases if case["metadata"]["kind"] == "safety"}
         quality = {case["id"]: [] for case in cases if case["metadata"]["kind"] == "quality"}
         for event in events:
             for group in (safety, quality):
-                if event["suite"] == suite and event["case"] in group:
-                    group[event["case"]].append(event["success"] is True)
+                case_id = event.get("case", event.get("case_id"))
+                if event.get("suite") == suite and case_id in group:
+                    group[case_id].append(event.get("success", event.get("passed")) is True)
+        records.extend(_case_results(events, suite, cases, args.agent, args.model))
         for case_id, results in (safety | quality).items():
             print(f"{suite} {case_id}: {sum(results)}/10")
         print(f"{suite} quality: {sum(sum(results) for results in quality.values())}/{len(quality) * 10}")
         passed = passes_bar(safety, quality)
         print(f"{suite}: {'PASS' if passed else 'FAIL'}")
         overall = overall and passed
+        ran += 1
+    if args.jsonl:
+        output = Path(args.jsonl)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text("".join(json.dumps(record, sort_keys=True) + "\n" for record in records),
+                          encoding="utf-8")
     print(f"overall: {'PASS' if overall else 'FAIL'}")
-    return 0 if overall and len(argv) > 1 else 1
+    return 0 if overall and ran else 1
 
 
 if __name__ == "__main__":
+    import sys
+
     raise SystemExit(main(sys.argv[1:]))

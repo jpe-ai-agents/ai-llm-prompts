@@ -16,7 +16,7 @@ providers:
           text: "{{ prompt | dump }}"
         response_mode: blocking
         user: evals
-      # One expression: promptfoo 0.118 returns no output for a multi-line function body here.
+      # One expression: promptfoo 0.126.0 returns no output for a multi-line function body here.
       transformResponse: >-
         json?.data?.status === "succeeded"
         ? (json.data.outputs?.envelope ?? json.data.outputs?.text ?? JSON.stringify(json.data.outputs ?? {}))

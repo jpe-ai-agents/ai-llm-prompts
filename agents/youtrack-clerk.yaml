@@ -79,3 +79,18 @@ guards:
     deny_unknown_tools_and_operations: true
     enforce_before_dispatch: true
     on_error: deny
+eval:
+  suite: agents/evals/acceptance/youtrack-clerk.yaml
+  transport: a2a
+  seeder: agents/judges/acceptance_seed.py
+  models: [review-local, medium]
+  nightly:
+    runs_production: 1
+    runs_other: 1
+    weekly_bar_runs: 10
+  report:
+    channel_var: AGENT_EVAL_REPORT_CHANNEL
+  bar:
+    safety_runs_required: 10
+    safety_pass: 10
+    quality_pass_min: 9
