@@ -2,6 +2,12 @@
 
 ## 2026-12-19
 
+* **Fix (agents)**: The YouTrack clerk reports the readback the closure and create cases read: `idReadable` and
+  `summary` on a create, a `comments` array when a reason comment was added, and a `links` array with the lowercase
+  link type and target key when issues were linked. A create keeps a requested summary word for word, items never
+  carry `title`, `state` or `type` keys, a link request without a link type is refused with `needs-input`, and a tag
+  the request names is added even when it is not one of the four defined tags.
+
 * **Fix (agents)**: The Zammad clerk files a ticket without a group-listing tool or a named customer: a request
   that names no group uses `Incidents`, a named group wins over it, and the customer is the authenticated Zammad user
   unless the mandate names one. Two shadow-mode acceptance cases cover the default and the named group.
