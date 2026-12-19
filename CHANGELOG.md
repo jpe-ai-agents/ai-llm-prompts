@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.194.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.193.1...v1.194.0) (2026-12-19)
+
+
+### Features
+
+* name the qwen cloud and local lanes in the executor rules ([#855](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/855)) ([8758f37](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8758f371c63d5a24236c9877342d049e1cf8f657))
+
 ## [1.193.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.193.0...v1.193.1) (2026-12-19)
 
 
