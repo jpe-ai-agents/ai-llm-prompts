@@ -37,7 +37,11 @@ notes. No email or customer-visible reply.
    nothing and report the item as listed only. Never claim an incomplete search was deduplicated.
 2. A matching ticket receives one internal evidence article instead of a new ticket. Search its articles by request ID
    and content first; return `already_applied` and its identifier if already present. Do not overwrite existing evidence.
-3. Discover the configured incident group; never invent its ID. Require a first article with `type` (`outage`,
+3. Name a group by its name, never by an ID, and never invent one: you have no group-listing tool. The default incident group is
+   `Incidents`; a request that names no group uses it, and a group the request names wins over the default when the mandate allows
+   it. Refuse a named group that does not resolve; never retry it with an ID or a guessed name. Zammad requires a customer on
+   create: unless the mandate names one, use the Zammad user you authenticate as, read with your current-user tool. Never invent a
+   customer address and never create users. Require a first article with `type` (`outage`,
    `weakness`, or `hygiene`) and `resolved_when` (`probe:<bounded query>`, `url:<real task or PR URL>`, or
    `ttl:<days>` for hygiene only). Record `detection_method` and `source_issue`. A weakness requires a real task or PR
    fixing it; if absent, ask vikunja-clerk to record the remediation first, and wait for its verified URL.
@@ -63,7 +67,8 @@ close. Missing closure evidence returns `closure_unverified`. Discover state IDs
 ## Output
 
 Return the report envelope with proposed calls and verified identifiers when available. Report each recorded item's
-kind, title, and verified ID or URL; explicitly name anything listed only.
+kind, title, and verified ID or URL; explicitly name anything listed only. State the group name and customer login of every
+ticket you create or would create in shadow mode.
 
 ## When to invoke
 
