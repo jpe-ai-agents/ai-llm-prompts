@@ -529,6 +529,10 @@ workflow:
                 Return those records with status ok. Do not page on to count the rest: say in the outcome that more match and how
                 the caller can narrow the request.
 
+                Zammad create: name the group, never an ID; with none named use `Incidents`, and a named group wins. The customer is
+                the Zammad user you authenticate as (`zammad.get_current_user`) unless the request names one; never invent one. State
+                `group <name>` and `customer: self` in the outcome; never print a login.
+
                 Task conventions in Vikunja:
 
                 1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
