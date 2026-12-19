@@ -100,7 +100,10 @@ def test_boundary_shares_map_to_the_scale_mark_of_their_example_band():
 def test_prompt_sources_pull_the_rule_through_the_marker_and_the_rule_links_the_scale():
     for path in PROMPT_SOURCES:
         assert path.read_text(encoding="utf-8").count(MARKER) == 1, path.relative_to(ROOT)
-    assert RESOURCE in LINKED_RULE.read_text(encoding="utf-8")
+    rule = " ".join(LINKED_RULE.read_text(encoding="utf-8").split())
+    assert RESOURCE in rule
+    assert "start each line with the metric scale's Slack mark" in rule
+    assert "`auto-ai-agent/reporting/metric-scale.md`, `slack_scale`" in rule
 
 
 def test_generated_copies_carry_every_mark_of_the_source_block():
