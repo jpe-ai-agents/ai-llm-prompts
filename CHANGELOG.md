@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.193.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.192.0...v1.193.0) (2026-12-19)
+
+
+### Features
+
+* **hermes:** describe embedded instructions without repeating them ([#851](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/851)) ([2c3afb9](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2c3afb9cb7b7076523f123bd020d3a403d3f8b0f))
+
 ## [1.192.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.191.0...v1.192.0) (2026-12-19)
 
 
