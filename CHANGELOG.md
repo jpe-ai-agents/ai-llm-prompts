@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.195.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.2...v1.195.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* give Slack output laws one home in output-format ([#872](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/872)) ([b6d5018](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b6d5018a597b3feca7363f09155ba750e39e9f27))
+* **youtrack-clerk:** align the clerk prompt with the 2026-12-14 policy and envelope ([#875](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/875)) ([ceca191](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ceca19157476e1dcb7be627e1372578dee742817))
+
 ## [1.195.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.1...v1.195.2) (2026-12-19)
 
 
