@@ -5,6 +5,10 @@
 * **Fix (agents)**: Answer questions about the current conversation in the clerk envelope outcome with status `ok`
   and no tool call, and evaluate YouTrack conversation recall in isolated, parallel A2A contexts.
 
+* **Fix (agents)**: The YouTrack clerk accepts only authenticated runtime caller identity, uses the six-key JSON
+  envelope for advice and refusals, follows the state-specific policy, and verifies comment, parent, duplicate-link,
+  and work-log readbacks before reporting success.
+
 * **Fix (agents)**: The YouTrack clerk checks a structural request only for the fields its kind of change needs:
   a link names its link type, a parent change names the parent, a move or close names the target state, and a
   close names its reason.

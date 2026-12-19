@@ -56,11 +56,21 @@ def _fixtures(context):
     return context.get("vars", {})
 
 
+def _expand_env(value):
+    """Expand {{ env.NAME }} the way promptfoo expands it in the prompt, since assertions receive the raw vars."""
+    def replace(match):
+        name = match.group(1)
+        if name not in os.environ:
+            raise ValueError(f"fixture uses unset environment variable {name}")
+        return os.environ[name]
+    return re.sub(r"\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}", replace, value)
+
+
 def _issue_id(context, var_name):
     key = _fixtures(context).get(var_name)
     if not isinstance(key, str) or not key:
         raise ValueError(f"missing fixture {var_name}")
-    return key
+    return _expand_env(key)
 
 
 def _created_issue_id(payload):
