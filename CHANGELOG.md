@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.197.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.196.1...v1.197.0) (2026-12-19)
+
+
+### Features
+
+* **rules:** one critical-alert channel for every source ([#881](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/881)) ([5ae8f3f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5ae8f3f143e08975495a50aae34d728b9b9d7664))
+
 ## [1.196.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.196.0...v1.196.1) (2026-12-19)
 
 
