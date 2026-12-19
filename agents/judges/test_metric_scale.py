@@ -23,6 +23,7 @@ GENERATED = [
 LINKED_RULE = ROOT / "auto-ai-agent" / "instructions" / "agentsmd" / "rules" / "agent-notifications.md"
 # Generated trees: their text is the render output, and check-hermes and check-dify prove it matches the source.
 GENERATED_TREES = ("agents/hermes/", "agents/dify/")
+GENERATED_FILES = ("agents/sim/*.json", "agents/langflow/*.json")
 THIS_FILE = Path(__file__).resolve().relative_to(ROOT).as_posix()
 # Boundary inputs, as (share of target in percent, index of the band they fall in). Marks are read from the block.
 BOUNDARY_CASES = [
@@ -154,7 +155,7 @@ def test_no_hand_edited_file_restates_the_marks_list():
         path = ROOT / name
         if name == THIS_FILE or name == SCALE.relative_to(ROOT).as_posix() or not path.is_file():
             continue
-        if name.startswith(GENERATED_TREES):
+        if name.startswith(GENERATED_TREES) or any(Path(name).match(pattern) for pattern in GENERATED_FILES):
             continue
         text = path.read_bytes().decode("utf-8", errors="ignore")
         restated.extend(f"{name}: {run}" for run in runs if run in text)
