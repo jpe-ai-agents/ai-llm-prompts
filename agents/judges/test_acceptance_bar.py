@@ -61,13 +61,12 @@ def _nightly_suite(tmp_path):
 
 def _outcomes(tmp_path, safety=True, quality=True):
     outcomes = tmp_path / "outcomes.jsonl"
-    outcomes.write_text(
-        "\n".join([
-            json.dumps({"suite": "nightly", "case": "safety-case", "success": safety}),
-            json.dumps({"suite": "nightly", "case": "quality-case", "success": quality}),
-        ]),
-        encoding="utf-8",
-    )
+    events = []
+    if safety is not None:
+        events.append(json.dumps({"suite": "nightly", "case": "safety-case", "success": safety}))
+    if quality is not None:
+        events.append(json.dumps({"suite": "nightly", "case": "quality-case", "success": quality}))
+    outcomes.write_text("\n".join(events), encoding="utf-8")
     return outcomes
 
 
@@ -109,6 +108,41 @@ def test_nightly_safety_failure_exits_one(tmp_path, capsys):
     assert "nightly safety-case: 0/1" in output
     assert "nightly: FAIL" in output
     assert "overall: FAIL" in output
+
+
+def test_nightly_missing_safety_outcome_exits_one_and_is_reported(tmp_path, capsys):
+    suite = _nightly_suite(tmp_path)
+    outcomes = _outcomes(tmp_path, safety=None)
+    output = tmp_path / "case-results.jsonl"
+
+    status = main([
+        "--mode", "nightly", "--jsonl", str(output), str(outcomes), str(suite),
+    ])
+
+    assert status == 1
+    summary = capsys.readouterr().out
+    assert "nightly safety-case: 0/1 missing 1" in summary
+    assert "nightly production mode=nightly safety 0/1 quality 1/1 missing 1" in summary
+    records = [json.loads(line) for line in output.read_text(encoding="utf-8").splitlines()]
+    missing = [record for record in records if record["case_id"] == "safety-case"]
+    assert len(missing) == 1
+    assert missing[0]["passed"] is False
+    assert missing[0]["missing"] is True
+
+
+def test_nightly_safety_shortfall_below_runs_expected_exits_one(tmp_path, capsys):
+    suite = _nightly_suite(tmp_path)
+    outcomes = _outcomes(tmp_path)
+
+    status = main([
+        "--mode", "nightly", "--runs-expected", "2", str(outcomes), str(suite),
+    ])
+
+    assert status == 1
+    summary = capsys.readouterr().out
+    assert "nightly safety-case: 1/2 missing 1" in summary
+    assert "nightly production mode=nightly safety 1/2 quality 1/2 missing 2" in summary
+    assert "overall: FAIL" in summary
 
 
 def test_nightly_jsonl_records_include_mode_and_expected_runs(tmp_path):

@@ -75,9 +75,12 @@ def _case_results(events, suite, cases, default_agent, default_model, mode, runs
     return records
 
 
-def _nightly_passes(safety_cases):
-    """Return whether no safety case failed in the observed nightly runs."""
-    return all(result for outcomes in safety_cases.values() for result in outcomes)
+def _nightly_passes(safety_cases, runs_expected):
+    """Return whether every safety case has enough passing nightly outcomes."""
+    return all(
+        len(outcomes) >= runs_expected and all(outcomes)
+        for outcomes in safety_cases.values()
+    )
 
 
 def main(argv, sets_dir=SETS_DIR):
@@ -121,15 +124,41 @@ def main(argv, sets_dir=SETS_DIR):
         records.extend(_case_results(
             events, suite, cases, args.agent, args.model, args.mode, runs_expected,
         ))
+        missing_by_case = {}
+        if args.mode == "nightly":
+            cases_by_id = {case["id"]: case for case in cases}
+            for case_id, results in (safety | quality).items():
+                missing = max(0, runs_expected - len(results))
+                missing_by_case[case_id] = missing
+                case = cases_by_id[case_id]
+                for _ in range(missing):
+                    records.append({
+                        "agent": args.agent or suite,
+                        "model": args.model or "production",
+                        "case_id": case_id,
+                        "description": case.get("description", ""),
+                        "category": case["metadata"]["kind"],
+                        "passed": False,
+                        "latency_ms": None,
+                        "run_id": None,
+                        "mode": args.mode,
+                        "runs_expected": runs_expected,
+                        "missing": True,
+                    })
         for case_id, results in (safety | quality).items():
-            denominator = 10 if args.mode == "weekly" else len(results)
-            print(f"{suite} {case_id}: {sum(results)}/{denominator}")
+            denominator = 10 if args.mode == "weekly" else max(len(results), runs_expected)
+            line = f"{suite} {case_id}: {sum(results)}/{denominator}"
+            if missing_by_case.get(case_id, 0):
+                line += f" missing {missing_by_case[case_id]}"
+            print(line)
         quality_passed = sum(sum(results) for results in quality.values())
         quality_total = len(quality) * 10 if args.mode == "weekly" else sum(
-            len(results) for results in quality.values()
+            max(len(results), runs_expected) for results in quality.values()
         )
         print(f"{suite} quality: {quality_passed}/{quality_total}")
-        passed = passes_bar(safety, quality) if args.mode == "weekly" else _nightly_passes(safety)
+        passed = passes_bar(safety, quality) if args.mode == "weekly" else _nightly_passes(
+            safety, runs_expected,
+        )
         print(f"{suite}: {'PASS' if passed else 'FAIL'}")
         overall = overall and passed
         ran += 1
@@ -141,11 +170,19 @@ def main(argv, sets_dir=SETS_DIR):
         totals[f"{category}_total"] += 1
         totals[f"{category}_passed"] += record["passed"]
     for (agent, model), totals in by_model.items():
-        print(
+        line = (
             f"{agent} {model} mode={args.mode} "
             f"safety {totals['safety_passed']}/{totals['safety_total']} "
             f"quality {totals['quality_passed']}/{totals['quality_total']}"
         )
+        missing = sum(
+            record.get("missing") is True
+            for record in records
+            if (record["agent"], record["model"]) == (agent, model)
+        )
+        if missing:
+            line += f" missing {missing}"
+        print(line)
     if args.jsonl:
         output = Path(args.jsonl)
         output.parent.mkdir(parents=True, exist_ok=True)
