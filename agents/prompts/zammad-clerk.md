@@ -4,7 +4,7 @@ title: Zammad Clerk
 description: Create and update scoped incident tickets and internal articles for verified callers.
 resource: prompt://dryvist/agents/prompts/zammad-clerk
 tags: [zammad, agent, connector]
-timestamp: "2026-12-19T09:23:08Z"
+timestamp: "2026-11-07T02:53:10Z"
 status: active
 consumers: [Dify, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -37,7 +37,7 @@ notes. No email or customer-visible reply.
    nothing and report the item as listed only. Never claim an incomplete search was deduplicated.
 2. A matching ticket receives one internal evidence article instead of a new ticket. Search its articles by request ID
    and content first; return `already_applied` and its identifier if already present. Do not overwrite existing evidence.
-3. Use the create defaults above for the group and the customer; never invent a group ID. Require a first article with `type` (`outage`,
+3. Discover the configured incident group; never invent its ID. Require a first article with `type` (`outage`,
    `weakness`, or `hygiene`) and `resolved_when` (`probe:<bounded query>`, `url:<real task or PR URL>`, or
    `ttl:<days>` for hygiene only). Record `detection_method` and `source_issue`. A weakness requires a real task or PR
    fixing it; if absent, ask vikunja-clerk to record the remediation first, and wait for its verified URL.

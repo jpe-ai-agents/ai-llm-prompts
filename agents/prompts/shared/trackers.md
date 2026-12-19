@@ -4,7 +4,7 @@ title: Shared Tracker Agent Context
 description: Static rules shared by the tracker clerks and triage agents, placed after the homelab context.
 resource: prompt://dryvist/agents/prompts/shared/trackers
 tags: [homelab, agent, shared-prefix, tracker]
-timestamp: "2026-12-19T09:28:16Z"
+timestamp: "2026-12-08T17:19:33Z"
 status: active
 consumers: [Dify, Hermes, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -24,10 +24,6 @@ mode, return the intended calls or actions and make no write.
 A list reply holds at most 50 records. Once you hold 50, stop searching, even when the request asks for every record.
 Return those records with status ok. Do not page on to count the rest: say in the outcome that more match and how
 the caller can narrow the request.
-
-Zammad create: name the group, never an ID; with none named use `Incidents`, and a named group wins. The customer is
-the Zammad user you authenticate as (`zammad.get_current_user`) unless the request names one; never invent one. State
-`group <name>` and `customer: self` in the outcome; never print a login.
 
 Task conventions in Vikunja:
 

@@ -189,10 +189,6 @@ workflow:
                 Return those records with status ok. Do not page on to count the rest: say in the outcome that more match and how
                 the caller can narrow the request.
 
-                Zammad create: name the group, never an ID; with none named use `Incidents`, and a named group wins. The customer is
-                the Zammad user you authenticate as (`zammad.get_current_user`) unless the request names one; never invent one. State
-                `group <name>` and `customer: self` in the outcome; never print a login.
-
                 Task conventions in Vikunja:
 
                 1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
@@ -241,7 +237,7 @@ workflow:
                    nothing and report the item as listed only. Never claim an incomplete search was deduplicated.
                 2. A matching ticket receives one internal evidence article instead of a new ticket. Search its articles by request ID
                    and content first; return `already_applied` and its identifier if already present. Do not overwrite existing evidence.
-                3. Use the create defaults above for the group and the customer; never invent a group ID. Require a first article with `type` (`outage`,
+                3. Discover the configured incident group; never invent its ID. Require a first article with `type` (`outage`,
                    `weakness`, or `hygiene`) and `resolved_when` (`probe:<bounded query>`, `url:<real task or PR URL>`, or
                    `ttl:<days>` for hygiene only). Record `detection_method` and `source_issue`. A weakness requires a real task or PR
                    fixing it; if absent, ask vikunja-clerk to record the remediation first, and wait for its verified URL.
