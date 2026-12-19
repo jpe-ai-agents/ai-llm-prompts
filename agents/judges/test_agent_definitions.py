@@ -8,6 +8,7 @@ import pytest
 import yaml
 
 from definitions import definition, definitions, resolved_records
+from prompt_body import prompt_body
 from test_promptfoo_cases import cases
 from test_triggers import validate_triggers
 from test_authoring_standards import (
@@ -94,7 +95,7 @@ def _prompt_body(path):
         f"{path.relative_to(_ROOT)} is missing OKF fields: {_OKF_FIELDS - frontmatter.keys()}"
     )
     assert frontmatter["type"] in {"LLM Prompt", "LLM Prompt Fragment"}
-    return text[separator + 5 :].lstrip()
+    return prompt_body(str(path.relative_to(_ROOT)))
 
 
 def _normalize_whitespace(text):

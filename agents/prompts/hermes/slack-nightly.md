@@ -4,7 +4,7 @@ title: Slack Nightly Noise Review (Hermes)
 description: Rank non-human Slack message volume and surface repeated noise and unanswered critical alerts.
 resource: prompt://dryvist/agents/prompts/hermes/slack-nightly
 tags: [slack, agent, hermes, nightly, noise-review]
-timestamp: "2026-12-11T22:00:00Z"
+timestamp: "2026-12-19T15:36:52Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -41,9 +41,8 @@ Use only explicit critical/alert metadata or an unambiguous alert in the channel
 reactions and thread replies. Bot reactions and bot replies do not count as human attention. Missing reaction or reply
 data is unknown, not evidence that nobody responded. Recommend at most 5 posts.
 
-Compare findings with the most recent report by this agent in the scheduled report target. Post only new or changed
-threshold-crossing findings; omit unchanged lines. On the first run, label current findings as a baseline. If nothing
-crossed a threshold since the previous report, post one line saying so. Within the Slack length limit, prioritize
+Compare findings with the most recent report by this agent in the scheduled report target to identify changed findings
+and threshold crossings. On the first run, label current findings as a baseline. Prioritize
 unanswered critical alerts, then summarize-more recommendations, then the talker ranking. Do not include Slack IDs or tag or mention a person or bot.
 
 Post exactly one report with `slack.post_message` to the scheduled status-channel target. Never post elsewhere, send a

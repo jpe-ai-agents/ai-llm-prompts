@@ -17,17 +17,17 @@
   {
     "name": "no-repeat-and-bots",
     "path": "agents/hermes/no-repeat-and-bots.md",
-    "sha256": "33cba170e0dff6f320963996d3c20613d1dbc0005aacee1b74a8deb6ae74774a"
+    "sha256": "203466b16940d8276c69463e8a43f8e7898bcd5791922cfb38bce214952b5c42"
   },
   {
     "name": "slack-clerk",
     "path": "agents/hermes/slack-clerk.prompt.md",
-    "sha256": "ff6b39565b689969f7141c762165fda1b767a0926a1dc8ae8c53366c81990f1c"
+    "sha256": "a3507425ba2bb4c55437eccdee633d0b01f072f35abef3c14275bf95e4243b3b"
   },
   {
     "name": "slack-nightly",
     "path": "agents/hermes/slack-nightly.prompt.md",
-    "sha256": "42ec6a3c7ba465faa068ba284043c0cccfbc076cc73dabd75d3503f70fbdc118",
+    "sha256": "e11453a7bdb0959fa795bf6f780977caa44544fde1bec159277779e316a21326",
     "tools": [
       "slack.search_messages",
       "slack.get_message",
@@ -51,7 +51,7 @@
   {
     "name": "slack-output",
     "path": "agents/hermes/slack-output.md",
-    "sha256": "b368b607a9754caca7948b488dd6045445b2d82e645be05f40887573041cc344"
+    "sha256": "fae5ec9a68107424f90cfb6c4586272d8eed0d1eec6a63d1ca116047787fddb6"
   },
   {
     "name": "vikunja-clerk",
