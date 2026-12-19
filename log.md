@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+* **Fix (agents)**: The YouTrack clerk checks a structural request only for the fields its kind of change needs:
+  a link names its link type, a parent change names the parent, a move or close names the target state, and a
+  close names its reason.
+
 * **Fix (agents)**: The YouTrack clerk reports the readback the closure and create cases read: `idReadable` and
   `summary` on a create, a `comments` array when a reason comment was added, and a `links` array with the lowercase
   link type and target key when issues were linked. A create keeps a requested summary word for word, a plain read

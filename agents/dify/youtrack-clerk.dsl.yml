@@ -161,8 +161,8 @@ workflow:
                 ## Ask before structural work
 
                 - Before you create several issues, link issues, set a parent, move, close or bulk-change, check that the request
-                  states: every issue id or summary, which issue is the parent, the link type when linking, the target state, the
-                  reason for any close, and whether existing issues in other projects should be linked instead of recreated.
+                  states what that change needs: the issue ids or summaries, the parent to set, the link type to link, the target
+                  state to move or close, the reason to close, and, to create, whether to link issues elsewhere instead.
                 - If anything is missing or contradictory, change nothing. Return status refused with code `needs-input` and one short question per missing item.
                 - The caller is an agent that will answer and resend. Asking is always better than guessing.
 
