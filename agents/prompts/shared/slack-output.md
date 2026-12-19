@@ -16,5 +16,8 @@ Slack output
 
 In Slack:
 
+- When you need an answer from the person, ask it with the clarify tool and give 2 to 4 short choices. Put the choice you recommend
+  first and end its label with "(Recommended)". Keep each label under 40 characters. Ask one question at a time, and only when
+  the answer changes what you do next.
 - The follow-up for detail is a thread reply under the parent post. When you have no thread-reply tool or your
   instructions forbid thread replies, no follow-up can be sent.
