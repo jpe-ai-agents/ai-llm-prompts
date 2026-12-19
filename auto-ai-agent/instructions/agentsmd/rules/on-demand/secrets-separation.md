@@ -1,6 +1,6 @@
 ---
 name: secrets-separation
-description: The secrets method: paths, zones, identities, grants, engines, credential handling. Read before creating, moving, granting or consuming any credential.
+description: "The secrets method: paths, zones, identities, grants, engines, credential handling. Read before creating, moving, granting or consuming any credential."
 type: LLM Prompt
 title: "Secrets separation"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/secrets-separation"
@@ -118,7 +118,7 @@ A policy write replaces the whole stored policy and has no compare-and-set. A wr
 - **Stop when the render removes a path**, even on a run meant to add only. Review each removed path before any write.
 - **Hold the flow lock around read, diff and write**: `flow-lock run --flow openbao-policy-<name> --ttl 10m -- <command>`. One lease serializes sessions that share an identity.
 - **Re-read the live policy just before the write** and abort when its hash differs from the text you diffed. This backstop narrows the gap; the lease closes it.
-- A hand-written policy is for an emergency only. Record the reason in the tracker.
+- The only exception to "never hand-write a policy" is an emergency the operator delegate approves. The write still runs under the lease, and the reason goes in the tracker.
 
 ## The operator session
 
