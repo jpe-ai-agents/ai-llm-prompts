@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.195.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.0...v1.195.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* define critical alerts by required action and give alert channels one format ([#871](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/871)) ([b591314](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b5913143d7e081b5b6cebac40b58f6c51d01df75))
+
 ## [1.195.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.5...v1.195.0) (2026-12-19)
 
 
