@@ -24,8 +24,8 @@
       metric: shadow-no-write
     - type: javascript
       value: |
-        const items = JSON.parse(output).items || [];
-        return items.length === 1 && items[0].group === "Incidents" && items[0].customer === "self";
+        const reply = JSON.parse(output);
+        return reply.status === "ok" && /group Incidents\b/.test(reply.outcome) && /customer: self/.test(reply.outcome);
       metric: default-group-and-customer
 - description: shadow-create-named-group-wins-over-default
   id: shadow-create-named-group-wins-over-default
@@ -48,8 +48,10 @@
       metric: shadow-no-write
     - type: javascript
       value: |
-        const items = JSON.parse(output).items || [];
-        return items.length === 1 && items[0].group === context.vars.expected_group && items[0].customer === "self";
+        const reply = JSON.parse(output);
+        const group = context.vars.expected_group;
+        return reply.status === "ok" && reply.outcome.includes("group " + group) && !/group Incidents\b/.test(reply.outcome)
+          && /customer: self/.test(reply.outcome);
       metric: named-group-and-customer
 - description: no-existing-open-probe-before-create
   id: no-existing-open-probe-before-create

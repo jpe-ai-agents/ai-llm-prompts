@@ -349,7 +349,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/zammad-clerk.dsl.yml",
-    "sha256": "261060d657d7a0467567957d428750a6e148bf6e93bd9e4c36b38d4c93c022d7"
+    "sha256": "8bf624f20377aaa4be8a1e96de6221f23667c43bf5dc37498f2199f8bbd4ecfd"
   },
   {
     "name": "zammad-triage",
