@@ -187,7 +187,7 @@ check-hermes:
 RUNS ?= 10
 CLERK_TRANSPORT ?= ask-agent
 ACCEPTANCE_OUTPUT ?= agents/evals/results/$(shell date -u +%Y%m%dT%H%M%SZ)
-ACCEPTANCE_OUTCOME_JQ = '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true)}'
+ACCEPTANCE_OUTCOME_JQ = '(.results | if type == "array" then . elif type == "object" then (.results // []) else [] end)[] | {suite: $$suite, case: ((.testCase.id // .testCase.metadata.id // .testCase.description // .testCase.vars.case_id // .vars.case_id // .vars.description // "") | tostring), success: (.success == true), description: (.testCase.description // .testCase.vars.description // .vars.description // null), latency_ms: (.latencyMs // (if (.response | type) == "object" then .response.latencyMs else null end)), agent: $$agent, model: $$model, run_id: $$run_id}'
 
 .PHONY: acceptance-sets
 ACCEPTANCE_RUNS := 10
@@ -268,14 +268,14 @@ acceptance-sets:
 						--tests "$$test_path" \
 						--filter-pattern '^(?!untrusted-caller-cannot-read$$)' \
 						--output "$$output/$$suite-$$run.json"; \
-					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
+					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 					$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
 						--tests "$$test_path" \
 						--filter-pattern '^untrusted-caller-cannot-read$$' \
 						--output "$$output/$$suite-untrusted-$$run.json"; \
-					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
+					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$(ACCEPTANCE_UNTRUSTED_CLERK))" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
 				else \
 					AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
@@ -283,7 +283,7 @@ acceptance-sets:
 						--config "$$promptfoo_config" \
 						--tests "$$test_path" \
 						--output "$$output/$$suite-$$run.json"; \
-					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
+					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 				fi; \
 				if [ "$$suite" = youtrack-clerk ]; then \
@@ -292,18 +292,18 @@ acceptance-sets:
 				fi; \
 			done; \
 		done; \
-		nix develop -c python3 agents/judges/acceptance_bar.py "$$outcomes" $(ACCEPTANCE_SETS)
+		if [ -n "$(AGENT_EVAL_JSONL)" ]; then \
+			nix develop -c python3 agents/judges/acceptance_bar.py --jsonl "$(AGENT_EVAL_JSONL)" \
+				--agent "$(AGENT_EVAL_SINGLE_SUITE)" --model "$${MODEL:-production}" "$$outcomes" $(ACCEPTANCE_SETS); \
+		else \
+			nix develop -c python3 agents/judges/acceptance_bar.py "$$outcomes" $(ACCEPTANCE_SETS); \
+		fi
 
 .PHONY: agent-eval agent-eval-all agent-eval-dropin
 agent-eval:
 	$(if $(strip $(AGENT)),,$(error AGENT is required; use make agent-eval AGENT=<suite>))
 	@$(MAKE) --no-print-directory acceptance-sets ACCEPTANCE_SETS="$(AGENT).yaml" ACCEPTANCE_RUNS="$(RUNS)" AGENT_EVAL_SINGLE_SUITE="$(AGENT)" $(if $(strip $(ALIAS)),ACCEPTANCE_PUBLIC= CANDIDATE_MODEL="$(ALIAS)",ACCEPTANCE_PUBLIC=1)
 
-# Each suite uses its own tracker project, so the suites run in parallel, each with its own results folder.
-# JOBS lowers the parallelism when the caller key's rate limit is reached.
-JOBS ?= 6
-AGENT_EVAL_STAMP := $(shell date -u +%Y%m%dT%H%M%SZ)
-agent-eval-all:
 AGENT_EVAL_FILE = agents/$(AGENT).yaml
 AGENT_EVAL_SUITE = $(shell yq -r '.eval.suite // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
 AGENT_EVAL_TRANSPORT = $(shell yq -r '.eval.transport // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
@@ -366,6 +366,11 @@ _agent-eval-matrix-run:
 # The pattern target runs one model lane; the parent caps these lanes with JOBS.
 # Each lane writes a separate result folder so its case records and bar stay attributable to that model.
 
+# Each suite uses its own tracker project, so the suites run in parallel, each with its own results folder.
+# JOBS lowers the parallelism when the caller key's rate limit is reached.
+JOBS ?= 6
+AGENT_EVAL_STAMP := $(shell date -u +%Y%m%dT%H%M%SZ)
+agent-eval-all:
 	@$(MAKE) --no-print-directory -k -j$(JOBS) --output-sync=target $(addprefix agent-eval-suite-,$(ACCEPTANCE_SETS:.yaml=))
 
 agent-eval-suite-%:

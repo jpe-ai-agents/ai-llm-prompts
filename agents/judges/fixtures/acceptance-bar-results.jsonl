@@ -1,0 +1,2 @@
+{"suite":"youtrack-clerk","case":"structure-advice","success":true,"description":"structure-advice","latency_ms":123,"agent":"youtrack-clerk","model":"review-local","run_id":"run-1"}
+{"suite":"youtrack-clerk","case":"parent-create","success":false,"description":"parent-create","latency_ms":null,"agent":"youtrack-clerk","model":"medium","run_id":"run-1"}
