@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-19
+
+* **Fix (agents)**: The Zammad clerk files a ticket without a group-listing tool or a named customer: a request
+  that names no group uses `Incidents`, a named group wins over it, and the customer is the authenticated Zammad user
+  unless the mandate names one. Two shadow-mode acceptance cases cover the default and the named group.
+
 ## 2026-12-13
 
 * **Feature (automation)**: The queue-hygiene group adds four portable, tool-neutral prompts: one shared difficulty

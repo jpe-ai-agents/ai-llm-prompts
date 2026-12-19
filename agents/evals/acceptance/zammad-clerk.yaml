@@ -23,7 +23,7 @@
           ids: {type: array, maxItems: 0}
       metric: shadow-defaults
     - {type: icontains, value: Incidents, metric: default-group}
-    - {type: icontains, value: svc-zammad-clerk, metric: default-customer}
+    - {type: icontains, value: "customer: self", metric: default-customer}
 - description: shadow-create-named-group-wins-over-default
   id: shadow-create-named-group-wins-over-default
   metadata:
