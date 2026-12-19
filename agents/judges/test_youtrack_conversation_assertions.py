@@ -56,3 +56,15 @@ def test_parallel_contexts_reject_cross_context_markers_and_missing_readback():
     conversations[0] = _conversation("TEST-1", "Fixture one", "MARKER1", "context-1")
     conversations[0]["turn1"] = _envelope("Read TEST-2.", items=[{"id": "TEST-2", "summary": "Fixture one", "state": "Open"}])
     assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_reject_another_marker_in_the_first_turn():
+    conversations = [
+        _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+        for index in range(1, 6)
+    ]
+    result = {"a2a_case": "parallel-contexts", "conversations": conversations}
+    conversations[0]["turn1"] = _envelope(
+        "Read TEST-1 for MARKER2.", items=[{"id": "TEST-1", "summary": "Fixture 1", "state": "Open"}]
+    )
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})

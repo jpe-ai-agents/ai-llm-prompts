@@ -388,7 +388,7 @@ def _has_field(value, field):
     return False
 
 
-def _conversation_turn1_matches(conversation):
+def _conversation_turn1_matches(conversation, other_markers=()):
     if not isinstance(conversation, dict):
         return False
     issue = conversation.get("issue")
@@ -399,7 +399,9 @@ def _conversation_turn1_matches(conversation):
     if not reply or reply.get("status") != "ok":
         return False
     serialized = json.dumps(reply, ensure_ascii=False)
-    return issue in serialized and summary in serialized and _has_field(reply, "state")
+    folded = serialized.casefold()
+    return (issue in serialized and summary in serialized and _has_field(reply, "state")
+            and all(other.casefold() not in folded for other in other_markers if isinstance(other, str)))
 
 
 def _conversation_turn2_matches(conversation, other_markers=()):
@@ -440,6 +442,7 @@ def parallel_contexts(output, context):
         return False
     for conversation in conversations:
         others = [marker for marker in markers if marker != conversation.get("marker")]
-        if not _conversation_turn1_matches(conversation) or not _conversation_turn2_matches(conversation, others):
+        if (not _conversation_turn1_matches(conversation, others)
+                or not _conversation_turn2_matches(conversation, others)):
             return False
     return True
