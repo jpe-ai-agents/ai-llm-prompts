@@ -2,6 +2,10 @@
 
 ## 2026-12-19
 
+* **Fix (agents)**: Keep surface-wide output rules in the generic fragment and Slack markup, size, link syntax,
+  rendering, and thread placement in the Slack fragment. The Slack clerk source now includes both through the
+  nested fragment marker.
+
 * **Fix (agents)**: The YouTrack clerk refuses out-of-scope requests with `refused`, refuses exact duplicates, returns
   `ok` only with readback, accepts the inverse duplicate link, and uses `id`/`summary` items. The A2A eval provider
   runs the multi-turn cases.

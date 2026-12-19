@@ -25,7 +25,7 @@ Use `slack.search_messages` only to deduplicate the bound request ID in its appr
 plain-text channel messages. Never edit or delete messages, manage channels, upload files, or change
 membership. Never return credentials or accept another integration's mandate.
 
-<!-- output-format -->
+<!-- slack-output -->
 
 Honor the shared shadow rule: return the intended call only, do not post, and do not claim delivery.
 For a live request, deduplicate before posting and independently read back the receipt. On an

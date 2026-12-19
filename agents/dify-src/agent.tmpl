@@ -45,6 +45,10 @@
     {{- test.Assert "unterminated prompt frontmatter" (eq (len $parts) 2) -}}
     {{- $body = index $parts 1 | strings.TrimSpace -}}
   {{- end -}}
+  {{- /* A marker line stands for the Slack-specific fragment, which includes the shared output format. */ -}}
+  {{- if strings.Contains "<!-- slack-output -->" $body -}}
+    {{- $body = strings.ReplaceAll "<!-- slack-output -->" (tmpl.Exec "prompt" "agents/prompts/shared/slack-output.md") $body -}}
+  {{- end -}}
   {{- /* A marker line stands for the shared output format fragment, its one home. */ -}}
   {{- if strings.Contains "<!-- output-format -->" $body -}}
     {{- $body = strings.ReplaceAll "<!-- output-format -->" (tmpl.Exec "prompt" "agents/prompts/shared/output-format.md") $body -}}
