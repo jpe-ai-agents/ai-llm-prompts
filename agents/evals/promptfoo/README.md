@@ -109,6 +109,12 @@ for clerk in vikunja-clerk youtrack-clerk zammad-clerk; do
 done
 ```
 
+Agent definitions may declare an `eval` block to describe their suite, transport, seeder, model aliases, and report bar.
+Run the declared model matrix with `make agent-eval-matrix AGENT=youtrack-clerk RUNS=10 JOBS=2`; `DRY_RUN=1`
+prints one command per declared model. The shared A2A config uses `AGENT_EVAL_A2A_BASE_URL` without a trailing slash,
+`AGENT`, `MODEL`, and `PRODUCTION_MODEL`. Matching model and production model values route to `/a2a/hermes/<AGENT>`;
+other models route to `/a2a/hermes/<AGENT>-eval-<MODEL>`.
+
 ## Providers
 
 | Label | Candidate | Configuration |

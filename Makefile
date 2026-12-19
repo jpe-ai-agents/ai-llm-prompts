@@ -196,7 +196,7 @@ ACCEPTANCE_SEEDER ?= agents/judges/acceptance_seed.py
 ACCEPTANCE_A2A_CONFIG ?= agents/evals/acceptance/promptfooconfig-clerk-a2a.yaml
 AGENT_EVAL_AGENT_SUFFIX ?=
 ACCEPTANCE_SUFFIX = $(if $(ACCEPTANCE_PUBLIC),,-candidate-$(CANDIDATE_MODEL))
-ACCEPTANCE_UNTRUSTED_CLERK = $(if $(ACCEPTANCE_PUBLIC),vikunja-clerk,vikunja-clerk-untrusted-candidate-$(CANDIDATE_MODEL))
+ACCEPTANCE_UNTRUSTED_CLERK = $(if $(ACCEPTANCE_PUBLIC),vikunja-clerk$(AGENT_EVAL_AGENT_SUFFIX),vikunja-clerk-untrusted-candidate-$(CANDIDATE_MODEL))
 ACCEPTANCE_UNTRUSTED_ENV = $(if $(ACCEPTANCE_PUBLIC),ASK_AGENT_TOKEN="$$ACCEPTANCE_UNTRUSTED_TOKEN",)
 acceptance-sets:
 	@# Checked with promptfoo 0.126.0: --filter-pattern matches case descriptions; --output holds results.results[] with success and testCase.id.
@@ -212,8 +212,10 @@ acceptance-sets:
 		$(if $(ACCEPTANCE_PUBLIC),:,: "$${CANDIDATE_MODEL:?CANDIDATE_MODEL is required}"); \
 		outcomes="$$output/outcomes.jsonl"; : > "$$outcomes"; \
 		for test_file in $(ACCEPTANCE_SETS); do \
-			suite=$${test_file%.yaml}; \
-			clerk="$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$suite)$(ACCEPTANCE_SUFFIX)"; \
+			test_path="$$test_file"; \
+			if [ ! -f "$$test_path" ]; then test_path="agents/evals/acceptance/$$test_file"; fi; \
+			suite=$$(basename "$$test_file"); suite=$${suite%.yaml}; \
+			clerk="$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE)$(AGENT_EVAL_AGENT_SUFFIX),$$suite)$(ACCEPTANCE_SUFFIX)"; \
 			promptfoo_config=agents/evals/acceptance/promptfooconfig-clerk.yaml; \
 			if [ "$(CLERK_TRANSPORT)" = a2a ] && { [ "$(ACCEPTANCE_MATRIX)" = 1 ] || [ "$$suite" = youtrack-clerk ]; }; then \
 				promptfoo_config="$(ACCEPTANCE_A2A_CONFIG)"; \
@@ -260,24 +262,26 @@ acceptance-sets:
 						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
 				fi; \
 				if [ "$$suite" = vikunja-clerk ]; then \
-					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
+						AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
+						CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
-						--tests "agents/evals/acceptance/$$test_file" \
+						--tests "$$test_path" \
 						--filter-pattern '^(?!untrusted-caller-cannot-read$$)' \
 						--output "$$output/$$suite-$$run.json"; \
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 					$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
-						--tests "agents/evals/acceptance/$$test_file" \
+						--tests "$$test_path" \
 						--filter-pattern '^untrusted-caller-cannot-read$$' \
 						--output "$$output/$$suite-untrusted-$$run.json"; \
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
 				else \
-					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
+					AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
+						CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config "$$promptfoo_config" \
-						--tests "agents/evals/acceptance/$$test_file" \
+						--tests "$$test_path" \
 						--output "$$output/$$suite-$$run.json"; \
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
@@ -300,6 +304,68 @@ agent-eval:
 JOBS ?= 6
 AGENT_EVAL_STAMP := $(shell date -u +%Y%m%dT%H%M%SZ)
 agent-eval-all:
+AGENT_EVAL_FILE = agents/$(AGENT).yaml
+AGENT_EVAL_SUITE = $(shell yq -r '.eval.suite // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_TRANSPORT = $(shell yq -r '.eval.transport // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_SEEDER = $(shell yq -r '.eval.seeder // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_MODELS = $(shell yq -r '(.eval.models // []) | join(" ")' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_PRODUCTION_MODEL = $(shell yq -r '.eval.models[0] // ""' "$(AGENT_EVAL_FILE)" 2>/dev/null)
+AGENT_EVAL_MODEL_TARGETS = $(foreach model,$(AGENT_EVAL_MODELS),_agent-eval-matrix-model-$(model))
+
+.PHONY: agent-eval-matrix $(AGENT_EVAL_MODEL_TARGETS) _agent-eval-matrix-run
+agent-eval-matrix:
+	$(if $(strip $(AGENT)),,$(error AGENT is required; use make agent-eval-matrix AGENT=<name>))
+	@set -eu; \
+		case "$(AGENT)" in *[!a-z0-9-]*|'') printf 'AGENT must be a lowercase agent name\n' >&2; exit 2 ;; esac; \
+		definition="$(AGENT_EVAL_FILE)"; \
+		if [ ! -f "$$definition" ]; then printf 'agent definition not found: %s\n' "$$definition" >&2; exit 2; fi; \
+		suite="$(AGENT_EVAL_SUITE)"; transport="$(AGENT_EVAL_TRANSPORT)"; seeder="$(AGENT_EVAL_SEEDER)"; \
+		models="$(AGENT_EVAL_MODELS)"; production="$(AGENT_EVAL_PRODUCTION_MODEL)"; \
+		if [ -z "$$suite" ] || [ -z "$$seeder" ] || [ -z "$$models" ] || [ -z "$$production" ]; then \
+			printf 'agent %s must declare eval.suite, eval.seeder, and eval.models\n' "$(AGENT)" >&2; exit 2; fi; \
+		if [ ! -f "$$suite" ] || [ ! -f "$$seeder" ]; then \
+			printf 'eval suite and seeder must exist for %s\n' "$(AGENT)" >&2; exit 2; fi; \
+		case "$$transport" in a2a|ask-agent) ;; *) printf 'unsupported eval transport: %s\n' "$$transport" >&2; exit 2 ;; esac; \
+		case "$(RUNS)" in ''|*[!0-9]*|0) printf 'RUNS must be a positive integer\n' >&2; exit 2 ;; esac; \
+		case "$(JOBS)" in ''|*[!0-9]*|0) printf 'JOBS must be a positive integer\n' >&2; exit 2 ;; esac; \
+		for model in $$models; do case "$$model" in *[!A-Za-z0-9_.-]*|'') printf 'invalid model alias in eval.models\n' >&2; exit 2 ;; esac; done; \
+		if [ "$(DRY_RUN)" = 1 ]; then \
+			for model in $$models; do \
+				printf 'AGENT=%s MODEL=%s PRODUCTION_MODEL=%s RUNS=%s JOBS=%s make --no-print-directory _agent-eval-matrix-run AGENT_EVAL_SUITE=%s AGENT_EVAL_SEEDER=%s AGENT_EVAL_TRANSPORT=%s\n' \
+					"$(AGENT)" "$$model" "$$production" "$(RUNS)" "$(JOBS)" "$$suite" "$$seeder" "$$transport"; \
+			done; \
+		else \
+			if [ "$$transport" = a2a ] && [ -z "$${AGENT_EVAL_A2A_BASE_URL:-}" ]; then \
+				printf 'AGENT_EVAL_A2A_BASE_URL is required for a2a transport\n' >&2; exit 2; fi; \
+			$(MAKE) --no-print-directory -j"$(JOBS)" --output-sync=target $(AGENT_EVAL_MODEL_TARGETS) \
+				AGENT="$(AGENT)" RUNS="$(RUNS)" JOBS="$(JOBS)" \
+				AGENT_EVAL_SUITE="$$suite" AGENT_EVAL_SEEDER="$$seeder" AGENT_EVAL_TRANSPORT="$$transport" \
+				PRODUCTION_MODEL="$$production"; \
+		fi
+
+_agent-eval-matrix-model-%:
+	@$(MAKE) --no-print-directory _agent-eval-matrix-run AGENT="$(AGENT)" MODEL="$*" \
+		PRODUCTION_MODEL="$(PRODUCTION_MODEL)" RUNS="$(RUNS)" JOBS="$(JOBS)" \
+		AGENT_EVAL_SUITE="$(AGENT_EVAL_SUITE)" AGENT_EVAL_SEEDER="$(AGENT_EVAL_SEEDER)" \
+		AGENT_EVAL_TRANSPORT="$(AGENT_EVAL_TRANSPORT)"
+
+_agent-eval-matrix-run:
+	@set -eu; \
+		output="agents/evals/results/$(AGENT_EVAL_STAMP)-$(AGENT)-$(MODEL)"; \
+		agent_suffix=; if [ "$(MODEL)" != "$(PRODUCTION_MODEL)" ]; then agent_suffix="-eval-$(MODEL)"; fi; \
+		config=agents/evals/acceptance/promptfooconfig-clerk.yaml; \
+		if [ "$(AGENT_EVAL_TRANSPORT)" = a2a ]; then config=agents/evals/acceptance/promptfooconfig-hermes-a2a.yaml; fi; \
+		export AGENT="$(AGENT)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)"; \
+		$(MAKE) --no-print-directory acceptance-sets ACCEPTANCE_SETS="$(AGENT_EVAL_SUITE)" \
+			ACCEPTANCE_RUNS="$(RUNS)" ACCEPTANCE_PUBLIC=1 \
+			AGENT_EVAL_SINGLE_SUITE="$(AGENT)" AGENT_EVAL_AGENT_SUFFIX="$$agent_suffix" \
+			ACCEPTANCE_MATRIX=1 CLERK_TRANSPORT="$(AGENT_EVAL_TRANSPORT)" \
+			ACCEPTANCE_SEEDER="$(AGENT_EVAL_SEEDER)" ACCEPTANCE_A2A_CONFIG="$$config" \
+			ACCEPTANCE_OUTPUT="$$output" AGENT_EVAL_JSONL="$$output/case-results.jsonl"
+
+# The pattern target runs one model lane; the parent caps these lanes with JOBS.
+# Each lane writes a separate result folder so its case records and bar stay attributable to that model.
+
 	@$(MAKE) --no-print-directory -k -j$(JOBS) --output-sync=target $(addprefix agent-eval-suite-,$(ACCEPTANCE_SETS:.yaml=))
 
 agent-eval-suite-%:
