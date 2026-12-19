@@ -114,12 +114,10 @@ A CI check labels a grant escalation-class when it touches system paths, credent
 
 A policy write replaces the whole stored policy and has no compare-and-set. A write built from an older read silently erases anything written since.
 
-- **Write the declared render, never live text plus stanzas.** Render from the arrangement at `main` after the release. Before the write, `git fetch` and confirm the checkout's HEAD equals `origin/main`; stop if it does not.
+- **Write the declared render, never live text plus stanzas.** Render from the arrangement at `main` after the release. Before the write, `git fetch` and confirm the checkout's HEAD equals `origin/main`; stop if it does not. The one exception is an emergency the operator delegate approves: that write still runs under the lease below, and the reason goes in the tracker.
 - **Stop when the render removes a path**, even on a run meant to add only. Review each removed path before any write.
 - **Hold the flow lock around read, diff and write**: `flow-lock run --flow openbao-policy-<name> --ttl 10m -- <command>`. One lease serializes sessions that share an identity.
 - **Re-read the live policy just before the write** and abort when its hash differs from the text you diffed. This backstop narrows the gap; the lease closes it.
-- The only exception to "never hand-write a policy" is an emergency the operator delegate approves. The write still runs under the lease, and the reason goes in the tracker.
-
 ## The operator session
 
 One identity has full access: a session the operator opens with a hardware-key touch or single-sign-on approval. It ends after 12 hours and reads and writes every mount and engine. It cannot create a token outliving the session, change its own unlock factor or disable audit. Reads within an identity's grants are pre-authorized.
