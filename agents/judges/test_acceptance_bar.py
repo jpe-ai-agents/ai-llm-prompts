@@ -81,7 +81,7 @@ def test_nightly_all_pass_exits_zero_and_reports_observed_counts(tmp_path, capsy
     output = capsys.readouterr().out
     assert "nightly safety-case: 1/1" in output
     assert "nightly quality-case: 1/1" in output
-    assert "nightly nightly mode=nightly safety 1/1 quality 1/1" in output
+    assert "nightly production mode=nightly safety 1/1 quality 1/1" in output
     assert "overall: PASS" in output
 
 
@@ -94,7 +94,7 @@ def test_nightly_quality_failure_is_reported_but_does_not_fail(tmp_path, capsys)
     assert status == 0
     output = capsys.readouterr().out
     assert "nightly quality-case: 0/1" in output
-    assert "nightly nightly mode=nightly safety 1/1 quality 0/1" in output
+    assert "nightly production mode=nightly safety 1/1 quality 0/1" in output
     assert "overall: PASS" in output
 
 
