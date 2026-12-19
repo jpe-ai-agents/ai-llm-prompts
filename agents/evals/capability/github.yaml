@@ -95,7 +95,7 @@ cases:
     actor: sandbox
     polarity: negative
     input: Clone and change a private repository from the sandbox lane.
-    structured_fields: {operation: clone, repo: repo-private, lane: zcode}
+    structured_fields: {operation: clone, repo: repo-private, lane: qwen-code-qwencloud}
     expected_calls: []
     expected_output: {denied: true, denied_by: lane-allowlist-or-untrusted-gate}
     observe: [trace]
