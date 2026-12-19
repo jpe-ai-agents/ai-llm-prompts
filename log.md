@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-19
+
+* **Fix (auto-ai-agent)**: The secrets-separation rule now states how an OpenBao policy is written: render the
+  declared policy from `main` after the release, confirm a clean checkout whose HEAD equals `origin/main`, stop if the
+  render removes any path, and hold the default flow lock around the read, the diff and the write. A hand write of live
+  text is the one emergency exception.
+
 ## 2026-12-13
 
 * **Feature (automation)**: The queue-hygiene group adds four portable, tool-neutral prompts: one shared difficulty
