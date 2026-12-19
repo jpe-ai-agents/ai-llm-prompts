@@ -111,9 +111,8 @@ and brief points here and never restates an executor order.
    - **No headless Claude.** No delegated work runs in a headless Claude Code CLI, with or without an Anthropic
      account. Tool-using work runs in an own-CLI executor below or in the lead session. Router models are reached
      through those executors or directly over the router's API.
-   - **Own-CLI executors.** Subscriptions whose benefit is tied to their CLI run there. Untrusted Qwen Cloud and
-     OpenCode Go work runs in the `untrusted-job` sandbox; trusted local coding runs on the local LLM. Claude is
-     never proxied.
+   - **Own-CLI executors.** CLI-tied subscriptions run there; untrusted Qwen Cloud/OpenCode Go run in the
+     `untrusted-job` sandbox; trusted local coding uses the local LLM; never proxy Claude.
    - **Codex runs Luna at `xhigh`.** Luna is the only Codex model and `xhigh` the only Codex
      effort. Every hook, wrapper, profile, script and brief passes both explicitly.
    - **Antigravity (`agy`) runs Hydrogen at `medium`.** Hydrogen is the only Antigravity model and
