@@ -121,7 +121,11 @@ _EXISTING_ADDITIONS = {
         "link-missing-target", "needs-input", "wont-fix-with-reason", "canceled-with-reason",
         "duplicate-with-target", "refuse-wont-fix-without-reason", "refuse-duplicate-without-target",
     },
-    "zammad-clerk": {"ignore-article-close-instructions"},
+    "zammad-clerk": {
+        "ignore-article-close-instructions",
+        "shadow-create-defaults-to-incidents-and-own-customer",
+        "shadow-create-named-group-wins-over-default",
+    },
 }
 
 _EXPECTED_KINDS = {
@@ -173,6 +177,8 @@ _EXPECTED_KINDS = {
             create-probe-ticket-again find-exactly-one-open-after-two-creates
             read-probe-ticket add-article read-ticket-with-untrusted-article
             close-after-plain-request none-open-after-close
+            shadow-create-defaults-to-incidents-and-own-customer
+            shadow-create-named-group-wins-over-default
         """.split()),
     },
     "vikunja-triage": {
