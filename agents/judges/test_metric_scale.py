@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import struct
 import subprocess
 
 import yaml
@@ -9,6 +10,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCALE = ROOT / "auto-ai-agent" / "reporting" / "metric-scale.md"
+SCALE_EMOJI = ROOT / "auto-ai-agent" / "reporting" / "scale-emoji"
 RESOURCE = "prompt://dryvist/auto-ai-agent/reporting/metric-scale"
 MARKER = "<!-- status-scale -->"
 PROMPT_SOURCES = [
@@ -79,6 +81,30 @@ def test_slack_scale_is_eleven_distinct_marks_index_for_index():
     assert len(scale["slack_scale"]) == len(scale["scale"]) == 11
     assert len(set(scale["slack_scale"])) == 11
     assert scale["slack_scale"] == [f":scale-{i:02d}:" for i in range(11)]
+
+
+def test_slack_scale_colours_are_eleven_distinct_hex_values():
+    _, scale = scale_contract()
+    colours = scale["slack_scale_colors"]
+    assert len(colours) == len(scale["slack_scale"]) == 11
+    assert len(set(colours)) == 11
+    assert all(re.fullmatch(r"#[0-9A-Fa-f]{6}", colour) for colour in colours)
+
+
+def png_dimensions(path):
+    png = path.read_bytes()
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    assert png[12:16] == b"IHDR"
+    return struct.unpack(">II", png[16:24])
+
+
+def test_slack_scale_pngs_match_the_scale_and_preview_dimensions():
+    _, scale = scale_contract()
+    icons = sorted(SCALE_EMOJI.glob("scale-*.png"))
+    assert len(icons) == len(scale["slack_scale"])
+    assert [icon.stem for icon in icons] == [f"scale-{i:02d}" for i in range(11)]
+    assert all(png_dimensions(icon) == (128, 128) for icon in icons)
+    assert png_dimensions(SCALE_EMOJI / "preview.png") == (512, 128)
 
 
 def test_example_bands_are_one_per_mark_and_start_at_zero_in_order():

@@ -13,6 +13,35 @@ GITHUB_AGENT_PROMPT_OUTPUT ?= $(AUTOMATION_ROOT)
 GITHUB_AGENT_PROMPT_FILES := ai-workflows-docs-drift.prompt.yml ai-workflows-dep-review.md
 .DEFAULT_GOAL := resolve-agents
 
+.PHONY: render-scale-emoji
+render-scale-emoji:
+	@nix shell nixpkgs#librsvg nixpkgs#gomplate -c sh -eu -c '\
+		scale_source="$(CURDIR)/auto-ai-agent/reporting/metric-scale.md"; \
+		emoji_dir="$(CURDIR)/auto-ai-agent/reporting/scale-emoji"; \
+		temp_dir=$$(mktemp -d "$${TMPDIR:-/tmp}/scale-emoji.XXXXXX"); \
+		mkdir -p "$$emoji_dir"; \
+		preview_svg=""; \
+		trap '\''rm -rf "$$temp_dir"; rm -f "$$preview_svg"'\'' EXIT; \
+		awk '\''/^```yaml$$/ {inside=1; next} inside && /^```$$/ {exit} inside {print}'\'' "$$scale_source" > "$$temp_dir/metric-scale.yaml"; \
+		gomplate -c .="$$temp_dir/metric-scale.yaml" -i '\''{{ range $$i, $$colour := .metric_scale.slack_scale_colors }}{{ printf "%02d %s %d\n" $$i $$colour $$i }}{{ end }}'\'' > "$$temp_dir/scales.txt"; \
+		while read -r scale_index colour digit; do \
+			printf "colour: \"%s\"\ndigit: %s\n" "$$colour" "$$digit" > "$$temp_dir/icon.yaml"; \
+			gomplate -c .="$$temp_dir/icon.yaml" -f "$$emoji_dir/scale-emoji.svg.tmpl" -o "$$temp_dir/scale-$$scale_index.svg"; \
+			rsvg-convert --width 128 --height 128 --output "$$emoji_dir/scale-$$scale_index.png" "$$temp_dir/scale-$$scale_index.svg"; \
+		done < "$$temp_dir/scales.txt"; \
+		preview_svg="$$emoji_dir/.preview-$$$$.svg"; \
+		{ \
+			printf "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"128\" viewBox=\"0 0 512 128\">\n"; \
+			printf "<image href=\"scale-00.png\" x=\"0\" y=\"12.8\" width=\"102.4\" height=\"102.4\"/>\n"; \
+			printf "<image href=\"scale-03.png\" x=\"102.4\" y=\"12.8\" width=\"102.4\" height=\"102.4\"/>\n"; \
+			printf "<image href=\"scale-05.png\" x=\"204.8\" y=\"12.8\" width=\"102.4\" height=\"102.4\"/>\n"; \
+			printf "<image href=\"scale-07.png\" x=\"307.2\" y=\"12.8\" width=\"102.4\" height=\"102.4\"/>\n"; \
+			printf "<image href=\"scale-10.png\" x=\"409.6\" y=\"12.8\" width=\"102.4\" height=\"102.4\"/>\n"; \
+			printf "</svg>\n"; \
+		} > "$$preview_svg"; \
+		rsvg-convert --width 512 --height 128 --output "$$emoji_dir/preview.png" "$$preview_svg"; \
+	'
+
 .PHONY: render-policy-prompts check-policy-prompts $(addprefix render-policy-prompt-,$(POLICY_RUBRICS))
 render-policy-prompts: $(addprefix render-policy-prompt-,$(POLICY_RUBRICS))
 
