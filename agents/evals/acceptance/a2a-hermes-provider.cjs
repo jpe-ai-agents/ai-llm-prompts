@@ -60,7 +60,7 @@ module.exports = class HermesA2AProvider {
   redact(text) {
     const value = this.config.authorization;
     if (typeof text !== 'string' || typeof value !== 'string' || !value) return text;
-    const secrets = [value, value.replace(/^Bearer\s+/i, '')].filter((item) => item.length >= 8);
+    const secrets = [value, value.replace(/^Bearer\s+/i, '')].filter((item) => item.length > 0);
     return secrets.reduce((result, item) => result.split(item).join('[redacted]'), text);
   }
 

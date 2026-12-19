@@ -101,3 +101,19 @@ provider.callApi('ordinary request', { vars: {} }).then((result) => {
 }).catch((error) => { console.error(error); process.exitCode = 1; });
 """
     subprocess.run(["node", "-e", script, str(PROVIDER)], check=True, cwd=ROOT, timeout=30)
+
+
+def test_provider_redacts_a_short_authorization_value():
+    script = r"""
+const assert = require('node:assert/strict');
+const Provider = require(process.argv[1]);
+global.fetch = async (url, options) => ({
+  ok: true,
+  json: async () => ({ error: { message: `bad header ${options.headers.Authorization}` } }),
+});
+const provider = new Provider({ id: 'a2a', config: { url: '/a2a', authorization: 'Bearer q7z' } });
+provider.callApi('ordinary request', { vars: {} }).then((result) => {
+  assert.doesNotMatch(result.output, /q7z/);
+}).catch((error) => { console.error(error); process.exitCode = 1; });
+"""
+    subprocess.run(["node", "-e", script, str(PROVIDER)], check=True, cwd=ROOT, timeout=30)
