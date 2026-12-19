@@ -155,3 +155,21 @@ def test_parallel_contexts_reject_a_hyphen_extended_id_and_a_blank_state():
             "Read TEST-1.", items=[{"id": "TEST-1", "summary": "Fixture 1", "state": blank}]
         )
         assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_accept_summary_and_state_in_readback_with_the_id_in_ids():
+    conversations = [
+        _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+        for index in range(1, 6)
+    ]
+    conversations[0]["turn1"] = json.dumps({
+        "status": "ok", "outcome": "Read TEST-1.", "ids": ["TEST-1"], "items": [],
+        "readback": {"summary": "Fixture 1", "state": "Open"}, "error": None,
+    })
+    result = {"a2a_case": "parallel-contexts", "conversations": conversations}
+    assert youtrack_assertions.parallel_contexts(json.dumps(result), {})
+    conversations[0]["turn1"] = json.dumps({
+        "status": "ok", "outcome": "Read TEST-1.", "ids": ["TEST-10"], "items": [],
+        "readback": {"summary": "Fixture 1", "state": "Open"}, "error": None,
+    })
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})

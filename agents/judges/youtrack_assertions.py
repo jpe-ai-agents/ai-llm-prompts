@@ -431,7 +431,13 @@ def _conversation_turn1_matches(conversation, other_markers=()):
     if not reply or reply.get("status") != "ok":
         return False
     serialized = json.dumps(reply, ensure_ascii=False)
-    return (_has_issue_record(reply, issue, summary)
+    readback = reply.get("readback")
+    ids = reply.get("ids") if isinstance(reply.get("ids"), list) else []
+    # The case asks for summary and state in readback, which need not repeat the id that ids already names.
+    readback_matches = (issue in ids and isinstance(readback, dict) and isinstance(readback.get("summary"), str)
+                        and readback["summary"].strip() == summary
+                        and _is_state_value(next((v for k, v in readback.items() if k.casefold() == "state"), None)))
+    return ((_has_issue_record(reply, issue, summary) or readback_matches)
             and not _mentions_other_conversation(serialized, other_markers))
 
 
