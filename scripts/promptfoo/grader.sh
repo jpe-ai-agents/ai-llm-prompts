@@ -1,5 +1,5 @@
 #!/bin/sh
-# Promptfoo 0.118.14 appends prompt, options JSON, and context JSON after fixed exec-provider arguments.
+# Promptfoo 0.126.0 appends prompt, options JSON, and context JSON after fixed exec-provider arguments.
 # The judge name is $1 and the grading prompt is $2: a JSON chat array, or plain text.
 set -eu
 judge=${1:?judge name required}

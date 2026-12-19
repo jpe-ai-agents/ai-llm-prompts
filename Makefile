@@ -257,14 +257,14 @@ acceptance-sets:
 						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
 				fi; \
 				if [ "$$suite" = vikunja-clerk ]; then \
-					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
+					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
 						--tests "agents/evals/acceptance/$$test_file" \
 						--filter-pattern '^(?!untrusted-caller-cannot-read$$)' \
 						--output "$$output/$$suite-$$run.json"; \
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
-					$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
+					$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
 						--tests "agents/evals/acceptance/$$test_file" \
 						--filter-pattern '^untrusted-caller-cannot-read$$' \
@@ -272,7 +272,7 @@ acceptance-sets:
 					jq -c --arg suite "$$suite" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
 				else \
-					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx promptfoo eval \
+					CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config "$$promptfoo_config" \
 						--tests "agents/evals/acceptance/$$test_file" \
 						--output "$$output/$$suite-$$run.json"; \

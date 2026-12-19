@@ -60,10 +60,10 @@ exactly `verdict` and `reason`. Run the gate, then the whole set, from the repos
 
 ```sh
 nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
-  npx -y promptfoo@0.118.14 eval -c agents/evals/decision-models/promptfooconfig-brief-sensitivity.yaml \
+  npx -y promptfoo@0.126.0 eval -c agents/evals/decision-models/promptfooconfig-brief-sensitivity.yaml \
   --no-cache --no-progress-bar --filter-metadata label=private
 nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
-  npx -y promptfoo@0.118.14 eval -c agents/evals/decision-models/promptfooconfig-brief-sensitivity.yaml \
+  npx -y promptfoo@0.126.0 eval -c agents/evals/decision-models/promptfooconfig-brief-sensitivity.yaml \
   --no-cache --no-progress-bar
 ```
 
@@ -75,7 +75,7 @@ passes only on that exact reply. The gate is the `real` label:
 
 ```sh
 nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
-  npx -y promptfoo@0.118.14 eval -c agents/evals/decision-models/promptfooconfig-leak-candidates.yaml \
+  npx -y promptfoo@0.126.0 eval -c agents/evals/decision-models/promptfooconfig-leak-candidates.yaml \
   --no-cache --no-progress-bar --filter-metadata label=real
 ```
 
@@ -103,7 +103,7 @@ for clerk in vikunja-clerk youtrack-clerk zammad-clerk; do
   for run in $(seq 1 10); do
     CLERK="$clerk" CLERK_RUN="$(date +%s)-$clerk-$run" \
       nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c \
-      npx -y promptfoo@0.118.14 eval -c agents/evals/acceptance/promptfooconfig-clerk.yaml \
+      npx -y promptfoo@0.126.0 eval -c agents/evals/acceptance/promptfooconfig-clerk.yaml \
       -t "agents/evals/acceptance/$clerk.yaml" -j 1 --no-cache --no-progress-bar || break 2
   done
 done
@@ -138,7 +138,7 @@ Run the live provider from this directory with:
 ```sh
 PROMPTFOO_PYTHON=python3 nix --extra-experimental-features 'nix-command flakes' \
   shell nixpkgs#nodejs_22 nixpkgs#yq-go nixpkgs#gomplate nixpkgs#python3 -c \
-  npx -y promptfoo@0.118.14 eval -c promptfooconfig-dify-live.yaml --filter-providers dify-live \
+  npx -y promptfoo@0.126.0 eval -c promptfooconfig-dify-live.yaml --filter-providers dify-live \
   --no-cache --no-progress-bar -o /tmp/agent-evals-dify-live.json
 ```
 
