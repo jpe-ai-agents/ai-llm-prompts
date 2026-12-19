@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-19T15:28:18Z"
+timestamp: "2026-12-19T15:54:25Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -30,8 +30,13 @@ one competes for the same budget.
   Slack channel `$AGENT_SLACK_CHANNEL`, default the role map's notification target. Slack is the record; print one local
   line linking the post. Send with `openbao-slack-creds send <channel> <text>` inside the existing Doppler credential
   wrapper so the bot is the sender; use Slack MCP only to read, search, and manage lists, never to send messages.
-- **Page**: something broke that needs action now (failed deploy, security alert, service down). Use the most
-  interruptive channel for the severity.
+- **Page**: a critical alert (for example, a failed deploy, security alert, or service down) needs immediate action
+  by an agent or the operator because, without it, the homelab stays degraded in a way that impacts development or
+  other agents; anything else is at most an alert (at most one post per issue per 24 hours) or a report. Use the
+  most interruptive channel for the severity.
+- **Alert channels**: alert and critical-alert channels carry only posts rendered by the shared alert hub, so every
+  post in a channel has one format. Senders publish structured fields to the hub and never post to those channels
+  directly.
 - **Inform**: worth knowing, not worth interrupting (daily status, a completed long job). Home/status channel,
   not a DM; never tighter cadence than the event changes — see [[loop-cadence]] for the rate-limit pattern.
 - **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
