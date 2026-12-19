@@ -36,7 +36,8 @@ one competes for the same budget.
   most interruptive channel for the severity.
 - **Alert channels**: alert and critical-alert channels carry only posts rendered by the shared alert hub, so every
   post in a channel has one format. Senders publish structured fields to the hub and never post to those channels
-  directly.
+  directly. There is exactly one critical-alert channel, named in the channel map, and every source's critical
+  alerts land there.
 - **Inform**: worth knowing, not worth interrupting (daily status, a completed long job). Home/status channel,
   not a DM; never tighter cadence than the event changes — see [[loop-cadence]] for the rate-limit pattern.
 - **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
