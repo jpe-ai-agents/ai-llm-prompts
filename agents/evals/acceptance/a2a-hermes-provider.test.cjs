@@ -145,3 +145,21 @@ test('a plain prompt still sends one turn', async () => {
     assert.equal(result.output, 'stub response 1');
   });
 });
+
+test('a single-turn case with only an a2a_case var still sends one turn', async () => {
+  const prompt = 'Read issue ISSUE-PLAIN and return its summary.';
+  const provider = new HermesA2AProvider({
+    id: 'a2a',
+    config: { url: 'http://example.invalid/a2a' },
+  });
+
+  await withFetchStub(async (calls) => {
+    const result = await provider.callApi(prompt, {
+      vars: { a2a_case: 'conversation-recall', messageId: 'collision-message-id' },
+      test: { vars: { a2a_case: 'parallel-contexts' } },
+    });
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].params.message.parts[0].text, prompt);
+    assert.equal(result.output, 'stub response 1');
+  });
+});

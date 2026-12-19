@@ -33,7 +33,18 @@ function findA2ACase(prompt, context) {
   ];
   return candidates
     .map(parseRequest)
-    .find((request) => request?.a2a_case === 'conversation-recall' || request?.a2a_case === 'parallel-contexts');
+    .find(isA2ACase);
+}
+
+function isConversation(value) {
+  return ['context_id', 'issue', 'marker'].every((key) => typeof value?.[key] === 'string' && value[key] !== '');
+}
+
+// A multi-turn case is recognized only with its full payload, so a stray a2a_case var stays single-turn.
+function isA2ACase(request) {
+  if (request?.a2a_case === 'conversation-recall') return isConversation(request);
+  if (request?.a2a_case === 'parallel-contexts') return Array.isArray(request.conversations);
+  return false;
 }
 
 module.exports = class HermesA2AProvider {
