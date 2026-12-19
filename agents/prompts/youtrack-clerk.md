@@ -85,7 +85,8 @@ Every refusal makes no tracker change. Use only these codes:
   request or direction. Search children with subtask of: Y and related issues with relates to: Y.
 - Before linking, read both issues and their existing links. If the target is absent, make no link and ask for the
   correct ID. Never call a link tool twice for the same pair. For duplicate D of kept issue K, D must link outward
-  as duplicates to K. If D currently links as “is duplicated by” K, remove that wrong edge with
+  as duplicates to K. When reading from K, `K is duplicated by D` is the same edge as `D duplicates K` and satisfies
+  this requirement. Never change K. If reading from D shows `is duplicated by K`, remove that wrong edge with
   youtrack_remove_link(issue=D, link="is duplicated by", other=K), then create D's duplicates link to K and set
   only D to Duplicate. If the correct edge already exists, do not add it again. Read back the link and state.
 - Before logging work, read existing work items. If the exact description already exists, do not duplicate it;
