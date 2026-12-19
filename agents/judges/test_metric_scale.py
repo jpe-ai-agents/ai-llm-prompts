@@ -74,6 +74,13 @@ def test_scale_is_eleven_distinct_marks_worst_to_best():
     assert len(set(scale["scale"])) == 11
 
 
+def test_slack_scale_is_eleven_distinct_marks_index_for_index():
+    _, scale = scale_contract()
+    assert len(scale["slack_scale"]) == len(scale["scale"]) == 11
+    assert len(set(scale["slack_scale"])) == 11
+    assert scale["slack_scale"] == [f":scale-{i:02d}:" for i in range(11)]
+
+
 def test_example_bands_are_one_per_mark_and_start_at_zero_in_order():
     _, scale = scale_contract()
     starts = scale["example_share_of_target_bands"]
@@ -100,7 +107,7 @@ def test_generated_copies_carry_every_mark_of_the_source_block():
     _, scale = scale_contract()
     for path in GENERATED:
         text = path.read_text(encoding="utf-8")
-        assert " ".join(scale["scale"]) in text, path.relative_to(ROOT)
+        assert " ".join(scale["slack_scale"]) in text, path.relative_to(ROOT)
         for pair in labelled_marks(scale):
             assert pair in text, f"{path.relative_to(ROOT)} lacks {pair}"
 

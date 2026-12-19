@@ -7,7 +7,7 @@ tags:
 - status-lines
 - autonomous-agent
 - reporting
-timestamp: '2026-12-11T23:00:00Z'
+timestamp: '2026-12-19T03:00:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -26,7 +26,8 @@ source_history:
 ---
 This file is the single hand-edited definition of the per-metric status scale. The machine-readable block below holds
 every mark. Status writers include the rule with the marker `<!-- status-scale -->`; the Hermes render
-(`agents/dify-src/agent.tmpl`) builds the sentence from this block, so no copy is typed by hand.
+(`agents/dify-src/agent.tmpl`) builds the sentence from this block, so no copy is typed by hand. Slack writers use
+`slack_scale`, the same bands drawn as numbered circles; other surfaces use `scale`.
 
 Machine-readable form:
 
@@ -35,6 +36,8 @@ metric_scale:
   share: "higher is better: value / target; lower is better: target / value"
   # Worst to best. Each metric sets its own thresholds for these marks.
   scale: ["🔴", "🔺", "🟥", "🔸", "🔶", "🟧", "🟠", "🟨", "🟡", "🟩", "🟢"]
+  # Slack rendering of the same bands, index for index: workspace custom emoji, 00 worst to 10 best.
+  slack_scale: [":scale-00:", ":scale-01:", ":scale-02:", ":scale-03:", ":scale-04:", ":scale-05:", ":scale-06:", ":scale-07:", ":scale-08:", ":scale-09:", ":scale-10:"]
   # Example only, for a share of target where 100% is ideal: the band at index i starts at this percent and uses scale[i].
   example_share_of_target_bands: [0, 1, 5, 10, 20, 30, 40, 50, 65, 80, 100]
   no_value:
