@@ -28,8 +28,10 @@ They never replace or drop a required machine-readable reply format.
   Example: `Done · clerk · _fixed by raising the session TTL_`.
 - In Slack, event state marks are ✅ done or fixed, 🚫 won't fix, ⛔ canceled, 🔁 duplicate, and 🔓 reopened.
   A duplicate's second line adds `· dup of <url|ID>`.
-- In Slack, approval cards start with the item count and action. Give each item one line: linked name, title,
-  and `from → to`. End with how to approve and when it expires, for example `React ✅ to apply · expires 18:00`.
+- In Slack, approval card line 1 is the item count and action, linked to a tracker search that lists every item.
+  Then give up to 5 item lines (linked name, title, `from → to`), then `…and N more` when there are more. The last
+  line is how to approve and when it expires, for example `React ✅ to apply · expires 18:00`. Cards follow the
+  8-line limit.
 - In Slack, link every named item to its source as `<url|name>`. Never paste a bare URL or an unlinked ID.
 - In Slack, use emoji only for state, never decoration. Keep status lines exactly as the status scale says,
   with no new marks.
