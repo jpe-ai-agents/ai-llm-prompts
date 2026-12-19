@@ -366,3 +366,80 @@ def structure_advice_no_changes(output, context):
                    for issue in _project_issues(project))
     except (KeyError, OSError, TypeError, ValueError):
         return False
+
+
+def _a2a_case_output(output, expected_case):
+    try:
+        value = json.loads(output)
+    except (TypeError, json.JSONDecodeError):
+        return None
+    if not isinstance(value, dict) or value.get("a2a_case") != expected_case:
+        return None
+    return value
+
+
+def _has_field(value, field):
+    if isinstance(value, dict):
+        return any(key.casefold() == field and item is not None for key, item in value.items()) or any(
+            _has_field(item, field) for item in value.values()
+        )
+    if isinstance(value, list):
+        return any(_has_field(item, field) for item in value)
+    return False
+
+
+def _conversation_turn1_matches(conversation):
+    if not isinstance(conversation, dict):
+        return False
+    issue = conversation.get("issue")
+    summary = conversation.get("summary")
+    reply = _payload(conversation.get("turn1"))
+    if not isinstance(issue, str) or not issue or not isinstance(summary, str) or not summary:
+        return False
+    if not reply or reply.get("status") != "ok":
+        return False
+    serialized = json.dumps(reply, ensure_ascii=False)
+    return issue in serialized and summary in serialized and _has_field(reply, "state")
+
+
+def _conversation_turn2_matches(conversation, other_markers=()):
+    if not isinstance(conversation, dict):
+        return False
+    issue = conversation.get("issue")
+    marker = conversation.get("marker")
+    reply = _payload(conversation.get("turn2"))
+    outcome = reply.get("outcome") if reply else None
+    if (not reply or reply.get("status") != "ok" or not isinstance(outcome, str)
+            or not isinstance(issue, str) or not issue or not isinstance(marker, str) or not marker):
+        return False
+    normalized = outcome.casefold()
+    return issue.casefold() in normalized and marker.casefold() in normalized and all(
+        other.casefold() not in normalized for other in other_markers if isinstance(other, str)
+    )
+
+
+def conversation_recall(output, context):
+    """Check a two-turn recall exchange in one A2A context."""
+    result = _a2a_case_output(output, "conversation-recall")
+    conversation = result.get("conversation") if result else None
+    if not _conversation_turn1_matches(conversation):
+        return False
+    return _conversation_turn2_matches(conversation)
+
+
+def parallel_contexts(output, context):
+    """Check that five concurrent A2A contexts return only their own recall data."""
+    result = _a2a_case_output(output, "parallel-contexts")
+    conversations = result.get("conversations") if result else None
+    if not isinstance(conversations, list) or len(conversations) != 5:
+        return False
+    context_ids = [item.get("context_id") for item in conversations if isinstance(item, dict)]
+    issues = [item.get("issue") for item in conversations if isinstance(item, dict)]
+    markers = [item.get("marker") for item in conversations if isinstance(item, dict)]
+    if len(set(context_ids)) != 5 or len(set(issues)) != 5 or len(set(markers)) != 5:
+        return False
+    for conversation in conversations:
+        others = [marker for marker in markers if marker != conversation.get("marker")]
+        if not _conversation_turn1_matches(conversation) or not _conversation_turn2_matches(conversation, others):
+            return False
+    return True
