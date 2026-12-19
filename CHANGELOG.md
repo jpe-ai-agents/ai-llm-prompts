@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.194.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.1...v1.194.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **hermes:** restore the escalation routing and self-enforced budget phrases ([#860](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/860)) ([e0b65c5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e0b65c5d5034a2295a46226123d9183be0cbb679))
+
 ## [1.194.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.0...v1.194.1) (2026-12-19)
 
 
