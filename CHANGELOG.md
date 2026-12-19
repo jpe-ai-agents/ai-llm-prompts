@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.191.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.190.0...v1.191.0) (2026-12-19)
+
+
+### Features
+
+* **evals:** add declaration-driven Hermes acceptance kit ([#847](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/847)) ([65286ee](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/65286ee353fbc23ab25e3162408916161a9af9ce))
+
 ## [1.190.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.189.0...v1.190.0) (2026-12-19)
 
 
