@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.190.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.189.0...v1.190.0) (2026-12-19)
+
+
+### Features
+
+* **reporting:** Slack status lines use numbered circle emoji ([#845](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/845)) ([f462bf6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f462bf6c8d8d73b929eb48af644f31d6fe2cfd01))
+
 ## [1.189.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.188.1...v1.189.0) (2026-12-19)
 
 
