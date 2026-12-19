@@ -34,6 +34,7 @@ providers:
             .join("\n");
           if (artifactText) return artifactText;
           return JSON.stringify(json?.error ?? json);
+        }
 defaultTest:
   options:
     transformVars: |
