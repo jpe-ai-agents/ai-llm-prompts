@@ -192,6 +192,9 @@ ACCEPTANCE_OUTCOME_JQ = '(.results | if type == "array" then . elif type == "obj
 .PHONY: acceptance-sets
 ACCEPTANCE_RUNS := 10
 ACCEPTANCE_SETS = vikunja-clerk.yaml youtrack-clerk.yaml zammad-clerk.yaml vikunja-triage.yaml vikunja-nightly.yaml vikunja-windows.yaml
+ACCEPTANCE_SEEDER ?= agents/judges/acceptance_seed.py
+ACCEPTANCE_A2A_CONFIG ?= agents/evals/acceptance/promptfooconfig-clerk-a2a.yaml
+AGENT_EVAL_AGENT_SUFFIX ?=
 ACCEPTANCE_SUFFIX = $(if $(ACCEPTANCE_PUBLIC),,-candidate-$(CANDIDATE_MODEL))
 ACCEPTANCE_UNTRUSTED_CLERK = $(if $(ACCEPTANCE_PUBLIC),vikunja-clerk,vikunja-clerk-untrusted-candidate-$(CANDIDATE_MODEL))
 ACCEPTANCE_UNTRUSTED_ENV = $(if $(ACCEPTANCE_PUBLIC),ASK_AGENT_TOKEN="$$ACCEPTANCE_UNTRUSTED_TOKEN",)
@@ -212,8 +215,8 @@ acceptance-sets:
 			suite=$${test_file%.yaml}; \
 			clerk="$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$suite)$(ACCEPTANCE_SUFFIX)"; \
 			promptfoo_config=agents/evals/acceptance/promptfooconfig-clerk.yaml; \
-			if [ "$$suite" = youtrack-clerk ] && [ "$(CLERK_TRANSPORT)" = a2a ]; then \
-				promptfoo_config=agents/evals/acceptance/promptfooconfig-clerk-a2a.yaml; \
+			if [ "$(CLERK_TRANSPORT)" = a2a ] && { [ "$(ACCEPTANCE_MATRIX)" = 1 ] || [ "$$suite" = youtrack-clerk ]; }; then \
+				promptfoo_config="$(ACCEPTANCE_A2A_CONFIG)"; \
 				unset ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
 			else \
 				case "$$suite" in \
@@ -234,9 +237,9 @@ acceptance-sets:
 			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
 				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$$$-$$suite-$$run"; \
-				nix develop -c python3 agents/judges/acceptance_seed.py "$$suite" "$$run_id" || exit 1; \
+				nix develop -c python3 "$(ACCEPTANCE_SEEDER)" "$$suite" "$$run_id" || exit 1; \
 				if [ "$$suite" = youtrack-clerk ]; then \
-					CLERK_FIXTURES="$$(nix develop -c python3 agents/judges/acceptance_seed.py --seed-issues "$$suite" "$$run_id")" || exit 1; \
+					CLERK_FIXTURES="$$(nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --seed-issues "$$suite" "$$run_id")" || exit 1; \
 					CLERK_RUN_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE')"; \
 					CLERK_RUN_ISSUE_SUMMARY="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE_SUMMARY')"; \
 					CLERK_RELATED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RELATED_ISSUE')"; \
@@ -280,7 +283,7 @@ acceptance-sets:
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 				fi; \
 				if [ "$$suite" = youtrack-clerk ]; then \
-					nix develop -c python3 agents/judges/acceptance_seed.py --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" \
+					nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" \
 						|| exit 1; \
 				fi; \
 			done; \
