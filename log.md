@@ -2,6 +2,8 @@
 
 ## 2026-12-19
 
+* **Fix (agents)**: YouTrack items use lowercase `id` and `summary` keys; this overrides the shared envelope's generic item shape, with no `title`.
+
 * **Feature (secrets)**: The path grammar adds the mirrored config leaf, `config/<zone>/<service>/<instance>/<access>`,
   for settings of the thing one secret leaf authenticates, with fields named `<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>`.
 
