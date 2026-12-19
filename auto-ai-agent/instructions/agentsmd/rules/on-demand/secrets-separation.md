@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-30T03:30:00Z"
+timestamp: "2026-12-19T09:30:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -105,10 +105,20 @@ The estate keeps one private, version-controlled arrangement document. The role 
 1. Read the exact path and capability from the denial.
 2. Open a PR adding that exact-name grant to the acting identity.
 3. A second model reviews it. The store's owner merges an additive exact-name grant alone.
-4. Apply the merged render: zero removals, then a readback.
+4. Apply the merged render from `main` after the release (next section): zero removals, then a readback.
 5. Retry. Record first-seen and cleared times.
 
 A CI check labels a grant escalation-class when it touches system paths, credential minting, identity, auth-method configuration or the requester's own policy. That grant also needs the operator delegate. One session writes the secret store. No agent uses a root or break-glass credential.
+
+## Policy writes
+
+A policy write replaces the whole stored policy and has no compare-and-set. A write built from an older read silently erases anything written since.
+
+- **Write the declared render, never live text plus stanzas.** Render from the arrangement at `main` after the release. Before the write, `git fetch` and confirm the checkout's HEAD equals `origin/main`; stop if it does not.
+- **Stop when the render removes a path**, even on a run meant to add only. Review each removed path before any write.
+- **Hold the flow lock around read, diff and write**: `flow-lock run --flow openbao-policy-<name> --ttl 10m -- <command>`. One lease serializes sessions that share an identity.
+- **Re-read the live policy just before the write** and abort when its hash differs from the text you diffed. This backstop narrows the gap; the lease closes it.
+- A hand-written policy is for an emergency only. Record the reason in the tracker.
 
 ## The operator session
 
