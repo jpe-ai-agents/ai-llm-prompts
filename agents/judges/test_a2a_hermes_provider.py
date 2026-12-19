@@ -109,7 +109,7 @@ const assert = require('node:assert/strict');
 const Provider = require(process.argv[1]);
 global.fetch = async (url, options) => ({
   ok: true,
-  json: async () => ({ error: { message: `bad header ${options.headers.Authorization}` } }),
+  json: async () => ({ error: { message: `bad token ${options.headers.Authorization.replace(/^Bearer /, '')}` } }),
 });
 const provider = new Provider({ id: 'a2a', config: { url: '/a2a', authorization: 'Bearer q7z' } });
 provider.callApi('ordinary request', { vars: {} }).then((result) => {
