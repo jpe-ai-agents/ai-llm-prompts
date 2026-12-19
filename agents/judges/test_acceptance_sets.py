@@ -428,7 +428,7 @@ def test_makefile_runs_all_sets_with_candidate_alias_and_pass_bar():
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     start = re.search(
         r"(?m)^(?:\.PHONY:\s+acceptance-sets\n)?"
-        r"(?:[A-Z][A-Z0-9_]+\s*[:+]?=[^\n]*\n)*"
+        r"(?:[A-Z][A-Z0-9_]+\s*[:+?]?=[^\n]*\n)*"
         r"acceptance-sets\s*:",
         makefile,
     )

@@ -19,4 +19,5 @@ def test_matrix_dry_run_prints_one_command_per_declared_model():
     assert all("_agent-eval-matrix-run" in command for command in commands)
     assert "MODEL=review-local PRODUCTION_MODEL=review-local" in commands[0]
     assert "MODEL=medium PRODUCTION_MODEL=review-local" in commands[1]
-    assert all("npx" not in command and "acceptance_seed.py" not in command for command in commands)
+    assert all("npx" not in command and "nix develop" not in command for command in commands)
+    assert all("AGENT_EVAL_SEEDER=agents/judges/acceptance_seed.py" in command for command in commands)

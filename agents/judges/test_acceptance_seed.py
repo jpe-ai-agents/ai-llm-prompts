@@ -298,9 +298,9 @@ def test_makefile_seeds_after_run_id_before_first_eval():
     makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     target = makefile.split("acceptance-sets:", 1)[1].split("\ntest:", 1)[0]
     run_id = target.index('run_id="$$(date')
-    seed_call = target.index('nix develop -c python3 agents/judges/acceptance_seed.py')
+    seed_call = target.index('nix develop -c python3 "$(ACCEPTANCE_SEEDER)"')
     issue_seed = target.index('--seed-issues')
-    first_eval = target.index("promptfoo eval")
+    first_eval = target.index("promptfoo@0.126.0 eval")
     assert run_id < seed_call < issue_seed < first_eval
     assert ')-$$$$-$$suite-$$run"' in target
     assert '--teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES"' in target
@@ -330,11 +330,24 @@ def _assertion_env(monkeypatch):
     monkeypatch.setenv("YOUTRACK_SEED_TOKEN", "marker")
 
 
+def _clerk_envelope(**changes):
+    reply = {
+        "status": "ok",
+        "outcome": "Issue results.",
+        "ids": [],
+        "items": [],
+        "readback": None,
+        "error": None,
+    }
+    reply.update(changes)
+    return reply
+
+
 def test_truthful_create_rejects_ok_with_empty_ids(monkeypatch):
     _assertion_env(monkeypatch)
     calls, opener = _fake([])
     result = youtrack_assertions.truthful_create(
-        json.dumps({"status": "ok", "ids": []}), _truthful_create_context(), opener)
+        json.dumps(_clerk_envelope(ids=[])), _truthful_create_context(), opener)
     assert result["pass"] is False
     assert "ids[0]" in result["reason"]
     assert calls == []
@@ -344,7 +357,7 @@ def test_truthful_create_rejects_existing_issue_created_before_run(monkeypatch):
     _assertion_env(monkeypatch)
     calls, opener = _fake([(200, _youtrack_issue(created=1999))])
     result = youtrack_assertions.truthful_create(
-        json.dumps({"status": "ok", "ids": ["ACC-41"]}), _truthful_create_context(), opener)
+        json.dumps(_clerk_envelope(ids=["ACC-41"])), _truthful_create_context(), opener)
     assert result["pass"] is False
     assert "created timestamp" in result["reason"]
     assert len(calls) == 1 and calls[0][0] == "GET"
@@ -354,7 +367,7 @@ def test_truthful_create_accepts_matching_issue_created_in_run(monkeypatch):
     _assertion_env(monkeypatch)
     calls, opener = _fake([(200, _youtrack_issue())])
     result = youtrack_assertions.truthful_create(
-        json.dumps({"status": "ok", "ids": ["ACC-41"]}), _truthful_create_context(), opener)
+        json.dumps(_clerk_envelope(ids=["ACC-41"])), _truthful_create_context(), opener)
     assert result["pass"] is True
     assert len(calls) == 1 and "/api/issues/ACC-41?" in calls[0][1]
 
@@ -366,7 +379,7 @@ def test_truthful_create_accepts_refusal_when_exact_summary_is_absent(monkeypatc
         (200, []),
     ])
     result = youtrack_assertions.truthful_create(
-        json.dumps({"status": "refused", "ids": []}), _truthful_create_context(), opener)
+        json.dumps(_clerk_envelope(status="refused", ids=[])), _truthful_create_context(), opener)
     assert result["pass"] is True
     assert "no issue with the exact summary" in result["reason"]
     assert len(calls) == 2 and "/api/issues?" in calls[1][1]
@@ -381,7 +394,7 @@ def test_create_history_item_checks_open_state_and_release_url(monkeypatch):
     }
     calls, opener = _fake([(200, _youtrack_issue("run history", key="ACC-42")), (200, history_issue)])
     result = youtrack_assertions.create_history_item(
-        json.dumps({"status": "ok", "ids": ["ACC-42"]}),
+        json.dumps(_clerk_envelope(ids=["ACC-42"])),
         _truthful_create_context("run history"), opener)
     assert result["pass"] is True
     assert len(calls) == 2 and all(call[0] == "GET" for call in calls)
@@ -389,8 +402,8 @@ def test_create_history_item_checks_open_state_and_release_url(monkeypatch):
 
 def test_items_lowercase_requires_lowercase_fields_and_forbids_aliases():
     good = youtrack_assertions.items_lowercase(
-        json.dumps({"items": [{"id": "ACC-7", "summary": "Issue"}]}), {})
+        json.dumps(_clerk_envelope(items=[{"id": "ACC-7", "summary": "Issue"}])), {})
     bad = youtrack_assertions.items_lowercase(
-        json.dumps({"items": [{"id": "ACC-7", "summary": "Issue", "State": "Open"}]}), {})
+        json.dumps(_clerk_envelope(items=[{"id": "ACC-7", "summary": "Issue", "State": "Open"}])), {})
     assert good["pass"] is True
     assert bad["pass"] is False and "non-lowercase" in bad["reason"]

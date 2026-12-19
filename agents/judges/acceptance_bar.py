@@ -82,7 +82,7 @@ def main(argv, sets_dir=SETS_DIR):
     """
     parser = argparse.ArgumentParser()
     parser.add_argument("outcomes", help="JSONL outcomes file")
-    parser.add_argument("sets", nargs="+", help="suite paths or acceptance suite names")
+    parser.add_argument("sets", nargs="*", help="suite paths or acceptance suite names")
     parser.add_argument("--jsonl", help="write one JSON object per case result to this path")
     parser.add_argument("--agent", help="default agent name for JSONL records")
     parser.add_argument("--model", help="default model alias for JSONL records")
