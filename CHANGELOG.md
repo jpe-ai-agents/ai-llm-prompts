@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.198.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.197.0...v1.198.0) (2026-12-19)
+
+
+### Features
+
+* **output-format:** one Slack layout for event posts and approval cards ([#883](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/883)) ([8aaee63](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8aaee6368580048601a211cdea71c3abafb0cabe))
+
 ## [1.197.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.196.1...v1.197.0) (2026-12-19)
 
 
