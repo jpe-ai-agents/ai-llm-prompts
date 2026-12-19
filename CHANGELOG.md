@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.194.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.4...v1.194.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* route agent Slack milestones through the bot sender ([#866](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/866)) ([f61c433](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f61c4339acb283dc60c947f6af3727711fe3a0f6))
+* route Slack milestones through bot sender ([f61c433](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f61c4339acb283dc60c947f6af3727711fe3a0f6))
+
 ## [1.194.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.3...v1.194.4) (2026-12-19)
 
 
