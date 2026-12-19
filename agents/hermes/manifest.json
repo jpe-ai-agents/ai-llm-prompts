@@ -211,7 +211,7 @@
   {
     "name": "youtrack-clerk",
     "path": "agents/hermes/youtrack-clerk.prompt.md",
-    "sha256": "9ebd93a339b25c7bbde962b1d0514d09553c96cd007b932936cb1907db4b9f82"
+    "sha256": "bbec3472897f09f8ad6d4327545508d26ebbc37cad5e357ffef9f874718ffaee"
   },
   {
     "name": "zammad-clerk",

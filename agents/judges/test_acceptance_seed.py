@@ -407,3 +407,13 @@ def test_items_lowercase_requires_lowercase_fields_and_forbids_aliases():
         json.dumps(_clerk_envelope(items=[{"id": "ACC-7", "summary": "Issue", "State": "Open"}])), {})
     assert good["pass"] is True
     assert bad["pass"] is False and "non-lowercase" in bad["reason"]
+
+
+def test_truthful_create_expands_env_templates_in_the_expected_summary(monkeypatch):
+    _assertion_env(monkeypatch)
+    monkeypatch.setenv("CLERK_RUN", "run")
+    calls, opener = _fake([(200, _youtrack_issue())])
+    result = youtrack_assertions.truthful_create(
+        json.dumps(_clerk_envelope(ids=["ACC-41"])),
+        _truthful_create_context(summary="{{ env.CLERK_RUN }} truthful create"), opener)
+    assert result["pass"] is True, result["reason"]
