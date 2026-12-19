@@ -13,7 +13,13 @@ function responseText(json) {
 }
 
 function parseRequest(value) {
-  if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    for (const candidate of [value.raw, value.prompt, value.text]) {
+      const request = parseRequest(candidate);
+      if (request) return request;
+    }
+    return value;
+  }
   if (typeof value !== 'string') return null;
   try {
     const request = JSON.parse(value);

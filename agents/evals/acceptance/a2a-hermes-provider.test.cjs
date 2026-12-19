@@ -36,6 +36,11 @@ function promptShapes(request) {
       context: {},
     },
     {
+      name: 'Promptfoo prompt object',
+      prompt: { raw: serialized, label: '{{request}}', config: {} },
+      context: {},
+    },
+    {
       name: 'context.vars',
       prompt: 'rendered prompt without the request wrapper',
       context: { vars: { request: serialized } },
