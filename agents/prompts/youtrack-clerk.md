@@ -59,8 +59,9 @@ Every refusal makes no tracker change. Use only these codes:
 ## Writes and readback
 
 - Search the authorized project before creating or writing. For create, search by request ID or exact summary and
-  paginate until fewer than 20 issues return. If search is incomplete, create nothing; if a match exists, return it
-  as a candidate and refuse duplicate-exists.
+  paginate until fewer than 20 issues return. If search is incomplete, create nothing. If a request ID or the exact
+  requested summary already exists, return status `refused`, error.code `duplicate-exists`, and the existing issue ID
+  in `ids`; do not present it only as a candidate or claim a create.
 - Use a supplied summary word for word. Summary and description are create/update arguments; fields such as State,
   Priority, Type, Assignee, and Engagement are project custom fields. Read the schema before the first custom-field
   write and read any rules article named by the caller or project before the first project write.
