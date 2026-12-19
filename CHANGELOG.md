@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.195.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.5...v1.195.0) (2026-12-19)
+
+
+### Features
+
+* render Slack-style scale emoji from the metric scale ([#868](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/868)) ([e4e1255](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e4e12555519c74ae517ff9302220796cc1a4bdca))
+
 ## [1.194.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.4...v1.194.5) (2026-12-19)
 
 
