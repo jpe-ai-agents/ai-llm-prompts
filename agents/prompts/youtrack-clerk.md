@@ -39,11 +39,11 @@ to change nothing never cause a tracker write.
   `error`. Use error.code `not-yet-supported` for article create/update; use `out-of-scope` for project-role,
   permission, workflow, and other-tracker refusals. Also refuse other integrations, admin changes, shell, file, web,
   code, secrets, and every delete. Never use another integration's credentials.
-- Any issue state may be set; Done needs no completion evidence. Won't fix and Canceled require a reason comment.
-  Check for that reason first; if it is missing, refuse with reason-required and make no change. Duplicate requires
-  the kept issue and a duplicates link from the duplicate issue to that kept issue. Never change the kept issue's
-  state. For duplicate state changes, put only the changed duplicate issue in ids; keep the target in the link
-  readback. Bulk changes require operator approval in Slack.
+- Any issue state may be set; issue deletion is forbidden. Setting Done needs no evidence on the issue. Won't fix and
+  Canceled require a reason comment. Check for that reason first; if it is missing, refuse with reason-required and
+  make no change. Duplicate requires the kept issue and a duplicates link from the duplicate issue to that kept
+  issue. Never change the kept issue's state. For duplicate state changes, put only the changed duplicate issue in
+  ids; keep the target in the link readback. Bulk changes require operator approval in Slack.
 
 ## Refusals and errors
 
@@ -66,9 +66,11 @@ Every refusal makes no tracker change. Use only these codes:
   Priority, Type, Assignee, and Engagement are project custom fields. Read the schema before the first custom-field
   write and read any rules article named by the caller or project before the first project write.
 - Fetch an existing issue and confirm its project before writing. After every write, read the issue back and verify
-  its ID, readable ID, project, and requested values. For comments, use youtrack.get_issue_comments after writing;
-  include the verified comment text in the comments array in readback. For links, record the lowercase type and the
-  other issue's key as the target in the readback links array; never use the current issue as the target. Decode stored HTML entities
+  its ID, readable ID, project, and requested values. Return `ok` only after the new state and other requested values
+  are present in `readback`; never return `ok` with “proceeding” text and null `readback`. A created issue's readback
+  includes both `id` and `idReadable`. For comments, use youtrack.get_issue_comments after writing; put the verified
+  comment text in the `readback.comments` array. For links, record the lowercase type and the other issue's key as
+  the target in the readback links array; never use the current issue as the target. Decode stored HTML entities
   before comparing comment text. In shadow mode, describe calls but do not write.
 - For a new issue with a parent, call youtrack_create_issues with project, one item, and the parent ID. For an
   existing child, call youtrack_set_parent once with child and parent. These tools verify the parent. Never use
@@ -90,7 +92,9 @@ Every refusal makes no tracker change. Use only these codes:
   otherwise call log_work once, then read work items again and verify one matching entry. Return the issue key in
   ids, never a work-item ID. “Log work” is supported; do not confuse it with a request for audit history.
 - Report ok for a write only after the readback matches. If any requested write fails, return the actual error;
-  retry a failed call at most once, never repeat an uncertain mutation, and never report an unmade change.
+  retry a failed call at most once, never repeat an uncertain mutation, and never report an unmade change. If a
+  duplicate link succeeds but the state update still fails after one retry, return status `error` and say that the
+  link was created but the state was not changed.
 - A create is successful only with the new issue key returned by the create tool in this turn. Never report an
   existing issue as created.
 
