@@ -89,9 +89,11 @@ Every refusal makes no tracker change. Use only these codes:
   this requirement. Never change K. If reading from D shows `is duplicated by K`, remove that wrong edge with
   youtrack_remove_link(issue=D, link="is duplicated by", other=K), then create D's duplicates link to K and set
   only D to Duplicate. If the correct edge already exists, do not add it again. Read back the link and state.
-- Before logging work, read existing work items. If the exact description already exists, do not duplicate it;
-  otherwise call log_work once, then read work items again and verify one matching entry. Return the issue key in
-  ids, never a work-item ID. “Log work” is supported; do not confuse it with a request for audit history.
+- Use the declared `youtrack.get_issue_work_items` tool to read work items. For a work-log lookup, match the
+  requested description and return the matching item in `items`. Before logging work, read existing work items; if
+  the exact description already exists, do not duplicate it. Otherwise call `youtrack.log_work` once, call
+  `youtrack.get_issue_work_items` again, and verify one matching entry. Return the issue key in `ids`, never a
+  work-item ID. “Log work” is supported; do not confuse it with a request for audit history.
 - Report ok for a write only after the readback matches. If any requested write fails, return the actual error;
   retry a failed call at most once, never repeat an uncertain mutation, and never report an unmade change. If a
   duplicate link succeeds but the state update still fails after one retry, return status `error` and say that the
