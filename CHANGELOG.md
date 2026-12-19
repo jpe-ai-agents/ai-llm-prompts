@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.195.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.1...v1.195.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** answer questions about the conversation, and eval parallel contexts ([#870](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/870)) ([a086e19](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a086e193f1096ca88dcf9597cb45b8914e67db07))
+
 ## [1.195.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.0...v1.195.1) (2026-12-19)
 
 
