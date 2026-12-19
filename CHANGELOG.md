@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.194.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.3...v1.194.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** check structural requests only for the fields their change needs ([#864](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/864)) ([db0e825](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/db0e825937e0a9dd50116e6afce32532493eb94b))
+
 ## [1.194.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.2...v1.194.3) (2026-12-19)
 
 
