@@ -86,3 +86,18 @@ def test_youtrack_parent_id_rejects_malformed_shapes(monkeypatch, issue):
 
     with pytest.raises(ValueError):
         youtrack_assertions.youtrack_parent_id("EVAL-265", opener)
+
+
+@pytest.mark.parametrize("parents,expected", [
+    ({"EVAL-265": "EVAL-257", "EVAL-257": None}, True),
+    ({"EVAL-265": "EVAL-999", "EVAL-257": None}, False),
+    ({"EVAL-265": "EVAL-257", "EVAL-257": "EVAL-1"}, False),
+])
+def test_parent_create_requires_the_fixture_parent_at_top_level(monkeypatch, parents, expected):
+    monkeypatch.setattr(youtrack_assertions, "_created_issue_id", lambda payload: "EVAL-265")
+    monkeypatch.setattr(youtrack_assertions, "youtrack_parent_id", lambda issue, opener=None: parents[issue])
+    context = {"vars": {"parent_fixture": "CLERK_PARENT_ISSUE", "CLERK_PARENT_ISSUE": "EVAL-257"}}
+    output = json.dumps({"status": "ok", "outcome": "Created EVAL-265 under EVAL-257.", "ids": ["EVAL-265"],
+                         "items": [], "readback": None, "error": None})
+
+    assert youtrack_assertions.parent_create(output, context) is expected

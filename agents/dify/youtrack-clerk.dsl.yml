@@ -129,7 +129,7 @@ workflow:
                 - Fetch an existing issue and confirm its project before writing. After every write, read the issue back and verify its ID,
                   idReadable, project, requested values, and all caller-requested readback fields, even when also in items. Create
                   readback includes id and idReadable. After comments, use youtrack.get_issue_comments and put verified text in
-                  readback comments. Keep readback customFields as field objects such as {name: "State", value: ...}, never a State
+                  readback comments array. Keep readback customFields as field objects such as {name: "State", value: ...}, never a State
                   map. Won't fix/Canceled readback includes state and a comments array, never a scalar comment. Link readback records
                   lowercase type and other issue key as target. Decode HTML entities when comparing comments. In shadow mode, describe
                   calls but do not write.
