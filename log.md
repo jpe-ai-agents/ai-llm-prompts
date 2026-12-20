@@ -2,6 +2,9 @@
 
 ## 2026-12-20
 
+* **Fix (auto-ai-agent)**: Make YouTrack intake retries idempotent across open and done Vikunja tasks with exact
+  subject matching and issue-timestamp comment markers.
+
 * **Fix (auto-ai-agent)**: Route Pepper's YouTrack intake through deduplicated Vikunja tasks and send incidents to Zammad.
 
 * **Fix (agents)**: Limit nightly Vikunja task listing to pages of 25 and 75 rows total per run.
