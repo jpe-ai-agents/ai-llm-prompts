@@ -2,6 +2,10 @@
 
 ## 2026-12-20
 
+* **Fix (rules)**: Make the credential and git-auth row in `AGENTS.md` harness-neutral (`secrets` / `github` skills
+  plus `openbao-secrets` for path grammar) and add a short credential-basics example section to
+  `tool-role-map.example.md`.
+
 * **Fix (instructions)**: Bind Codex lead and worker roles to runtime-resolved Sol and Luna respectively at xhigh,
   restore the effort floor and explicit Claude-subagent prohibition, and scope new merge gates to live ruleset adoption.
 
