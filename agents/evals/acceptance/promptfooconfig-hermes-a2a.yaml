@@ -5,7 +5,7 @@ providers:
   - id: file://a2a-hermes-provider.cjs
     label: a2a
     config:
-      url: "{{env.AGENT_EVAL_A2A_BASE_URL}}/a2a/hermes/{{env.AGENT}}{% if env.MODEL != env.PRODUCTION_MODEL %}-eval-{{env.MODEL}}{% endif %}"
+      url: "{{env.AGENT_EVAL_A2A_BASE_URL}}/a2a/hermes/{{env.AGENT}}{{env.AGENT_EVAL_AGENT_SUFFIX}}"
       authorization: "{{env.ASK_AGENT_A2A_AUTHORIZATION}}"
       timeoutMs: 240000
 defaultTest:

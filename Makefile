@@ -308,7 +308,8 @@ acceptance-sets:
 					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$(ACCEPTANCE_UNTRUSTED_CLERK))" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
 				else \
-					AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
+					AGENT="$(AGENT_EVAL_SINGLE_SUITE)" AGENT_EVAL_AGENT_SUFFIX="$(AGENT_EVAL_AGENT_SUFFIX)" \
+						MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
 						CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
 						--config "$$promptfoo_config" \
 						--tests "$$test_path" \
@@ -392,7 +393,7 @@ agent-eval-matrix:
 				PRODUCTION_MODEL="$$production"; \
 		fi
 
-_agent-eval-matrix-model-%:
+$(AGENT_EVAL_MODEL_TARGETS): _agent-eval-matrix-model-%:
 	@set -eu; \
 		runs="$(RUNS)"; \
 		if [ "$(AGENT_EVAL_RUNS_EXPLICIT)" != 1 ]; then \
