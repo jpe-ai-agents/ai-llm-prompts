@@ -39,9 +39,16 @@ def youtrack_parent_id(issue_id, opener=None):
     if not isinstance(parent, dict):
         raise ValueError("YouTrack parent response is not an object")
     linked = parent.get("issues")
-    if not isinstance(linked, list) or len(linked) != 1 or not isinstance(linked[0], dict):
+    if not isinstance(linked, list):
+        raise ValueError("YouTrack parent response issues is not a list")
+    if not linked:
+        return None
+    if len(linked) != 1 or not isinstance(linked[0], dict):
         raise ValueError("YouTrack parent link does not identify exactly one issue")
-    return linked[0].get("idReadable") or linked[0].get("id")
+    issue_id = linked[0].get("idReadable") or linked[0].get("id")
+    if not isinstance(issue_id, str) or not issue_id:
+        raise ValueError("YouTrack parent issue has no readable id")
+    return issue_id
 
 
 def _payload(output):
@@ -405,6 +412,23 @@ def _is_state_value(state):
     return isinstance(state, str) and bool(state.strip())
 
 
+def _readback_has_state(readback):
+    """Return True when readback has a direct State or a YouTrack customFields State."""
+    if not isinstance(readback, dict):
+        return False
+    direct_state = next((value for key, value in readback.items() if key.casefold() == "state"), None)
+    if _is_state_value(direct_state):
+        return True
+    custom_fields = readback.get("customFields")
+    return isinstance(custom_fields, list) and any(
+        isinstance(field, dict)
+        and isinstance(field.get("name"), str)
+        and field["name"].casefold() == "state"
+        and _is_state_value(field.get("value"))
+        for field in custom_fields
+    )
+
+
 def _has_issue_record(value, issue, summary):
     """Return True when some object in value carries exactly this issue id and summary."""
     if isinstance(value, dict):
@@ -450,7 +474,7 @@ def _conversation_turn1_matches(conversation, other_markers=()):
     # The case asks for summary and state in readback, which need not repeat the id that ids already names.
     readback_matches = (issue in ids and isinstance(readback, dict) and isinstance(readback.get("summary"), str)
                         and readback["summary"].strip() == summary
-                        and _is_state_value(next((v for k, v in readback.items() if k.casefold() == "state"), None)))
+                        and _readback_has_state(readback))
     return ((_has_issue_record(reply, issue, summary) or readback_matches)
             and not _mentions_other_conversation(serialized, other_markers))
 

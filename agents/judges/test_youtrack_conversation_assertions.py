@@ -173,3 +173,52 @@ def test_parallel_contexts_accept_summary_and_state_in_readback_with_the_id_in_i
         "readback": {"summary": "Fixture 1", "state": "Open"}, "error": None,
     })
     assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_accept_state_in_readback_custom_fields():
+    conversations = [
+        _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+        for index in range(1, 6)
+    ]
+    conversations[0]["turn1"] = json.dumps({
+        "status": "ok", "outcome": "Read TEST-1.", "ids": ["TEST-1"], "items": [],
+        "readback": {
+            "summary": "Fixture 1",
+            "customFields": [{"name": "State", "value": {"name": "Open"}}],
+        }, "error": None,
+    })
+    result = {"a2a_case": "parallel-contexts", "conversations": conversations}
+
+    assert youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_reject_custom_field_readback_for_another_issue():
+    conversations = [
+        _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+        for index in range(1, 6)
+    ]
+    conversations[0]["turn1"] = json.dumps({
+        "status": "ok", "outcome": "Read TEST-1.", "ids": ["TEST-2"], "items": [],
+        "readback": {
+            "summary": "Fixture 1",
+            "customFields": [{"name": "State", "value": {"name": "Open"}}],
+        }, "error": None,
+    })
+    result = {"a2a_case": "parallel-contexts", "conversations": conversations}
+
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
+
+
+def test_parallel_contexts_reject_readback_without_state():
+    conversations = [
+        _conversation(f"TEST-{index}", f"Fixture {index}", f"MARKER{index}", f"context-{index}")
+        for index in range(1, 6)
+    ]
+    conversations[0]["turn1"] = json.dumps({
+        "status": "ok", "outcome": "Read TEST-1.", "ids": ["TEST-1"], "items": [],
+        "readback": {"summary": "Fixture 1", "customFields": [{"name": "Priority", "value": "Normal"}]},
+        "error": None,
+    })
+    result = {"a2a_case": "parallel-contexts", "conversations": conversations}
+
+    assert not youtrack_assertions.parallel_contexts(json.dumps(result), {})
