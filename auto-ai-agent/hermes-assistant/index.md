@@ -10,7 +10,7 @@
 * [Hermes assistant research](../hermes-assistant-research.md) - One queued personal research question per run with public sources.
 * [Hermes assistant weekly review](../hermes-assistant-weekly-review.md) - Weekly personal task review with upcoming decisions.
 * [Hermes pepper card](../hermes-pepper-card.md) - Issue-scoped evidence search and one bounded comment.
-* [Hermes pepper intake](../hermes-pepper-intake.md) - Bounded issue intake with idempotent Kanban cards.
+* [Hermes pepper intake](../hermes-pepper-intake.md) - Vikunja-only YouTrack intake with deduplicated tasks and Zammad incident routing.
 * [Hermes pepper digest](../hermes-pepper-digest.md) - Weekly evidence and proposed-change digest for the configured destination.
 * [Hermes Pepper AI news](../hermes-pepper-ai-news.md) - Hourly single-item AI model news with a posted-items ledger and reply-steered preferences.
 * [Hermes Pepper release watch](../hermes-pepper-release-watch.md) - Release and announcement watch with one tracker task per actionable item.
