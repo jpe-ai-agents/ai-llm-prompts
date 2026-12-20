@@ -114,6 +114,8 @@ Run the declared model matrix with `make agent-eval-matrix AGENT=youtrack-clerk 
 prints one command per declared model. The shared A2A config uses `AGENT_EVAL_A2A_BASE_URL` without a trailing slash,
 `AGENT`, `MODEL`, and `PRODUCTION_MODEL`. Matching model and production model values route to `/a2a/hermes/<AGENT>`;
 other models route to `/a2a/hermes/<AGENT>-eval-<MODEL>`.
+Scheduled runs are a nightly matrix and a weekly pass of 4 runs on the production model, both within a 3300 s rail.
+The 10-run acceptance proof (`RUNS=10`) is a manual campaign.
 
 ## Providers
 
