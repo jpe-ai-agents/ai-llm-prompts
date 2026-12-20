@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.198.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.2...v1.198.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* outline the scale emoji numbers so they read on light circles ([#890](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/890)) ([0c41507](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0c4150739278c5d9be15d76a3b85a3d44d8ac536))
+
 ## [1.198.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.1...v1.198.2) (2026-12-20)
 
 
