@@ -111,7 +111,7 @@ and brief points here and never restates an executor order.
    - **No headless Claude.** No delegated work runs in a headless Claude Code CLI, with or without an Anthropic
      account. Tool-using work runs in an own-CLI executor below or in the lead session. Router models are reached
      through those executors or directly over the router's API.
-   - **Own-CLI executors.** CLI-tied subscriptions run there; untrusted Qwen Cloud/OpenCode Go run in the
+   - **Own-CLI executors.** CLI-tied subscriptions run there; untrusted ZCode/Qwen Cloud/OpenCode Go run in the
      `untrusted-job` sandbox; trusted local coding uses the local LLM; never proxy Claude.
    - **Codex runs Luna at `xhigh`.** Luna is the only Codex model and `xhigh` the only Codex
      effort. Every hook, wrapper, profile, script and brief passes both explicitly.

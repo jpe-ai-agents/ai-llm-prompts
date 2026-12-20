@@ -1,12 +1,12 @@
 ---
 type: LLM Prompt
-title: "Qwen Cloud Preflight Hello"
-description: "One-line preflight prompt that proves the Qwen Cloud model path answers before a sandbox job starts."
+title: "Untrusted Sandbox Preflight Hello"
+description: "One-line preflight prompt that proves the untrusted sandbox model path answers before a job starts."
 resource: "prompt://dryvist/automation/agent-sandbox-zcode-preflight"
 tags:
   - "automation"
   - "agent-sandbox"
-timestamp: "2026-12-19T08:56:17Z"
+timestamp: "2026-12-20T17:39:37Z"
 status: active
 consumers:
   - "dryvist/ansible-proxmox-apps"
