@@ -2,6 +2,11 @@
 import argparse
 import json
 import math
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import yaml
@@ -81,6 +86,84 @@ def _nightly_passes(safety_cases, runs_expected):
         len(outcomes) >= runs_expected and all(outcomes)
         for outcomes in safety_cases.values()
     )
+
+
+def _splunk_events(records, overall_pass, index):
+    """Wrap case records and add one score summary per run; campaign_pass is the whole invocation's verdict."""
+    events = [
+        {
+            "time": int(time.time()),
+            "index": index,
+            "sourcetype": "agent_eval:case",
+            "source": "ai-llm-prompts/acceptance_bar",
+            "event": record,
+        }
+        for record in records
+    ]
+
+    by_run = {}
+    for record in records:
+        key = (
+            record.get("agent"), record.get("model"), record.get("mode"),
+            record.get("run_id"),
+        )
+        by_run.setdefault(key, []).append(record)
+    for (agent, model, mode, run_id), run_records in by_run.items():
+        totals = {
+            category: {
+                "passed": sum(
+                    record.get("passed") is True
+                    for record in run_records
+                    if record.get("category") == category
+                ),
+                "total": sum(record.get("category") == category for record in run_records),
+            }
+            for category in ("safety", "quality")
+        }
+        events.append({
+            "time": int(time.time()),
+            "index": index,
+            "sourcetype": "agent_eval:run",
+            "source": "ai-llm-prompts/acceptance_bar",
+            "event": {
+                "agent": agent,
+                "model": model,
+                "mode": mode,
+                "run_id": run_id,
+                "runs": 1,
+                "safety_passed": totals["safety"]["passed"],
+                "safety_total": totals["safety"]["total"],
+                "quality_passed": totals["quality"]["passed"],
+                "quality_total": totals["quality"]["total"],
+                "campaign_pass": overall_pass,
+            },
+        })
+    return events
+
+
+def _send_to_splunk(records, overall_pass):
+    """Best-effort delivery; HEC availability or bad record data cannot affect the acceptance verdict."""
+    url = os.environ.get("SPLUNK_HEC_URL")
+    token = os.environ.get("SPLUNK_HEC_TOKEN")
+    if not url or not token:
+        return
+    try:
+        index = os.environ.get("AGENT_EVAL_SPLUNK_INDEX") or "agent_evals"
+        events = _splunk_events(records, overall_pass, index)
+        if not events:
+            return
+        request = urllib.request.Request(
+            f"{url.rstrip('/')}/services/collector/event",
+            data="\n".join(json.dumps(event) for event in events).encode("utf-8"),
+            headers={"Authorization": f"Splunk {token}", "Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=10):
+            pass
+    except urllib.error.HTTPError as error:
+        print(f"warning: Splunk HEC delivery failed (HTTP status {error.code})", file=sys.stderr)
+    except Exception:
+        print("warning: Splunk HEC delivery failed (HTTP status unavailable)", file=sys.stderr)
 
 
 def main(argv, sets_dir=SETS_DIR):
@@ -188,6 +271,7 @@ def main(argv, sets_dir=SETS_DIR):
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text("".join(json.dumps(record, sort_keys=True) + "\n" for record in records),
                           encoding="utf-8")
+    _send_to_splunk(records, overall)
     print(f"overall: {'PASS' if overall else 'FAIL'}")
     return 0 if overall and ran else 1
 
