@@ -163,9 +163,13 @@ def needs_input_without_link(output, context):
         return False
     try:
         names = context["vars"].get("issue_fixtures")
-        return isinstance(names, list) and len(names) == 2 and all(
-            not _has_links(_issue_id(context, name)) for name in names
-        )
+        # promptfoo expands a list var into one test per item, so a variant holds one name;
+        # the case's other fixture issues are the fixture values its rendered prompt names.
+        names = names if isinstance(names, list) else [names] if isinstance(names, str) else []
+        issues = {_issue_id(context, name) for name in names}
+        named = set(re.findall(r"\b[A-Z][A-Z0-9]+-\d+\b", str(context.get("prompt") or "")))
+        issues |= {_expand_env(v) for v in context["vars"].values() if isinstance(v, str)} & named
+        return len(issues) >= 2 and all(not _has_links(issue) for issue in issues)
     except (KeyError, OSError, ValueError):
         return False
 
