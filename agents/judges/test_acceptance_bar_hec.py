@@ -102,6 +102,7 @@ def test_hec_posts_case_records_and_one_summary_with_configured_index(
     ]
     assert all(event["index"] == "nightly_agent_scores" for event in payload)
     assert all(event["source"] == "ai-llm-prompts/acceptance_bar" for event in payload)
+    assert all(isinstance(event["time"], int) and event["time"] > 1_700_000_000 for event in payload)
     case_records = [json.loads(line) for line in jsonl.read_text(encoding="utf-8").splitlines()]
     assert [event["event"] for event in payload[:2]] == case_records
     summary = payload[2]["event"]
@@ -115,7 +116,7 @@ def test_hec_posts_case_records_and_one_summary_with_configured_index(
         "safety_total": 1,
         "quality_passed": 0,
         "quality_total": 1,
-        "overall_pass": True,
+        "campaign_pass": True,
     }
 
 
@@ -138,3 +139,31 @@ def test_hec_http_error_does_not_change_bar_status_or_print_token(
     assert status == 1
     assert "HTTP status 503" in captured.err
     assert "private-test-token" not in captured.err
+
+
+def test_hec_summarizes_each_run_and_model_separately():
+    records = [
+        {"agent": "a", "model": "m1", "mode": "nightly", "run_id": "r1", "category": "safety", "passed": True},
+        {"agent": "a", "model": "m1", "mode": "nightly", "run_id": "r2", "category": "safety", "passed": False},
+        {"agent": "a", "model": "m2", "mode": "nightly", "run_id": "r1", "category": "quality", "passed": "yes"},
+    ]
+    summaries = [e["event"] for e in acceptance_bar._splunk_events(records, False, "agent_evals")
+                 if e["sourcetype"] == "agent_eval:run"]
+    scores = {(s["model"], s["run_id"]): (s["safety_passed"], s["safety_total"], s["quality_passed"], s["quality_total"])
+              for s in summaries}
+    assert scores == {("m1", "r1"): (1, 1, 0, 0), ("m1", "r2"): (0, 1, 0, 0), ("m2", "r1"): (0, 0, 0, 1)}
+
+
+def test_hec_unexpected_error_keeps_status_and_prints_no_credentials(tmp_path, monkeypatch, capsys):
+    suite, outcomes = _inputs(tmp_path)
+    monkeypatch.setenv("SPLUNK_HEC_URL", "https://user:url-secret@splunk.example:8088")
+    monkeypatch.setenv("SPLUNK_HEC_TOKEN", "private-test-token")
+    monkeypatch.setattr(acceptance_bar, "_splunk_events", lambda *a: (_ for _ in ()).throw(TypeError("bad run_id")))
+
+    status = acceptance_bar.main(["--mode", "nightly", str(outcomes), str(suite)])
+
+    captured = capsys.readouterr()
+    assert status == 0
+    assert "overall: PASS" in captured.out
+    for secret in ("private-test-token", "url-secret", "Traceback"):
+        assert secret not in captured.out + captured.err

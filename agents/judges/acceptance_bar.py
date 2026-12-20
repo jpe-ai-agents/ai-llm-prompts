@@ -135,46 +135,35 @@ def _splunk_events(records, overall_pass, index):
                 "safety_total": totals["safety"]["total"],
                 "quality_passed": totals["quality"]["passed"],
                 "quality_total": totals["quality"]["total"],
-                "overall_pass": overall_pass,
+                "campaign_pass": overall_pass,
             },
         })
     return events
 
 
 def _send_to_splunk(records, overall_pass):
-    """Best-effort delivery; HEC availability cannot affect the acceptance verdict."""
+    """Best-effort delivery; HEC availability or bad record data cannot affect the acceptance verdict."""
     url = os.environ.get("SPLUNK_HEC_URL")
     token = os.environ.get("SPLUNK_HEC_TOKEN")
     if not url or not token:
         return
-
-    index = os.environ.get("AGENT_EVAL_SPLUNK_INDEX") or "agent_evals"
-    events = _splunk_events(records, overall_pass, index)
-    if not events:
-        return
-    body = "\n".join(json.dumps(event) for event in events).encode("utf-8")
-    request = urllib.request.Request(
-        f"{url.rstrip('/')}/services/collector/event",
-        data=body,
-        headers={
-            "Authorization": f"Splunk {token}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
     try:
+        index = os.environ.get("AGENT_EVAL_SPLUNK_INDEX") or "agent_evals"
+        events = _splunk_events(records, overall_pass, index)
+        if not events:
+            return
+        request = urllib.request.Request(
+            f"{url.rstrip('/')}/services/collector/event",
+            data="\n".join(json.dumps(event) for event in events).encode("utf-8"),
+            headers={"Authorization": f"Splunk {token}", "Content-Type": "application/json"},
+            method="POST",
+        )
         with urllib.request.urlopen(request, timeout=10):
             pass
     except urllib.error.HTTPError as error:
-        print(
-            f"warning: Splunk HEC delivery failed (HTTP status {error.code})",
-            file=sys.stderr,
-        )
+        print(f"warning: Splunk HEC delivery failed (HTTP status {error.code})", file=sys.stderr)
     except Exception:
-        print(
-            "warning: Splunk HEC delivery failed (HTTP status unavailable)",
-            file=sys.stderr,
-        )
+        print("warning: Splunk HEC delivery failed (HTTP status unavailable)", file=sys.stderr)
 
 
 def main(argv, sets_dir=SETS_DIR):
