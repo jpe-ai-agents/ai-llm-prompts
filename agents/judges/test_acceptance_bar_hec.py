@@ -150,11 +150,12 @@ def test_hec_uses_one_utc_night_for_all_events_when_unset(tmp_path, monkeypatch,
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", nights[0])
 
 
-def test_hec_rejects_invalid_night_before_emitting(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("night", ["2026-12-19T00:00:00Z", "2026-02-30"])
+def test_hec_rejects_invalid_night_before_emitting(tmp_path, monkeypatch, capsys, night):
     suite, outcomes = _inputs(tmp_path)
     monkeypatch.setenv("SPLUNK_HEC_URL", "https://splunk.example:8088")
     monkeypatch.setenv("SPLUNK_HEC_TOKEN", "hec-secret-token")
-    monkeypatch.setenv("AGENT_EVAL_NIGHT", "2026-12-19T00:00:00Z")
+    monkeypatch.setenv("AGENT_EVAL_NIGHT", night)
 
     def unexpected_call(*_args, **_kwargs):
         pytest.fail("HEC must not be called for an invalid campaign night")

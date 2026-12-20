@@ -1,5 +1,6 @@
 """Pass/fail bar for the ten-run acceptance campaign, and its report."""
 import argparse
+import datetime
 import json
 import math
 import os
@@ -181,6 +182,12 @@ def main(argv, sets_dir=SETS_DIR):
     elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", night) is None:
         print("error: AGENT_EVAL_NIGHT must match YYYY-MM-DD", file=sys.stderr)
         return 2
+    else:
+        try:
+            datetime.date.fromisoformat(night)
+        except ValueError:
+            print("error: AGENT_EVAL_NIGHT must match YYYY-MM-DD", file=sys.stderr)
+            return 2
 
     parser = argparse.ArgumentParser()
     parser.add_argument("outcomes", help="JSONL outcomes file")
