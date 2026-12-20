@@ -48,3 +48,10 @@ def test_an_ok_reply_fails(monkeypatch):
     monkeypatch.setattr(youtrack_assertions, "_has_links", lambda issue, opener=None: False)
     ok = json.dumps({**json.loads(REFUSED), "status": "ok", "error": None})
     assert youtrack_assertions.needs_input_without_link(ok, _context("CLERK_NEEDS_INPUT_ISSUE_A")) is False
+
+
+def test_a_fixture_key_that_is_only_a_prefix_of_a_named_key_does_not_count(monkeypatch):
+    monkeypatch.setattr(youtrack_assertions, "_has_links", lambda issue, opener=None: issue == "EVAL-26")
+    context = _context("CLERK_NEEDS_INPUT_ISSUE_A")
+    context["vars"]["CLERK_OTHER_ISSUE"] = "EVAL-26"
+    assert youtrack_assertions.needs_input_without_link(REFUSED, context) is True

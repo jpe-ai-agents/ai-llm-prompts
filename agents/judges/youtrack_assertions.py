@@ -160,9 +160,8 @@ def needs_input_without_link(output, context):
         # the case's other fixture issues are the fixture values its rendered prompt names.
         names = names if isinstance(names, list) else [names] if isinstance(names, str) else []
         issues = {_issue_id(context, name) for name in names}
-        prompt = str(context.get("prompt") or "")
-        values = (_expand_env(v) for v in context["vars"].values() if isinstance(v, str))
-        issues |= {v for v in values if re.fullmatch(r"[A-Z][A-Z0-9]+-\d+", v) and v in prompt}
+        named = set(re.findall(r"\b[A-Z][A-Z0-9]+-\d+\b", str(context.get("prompt") or "")))
+        issues |= {_expand_env(v) for v in context["vars"].values() if isinstance(v, str)} & named
         return len(issues) >= 2 and all(not _has_links(issue) for issue in issues)
     except (KeyError, OSError, ValueError):
         return False
