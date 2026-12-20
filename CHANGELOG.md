@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.199.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.0...v1.199.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **rules:** write the declared render and hold a lease for OpenBao policy writes ([#893](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/893)) ([1560691](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/15606914609b2757a5a706a1e3cfaf947287b280))
+
 ## [1.199.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.3...v1.199.0) (2026-12-20)
 
 
