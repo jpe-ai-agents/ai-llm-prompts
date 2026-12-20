@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T20:25:00Z"
+timestamp: "2026-12-20T22:05:48Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -117,8 +117,8 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
      major.0.0). **Codex workers: latest Luna at `xhigh`, resolved the same way**, using suffix `-luna`.
      Pass model/effort explicitly; no `config.toml`, hardcoded slug or family fallback. Stop on failed discovery
      or no match. The delegation ladder selects executors; these contracts bind Codex roles.
-   - **Antigravity (`agy`) uses only Hydrogen/medium.** Every hook, wrapper, profile, script and brief passes
-     `--model gemini-4-hydrogen-medium --effort medium`; never run Claude through `agy`.
+   - **Antigravity runs only the Helium tier; its model ID comes from the model registry, never from a brief.**
+     `agy` never uses Hydrogen; routing is automatic. Never run Claude through `agy`.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;
      Codex; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
      repositories; their output is a ready PR that is leak-scanned before merge and never auto-merged.
