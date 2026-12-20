@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.198.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.1...v1.198.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** pass more acceptance cases on refusals, readback and A2A requests ([#885](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/885)) ([b541ed4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b541ed4aafac85a29eeff91f1ca856f0b715c381))
+
 ## [1.198.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.0...v1.198.1) (2026-12-20)
 
 
