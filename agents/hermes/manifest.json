@@ -7,7 +7,7 @@
   {
     "name": "base",
     "path": "agents/hermes/base.md",
-    "sha256": "e0f0546127172f27014c3c89f0afaa81ebf8558efbf9b96b2395e26f41eb6448"
+    "sha256": "03f80b0bdad4de3f9a2f2a9390b803479ef051be60a114e04f3545645606f39a"
   },
   {
     "name": "clerk-envelope-schema",
@@ -17,7 +17,7 @@
   {
     "name": "no-repeat-and-bots",
     "path": "agents/hermes/no-repeat-and-bots.md",
-    "sha256": "203466b16940d8276c69463e8a43f8e7898bcd5791922cfb38bce214952b5c42"
+    "sha256": "61ef53c84d64a0e1b568887ba23d8ec1b63623df167126758e0e01bb34d89aac"
   },
   {
     "name": "slack-clerk",
