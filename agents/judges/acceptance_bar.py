@@ -89,7 +89,7 @@ def _nightly_passes(safety_cases, runs_expected):
 
 
 def _splunk_events(records, overall_pass, index):
-    """Wrap case records and add one score summary for each observed run."""
+    """Wrap case records and add one score summary per run; campaign_pass is the whole invocation's verdict."""
     events = [
         {
             "time": int(time.time()),
