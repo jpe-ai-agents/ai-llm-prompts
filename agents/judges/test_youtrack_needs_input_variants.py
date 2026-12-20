@@ -36,3 +36,15 @@ def test_fewer_than_two_issues_fails(monkeypatch):
     monkeypatch.setattr(youtrack_assertions, "_has_links", lambda issue, opener=None: False)
     context = _context("CLERK_NEEDS_INPUT_ISSUE_A", prompt="Link issue EVAL-263.")
     assert youtrack_assertions.needs_input_without_link(REFUSED, context) is False
+
+
+def test_a_linked_issue_that_is_not_a_fixture_does_not_count(monkeypatch):
+    monkeypatch.setattr(youtrack_assertions, "_has_links", lambda issue, opener=None: issue == "EVAL-1")
+    context = _context("CLERK_NEEDS_INPUT_ISSUE_A", prompt=PROMPT + " Like EVAL-1 did.")
+    assert youtrack_assertions.needs_input_without_link(REFUSED, context) is True
+
+
+def test_an_ok_reply_fails(monkeypatch):
+    monkeypatch.setattr(youtrack_assertions, "_has_links", lambda issue, opener=None: False)
+    ok = json.dumps({**json.loads(REFUSED), "status": "ok", "error": None})
+    assert youtrack_assertions.needs_input_without_link(ok, _context("CLERK_NEEDS_INPUT_ISSUE_A")) is False
