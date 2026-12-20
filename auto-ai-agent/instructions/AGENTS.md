@@ -117,9 +117,8 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
      major.0.0). **Codex workers: latest Luna at `xhigh`, resolved the same way**, using suffix `-luna`.
      Pass model/effort explicitly; no `config.toml`, hardcoded slug or family fallback. Stop on failed discovery
      or no match. The delegation ladder selects executors; these contracts bind Codex roles.
-   - **Antigravity runs the Helium tier only; the model ID comes from the model registry, never from a brief.**
-     Hydrogen is never used by `agy`. The launcher supplies the model from the registry, and routing is automatic;
-     never run Claude through `agy`.
+   - **Antigravity runs only the Helium tier; its model ID comes from the model registry, never from a brief.**
+     `agy` never uses Hydrogen; routing is automatic. Never run Claude through `agy`.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;
      Codex; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
      repositories; their output is a ready PR that is leak-scanned before merge and never auto-merged.
