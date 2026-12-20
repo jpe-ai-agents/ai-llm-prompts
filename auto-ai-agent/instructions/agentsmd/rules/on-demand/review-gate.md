@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T19:59:26Z"
+timestamp: "2026-12-20T20:02:53Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -39,7 +39,7 @@ runs `git town undo`; recovery is by hand: read the status and the reflog, then 
 
 ## Exact-head merge contract
 
-Apply this section only where the live ruleset requires the gate context. Read that ruleset first. Elsewhere,
+Apply this section only where the live ruleset requires `gate / AI Merge Gate`. Read that ruleset first. Elsewhere,
 existing readiness checks, fast-path labels and org `pr-automerge` behavior remain unchanged until the gate PR
 replaces them. An absent, not-yet-required gate is not a blocker; do not apply this rollout estate-wide.
 
