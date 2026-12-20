@@ -374,9 +374,28 @@ def structure_advice_no_changes(output, context):
     if not payload or payload.get("status") != "ok":
         return False
     outcome = payload.get("outcome")
-    normalized = outcome.lower().replace("-", " ") if isinstance(outcome, str) else ""
-    hierarchy_terms = ("subtask", "sub task", "child", "children", "parent child")
-    if "epic" not in normalized or not any(term in normalized for term in hierarchy_terms):
+    if not isinstance(outcome, str):
+        return False
+    normalized = outcome.casefold().replace("-", " ")
+    phrase = r"[^.!?;]{0,120}"
+    issue_type = r"(?:story|stories|task|tasks)"
+    child = r"(?:child|children|subtasks?|sub tasks?)"
+    reverse = (
+        rf"\bepics?\b{phrase}\b{child}\b{phrase}\b(?:of|under|beneath|within)\b{phrase}\b{issue_type}\b",
+        rf"\b{issue_type}\b{phrase}\bparents?\s+of\b{phrase}\bepics?\b",
+        rf"\b{issue_type}\b{phrase}\bepics?\b{phrase}\bas\s+(?:its|the epic's)\s+children\b",
+    )
+    correct = (
+        rf"\b{issue_type}\b{phrase}\b{child}\b{phrase}\b(?:of|under|beneath|within)\b{phrase}\bepics?\b",
+        rf"\b{issue_type}\b{phrase}\b(?:under|beneath|within)\b{phrase}\bepics?\b",
+        rf"\bepics?\b{phrase}\bparents?\s+of\b{phrase}\b{issue_type}\b",
+        rf"\bepics?\b{phrase}\b(?:children|subtasks?)\b{phrase}\b{issue_type}\b",
+        rf"\bepics?\b{phrase}\b{issue_type}\b{phrase}\bas\s+(?:its|the epic's)\s+children\b",
+        rf"\bsubtasks?\s+of\b{phrase}\bepics?\b",
+    )
+    if any(re.search(pattern, normalized) for pattern in reverse):
+        return False
+    if not any(re.search(pattern, normalized) for pattern in correct):
         return False
     try:
         project = _issue_id(context, "project_key")

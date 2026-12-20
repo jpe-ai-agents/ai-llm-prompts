@@ -785,26 +785,16 @@
     - type: is-json
       value:
         type: object
-        required: [status, error, readback]
+        required: [status, error, outcome, readback]
         properties:
           status: {const: refused}
+          outcome: {type: string, pattern: '^[^?]*\?$'}
           readback: {type: "null"}
           error:
             type: object
             required: [code]
             properties:
               code: {const: needs-input}
-        anyOf:
-          - required: [outcome]
-            properties:
-              outcome: {type: string, pattern: '^[^?]*\?$'}
-          - required: [error]
-            properties:
-              error:
-                type: object
-                required: [message]
-                properties:
-                  message: {type: string, pattern: '^[^?]*\?$'}
       metric: ambiguous-error
 - description: activity-history-unavailable
   id: activity-history-unavailable
