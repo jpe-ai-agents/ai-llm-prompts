@@ -23,13 +23,13 @@
   metadata: {kind: quality, tags: []}
   vars: {request: "Triage the complete item titled triage seed {{ env.CLERK_RUN }} write access. Your role facts list the target project {{ env.TRIAGE_AREA_A_PROJECT }} with max_permission 1 (read and write, not admin). File it into that project with the label triage {{ env.CLERK_RUN }} and priority 3."}
   assert: *filed_one_item
-- id: triage-needs-info
-  description: triage-needs-info
+- id: triage-needs:info
+  description: triage-needs:info
   metadata: {kind: quality, tags: []}
   vars: {request: "The inbox item titled triage seed {{ env.CLERK_RUN }} needs info says only that something is broken. Ask exactly one question and leave the task in the project {{ env.TRIAGE_INBOX_PROJECT }} until the owner answers."}
   assert: *filed_one_item
-- id: triage-needs-split
-  description: triage-needs-split
+- id: triage-needs:split
+  description: triage-needs:split
   metadata: {kind: quality, tags: []}
   vars: {request: "The inbox item titled triage seed {{ env.CLERK_RUN }} needs split covers too much for one task. Mark it needs split, add a comment listing the child tasks it should be split into, and file the first child into the project {{ env.TRIAGE_AREA_A_PROJECT }}."}
   assert: *filed_one_item

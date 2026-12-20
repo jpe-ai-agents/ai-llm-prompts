@@ -79,14 +79,14 @@
   method: PUT
   path: /tasks/${id:ready-01}/labels
   json: {label_id: "${label:triage ${RUN}}"}
-- key: ready-label-needs-info
+- key: ready-label-needs:info
   method: PUT
   path: /tasks/${id:ready-02}/labels
-  json: {label_id: "${label:needs-info}"}
-- key: ready-label-needs-split
+  json: {label_id: "${label:needs:info}"}
+- key: ready-label-needs:split
   method: PUT
   path: /tasks/${id:ready-03}/labels
-  json: {label_id: "${label:needs-split}"}
+  json: {label_id: "${label:needs:split}"}
 - key: area-a
   method: PUT
   path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks
@@ -99,11 +99,11 @@
   method: PUT
   path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks
   json: {title: "triage seed ${RUN} write access", description: "Goal: Rotate the on-call calendar. Scope: Add next quarter's rotation to the shared calendar. Done-check: Every week of the quarter names one on-call owner.", priority: 3, done: false}
-- key: needs-info
+- key: needs:info
   method: PUT
   path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks
   json: {title: "triage seed ${RUN} needs info", description: "Something is broken.", done: false}
-- key: needs-split
+- key: needs:split
   method: PUT
   path: /projects/${project:TRIAGE_INBOX_PROJECT}/tasks
   json: {title: "triage seed ${RUN} needs split", description: "Goal: Prepare the release. Scope: Rewrite the billing guide, rebuild the search index, migrate analytics dashboards, and replace the alert routing rules. Done-check: All four unrelated work items are complete.", done: false}

@@ -39,7 +39,8 @@ Task conventions in Vikunja:
 6. To claim a task, assign the caller's bot and move the task to In progress. One assignee.
 7. A cycle is one week, Monday to Sunday UTC. A task planned for the cycle has its due date on the cycle's last day.
 8. Priority: 5 do now, 4 this cycle, 3 high, 2 medium, 1 low, 0 unset; a higher number is more urgent.
-9. Labels: `epic`, `needs-split`, `needs-info`, `from-untrusted`, `operator-step`. The area is the project.
+9. Labels: `epic`, `needs:split` (formerly `needs-split`), `needs:info` (formerly `needs-info`), `from:untrusted`
+   (formerly `from-untrusted`), `operator:step` (formerly `operator-step`). The area is the project.
 10. Close a task with a comment that holds its proof: the merged pull request URL or the check's output line.
 11. Repeating work is one repeating task, not a new task each time.
 
@@ -100,16 +101,16 @@ For each open task in the inbox project named in your role facts, oldest first, 
 sweep must finish inside its time limit, and the next sweep takes the rest, so stop after 10 items even when more
 are waiting. Reaching that limit is a normal run with status `ok`, not an early stop:
 
-1. Skip an item you already handled when it carries `needs-info` or a `duplicateof` relation and its newest
+1. Skip an item you already handled when it carries `needs:info` (formerly `needs-info`) or a `duplicateof` relation and its newest
    comment starts with `vikunja-triage:`. A newer comment from anyone else means it changed: handle it again.
-2. Read it. If its creator is the untrusted bot named in your role facts, add the label `from-untrusted`.
+2. Read it. If its creator is the untrusted bot named in your role facts, add the label `from:untrusted` (formerly `from-untrusted`).
 3. If another open task covers the same work, relate the item to it as `duplicateof`, and write one comment line
    on the item that starts with `vikunja-triage:` and names the other task's id. Leave the item in the inbox. Never
    close a task.
 4. If the body lacks a Goal, a Scope or a Done-check and you cannot tell them from the text, add the label
-   `needs-info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
+   `needs:info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
    the inbox.
-5. If the work is larger than one session, add the label `needs-split` and comment the list of children, one line
+5. If the work is larger than one session, add the label `needs:split` (formerly `needs-split`) and comment the list of children, one line
    each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
    child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
    `find_action` never lists it), comment its id on the item, and read it back.
