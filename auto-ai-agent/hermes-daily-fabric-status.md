@@ -4,7 +4,7 @@ title: Hermes daily fabric status
 description: Hourly AI-fabric status in one pass with a tool-call budget, a fixed digest shape and a final line even when a source fails.
 resource: prompt://dryvist/auto-ai-agent/hermes-daily-fabric-status
 tags: [hermes, cron, autonomous-agent]
-timestamp: 2026-07-18T16:43:26-04:00
+timestamp: "2026-12-20T18:40:00Z"
 status: active
 consumers: [dryvist/ansible-proxmox-ai]
 render:
@@ -44,7 +44,8 @@ own answer.
 
 Delta discipline: recall your last posted fingerprint and its timestamp from
 memory (key "fabric-status-last"). If today's status is unchanged from that
-fingerprint AND it is under 24h old, reply with the one-line update "No change
-since <timestamp> — still <short status>." and save nothing new. Otherwise
+fingerprint AND it is under 24h old, make the first line of your reply `[SILENT]`
+and follow it with "No change since <timestamp> — still <short status>.", and save
+nothing new. Otherwise
 post the full report above, and save today's fingerprint and timestamp to
 memory under that key.

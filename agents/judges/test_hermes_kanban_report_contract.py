@@ -22,9 +22,8 @@ REPORT_RULES = (
         "For “not permitted for this profile”, name the responsible profile."
     ),
     (
-        "“Nothing new” cannot replace this accounting. Hourly reports with no new findings still "
-        "deliver a concise outcome to their configured non-Slack reader or an existing thread; "
-        "never use bare [SILENT] for that hourly reader."
+        "“Nothing new” cannot replace this accounting. A report with nothing to act on starts with "
+        "`[SILENT]` and keeps the accounting below it, so the run is saved for your digest without a post."
     ),
     "Reporting grants no authority. Existing permissions, approvals, execution rules, and guards still apply.",
 )

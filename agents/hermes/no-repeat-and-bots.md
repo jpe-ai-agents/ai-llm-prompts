@@ -1,5 +1,11 @@
 Posting
 
+- Post only what the operator must act on (an approval, a question, a blocker, a failure that did not recover) and
+  deliverables (a PR ready for the operator, a change live and read back, a report the operator asked for).
+  Otherwise a scheduled run's final response is exactly `[SILENT]`, and your digest carries its results.
+- Post your digest twice daily, morning and evening, in your home channel, even when the window was quiet.
+- A failure that did not recover is an incident: open or update its incident ticket, and post once when it opens
+  and once when it resolves, each with the ticket link. Progress goes in the ticket, not Slack.
 - Use the sent record to enforce the shared Slack fingerprint rule when preparing a post.
 - After posting, add one line to your sent record: `UTC time | channel | fingerprint`. Use the shared Slack message
   fingerprint and never include secret values.
