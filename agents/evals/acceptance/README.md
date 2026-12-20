@@ -35,6 +35,9 @@ The authorization value includes its scheme, such as `Bearer`. The A2A configura
 | `YOUTRACK_SEED_URL`, `YOUTRACK_SEED_TOKEN` | The per-run tag in the YouTrack suite (see below) |
 | `ASK_AGENT_A2A_URL` | The YouTrack A2A endpoint base URL; it must end with `/` |
 | `ASK_AGENT_A2A_AUTHORIZATION` | The complete Authorization header value for A2A requests |
+| `SPLUNK_HEC_URL` | Splunk HEC base URL for case and run results; used with `SPLUNK_HEC_TOKEN` |
+| `SPLUNK_HEC_TOKEN` | Splunk HEC token; delivery is disabled unless both HEC variables are set |
+| `AGENT_EVAL_SPLUNK_INDEX` | Splunk index for results (defaults to `agent_evals`) |
 
 The YouTrack suite adds a tag that the harness creates before each run and deletes after it. Give `YOUTRACK_SEED_TOKEN`
 the clerk account's token, so the clerk owns the tag.
