@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.203.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.202.0...v1.203.0) (2026-12-20)
+
+
+### Features
+
+* post only act-on items and deliverables; twice-daily Hermes digests ([#912](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/912)) ([f4e03ac](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f4e03acc6d08ec8dd2a2155d77a7991a13aa4612))
+
 ## [1.202.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.201.1...v1.202.0) (2026-12-20)
 
 
