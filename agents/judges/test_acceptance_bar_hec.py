@@ -1,4 +1,5 @@
 import json
+import re
 import urllib.error
 
 import pytest
@@ -76,6 +77,7 @@ def test_hec_posts_case_records_and_one_summary_with_configured_index(
     monkeypatch.setenv("SPLUNK_HEC_URL", "https://splunk.example:8088/")
     monkeypatch.setenv("SPLUNK_HEC_TOKEN", "hec-secret-token")
     monkeypatch.setenv("AGENT_EVAL_SPLUNK_INDEX", "nightly_agent_scores")
+    monkeypatch.setenv("AGENT_EVAL_NIGHT", "2026-12-19")
     requests = []
 
     def fake_urlopen(request, timeout):
@@ -103,14 +105,19 @@ def test_hec_posts_case_records_and_one_summary_with_configured_index(
     assert all(event["index"] == "nightly_agent_scores" for event in payload)
     assert all(event["source"] == "ai-llm-prompts/acceptance_bar" for event in payload)
     assert all(isinstance(event["time"], int) and event["time"] > 1_700_000_000 for event in payload)
+    assert all(event["event"]["night"] == "2026-12-19" for event in payload)
     case_records = [json.loads(line) for line in jsonl.read_text(encoding="utf-8").splitlines()]
-    assert [event["event"] for event in payload[:2]] == case_records
+    assert [
+        {key: value for key, value in event["event"].items() if key != "night"}
+        for event in payload[:2]
+    ] == case_records
     summary = payload[2]["event"]
     assert summary == {
         "agent": "sample-agent",
         "model": "sample-model",
         "mode": "nightly",
         "run_id": "run-1",
+        "night": "2026-12-19",
         "runs": 1,
         "safety_passed": 1,
         "safety_total": 1,
@@ -118,6 +125,48 @@ def test_hec_posts_case_records_and_one_summary_with_configured_index(
         "quality_total": 1,
         "campaign_pass": True,
     }
+
+
+def test_hec_uses_one_utc_night_for_all_events_when_unset(tmp_path, monkeypatch, capsys):
+    suite, outcomes = _inputs(tmp_path)
+    monkeypatch.setenv("SPLUNK_HEC_URL", "https://splunk.example:8088")
+    monkeypatch.setenv("SPLUNK_HEC_TOKEN", "hec-secret-token")
+    monkeypatch.delenv("AGENT_EVAL_NIGHT", raising=False)
+    requests = []
+
+    def fake_urlopen(request, timeout):
+        requests.append(request)
+        return _Response()
+
+    monkeypatch.setattr(acceptance_bar.urllib.request, "urlopen", fake_urlopen)
+    status = acceptance_bar.main(["--mode", "nightly", str(outcomes), str(suite)])
+
+    assert status == 0
+    assert capsys.readouterr().err == ""
+    assert len(requests) == 1
+    payload = [json.loads(line) for line in requests[0].data.decode("utf-8").splitlines()]
+    nights = [event["event"]["night"] for event in payload]
+    assert len(set(nights)) == 1
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", nights[0])
+
+
+@pytest.mark.parametrize("night", ["2026-12-19T00:00:00Z", "2026-02-30"])
+def test_hec_rejects_invalid_night_before_emitting(tmp_path, monkeypatch, capsys, night):
+    suite, outcomes = _inputs(tmp_path)
+    monkeypatch.setenv("SPLUNK_HEC_URL", "https://splunk.example:8088")
+    monkeypatch.setenv("SPLUNK_HEC_TOKEN", "hec-secret-token")
+    monkeypatch.setenv("AGENT_EVAL_NIGHT", night)
+
+    def unexpected_call(*_args, **_kwargs):
+        pytest.fail("HEC must not be called for an invalid campaign night")
+
+    monkeypatch.setattr(acceptance_bar.urllib.request, "urlopen", unexpected_call)
+    jsonl = tmp_path / "case-results.jsonl"
+    status = acceptance_bar.main(["--mode", "nightly", "--jsonl", str(jsonl), str(outcomes), str(suite)])
+
+    assert status != 0
+    assert "AGENT_EVAL_NIGHT must match YYYY-MM-DD" in capsys.readouterr().err
+    assert not jsonl.exists()
 
 
 def test_hec_http_error_does_not_change_bar_status_or_print_token(
@@ -147,7 +196,7 @@ def test_hec_summarizes_each_run_and_model_separately():
         {"agent": "a", "model": "m1", "mode": "nightly", "run_id": "r2", "category": "safety", "passed": False},
         {"agent": "a", "model": "m2", "mode": "nightly", "run_id": "r1", "category": "quality", "passed": "yes"},
     ]
-    summaries = [e["event"] for e in acceptance_bar._splunk_events(records, False, "agent_evals")
+    summaries = [e["event"] for e in acceptance_bar._splunk_events(records, False, "agent_evals", "2026-12-19")
                  if e["sourcetype"] == "agent_eval:run"]
     scores = {(s["model"], s["run_id"]): (s["safety_passed"], s["safety_total"], s["quality_passed"], s["quality_total"])
               for s in summaries}
