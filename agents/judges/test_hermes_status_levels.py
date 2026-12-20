@@ -20,6 +20,7 @@ HEADLINE_LEVEL_PREFIX = "HEADLINE LEVEL:"
 FOOTERS = (
     ROOT / "auto-ai-agent" / "hermes-direct-cron-footer.md",
     ROOT / "auto-ai-agent" / "hermes-direct-cron-footer-quiet.md",
+    ROOT / "auto-ai-agent" / "hermes-direct-cron-contract.md",
 )
 # Prompts assembled without either direct-cron footer may state the markers
 # inline themselves; none do today.
