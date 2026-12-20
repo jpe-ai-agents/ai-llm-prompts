@@ -2,6 +2,9 @@
 
 ## 2026-12-20
 
+* **Fix (instructions)**: Pin Antigravity (`agy`) to `gemini-helium-high` without an effort setting in the shared
+  routing and CLI instructions; remove the Hydrogen/medium pin.
+
 * **Fix (rules)**: Make the credential and git-auth row in `AGENTS.md` harness-neutral (`secrets` / `github` skills
   plus `openbao-secrets` for path grammar) and add a short credential-basics example section to
   `tool-role-map.example.md`.
