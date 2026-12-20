@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.204.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.2...v1.204.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **pepper-intake:** route tasks through Vikunja ([#922](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/922)) ([b15fdfe](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b15fdfe02656b5cdb252195f66b94ce0f65074ab))
+
 ## [1.204.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.1...v1.204.2) (2026-12-20)
 
 
