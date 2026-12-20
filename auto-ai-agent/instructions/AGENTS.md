@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T19:59:26Z"
+timestamp: "2026-12-20T20:25:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -38,8 +38,7 @@ merge commit only. Otherwise trunk flow. Always **atomic commits**, one fix/feat
 the on-demand rule for the activity — `rule-tiers.md` is the index. Instruction-behavior changes are `feat:`/`fix:`,
 never `docs:`.
 
-Documentation/backup vaults: explicit root `AGENTS.md` overrides for direct commits, commit prefixes and task
-tracking take precedence over global git-flow, worktree and tracker defaults.
+Vaults: explicit root `AGENTS.md` overrides beat global git-flow, worktree and tracker defaults.
 
 Writing voice: prose a person will read follows `~/.agents/voice.md` when that file exists.
 
@@ -61,8 +60,7 @@ verification, related PRs as full URLs, trace line — never what was broken, an
 Products: operator role map ([example](agentsmd/docs/tool-role-map.example.md)).
 
 **Operator-only steps** (phone/physical approval, owner-only credential, physical action, reserved decision):
-file one row in the CLI's permanent operator list and one pointer in operator-requests, never chat only.
-Follow the role map's operator section.
+one row in the CLI's permanent operator list plus one pointer in operator-requests, never chat only (per role map).
 
 Never put an incident narrative, security finding, credential/secret detail, unprovisioned identity, internal
 topology, host name, or outage timeline in a GitHub issue, PR, comment, or commit message — "side quest" is
@@ -79,7 +77,7 @@ skills, agents, hooks).
 | Always: you orchestrate only | `ai-delegation:premium-agent-orchestration`, `superpowers:dispatching-parallel-agents`: send every independent packet at once, in the background; tag public-repo code `[task: code] [repo: owner/repo]` |
 | Routine checkable steps | `ai-delegation:local-subagents`, `ai-delegation:fast-subagent` |
 | Planning | `agentops:plan`; end with a `/goal` line from `ai-cli-harness-better-practices:goal` |
-| Any credential | `openbao:openbao-secrets` |
+| Any credential, secret, or git auth | Local `secrets`/`github` skills (`openbao-secrets` for paths); mint short-lived tokens per role map |
 | Session start in a repo | `github-workflows:refresh-repo` |
 | Before merge | `agentops:review` |
 | Shipping, session end | `github-workflows:ship`, `resolve-pr-threads`, `merge-pr`, `promote-release`; `wrap-up` |

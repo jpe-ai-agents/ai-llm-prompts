@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/docs/tool-role-m
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-10-18T12:18:06-04:00"
+timestamp: "2026-12-20T14:15:00-05:00"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -31,6 +31,12 @@ These are EXAMPLE products only; the operator's real role map is private and loa
 | notification target | Delivers notifications | Microsoft Teams |
 | operator action list | One permanent list per CLI of steps only the operator can do | Jira board per CLI |
 | operator-requests channel | Carries one pointer line per new operator row | Microsoft Teams channel |
+
+## Credential and forge basics (example)
+
+A role map's credential section stays short (a few lines): state why ambient write auth is off, give the one-line
+short-lived token wrapper command for forge reads and writes, list companion helpers, and point to on-demand skills
+for mounts, path grammar, and approval procedures. Never inline full runbooks or secret values.
 
 ## Operator section
 
