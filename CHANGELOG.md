@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.200.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.4...v1.200.0) (2026-12-20)
+
+
+### Features
+
+* **evals:** send acceptance case results and run summaries to Splunk HEC ([#903](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/903)) ([cb521f6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cb521f64d0dd7ad841864d94c6f8beb2808ca156))
+
+
+### Bug Fixes
+
+* **judges:** check every needs-input issue in each promptfoo variant ([#901](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/901)) ([286d506](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/286d506781fcb183b97b3c8bae0a623be26c56bc))
+
 ## [1.199.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.3...v1.199.4) (2026-12-20)
 
 
