@@ -2,6 +2,9 @@
 
 ## 2026-12-20
 
+* **Fix (automation)**: Give `openhands-vikunja-ticket-to-pr` a machine-readable, idempotent result comment keyed by
+  task and dispatch attempt, with the repository, pull request, head, status and reason.
+
 * **Fix (instructions)**: Pin Antigravity (`agy`) to `gemini-helium-high` without an effort setting in the shared
   routing and CLI instructions; remove the Hydrogen/medium pin.
 
