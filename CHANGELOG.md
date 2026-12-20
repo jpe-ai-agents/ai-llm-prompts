@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.204.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.0...v1.204.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **rules:** make credential and git-auth standing skill triggers harness-neutral ([#914](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/914)) ([0a403a5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0a403a558b6cc56c1c321869af576218eb6ae7b6))
+
 ## [1.204.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.203.0...v1.204.0) (2026-12-20)
 
 
