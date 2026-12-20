@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.204.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.1...v1.204.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hermes:** bound the nightly Vikunja maintenance reads ([#919](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/919)) ([0dce00a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0dce00ac6ae8db4fe0c7acc777dd014852fcf8df))
+
 ## [1.204.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.0...v1.204.1) (2026-12-20)
 
 
