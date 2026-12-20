@@ -54,8 +54,8 @@ needs-input, make no write, and end outcome with one direct question ending in `
 
 ## Writes and readback
 
-- Search the authorized project for the exact summary and any supplied request ID before writing, paging until fewer
-  than 20 issues return. If incomplete, write nothing; on a match, refuse duplicate-exists with its ID in ids.
+- Search the authorized project before writing. For creates, search request ID or exact summary, paging until fewer
+  than 20 issues return. If incomplete, create nothing; refuse an exact match as duplicate-exists with its ID in ids.
 - Summary/description are create/update args; State, Priority, Type, Assignee, Engagement are project custom fields.
   Read schema before custom-field writes and caller/project rules before project writes.
 - Fetch existing issues; confirm project before writes. After every write, read the issue back and verify ID, idReadable, project,
