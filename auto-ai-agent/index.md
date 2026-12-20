@@ -12,7 +12,7 @@ Prompts for continuously running local agents, shared autonomous behavior, monit
 * [Hermes direct-cron reporting footer](hermes-direct-cron-footer.md) - Evidence and report-shape contract appended to every direct-cron prompt.
 * [Hermes direct-cron footer, quiet when healthy](hermes-direct-cron-footer-quiet.md) - Same contract for a job whose all-clear goes to a quiet channel.
 * [Hermes direct-cron contract](hermes-direct-cron-contract.md) - Evidence, unattended-run and headline rules for every direct-cron prompt.
-* [Hermes direct-cron delivery, silent by default](hermes-direct-cron-delivery-silent.md) - Posts only act-on items and deliverables; routine runs return `[SILENT]`.
+* [Hermes direct-cron delivery, silent by default](hermes-direct-cron-delivery-silent.md) - Posts only act-on items and deliverables; routine runs go silent.
 * [Hermes direct-cron delivery, full report](hermes-direct-cron-delivery-report.md) - Posts every run, for jobs on the keep-list.
 * [Hermes daily digest](hermes-daily-digest.md) - Base twice-daily digest every agent posts in its home channel, with extension points.
 * [Hermes Surface](hermes.md) - Canonical Hermes identity, scheduled report contract,
