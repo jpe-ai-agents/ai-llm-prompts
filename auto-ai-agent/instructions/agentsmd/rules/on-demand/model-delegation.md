@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T21:18:37Z"
+timestamp: "2026-12-20T22:05:48Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -45,10 +45,10 @@ When a runtime must call the Codex CLI directly (sandbox entrypoints or the rout
 with finite stdin, or as a positional argument with stdin closed (`</dev/null`); always set `-o <file>`. Treat a
 non-zero exit or empty final message as failure and surface it.
 
-Antigravity (`agy`) is eligible wherever Codex is, ranked below Codex and all other subscriptions. It runs Helium
-only, using `gemini-helium-high`; Hydrogen is never used by `agy`. Pass `--model` explicitly and do not pin an
-effort:
-`agy --model gemini-helium-high --mode <plan|accept-edits> --sandbox --output-format text --print=<prompt>`
+Antigravity (`agy`) is eligible wherever Codex is, ranked below Codex and all other subscriptions. Antigravity
+runs the Helium tier only; the model ID comes from the model registry, never from a brief. Hydrogen is never used
+by `agy`. The launcher supplies the model from the registry, and routing is automatic:
+`agy --mode <plan|accept-edits> --sandbox --output-format text --print=<prompt>`
 (plus `--add-dir <dir>` for workspace access). Never pass a Claude model to `agy`. Close stdin (`</dev/null`) when
 invoking `agy` from a non-interactive shell, and treat a non-zero exit or empty stdout as failure.
 

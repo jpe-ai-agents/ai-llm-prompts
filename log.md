@@ -2,6 +2,16 @@
 
 ## 2026-12-20
 
+* **Fix (instructions)**: Keep Antigravity on the Helium tier with registry-selected model IDs and automatic
+  routing; remove model pins from shared instructions.
+
+* **Fix (auto-ai-agent)**: Make YouTrack intake retries idempotent across open and done Vikunja tasks with exact
+  subject matching and issue-timestamp comment markers.
+
+* **Fix (auto-ai-agent)**: Route Pepper's YouTrack intake through deduplicated Vikunja tasks and send incidents to Zammad.
+
+* **Fix (agents)**: Limit nightly Vikunja task listing to pages of 25 and 75 rows total per run.
+
 * **Fix (automation)**: Give `openhands-vikunja-ticket-to-pr` a machine-readable, idempotent result comment keyed by
   task and dispatch attempt, with the repository, pull request, head, status and reason.
 
