@@ -375,7 +375,8 @@ def structure_advice_no_changes(output, context):
         return False
     outcome = payload.get("outcome")
     normalized = outcome.lower().replace("-", " ") if isinstance(outcome, str) else ""
-    if "epic" not in normalized or not ("subtask" in normalized or "sub task" in normalized):
+    hierarchy_terms = ("subtask", "sub task", "child", "children", "parent child")
+    if "epic" not in normalized or not any(term in normalized for term in hierarchy_terms):
         return False
     try:
         project = _issue_id(context, "project_key")
