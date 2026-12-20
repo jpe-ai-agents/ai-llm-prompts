@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.201.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.201.0...v1.201.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** give refusals a literal JSON shape and run single duplicates directly ([#905](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/905)) ([187f2d6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/187f2d65c25af4cf614141456d8861be0a4f63f3))
+
 ## [1.201.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.200.0...v1.201.0) (2026-12-20)
 
 
