@@ -341,7 +341,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/youtrack-clerk.dsl.yml",
-    "sha256": "d4646ddaca8b38f45fcded0e7897f310088b54d40abda1360e5aa762d39f8f7d"
+    "sha256": "022d0fa0302032cffcd5fef4995860d5c77963e9ee9329d75a6a60c174352870"
   },
   {
     "name": "zammad-clerk",
