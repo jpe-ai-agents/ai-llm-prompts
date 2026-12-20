@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.204.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.203.0...v1.204.0) (2026-12-20)
+
+
+### Features
+
+* **instructions:** codify shared orchestration and delivery gates ([#916](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/916)) ([30b28fb](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/30b28fb7b6f7f2c9c118d7e7b06dfaaf77166db3))
+
 ## [1.203.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.202.0...v1.203.0) (2026-12-20)
 
 
