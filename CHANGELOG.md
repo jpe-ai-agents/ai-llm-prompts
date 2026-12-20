@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.199.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.3...v1.199.0) (2026-12-20)
+
+
+### Features
+
+* **evals:** shared base eval suite for Hermes agents ([#884](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/884)) ([146754a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/146754a7ca3acaee589c2e1662ee83ca8b0f71c8))
+
 ## [1.198.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.2...v1.198.3) (2026-12-20)
 
 
