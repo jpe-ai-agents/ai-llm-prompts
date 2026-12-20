@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+* **Fix (auto-ai-agent)**: Route Pepper's YouTrack intake through deduplicated Vikunja tasks and send incidents to Zammad.
+
 * **Fix (agents)**: Limit nightly Vikunja task listing to pages of 25 and 75 rows total per run.
 
 * **Fix (rules)**: Make the credential and git-auth row in `AGENTS.md` harness-neutral (`secrets` / `github` skills
