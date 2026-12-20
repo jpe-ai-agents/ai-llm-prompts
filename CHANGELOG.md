@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.199.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.2...v1.199.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **judges:** resolve named fixture vars in the YouTrack REST assertions ([#898](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/898)) ([b0a4045](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b0a4045ec0ef51786c7393caa0a924769af339f1))
+* **youtrack-clerk:** refuse as the envelope, ask with a question mark, keep customFields an array ([#896](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/896)) ([c4366c0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/c4366c0f4e754104c3c8c72d21c791c31e059c6e))
+
 ## [1.199.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.1...v1.199.2) (2026-12-20)
 
 
