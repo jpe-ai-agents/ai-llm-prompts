@@ -2,6 +2,11 @@
 
 ## 2026-12-19
 
+* **Fix (auto-ai-agent)**: The secrets-separation rule now states how an OpenBao policy is written: render the
+  declared policy from `main` after the release, confirm a clean checkout whose HEAD equals `origin/main`, stop if the
+  render removes any path, and hold the default flow lock around the read, the diff and the write. A hand write of live
+  text is the one emergency exception.
+
 * **Fix (agents)**: Keep surface-wide output rules in the generic fragment and Slack markup, size, link syntax,
   rendering, and thread placement in the Slack fragment. The Slack clerk source now includes both through the
   nested fragment marker.
