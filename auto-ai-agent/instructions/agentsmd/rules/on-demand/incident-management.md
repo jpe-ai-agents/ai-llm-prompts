@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-10-18T12:18:06-04:00"
+timestamp: "2026-12-20T18:40:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -33,6 +33,7 @@ credential appears in the text.
 Open a ticket for any of these, however small:
 
 - An outage or degradation of a live service.
+- A failure that did not recover by retry or self-heal, including a scheduled job.
 - A security finding: an exposed credential, an over-broad grant, a missing
   control, an unprovisioned identity.
 - A weakness you noticed but did not fix — a fragile path, a silent failure
@@ -64,6 +65,11 @@ A ticket about a weakness must link the task or PR that fixes it. If neither
 exists yet, create the task first — the task tracker, never a GitHub issue (see
 [[task-tracking]]) — then file the ticket with that task's URL in
 `resolved_when`.
+
+## Slack and the ticket
+
+Every incident gets one Slack post when it opens and one when it resolves, and both link the ticket. Nothing posts
+in between: progress goes into the ticket as you work, so the ticket stays current. See [[agent-notifications]].
 
 ## What the ticket carries
 

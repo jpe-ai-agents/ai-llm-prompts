@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-noti
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-19T15:54:25Z"
+timestamp: "2026-12-20T18:40:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -26,22 +26,26 @@ one competes for the same budget.
 
 ## When to notify, and tone
 
-- **Milestones**: for multi-step work, post each milestone (start, blocker or question, PR opened or merged, done) to
-  Slack channel `$AGENT_SLACK_CHANNEL`, default the role map's notification target. Slack is the record; print one local
-  line linking the post. Send with `openbao-slack-creds send <channel> <text>` inside the existing Doppler credential
-  wrapper so the bot is the sender; use Slack MCP only to read, search, and manage lists, never to send messages.
+- **What reaches Slack**: only (a) items the operator must act on: an approval, a question, a blocker, or a failure
+  that did not recover; and (b) real deliverables: a PR ready for the operator, a change merged and read back live,
+  or a report the operator asked for. Routine success and no-op runs never post; "started" and "PR opened" are not
+  posts. The goal is that the operator reads every message. Post to `$AGENT_SLACK_CHANNEL`, default the role map's
+  notification target, and print one local line linking the post. Send with `openbao-slack-creds send <channel>
+  <text>` inside the existing Doppler credential wrapper so the bot is the sender; use Slack MCP only to read,
+  search, and manage lists, never to send messages.
+- **Failures**: a failure that recovers by retry or self-heal stays silent. One that does not is an incident
+  ([[incident-management]]): post it once, never again while it stays broken, then post one "resolved" line when
+  it clears. Both posts link the incident ticket.
 - **Page**: a critical alert (for example, a failed deploy, security alert, or service down) needs immediate action
   by an agent or the operator because, without it, the homelab stays degraded in a way that impacts development or
-  other agents; anything else is at most an alert (at most one post per issue per 24 hours) or a report. Use the
+  other agents; anything else is at most an alert, posted once per issue as in **Failures**. Use the
   most interruptive channel for the severity.
 - **Alert channels**: alert and critical-alert channels carry only posts rendered by the shared alert hub, so every
   post in a channel has one format. Senders publish structured fields to the hub and never post to those channels
   directly. There is exactly one critical-alert channel, named in the channel map, and every source's critical
   alerts land there.
-- **Inform**: worth knowing, not worth interrupting (daily status, a completed long job). Home/status channel,
-  not a DM; never tighter cadence than the event changes — see [[loop-cadence]] for the rate-limit pattern.
-- **Log only**: routine, expected, reversible — log pipeline, not chat. Most activity belongs here; silence is
-  the default. Never send a "just checking in" or heartbeat message with no actionable content.
+- **Log only**: everything else goes to the log pipeline, not chat. Silence is the default; never send a
+  "just checking in" or heartbeat message.
 - **Format**: every message a person reads follows the shared output format rules, and a Slack post also follows
   the Slack rules. Read both, with the status-line scale filled in, in the prompt catalog's rendered
   `agents/hermes/slack-output.md`. Match urgency to severity; follow [[technical-writing]] for prose. Post only
