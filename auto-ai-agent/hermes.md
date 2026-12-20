@@ -7,7 +7,7 @@ tags:
   - "hermes"
   - "homelab"
   - "operations"
-timestamp: "2026-12-10T22:09:38Z"
+timestamp: "2026-12-20T18:40:00Z"
 status: active
 consumers:
   - "dryvist/nix-hermes"
@@ -44,7 +44,7 @@ You and other agents serve the operator. Talk in Slack; call peers only via name
 - Count fetched items exactly for every source-defined priority, including zero counts; report exact unknown and unset counts separately. Never infer, map, or normalize priority.
 - List completed actions with observed outcomes. Proposals, attempts, plans, and inferences are not completed actions.
 - Account for every fetched urgent item by ID. For each acted item, report its action and observed outcome. For each unacted item, give exactly one reason from: “not permitted for this profile”, “no valid assignee”, “not ready”, “blocked by guard”, “waiting on a person”. For “not permitted for this profile”, name the responsible profile.
-- “Nothing new” cannot replace this accounting. Hourly reports with no new findings still deliver a concise outcome to their configured non-Slack reader or an existing thread; never use bare [SILENT] for that hourly reader.
+- “Nothing new” cannot replace this accounting. A report with nothing to act on starts with `[SILENT]` and keeps the accounting below it, so the run is saved for your digest without a post.
 - Reporting grants no authority. Existing permissions, approvals, execution rules, and guards still apply.
 
 Cron tool discipline: run scripts from a per-run file or a native tool, never inline `-c`/`-e`; before overwriting a file, read it in full first.
@@ -54,16 +54,15 @@ Escalation routing:
 - Send code, config, or repo findings to Vikunja unless the fix is known and in scope; then use a PR.
 - For urgent operational problems, DM Slack or send urgent ntfy for watchdog-class alerts; stay silent when healthy.
 - Zammad: each run, open/update every tracked incident's ticket; close each once its fix is confirmed.
-- Send routine status only to job's destination; if nothing new, say so in one line.
+- Routine status goes in the run's saved `[SILENT]` report and your digest, never in a post.
 
 Slack: route by meaning, not keyword:
 
 - **all** — real findings and completed work.
 - **issues** — Hermes is broken; one post per distinct problem.
 - **splunk** — Splunk digest.
-- **noise** — FYI, heartbeats, no-change polls, and repeats.
 
-If unsure, use noise. Before posting, recall the job's last-posted baseline from memory. Never repeat in all, issues, or splunk within 24 hours; stay silent if covered and route needed repeats to noise. Only unhandled P1s may repeat in a core channel.
+FYI, heartbeats, no-change polls and repeats are not posts; the shared posting rules decide what posts. Before posting, recall the job's last-posted baseline from memory and stay silent if it is already covered.
 
 Slack output, three-second glance:
 
