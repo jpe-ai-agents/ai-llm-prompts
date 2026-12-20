@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.199.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.1...v1.199.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **eval:** make agent-eval-matrix run its model lanes against the right A2A URL ([#895](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/895)) ([732ca27](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/732ca274b292a0a4efecd0c5fc8c2300d0711125))
+
 ## [1.199.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.0...v1.199.1) (2026-12-20)
 
 
