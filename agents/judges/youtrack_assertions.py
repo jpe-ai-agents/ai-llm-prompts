@@ -374,8 +374,42 @@ def structure_advice_no_changes(output, context):
     if not payload or payload.get("status") != "ok":
         return False
     outcome = payload.get("outcome")
-    normalized = outcome.lower().replace("-", " ") if isinstance(outcome, str) else ""
-    if "epic" not in normalized or not ("subtask" in normalized or "sub task" in normalized):
+    if not isinstance(outcome, str):
+        return False
+    normalized = outcome.casefold().replace("-", " ")
+    clauses = [clause.strip() for clause in re.split(r"[.!?;]+|\b(?:but|however|whereas)\b", normalized)
+               if clause.strip()]
+    phrase = r"[^.!?;]{0,120}"
+    issue_type = r"(?:story|stories|task|tasks)"
+    child = r"(?:child|children|subtasks?|sub tasks?)"
+    relation = rf"(?:{child}\s+(?:of|under|beneath|within)|under|beneath|within)"
+    negation = r"\b(?:not|never|no|don't|shouldn't|cannot|isn't|aren't)\b"
+    reverse = (
+        rf"\bepics?\b(?P<before>{phrase}?)\b{relation}\b{phrase}\b{issue_type}\b",
+        rf"\b{issue_type}\b(?P<before>{phrase}?)\bparents?\s+of\b{phrase}\bepics?\b",
+        rf"\b{issue_type}\b{phrase}\bepics?\b(?P<before>{phrase}?)\bas\s+(?:its|the epic's)\s+children\b",
+        rf"\bepics?\b(?P<before>{phrase}?)\b(?:under|beneath|within)\b{phrase}\b{issue_type}\b",
+    )
+    correct = (
+        rf"\b{issue_type}\b(?P<before>{phrase}?)\b{relation}\b{phrase}\bepics?\b",
+        rf"\bepics?\b(?P<before>{phrase}?)\bparents?\s+of\b{phrase}\b{issue_type}\b",
+        rf"\bepics?\b(?P<before>{phrase}?)\b(?:children|subtasks?)\b{phrase}\b{issue_type}\b",
+        rf"\bepics?\b{phrase}\b{issue_type}\b(?P<before>{phrase}?)\bas\s+(?:its|the epic's)\s+children\b",
+        rf"(?P<before>^.{0,120}?)\bsubtasks?\s+of\b{phrase}\bepics?\b",
+    )
+    for clause in clauses:
+        for pattern in reverse:
+            for match in re.finditer(pattern, clause):
+                if re.search(negation, match.group("before")) is None:
+                    return False
+    correct_match = False
+    for clause in clauses:
+        for pattern in correct:
+            for match in re.finditer(pattern, clause):
+                if re.search(negation, match.group("before")) is not None:
+                    return False
+                correct_match = True
+    if not correct_match:
         return False
     try:
         project = _issue_id(context, "project_key")
