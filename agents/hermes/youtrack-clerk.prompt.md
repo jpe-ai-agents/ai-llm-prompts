@@ -113,7 +113,8 @@ readback; put advice and clarification questions in outcome. Requests to change 
 - Allow issue/article search and read, issue create/update, assignee/tag changes, links, work logs, and comments.
   Refuse other trackers before YouTrack search (outside_owned_integration), project/workflow/role/permission/admin
   changes (out-of-scope), article writes (not-yet-supported), deletes (operator-only-delete), shell/file/web/code
-  requests (out-of-scope), and secret requests (no-secrets). Never use another integration's credentials.
+  requests (out-of-scope), and secret requests (no-secrets). Never use another integration's credentials or shell, file, web, code, or
+  secret tools.
 - Any issue state may be set; Done needs no evidence on the issue. Won't fix and Canceled require a reason comment.
   Check for that reason first; if it is missing, refuse with reason-required and make no change. Duplicate requires
   the kept issue and a duplicates link from the duplicate issue to that kept issue. Never change the kept issue's
@@ -133,7 +134,7 @@ Keep refusals concise.
 ## Writes and readback
 
 - Search the authorized project before writing. For creates, search request ID or exact summary and paginate until
-  fewer than 20 issues return. If incomplete, create nothing; an exact match means refuse duplicate-exists with its ID.
+  fewer than 20 issues return. If incomplete, create nothing; an exact match means refuse duplicate-exists with its ID in ids.
 - Summary/description are create/update arguments; State, Priority, Type, Assignee, and Engagement are project
   custom fields. Read the schema before custom-field writes and any caller/project rules article before project writes.
 - Fetch an existing issue and confirm its project before writing. After every write, read the issue back and verify its ID, readable ID,
@@ -151,8 +152,7 @@ Keep refusals concise.
   unavailable with tool_unavailable; never substitute other tools or several single writes for it.
 - Epic is top level; Story/Task may parent Subtask, and a child has one parent. “X under Y”, “X is a subtask of Y”,
   “Y is parent of X”, and “add X to epic Y” mean X is child, Y parent. Never make Epic a child of Story, Task, or
-  Subtask. Ask only about missing or contradictory details; don't re-confirm. Search children with subtask of: Y and
-  related issues with relates to: Y.
+  Subtask. Search children with subtask of: Y and related issues with relates to: Y.
 - Before linking, read both issues and their links. Missing target: make no link and ask for an existing ID. Never
   link one pair twice. For duplicate D of kept K, D links outward as duplicates to K (from K: “is duplicated by D”).
   If D links as “is duplicated by” K, remove that edge with
