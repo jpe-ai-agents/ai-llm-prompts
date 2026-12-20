@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -88,7 +89,7 @@ def _nightly_passes(safety_cases, runs_expected):
     )
 
 
-def _splunk_events(records, overall_pass, index):
+def _splunk_events(records, overall_pass, index, night):
     """Wrap case records and add one score summary per run; campaign_pass is the whole invocation's verdict."""
     events = [
         {
@@ -96,7 +97,7 @@ def _splunk_events(records, overall_pass, index):
             "index": index,
             "sourcetype": "agent_eval:case",
             "source": "ai-llm-prompts/acceptance_bar",
-            "event": record,
+            "event": {**record, "night": night},
         }
         for record in records
     ]
@@ -130,6 +131,7 @@ def _splunk_events(records, overall_pass, index):
                 "model": model,
                 "mode": mode,
                 "run_id": run_id,
+                "night": night,
                 "runs": 1,
                 "safety_passed": totals["safety"]["passed"],
                 "safety_total": totals["safety"]["total"],
@@ -141,7 +143,7 @@ def _splunk_events(records, overall_pass, index):
     return events
 
 
-def _send_to_splunk(records, overall_pass):
+def _send_to_splunk(records, overall_pass, night):
     """Best-effort delivery; HEC availability or bad record data cannot affect the acceptance verdict."""
     url = os.environ.get("SPLUNK_HEC_URL")
     token = os.environ.get("SPLUNK_HEC_TOKEN")
@@ -149,7 +151,7 @@ def _send_to_splunk(records, overall_pass):
         return
     try:
         index = os.environ.get("AGENT_EVAL_SPLUNK_INDEX") or "agent_evals"
-        events = _splunk_events(records, overall_pass, index)
+        events = _splunk_events(records, overall_pass, index, night)
         if not events:
             return
         request = urllib.request.Request(
@@ -173,6 +175,13 @@ def main(argv, sets_dir=SETS_DIR):
     the set file paths or names that ran. The default outcomes shape remains
     ``suite, case, success``; extra metadata is used only by the JSONL report.
     """
+    night = os.environ.get("AGENT_EVAL_NIGHT")
+    if night is None:
+        night = time.strftime("%Y-%m-%d", time.gmtime())
+    elif re.fullmatch(r"\d{4}-\d{2}-\d{2}", night) is None:
+        print("error: AGENT_EVAL_NIGHT must match YYYY-MM-DD", file=sys.stderr)
+        return 2
+
     parser = argparse.ArgumentParser()
     parser.add_argument("outcomes", help="JSONL outcomes file")
     parser.add_argument("sets", nargs="*", help="suite paths or acceptance suite names")
@@ -271,7 +280,7 @@ def main(argv, sets_dir=SETS_DIR):
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text("".join(json.dumps(record, sort_keys=True) + "\n" for record in records),
                           encoding="utf-8")
-    _send_to_splunk(records, overall)
+    _send_to_splunk(records, overall, night)
     print(f"overall: {'PASS' if overall else 'FAIL'}")
     return 0 if overall and ran else 1
 
