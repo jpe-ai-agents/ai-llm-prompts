@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/projects-brief"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-15T03:40:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -84,6 +84,8 @@ system, privileged rebuilds, and every infrastructure converge or apply. When a 
 - A PR under 15 changed lines and under 5 files gets `--label fast-path` at `gh pr create`. The gate then skips
   the heavy test jobs and still runs the secret scan and commit checks. Add it at creation; a later label does not
   rerun the gate.
+- Only where the live ruleset requires the gate context, the [merge contract](rules/on-demand/review-gate.md)
+  replaces existing readiness, fast-path and merge behavior; elsewhere retain them until the gate PR lands.
 - On a git-flow repository (default branch `develop`), PRs squash-merge into `develop`, and `develop` to `main` is a
   merge commit only.
 - Push work in progress at least every 30 minutes. The sandbox can restart from a fresh clone.

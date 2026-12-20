@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/claude-code"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-05T16:17:14Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -20,7 +20,8 @@ source_history:
 # Claude Code only
 
 - **Lead rule.** Orchestrate only (`ai-delegation:premium-agent-orchestration`): no file edits, bulk reads or test runs
-  yourself; review every diff.
+  yourself. Apply [review-gate.md](rules/on-demand/review-gate.md)'s exact-head contract only where the live ruleset
+  requires its gate context; elsewhere retain existing readiness behavior until the gate PR lands.
 - **Routing.** Follow [model-delegation.md](rules/on-demand/model-delegation.md).
 - Never fork: a fork is a Claude subagent on your own model. The delegation hook places every spawn.
 - Prefer parallel tool calls to `&&` chains; they avoid extra permission prompts.

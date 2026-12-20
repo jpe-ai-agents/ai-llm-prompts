@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-22T03:07:43Z"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -36,14 +36,35 @@ Use OpenTofu with the `tofu` command for infrastructure-as-code operations.
 - Prefer rebuild-from-source over snapshot restore. A snapshot restores the
   drift along with the service.
 
-## Every component runs in 10 minutes or less
+## Domains and atomic units
 
-- Break every change into individual components. Each component must be able to run on its own in development in
-  10 minutes or less. Promotions from develop to main are the only exception.
-- If any other session ever needs to do one part of your work, that part must also be able to run on its own in
-  10 minutes or less.
-- A full run that chains components may take longer, though ideally it does not.
-- Always build DRY, reusable modules, across repos and within each repo. Any repo may be split into several.
+Choose the domain first, then an atomic grouping inheriting its settings and containing only unit-specific
+settings. Use one unit per VLAN-aligned
+component, plus a cluster-foundation unit for nodes, storage, SDN, PBS and realms. Each unit owns one repository
+set, one Terrakube workspace and one Semaphore project. Reuse packaged modules and collections across units.
+Each unit converges independently in at most 10 minutes; each Ansible repository has at most 25 roles. Split units that
+exceed either limit. A chain of independent units may take longer.
+
+## Release, converge and rollback
+
+Deploy a release tag. Follow preview → run → wait → readback using the platform's native preview and saved
+plan, one dispatched run and event/background completion. Do not use check mode or re-dispatch to observe
+progress. Read back the release and resulting state before claiming convergence.
+
+Rollback normally means revert in source, publish a new patch release, deploy and read back. Deploy a prior tag
+only when that rollback path has been tested. Restore data from backup; an irreversible data migration blocks
+code rollback until a tested data recovery path exists.
+
+## Extracting units without resource changes
+
+Preserve repository history with `git filter-repo`, create fresh release tags and consume shared code as package
+dependencies. Old repositories keep rename shims released as minor versions.
+
+State migration permits zero destroys. Back up both states and freeze source convergence before moving ownership.
+Import into the destination with `for_each`, then remove source ownership with `removed` blocks whose lifecycle
+sets `destroy = false`. Under both workspace locks, inspect both saved plans: each must show zero additions,
+changes and destroys, with only imports/forgets. Stop on replacement or any other resource action. Apply the
+reviewed plans and read back ownership before unfreezing convergence.
 
 ## Never manually touch a live guest
 
@@ -64,8 +85,8 @@ before you continue — not later.
   A run that changes one object does not run the full set.
 - **Run full reconciles only in a maintenance window.** A full reconcile sets every object to the declared set.
   Review its removals before the window opens.
-- **Plan before apply.** Run the check or diff mode first. Read every line that would remove, rename or reset an
-  object. Stop when a removal is not in the plan you expected.
+- **Preview before run.** Use the native preview or saved plan, not check mode. Read every line that would
+  remove, rename or reset an object; stop on an unexpected action. Follow the converge sequence above.
 - **One gate per risk.** Review happens once, on the PR. An apply runs the merged render and proves it: plan with
   zero destroys, then a readback. No second allow list at apply time.
 - **One owner per privileged chain.** Each chain has one owner. Its instructions are final for every run. Other

@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-17T21:00:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -23,6 +23,7 @@ source_history:
 
 Routing order: [AGENTS.md](../../../AGENTS.md), "Delegation routing". Shared delegation doctrine: `prompt://dryvist/auto-ai-agent/model-delegation`.
 
+Follow the global Herdr placement override in [AGENTS.md](../../../AGENTS.md).
 Use configured Herdr by default for cross-agent and background agent work. Read the official Herdr skill
 matching the selected server release and follow it. This rule authorizes targeting an explicitly configured
 saved machine with `--machine`, or a configured `--remote` target, even when work started outside Herdr; this
@@ -35,9 +36,9 @@ hook places that spawn. Disclose
 the fallback location; if it is not already authorized, ask before launching work there. Apply the same routing,
 content eligibility, credential, read-only, and approval rules on either path; Herdr does not grant new authority.
 Session start reports `codex-quota`. The routing order is in [AGENTS.md](../../../AGENTS.md), under "Delegation
-routing"; this file covers CLI procedure only. Codex is eligible only while `codex-quota` exits 0. Codex runs Luna at
-`xhigh` (AGENTS.md, 'Delegation routing'); pass both explicitly:
-`codex exec -m <Luna model id> -c model_reasoning_effort="xhigh"`.
+routing"; this file covers CLI procedure only. Codex is eligible only while `codex-quota` exits 0. Resolve Codex
+lead and worker models under that role contract, both at `xhigh`; the delegation ladder selects executors.
+Pass both explicitly: `codex exec -m <resolved role model id> -c model_reasoning_effort="xhigh"`.
 The agent hook denies `codex exec` from a tool shell unless stdin comes from a prompt file.
 
 When a runtime must call the Codex CLI directly (sandbox entrypoints or the router itself), pass the prompt as `-`
@@ -63,7 +64,7 @@ only for the named blocker:
 
 ```sh
 ( export GH_TOKEN="$(<mint a 1 h token for one repo; print only the token>)" GITHUB_TOKEN="$GH_TOKEN"
-  codex exec -m <Luna model id> -c model_reasoning_effort="xhigh" \
+  codex exec -m <resolved worker model id> -c model_reasoning_effort="xhigh" \
     -s workspace-write -C <worktree> --add-dir <path> \
     -c shell_environment_policy.ignore_default_excludes=true -o <out> - < <brief.md> )
 ```
