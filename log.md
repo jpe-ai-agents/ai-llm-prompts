@@ -2,9 +2,6 @@
 
 ## 2026-12-20
 
-* **Fix (instructions)**: Keep Antigravity on the Helium tier with registry-selected model IDs and automatic
-  routing; remove model pins from shared instructions.
-
 * **Fix (auto-ai-agent)**: Make YouTrack intake retries idempotent across open and done Vikunja tasks with exact
   subject matching and issue-timestamp comment markers.
 
@@ -12,15 +9,18 @@
 
 * **Fix (agents)**: Limit nightly Vikunja task listing to pages of 25 and 75 rows total per run.
 
-* **Fix (automation)**: Give `openhands-vikunja-ticket-to-pr` a machine-readable, idempotent result comment keyed by
-  task and dispatch attempt, with the repository, pull request, head, status and reason.
-
-* **Fix (instructions)**: Pin Antigravity (`agy`) to `gemini-helium-high` without an effort setting in the shared
-  routing and CLI instructions; remove the Hydrogen/medium pin.
-
 * **Fix (rules)**: Make the credential and git-auth row in `AGENTS.md` harness-neutral (`secrets` / `github` skills
   plus `openbao-secrets` for path grammar) and add a short credential-basics example section to
   `tool-role-map.example.md`.
+
+* **Fix (instructions)**: Keep Antigravity on the Helium tier with registry-selected model IDs and automatic
+  routing; remove model pins from shared instructions.
+
+* **Fix (automation)**: Give `openhands-vikunja-ticket-to-pr` a machine-readable, idempotent result comment keyed by
+  task and dispatch attempt, with the repository, pull request, head, status and reason.
+
+* **Fix (instructions)**: Route Antigravity through registry-selected Helium-tier models with automatic routing in
+  shared instructions.
 
 * **Fix (instructions)**: Bind Codex lead and worker roles to runtime-resolved Sol and Luna respectively at xhigh,
   restore the effort floor and explicit Claude-subagent prohibition, and scope new merge gates to live ruleset adoption.
