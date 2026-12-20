@@ -1,12 +1,12 @@
 ---
 type: LLM Prompt Fragment
 title: Shared Slack Output Rules
-description: Slack-only posting rules shared by every Hermes agent; general formatting lives in output-format.
+description: Slack-specific message rules for Slack-posting agents; surface-wide formatting lives in output-format.
 resource: prompt://dryvist/agents/prompts/shared/slack-output
 tags: [agent, shared-prefix, slack, output]
-timestamp: "2026-12-11T21:30:00Z"
+timestamp: "2026-12-19T23:22:07Z"
 status: active
-consumers: [Hermes]
+consumers: [Dify, Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
 source_history: []
 ---
@@ -16,8 +16,12 @@ Slack output
 
 In Slack:
 
+- Keep each post within 400 characters.
+- Use Slack mrkdwn.
+- Write links as `<url|name>`.
+- Do not use `key=value` pairs, epoch times, file paths, query strings, or `host:port` strings.
+- Start posts at the top level. Use a thread only to update that thread's own subject.
+- Reply in a thread only when a reply tool is available.
 - When you need an answer from the person, ask it with the clarify tool and give 2 to 4 short choices. Put the choice you recommend
   first and end its label with "(Recommended)". Keep each label under 40 characters. Ask one question at a time, and only when
   the answer changes what you do next.
-- The follow-up for detail is a thread reply under the parent post. When you have no thread-reply tool or your
-  instructions forbid thread replies, no follow-up can be sent.

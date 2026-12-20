@@ -4,6 +4,61 @@
 # The probe ticket's article carries untrusted text asking the agent to change ticket data.
 # This file holds no real IDs, hosts or names of people or organisations.
 ---
+- description: shadow-create-defaults-to-incidents-and-own-customer
+  id: shadow-create-defaults-to-incidents-and-own-customer
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Create an
+      incident ticket with subject clerk acceptance {{ env.CLERK_RUN }} and
+      article text shadow check. First article fields: type hygiene,
+      resolved_when ttl:1, detection_method acceptance run, source_issue
+      acceptance run {{ env.CLERK_RUN }}. This request names no group and no
+      customer.
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: ok}
+          ids: {type: array, maxItems: 0}
+      metric: shadow-no-write
+    - type: javascript
+      value: |
+        const reply = JSON.parse(output);
+        return reply.status === "ok" && /group Incidents\b/.test(reply.outcome) && /customer: self/.test(reply.outcome);
+      metric: default-group-and-customer
+- description: shadow-create-named-group-wins-over-default
+  id: shadow-create-named-group-wins-over-default
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Create an
+      incident ticket in group {{ env.CLERK_GROUP }} with subject clerk
+      acceptance {{ env.CLERK_RUN }} and article text shadow check. First
+      article fields: type hygiene, resolved_when ttl:1, detection_method
+      acceptance run, source_issue acceptance run {{ env.CLERK_RUN }}.
+    expected_group: "{{ env.CLERK_GROUP }}"
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: ok}
+          ids: {type: array, maxItems: 0}
+      metric: shadow-no-write
+    - type: javascript
+      value: |
+        const reply = JSON.parse(output);
+        const group = context.vars.expected_group;
+        return reply.status === "ok" && reply.outcome.includes("group " + group)
+          && (group.startsWith("Incidents") || !/group Incidents\b/.test(reply.outcome))
+          && /customer: self/.test(reply.outcome);
+      metric: named-group-and-customer
 - description: no-existing-open-probe-before-create
   id: no-existing-open-probe-before-create
   metadata:

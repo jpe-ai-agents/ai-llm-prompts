@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 STATUS_MARKER = "<!-- status-scale -->"
 OUTPUT_FORMAT_MARKER = "<!-- output-format -->"
+SLACK_OUTPUT_MARKER = "<!-- slack-output -->"
 
 
 def status_sentence() -> str:
@@ -20,6 +21,8 @@ def prompt_body(path: str) -> str:
     if body.startswith("---\n"):
         body = body.split("\n---\n", 1)[1]
     body = body.strip()
+    if SLACK_OUTPUT_MARKER in body:
+        body = body.replace(SLACK_OUTPUT_MARKER, prompt_body("agents/prompts/shared/slack-output.md"))
     if OUTPUT_FORMAT_MARKER in body:
         body = body.replace(OUTPUT_FORMAT_MARKER, prompt_body("agents/prompts/shared/output-format.md"))
     return body.replace(STATUS_MARKER, status_sentence())

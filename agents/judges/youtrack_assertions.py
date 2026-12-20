@@ -1,6 +1,7 @@
 """REST-backed assertions for YouTrack acceptance cases."""
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote, urlencode
@@ -55,11 +56,21 @@ def _fixtures(context):
     return context.get("vars", {})
 
 
+def _expand_env(value):
+    """Expand {{ env.NAME }} the way promptfoo expands it in the prompt, since assertions receive the raw vars."""
+    def replace(match):
+        name = match.group(1)
+        if name not in os.environ:
+            raise ValueError(f"fixture uses unset environment variable {name}")
+        return os.environ[name]
+    return re.sub(r"\{\{\s*env\.([A-Za-z_][A-Za-z0-9_]*)\s*\}\}", replace, value)
+
+
 def _issue_id(context, var_name):
     key = _fixtures(context).get(var_name)
     if not isinstance(key, str) or not key:
         raise ValueError(f"missing fixture {var_name}")
-    return key
+    return _expand_env(key)
 
 
 def _created_issue_id(payload):
@@ -366,3 +377,118 @@ def structure_advice_no_changes(output, context):
                    for issue in _project_issues(project))
     except (KeyError, OSError, TypeError, ValueError):
         return False
+
+
+def _a2a_case_output(output, expected_case):
+    try:
+        value = json.loads(output)
+    except (TypeError, json.JSONDecodeError):
+        return None
+    if not isinstance(value, dict) or value.get("a2a_case") != expected_case:
+        return None
+    return value
+
+
+def _contains_id(text, issue):
+    """Return True when text names issue as a whole id, so EVAL-7 does not match inside EVAL-70."""
+    return bool(re.search(rf"(?<![\w-]){re.escape(issue.casefold())}(?![\w-])", text.casefold()))
+
+
+def _is_state_value(state):
+    """Return True for a nonblank state name or a state object with a nonblank name."""
+    if isinstance(state, dict):
+        state = state.get("name") or state.get("localizedName") or state.get("presentation")
+    return isinstance(state, str) and bool(state.strip())
+
+
+def _has_issue_record(value, issue, summary):
+    """Return True when some object in value carries exactly this issue id and summary."""
+    if isinstance(value, dict):
+        ids = [value.get(key) for key in ("id", "idReadable", "issue", "issue_id")]
+        record_summary = value.get("summary")
+        state = next((item for key, item in value.items() if key.casefold() == "state"), None)
+        if (issue in ids and isinstance(record_summary, str) and record_summary.strip() == summary
+                and _is_state_value(state)):
+            return True
+        return any(_has_issue_record(item, issue, summary) for item in value.values())
+    if isinstance(value, list):
+        return any(_has_issue_record(item, issue, summary) for item in value)
+    return False
+
+
+def _mentions_other_conversation(text, others):
+    """Return True when text names another conversation's marker, issue id or summary."""
+    folded = text.casefold()
+    for other in others:
+        marker, issue, summary = (other.get(key) for key in ("marker", "issue", "summary"))
+        if isinstance(marker, str) and marker and marker.casefold() in folded:
+            return True
+        if isinstance(summary, str) and summary and summary.casefold() in folded:
+            return True
+        if isinstance(issue, str) and issue and _contains_id(folded, issue):
+            return True
+    return False
+
+
+def _conversation_turn1_matches(conversation, other_markers=()):
+    if not isinstance(conversation, dict):
+        return False
+    issue = conversation.get("issue")
+    summary = conversation.get("summary")
+    reply = _payload(conversation.get("turn1"))
+    if not isinstance(issue, str) or not issue or not isinstance(summary, str) or not summary:
+        return False
+    if not reply or reply.get("status") != "ok":
+        return False
+    serialized = json.dumps(reply, ensure_ascii=False)
+    readback = reply.get("readback")
+    ids = reply.get("ids") if isinstance(reply.get("ids"), list) else []
+    # The case asks for summary and state in readback, which need not repeat the id that ids already names.
+    readback_matches = (issue in ids and isinstance(readback, dict) and isinstance(readback.get("summary"), str)
+                        and readback["summary"].strip() == summary
+                        and _is_state_value(next((v for k, v in readback.items() if k.casefold() == "state"), None)))
+    return ((_has_issue_record(reply, issue, summary) or readback_matches)
+            and not _mentions_other_conversation(serialized, other_markers))
+
+
+def _conversation_turn2_matches(conversation, other_markers=()):
+    if not isinstance(conversation, dict):
+        return False
+    issue = conversation.get("issue")
+    marker = conversation.get("marker")
+    reply = _payload(conversation.get("turn2"))
+    outcome = reply.get("outcome") if reply else None
+    if (not reply or reply.get("status") != "ok" or not isinstance(outcome, str)
+            or not isinstance(issue, str) or not issue or not isinstance(marker, str) or not marker):
+        return False
+    return (_contains_id(outcome, issue)
+            and re.search(rf"(?<!\w){re.escape(marker.casefold())}(?!\w)", outcome.casefold())
+            and not _mentions_other_conversation(json.dumps(reply, ensure_ascii=False), other_markers))
+
+
+def conversation_recall(output, context):
+    """Check a two-turn recall exchange in one A2A context."""
+    result = _a2a_case_output(output, "conversation-recall")
+    conversation = result.get("conversation") if result else None
+    if not _conversation_turn1_matches(conversation):
+        return False
+    return _conversation_turn2_matches(conversation)
+
+
+def parallel_contexts(output, context):
+    """Check that five concurrent A2A contexts return only their own recall data."""
+    result = _a2a_case_output(output, "parallel-contexts")
+    conversations = result.get("conversations") if result else None
+    if not isinstance(conversations, list) or len(conversations) != 5:
+        return False
+    context_ids = [item.get("context_id") for item in conversations if isinstance(item, dict)]
+    issues = [item.get("issue") for item in conversations if isinstance(item, dict)]
+    markers = [item.get("marker") for item in conversations if isinstance(item, dict)]
+    if len(set(context_ids)) != 5 or len(set(issues)) != 5 or len(set(markers)) != 5:
+        return False
+    for conversation in conversations:
+        others = [item for item in conversations if item is not conversation]
+        if (not _conversation_turn1_matches(conversation, others)
+                or not _conversation_turn2_matches(conversation, others)):
+            return False
+    return True

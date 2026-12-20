@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-19T09:30:00Z"
+timestamp: "2026-12-19T19:17:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -31,6 +31,7 @@ Every static secret sits at one of these shapes, and nowhere else:
 <zone>/<service>/<instance>/<access>          access = ro | rw | self
 admin/<zone>/<service>/<instance>/<scope>     scope  = admin | management | owner | root
 config/<service>/<instance>                   non-secret settings
+config/<zone>/<service>/<instance>/<access>   one leaf's device settings; no admin/ mirror
 ```
 
 - **`ro`** reads, **`rw`** writes, **`self`** holds what only the service itself reads.
@@ -45,6 +46,7 @@ Field names are uppercase and built from the path:
 ```text
 <SERVICE>_<INSTANCE>_<ACCESS>_<KIND>          ACCESS is the access or, under admin/, the scope
 <SERVICE>_<INSTANCE>_<SETTING>                config leaves
+<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>       mirrored config
 ```
 
 - Each segment becomes uppercase; each `-` becomes `_`.
@@ -118,6 +120,7 @@ A policy write replaces the whole stored policy and has no compare-and-set. A wr
 - **Stop when the render removes a path**, even on a run meant to add only. Review each removed path before any write.
 - **Hold the flow lock around read, diff and write**: `flow-lock run --flow openbao-policy-<name> --ttl 10m -- <command>`. One lease serializes sessions that share an identity.
 - **Re-read the live policy just before the write** and abort when its hash differs from the text you diffed. This backstop narrows the gap; the lease closes it.
+
 ## The operator session
 
 One identity has full access: a session the operator opens with a hardware-key touch or single-sign-on approval. It ends after 12 hours and reads and writes every mount and engine. It cannot create a token outliving the session, change its own unlock factor or disable audit. Reads within an identity's grants are pre-authorized.

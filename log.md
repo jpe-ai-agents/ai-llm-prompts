@@ -7,6 +7,39 @@
   render removes any path, and hold the default flow lock around the read, the diff and the write. A hand write of live
   text is the one emergency exception.
 
+* **Fix (agents)**: Keep surface-wide output rules in the generic fragment and Slack markup, size, link syntax,
+  rendering, and thread placement in the Slack fragment. The Slack clerk source now includes both through the
+  nested fragment marker.
+
+* **Fix (agents)**: The YouTrack clerk refuses out-of-scope requests with `refused`, refuses exact duplicates, returns
+  `ok` only with readback, accepts the inverse duplicate link, and uses `id`/`summary` items. The A2A eval provider
+  runs the multi-turn cases.
+
+* **Feature (secrets)**: The path grammar adds the mirrored config leaf, `config/<zone>/<service>/<instance>/<access>`,
+  for settings of the thing one secret leaf authenticates, with fields named `<SERVICE>_<INSTANCE>_<ACCESS>_<SETTING>`.
+
+* **Fix (agents)**: Answer questions about the current conversation in the clerk envelope outcome with status `ok`
+  and no tool call, and evaluate YouTrack conversation recall in isolated, parallel A2A contexts.
+
+* **Fix (agents)**: The YouTrack clerk accepts only authenticated runtime caller identity, uses the six-key JSON
+  envelope for advice and refusals, follows the state-specific policy, and verifies comment, parent, duplicate-link,
+  and work-log readbacks before reporting success.
+
+* **Fix (agents)**: The YouTrack clerk checks a structural request only for the fields its kind of change needs:
+  a link names its link type, a parent change names the parent, a move or close names the target state, and a
+  close names its reason.
+
+* **Fix (agents)**: The YouTrack clerk reports the readback the closure and create cases read: `idReadable` and
+  `summary` on a create, a `comments` array when a reason comment was added, and a `links` array with the lowercase
+  link type and target key when issues were linked. A create keeps a requested summary word for word, a plain read
+  returns only `id` and `summary` in items, a link request without a link type is refused with `needs-input`, and a
+  tag the request names is added even when it is not one of the four defined tags. The canonical report envelope
+  applies only where no six-key clerk object is defined, so the Hermes soul states one reply shape.
+
+* **Fix (agents)**: The Zammad clerk files a ticket without a group-listing tool or a named customer: a request
+  that names no group uses `Incidents`, a named group wins over it, and the customer is the authenticated Zammad user
+  unless the mandate names one. Two shadow-mode acceptance cases cover the default and the named group.
+
 ## 2026-12-13
 
 * **Feature (automation)**: The queue-hygiene group adds four portable, tool-neutral prompts: one shared difficulty

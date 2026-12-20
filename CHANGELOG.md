@@ -1,5 +1,140 @@
 # Changelog
 
+## [1.199.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.3...v1.199.0) (2026-12-20)
+
+
+### Features
+
+* **evals:** shared base eval suite for Hermes agents ([#884](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/884)) ([146754a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/146754a7ca3acaee589c2e1662ee83ca8b0f71c8))
+
+## [1.198.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.2...v1.198.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* outline the scale emoji numbers so they read on light circles ([#890](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/890)) ([0c41507](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0c4150739278c5d9be15d76a3b85a3d44d8ac536))
+
+## [1.198.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.1...v1.198.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** pass more acceptance cases on refusals, readback and A2A requests ([#885](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/885)) ([b541ed4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b541ed4aafac85a29eeff91f1ca856f0b715c381))
+
+## [1.198.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.198.0...v1.198.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **evals:** tag every clerk acceptance fixture with its run tag ([#887](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/887)) ([7f7e4a2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7f7e4a2d3e4e024e8cb9ba73a491bf14f4277100))
+
+## [1.198.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.197.0...v1.198.0) (2026-12-19)
+
+
+### Features
+
+* **output-format:** one Slack layout for event posts and approval cards ([#883](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/883)) ([8aaee63](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8aaee6368580048601a211cdea71c3abafb0cabe))
+
+## [1.197.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.196.1...v1.197.0) (2026-12-19)
+
+
+### Features
+
+* **rules:** one critical-alert channel for every source ([#881](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/881)) ([5ae8f3f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5ae8f3f143e08975495a50aae34d728b9b9d7664))
+
+## [1.196.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.196.0...v1.196.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** follow the clerk contract and run multi-turn eval cases ([#879](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/879)) ([df94ae7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/df94ae7bb5d1363f74ef838c375397bb4fd68502))
+
+## [1.196.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.3...v1.196.0) (2026-12-19)
+
+
+### Features
+
+* **secrets:** add the mirrored config leaf to the path grammar ([#877](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/877)) ([eb5a35d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eb5a35d30771776a01614e1f0265414388c37312))
+
+## [1.195.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.2...v1.195.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* give Slack output laws one home in output-format ([#872](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/872)) ([b6d5018](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b6d5018a597b3feca7363f09155ba750e39e9f27))
+* **youtrack-clerk:** align the clerk prompt with the 2026-12-14 policy and envelope ([#875](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/875)) ([ceca191](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ceca19157476e1dcb7be627e1372578dee742817))
+
+## [1.195.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.1...v1.195.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** answer questions about the conversation, and eval parallel contexts ([#870](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/870)) ([a086e19](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a086e193f1096ca88dcf9597cb45b8914e67db07))
+
+## [1.195.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.195.0...v1.195.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* define critical alerts by required action and give alert channels one format ([#871](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/871)) ([b591314](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b5913143d7e081b5b6cebac40b58f6c51d01df75))
+
+## [1.195.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.5...v1.195.0) (2026-12-19)
+
+
+### Features
+
+* render Slack-style scale emoji from the metric scale ([#868](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/868)) ([e4e1255](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e4e12555519c74ae517ff9302220796cc1a4bdca))
+
+## [1.194.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.4...v1.194.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* route agent Slack milestones through the bot sender ([#866](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/866)) ([f61c433](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f61c4339acb283dc60c947f6af3727711fe3a0f6))
+* route Slack milestones through bot sender ([f61c433](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f61c4339acb283dc60c947f6af3727711fe3a0f6))
+
+## [1.194.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.3...v1.194.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** check structural requests only for the fields their change needs ([#864](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/864)) ([db0e825](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/db0e825937e0a9dd50116e6afce32532493eb94b))
+
+## [1.194.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.2...v1.194.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** state the readback, summary, items, link and tag rules the clerk missed ([#862](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/862)) ([babfe90](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/babfe90c9aa647a3fbd73b429b491712adaf1941))
+
+## [1.194.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.1...v1.194.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* **hermes:** restore the escalation routing and self-enforced budget phrases ([#860](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/860)) ([e0b65c5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e0b65c5d5034a2295a46226123d9183be0cbb679))
+
+## [1.194.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.194.0...v1.194.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **agents:** default the zammad clerk incident group and customer ([#853](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/853)) ([20d5af3](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/20d5af31ed787202db2e2831e6b5d1e5ae5920e7))
+
+## [1.194.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.193.1...v1.194.0) (2026-12-19)
+
+
+### Features
+
+* name the qwen cloud and local lanes in the executor rules ([#855](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/855)) ([8758f37](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8758f371c63d5a24236c9877342d049e1cf8f657))
+
+## [1.193.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.193.0...v1.193.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **acceptance:** close the A2A response transform function ([#856](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/856)) ([4bc63a4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4bc63a430f8eff247beb065bbbecc28197fbd540))
+
 ## [1.193.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.192.0...v1.193.0) (2026-12-19)
 
 

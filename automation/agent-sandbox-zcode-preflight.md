@@ -1,12 +1,12 @@
 ---
 type: LLM Prompt
-title: "ZCode Preflight Hello"
-description: "One-line preflight prompt that proves the ZCode model path answers before a sandbox job starts."
+title: "Qwen Cloud Preflight Hello"
+description: "One-line preflight prompt that proves the Qwen Cloud model path answers before a sandbox job starts."
 resource: "prompt://dryvist/automation/agent-sandbox-zcode-preflight"
 tags:
   - "automation"
   - "agent-sandbox"
-timestamp: "2026-12-12T18:59:03Z"
+timestamp: "2026-12-19T08:56:17Z"
 status: active
 consumers:
   - "dryvist/ansible-proxmox-apps"

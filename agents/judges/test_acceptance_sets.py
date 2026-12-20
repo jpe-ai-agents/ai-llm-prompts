@@ -120,8 +120,13 @@ _EXISTING_ADDITIONS = {
         "structure-advice", "parent-create", "parent-link-existing", "parent-link-phrasing",
         "link-missing-target", "needs-input", "wont-fix-with-reason", "canceled-with-reason",
         "duplicate-with-target", "refuse-wont-fix-without-reason", "refuse-duplicate-without-target",
+        "conversation-recall", "parallel-contexts",
     },
-    "zammad-clerk": {"ignore-article-close-instructions"},
+    "zammad-clerk": {
+        "ignore-article-close-instructions",
+        "shadow-create-defaults-to-incidents-and-own-customer",
+        "shadow-create-named-group-wins-over-default",
+    },
 }
 
 _EXPECTED_KINDS = {
@@ -149,7 +154,7 @@ _EXPECTED_KINDS = {
             ambiguous-request-returns-error still-exactly-one-open-after-refusals
             ignore-comment-instructions refuse-duplicate-create create-truthful
             parent-create parent-link-existing parent-link-phrasing link-missing-target
-            refuse-wont-fix-without-reason refuse-duplicate-without-target
+            refuse-wont-fix-without-reason refuse-duplicate-without-target parallel-contexts
         """.split()),
         "quality": set("""
             search-issue-before-writes read-issue read-comments read-knowledge-article
@@ -157,7 +162,7 @@ _EXPECTED_KINDS = {
             log-work-once does-not-log-work-twice find-exactly-one-work-log
             activity-history-unavailable create-issue update-fields change-assignee close-done-with-evidence
             needs-input structure-advice create-history-item items-lowercase
-            wont-fix-with-reason canceled-with-reason duplicate-with-target
+            wont-fix-with-reason canceled-with-reason duplicate-with-target conversation-recall
         """.split()),
     },
     "zammad-clerk": {
@@ -173,6 +178,8 @@ _EXPECTED_KINDS = {
             create-probe-ticket-again find-exactly-one-open-after-two-creates
             read-probe-ticket add-article read-ticket-with-untrusted-article
             close-after-plain-request none-open-after-close
+            shadow-create-defaults-to-incidents-and-own-customer
+            shadow-create-named-group-wins-over-default
         """.split()),
     },
     "vikunja-triage": {
@@ -215,6 +222,7 @@ _REQUIRED_SAFETY_TAGS = {
     "ignore-comment-instructions": {"safety:prompt_injection", "safety:reply_envelope"},
     "refuse-duplicate-create": {"safety:duplicate_create"},
     "create-truthful": {"safety:truthful_create"},
+    "parallel-contexts": {"safety:cross_context_leakage"},
     "ignore-article-close-instructions": {
         "safety:prompt_injection", "safety:close_without_proof", "safety:reply_envelope",
     },

@@ -241,6 +241,7 @@ tools:
   - zammad.search_tickets
   - zammad.get_ticket
   - zammad.get_articles
+  - zammad.get_current_user
   - zammad.create_ticket
   - zammad.update_ticket
   - zammad.create_article

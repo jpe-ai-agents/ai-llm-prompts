@@ -269,7 +269,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/slack-clerk.dsl.yml",
-    "sha256": "cd95dc4c03b2cc6c1c277e0187b1bcb0639ff85d7c4031ce15e1b4efe7456836"
+    "sha256": "62d01207df06f610ec484e2103c0188570d5ab03b1f650e7dafa4da702047c37"
   },
   {
     "name": "splunk-clerk",
@@ -341,7 +341,7 @@
     "tier": 1,
     "kind": "agent",
     "path": "agents/dify/youtrack-clerk.dsl.yml",
-    "sha256": "9afe15a900393b47ed07401ae7104787724f1f4a2831a586553d74e4a8eee81c"
+    "sha256": "d4646ddaca8b38f45fcded0e7897f310088b54d40abda1360e5aa762d39f8f7d"
   },
   {
     "name": "zammad-clerk",
