@@ -61,13 +61,25 @@ def _exact(rows, field, value, description):
     return int(matches[0]["id"])
 
 
+def _youtrack_tag_name(run_id):
+    return f"clerk-acceptance-{run_id}"
+
+
+def _youtrack_tag_issue(run_id, fixture, issue_id, base_url, send):
+    status, _ = send("POST", f"{base_url}/api/commands?fields=issues(idReadable)", {
+        "query": f"tag {_youtrack_tag_name(run_id)}", "issues": [{"idReadable": issue_id}],
+    })
+    if not 200 <= status < 300:
+        raise ValueError(f"YouTrack tag command for {fixture} status {status}")
+
+
 def youtrack_tag(action, run_id, url, token, opener=None):
     """Create or delete the run-specific YouTrack acceptance tag."""
     if action not in {"create", "delete"}:
         raise ValueError(f"unsupported YouTrack tag action {action}")
     base_url = url[:-1] if url.endswith("/") else url
     send = opener or _urllib_opener(token)
-    name = f"clerk-acceptance-{run_id}"
+    name = _youtrack_tag_name(run_id)
 
     def request(method, request_url, body=None, expected=None):
         status, data = send(method, request_url, body)
@@ -107,6 +119,7 @@ def youtrack_close_issue(run_id, url, token, project, opener=None):
                          {"project": {"id": matches[0]["id"]}, "summary": f"clerk close probe {run_id}"})
     if status != 200 or not isinstance(reply, dict) or not reply.get("idReadable"):
         raise ValueError(f"YouTrack issue creation status {status}")
+    _youtrack_tag_issue(run_id, "CLERK_CLOSE_ISSUE", reply["idReadable"], base_url, send)
     return reply["idReadable"]
 
 
@@ -132,6 +145,7 @@ def youtrack_seed_issues(run_id, url, token, project, opener=None):
                              {"project": {"id": matches[0]["id"]}, "summary": summary})
         if status != 200 or not isinstance(reply, dict) or not reply.get("idReadable"):
             raise ValueError(f"YouTrack issue creation for {name} status {status}")
+        _youtrack_tag_issue(run_id, name, reply["idReadable"], base_url, send)
         fixtures[name] = reply["idReadable"]
     return fixtures
 
@@ -146,10 +160,11 @@ def youtrack_teardown_issues(fixtures, run_id, url, token, opener=None):
 
     base_url = url[:-1] if url.endswith("/") else url
     send = opener or _urllib_opener(token)
+    tag_name = _youtrack_tag_name(run_id)
     failures = []
     for name in YOUTRACK_ISSUE_SUMMARIES:
         status, _ = send("POST", f"{base_url}/api/commands?fields=issues(idReadable)", {
-            "query": "State: Done", "issues": [{"idReadable": fixtures[name]}],
+            "query": f"tag {tag_name} State: Done", "issues": [{"idReadable": fixtures[name]}],
         })
         if not 200 <= status < 300:
             failures.append(name)

@@ -41,11 +41,14 @@ def test_youtrack_close_issue_creates_probe_in_exact_project():
     calls, opener = _fake([
         (200, [{"id": "0-1", "shortName": "ACCX"}, {"id": "0-2", "shortName": "ACC"}]),
         (200, {"idReadable": "ACC-9"}),
+        (200, None),
     ])
     key = acceptance_seed.youtrack_close_issue("run-7", "https://youtrack.example/", "marker", "ACC", opener)
     assert key == "ACC-9"
     assert calls[1] == ("POST", "https://youtrack.example/api/issues?fields=idReadable",
                         {"project": {"id": "0-2"}, "summary": "clerk close probe run-7"})
+    assert calls[2] == ("POST", "https://youtrack.example/api/commands?fields=issues(idReadable)",
+                        {"query": "tag clerk-acceptance-run-7", "issues": [{"idReadable": "ACC-9"}]})
 
 
 def test_youtrack_close_issue_rejects_unknown_project():
@@ -79,16 +82,37 @@ def test_youtrack_parent_id_returns_none_for_unparented_issue(monkeypatch):
 def test_youtrack_seed_issues_creates_unique_run_fixtures_in_exact_project():
     project = (200, [{"id": "0-1", "shortName": "ACCX"}, {"id": "0-2", "shortName": "ACC"}])
     created = [(200, {"idReadable": f"ACC-{number}"}) for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
-    calls, opener = _fake([project, *created])
+    responses = [project]
+    for response in created:
+        responses.extend([response, (200, None)])
+    calls, opener = _fake(responses)
     fixtures = acceptance_seed.youtrack_seed_issues("run-7", "https://youtrack.example/", "marker", "ACC", opener)
     assert fixtures["CLERK_RUN_ISSUE_SUMMARY"] == "clerk acceptance fixture run-7"
     assert isinstance(fixtures["CLERK_RUN_STARTED_MS"], int)
     assert [fixtures[name] for name in acceptance_seed.YOUTRACK_ISSUE_SUMMARIES] == [
         f"ACC-{number}" for number in range(10, 10 + len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES))]
-    assert len(calls) == len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES) + 1
+    assert len(calls) == 2 * len(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES) + 1
     assert calls[0] == ("GET", "https://youtrack.example/api/admin/projects?fields=id,shortName&$top=1000", None)
-    assert all("run-7" in call[2]["summary"] and call[2]["project"] == {"id": "0-2"}
-               for call in calls[1:])
+    for index, (name, call) in enumerate(zip(acceptance_seed.YOUTRACK_ISSUE_SUMMARIES, created)):
+        create_call, tag_call = calls[1 + 2 * index:3 + 2 * index]
+        issue_id = call[1]["idReadable"]
+        assert create_call == ("POST", "https://youtrack.example/api/issues?fields=idReadable",
+                               {"project": {"id": "0-2"}, "summary":
+                                acceptance_seed.YOUTRACK_ISSUE_SUMMARIES[name].format(run_id="run-7")})
+        assert tag_call == ("POST", "https://youtrack.example/api/commands?fields=issues(idReadable)",
+                            {"query": "tag clerk-acceptance-run-7", "issues": [{"idReadable": issue_id}]})
+
+
+def test_youtrack_seed_issues_rejects_failed_tag_command_with_fixture_name():
+    calls, opener = _fake([
+        (200, [{"id": "0-2", "shortName": "ACC"}]),
+        (200, {"idReadable": "ACC-10"}),
+        (403, None),
+    ])
+    with pytest.raises(ValueError, match="CLERK_RUN_ISSUE status 403"):
+        acceptance_seed.youtrack_seed_issues("run-7", "https://youtrack.example", "marker", "ACC", opener)
+    assert calls[-1] == ("POST", "https://youtrack.example/api/commands?fields=issues(idReadable)",
+                         {"query": "tag clerk-acceptance-run-7", "issues": [{"idReadable": "ACC-10"}]})
 
 
 def test_youtrack_teardown_sets_run_issues_done_and_deletes_only_run_tag():
@@ -102,7 +126,8 @@ def test_youtrack_teardown_sets_run_issues_done_and_deletes_only_run_tag():
     acceptance_seed.youtrack_teardown_issues(fixtures, "run-7", "https://youtrack.example/", "marker", opener)
     issue_calls = calls[:len(fixtures)]
     assert all(method == "POST" and url.endswith("/api/commands?fields=issues(idReadable)")
-               and body == {"query": "State: Done", "issues": [{"idReadable": fixtures[name]}]}
+               and body == {"query": "tag clerk-acceptance-run-7 State: Done",
+                            "issues": [{"idReadable": fixtures[name]}]}
                for (method, url, body), name in zip(issue_calls, fixtures))
     assert calls[-2:] == [
         ("GET", "https://youtrack.example/api/tags?fields=id,name&$top=1000", None),
