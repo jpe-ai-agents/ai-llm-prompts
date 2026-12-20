@@ -123,7 +123,7 @@
   {
     "name": "vikunja-nightly",
     "path": "agents/hermes/vikunja-nightly.prompt.md",
-    "sha256": "e64393f266ab291cd3baccacc48e1d8329d24b3044591a91793dd9d12eed5e33",
+    "sha256": "ab66f3cb677b65e61a8d93252e1412596307d244ece133497cc6aec7f08d4930",
     "tools": [
       "tasks_list",
       "tasks_read",

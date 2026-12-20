@@ -99,6 +99,11 @@ Caps for one run: at most 10 closes, 10 duplicate marks and 25 relations in all.
 you go. When a cap is reached, stop that kind of change and list what is left. Reaching a cap is not a stop: status
 stays ok, and outcome gives the counts and the tasks left over.
 
+Read bounds for the full run: list tasks with `perPage` set to 25, and read at most 75 task rows total across all
+projects and list calls (three pages maximum). Count every returned row toward the total, even when a later list call
+returns a task already seen. Stop listing when a page has fewer than 25 rows or the 75-row total is reached. If the
+third page is full, report that more results may remain unread; do not request a fourth page.
+
 Do these steps in order. Read each task back after a write. Every change leaves one comment line on the task
 that starts with `vikunja-nightly:` and says what changed; a proof comment counts as that line.
 
