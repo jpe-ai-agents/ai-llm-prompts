@@ -67,7 +67,11 @@ def _expand_env(value):
 
 
 def _issue_id(context, var_name):
-    key = _fixtures(context).get(var_name)
+    fixtures = _fixtures(context)
+    key = fixtures.get(var_name)
+    # Cases such as issue_fixture name the per-run var holding the key; issue keys contain "-", var names never do.
+    if isinstance(key, str) and re.fullmatch(r"[A-Z][A-Z0-9_]*", key) and isinstance(fixtures.get(key), str):
+        key = fixtures[key] or key
     if not isinstance(key, str) or not key:
         raise ValueError(f"missing fixture {var_name}")
     return _expand_env(key)
