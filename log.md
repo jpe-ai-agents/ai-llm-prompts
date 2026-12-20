@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-20
+
+* **Feature (instructions)**: Define role-based runtime model selection, event-driven orchestration, canonical
+  Herdr session placement, atomic infrastructure units and exact-head merge gates in the review rule; align
+  related references, replace mandatory manual diff review with gate verification, and keep shared instructions
+  within their token budgets.
+
 ## 2026-12-19
 
 * **Fix (auto-ai-agent)**: The secrets-separation rule now states how an OpenBao policy is written: render the

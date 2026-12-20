@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-10-24T08:56:24-04:00"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -33,8 +33,8 @@ harness setting. The levers, ranked by impact:
 3. **Model per task**, measured as cost per completed task, not cost per
    token. A cheap model that misreads something and needs a retry can cost
    more than the expensive model would have.
-4. **Effort level.** Effort never drops below high. Use max only for stated
-   difficulty or after a verified failure (see `model-delegation.md`).
+4. **Effort level.** Follow the role-specific model and effort contract in
+   [AGENTS.md](../../../AGENTS.md); workers use the delegation ladder.
 5. **Output tokens.** A one-line or schema'd result from a worker beats a
    prose report; ask for `STATUS | ITEM | REASON` or JSON, not a memo.
 
@@ -53,15 +53,9 @@ Pick the file by role before writing. Identity, tone and posture: `soul.md`, not
 
 ## Orchestrator vs single model
 
-Use an orchestrator (fan out to subagents/workers) only when the combined
-work exceeds one context window. For a single dependent chain, or
-anything that fits one context, tune effort on one model instead — an
-orchestrator loses accuracy when workers are weaker and the lead still has to
-verify their output before merging. Launch all independent, ready work in
-parallel; sequence only for real dependencies or same-file conflicts. Probe
-the spawn substrate before the first fan-out; if spawning fails, take the solo
-path.
-Delegation routing is in [model-delegation.md](model-delegation.md).
+The lead orchestrates only under [AGENTS.md](../../../AGENTS.md). Launch independent, ready packets in parallel;
+sequence dependencies and same-file work. If spawning fails, report the blocker and follow the delegation
+ladder; do not silently switch the lead to implementation. Keep milestone reports within its output budget.
 
 ## Cache-breakers (avoid mid-session)
 

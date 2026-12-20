@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-11T14:45:53Z"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -36,3 +36,30 @@ The review that feeds a merge gate is launched by a seat that did not author the
 `model:`, `call_id:`, `head:` and a last line `VERDICT: MERGE` or `VERDICT: CHANGES`. A launch is one read-only
 review call with the standard brief, starting with the check above. Every executor brief states that no agent
 runs `git town undo`; recovery is by hand: read the status and the reflog, then fix the one ref.
+
+## Exact-head merge contract
+
+Use one native reusable workflow, called through the standard caller job `gate`, with `needs:` jobs chaining
+classification, review and the final gate. Classify risky changes
+deterministically first: protected paths, deletions and public-sandbox App identities are risky and cannot be
+downgraded. Keep the protected-path set explicit in the reusable workflow configuration, including OpenBao,
+secrets, rulesets and permission-bearing workflows.
+
+The trivial allowlist contains only documentation/Markdown, Renovate patch or lockfile updates, and reformatting
+verified by the formatter. For an allowlisted candidate, a trusted local decision on a self-hosted runner must
+confirm trivial or downgrade to standard within 60 seconds. Error, timeout, ambiguity or missing evidence means
+standard. PR-controlled code or a public sandbox cannot make this decision.
+
+Standard changes require blocking `verdict.yml` and `dogfood-policy-gate.yml` verdicts in the chain. Qodo PR-Agent
+is advisory. IaC adds a separate required saved-plan context that fails on destroy or replacement; inspect the
+actual saved plan, not a textual assertion. Configure branch protection with exactly the gate's required contexts
+(including that IaC context where applicable); advisory checks are not required contexts.
+
+The gate approves; the PR author never approves their own PR. The owning agent handles risky changes only after
+independent `agy` review. Public-sandbox changes additionally require a leak scan and manual merge, never auto-merge.
+Immediately before an eligible merge, verify the current head SHA, classification, required gate results,
+approval identity and unresolved threads. After that exact-head verification, use native
+`gh pr merge --auto --match-head-commit <sha>` with the repository's merge method. A head change invalidates the
+verification. The existing `merge.sh` fallback must exclude cancelled advisory checks from blockers while still
+requiring every gate context; never bypass a required failure. Adopt a merge queue only when queued batches are
+rechecked by the same gates.

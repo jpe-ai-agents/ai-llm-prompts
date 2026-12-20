@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-22T03:07:43Z"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -21,9 +21,8 @@ source_history:
 
 # Git flow
 
-Repos use the git-flow branch model. [Git Town](https://www.git-town.com) starts,
-syncs and proposes branches; it is installed and configured globally (nix-managed
-git config, rebase sync, `main` and `develop` perennial).
+[Git Town](https://www.git-town.com) starts, syncs and proposes branches. Global Nix-managed configuration
+uses rebase sync and perennial `main`/`develop`.
 
 ## Detect adoption first
 
@@ -64,8 +63,7 @@ Promotion is automatic: each release commit, `main` push and weekly cron runs `_
 
 ### Promotion is not done at the merge
 
-Merging the promotion PR is step one of two. A promotion to `main` is
-complete only when:
+A promotion to `main` is complete only when:
 
 1. **The merge lands** (merge commit; release-please then tags the release commit).
 2. **The major tag moves.** The release moves this repo's `vN` tag, so
@@ -79,8 +77,8 @@ Report a promotion as complete only with both done.
 
 ## Release trains
 
-A change to hooks, settings or instructions is live only after its release, the pin bumps and a rebuild. Cut a
-train at a fixed time. Report anything merged after the cut as "merged, not live".
+Hooks/settings/instructions are live only after release, pin bumps and rebuild. Cut trains at a fixed time;
+later merges are "merged, not live".
 
 ## Working a change
 
@@ -119,8 +117,14 @@ signal. This check applies to git-flow repos only; a trunk repo has no `develop`
    then merge a PR from the hotfix branch (never `main`) to `develop` with a merge commit.
 6. **Every change to `develop` requires a PR** — direct pushes fail ruleset checks
    (`GH013: Repository rule violations`). Always branch and open a PR.
-7. **Merging**: The org `pr-automerge` workflow and the promotion workflow arm
-   auto-merge. Agents never arm auto-merge; a draft holds a PR.
+7. **Merging**: Follow the exact-head merge gate below. A draft holds a PR; promotion creation remains owned
+   by the promotion workflow.
+
+## Exact-head merge gate
+
+Follow [review-gate.md](review-gate.md#exact-head-merge-contract) for classification, required contexts,
+independent approval, exact-head verification and merge commands. These requirements apply to every merge;
+promotion creation remains workflow-owned as above.
 
 ## Bot-owned files in rebases and merges
 

@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-17T18:00:00Z"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -26,9 +26,8 @@ source_history:
 - Prefer native tools and installed plugins over shell equivalents.
 - Before saying a tool, command, skill, agent, or connector is unavailable,
   discover it with the runtime's tool or plugin discovery mechanism.
-- The lead makes small, fully known edits, reviews every diff, delegates bulk
-  reads, scoping, mechanical shipping and implementation, and verifies the
-  final state.
+- The lead orchestrates, decides, reviews and integrates; delegate reads, edits, scoping and mechanical
+  shipping under [AGENTS.md](../../../AGENTS.md). Use event/background waits, not progress polling.
 
 ## Ecosystem alternatives
 
@@ -45,7 +44,7 @@ source_history:
 | Workspace sweep / abandoned branches | `/refresh-repo --sweep` | Free-form sweep scripts |
 | Close PR + cleanup local state | `/wrap-up purge-pr <PR_NUMBER>` | `gh pr close` alone |
 | Infrastructure config | Ansible modules, OpenTofu resources | Configuration script |
-| Infrastructure validation | `tofu validate`, `ansible-lint`, check modes | Validation script |
+| Infrastructure validation | `tofu validate`, `ansible-lint`, saved plans and native previews | Validation script |
 | State queries | `tofu output`, Ansible facts | Query script |
 | Delegate to external AI | [model-delegation.md](model-delegation.md) | — |
 
@@ -57,6 +56,7 @@ can't be done through the tool's native config, drop that refinement rather
 than scripting around the gap.
 
 For the environment-output prohibition, follow `operating-core.md`.
+Converges follow [infrastructure-conventions.md](infrastructure-conventions.md): preview, run, wait, readback.
 
 ## Subagent type selection
 

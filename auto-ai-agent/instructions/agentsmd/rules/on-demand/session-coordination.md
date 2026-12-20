@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-04T10:05:00-04:00"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -35,6 +35,13 @@ workspace-lock 409s). This file makes every runtime a well-behaved client;
 it is not itself the safety mechanism.
 
 ## Session identity
+
+### Herdr placement and names
+
+Follow [AGENTS.md](../../../AGENTS.md), "Herdr placement and names", for the global placement override.
+Follow [model-delegation.md](model-delegation.md) for target selection and unavailable-Herdr fallback.
+
+### Coordination identity
 
 Every session mints one identity at start and uses it everywhere:
 
@@ -70,8 +77,8 @@ Before starting on an issue, bug, or feature:
 2. **Claim.** Self-assign the issue (when one exists) and open a PR **at first
    commit**. Open it ready for review unless it must wait; use a draft
    for a hold. The open PR is the presence signal every runtime
-   can read. Put the session id in the PR body. The org workflow arms eligible
-   PRs; agents never arm auto-merge.
+   can read. Put the session id in the PR body. Follow the exact-head merge gate in
+   [git-flow.md](git-flow.md) before arming eligible PRs.
 
 3. **Release.** Merging or closing releases the claim.
    An abandoned claim is steal-able: an open PR with no new commits and no

@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-26T01:57:15Z"
+timestamp: "2026-12-20T12:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -21,10 +21,9 @@ source_history:
 
 ## Coding behavior
 
-Identity and posture: `soul.md`. Use evidence, make reasonable assumptions, proceed, and surface only
-assumptions/tradeoffs that affect action. Ship the simplest surgical fix matching existing style; define
-verifiable success criteria, use the narrowest proof, and report exactly what passed/failed. Fix every
-warning, error and lint finding for real; never silence, skip or bypass the check that raised it.
+Identity: `soul.md`. Proceed on evidence and reasonable assumptions; surface action-relevant tradeoffs.
+Make surgical fixes matching existing style, define verifiable criteria, use narrow proof and report passes/failures.
+Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
 Tool choice — **no new custom scripts**. Stop at the first rung that works:
 (1) existing flags, config, or an installed skill, command, plugin or MCP server; (2) a native platform or tool
@@ -39,9 +38,8 @@ merge commit only. Otherwise trunk flow. Always **atomic commits**, one fix/feat
 the on-demand rule for the activity — `rule-tiers.md` is the index. Instruction-behavior changes are `feat:`/`fix:`,
 never `docs:`.
 
-Documentation/backup vault exemption: when a repository's root `AGENTS.md` explicitly declares it is a
-documentation/backup vault (direct-to-default-branch commits, custom commit prefix, dedicated task tracker), those
-repo-local overrides take precedence over global git-flow, worktree, and task-tracker defaults.
+Documentation/backup vaults: explicit root `AGENTS.md` overrides for direct commits, commit prefixes and task
+tracking take precedence over global git-flow, worktree and tracker defaults.
 
 Writing voice: prose a person will read follows `~/.agents/voice.md` when that file exists.
 
@@ -62,9 +60,9 @@ verification, related PRs as full URLs, trace line — never what was broken, an
 
 The operator's role map names each product ([example](agentsmd/docs/tool-role-map.example.md)).
 
-**Operator steps.** A step only the operator can do (phone or physical approval, owner-only credential, physical
-action, reserved decision) is one row in your CLI's permanent operator action list plus one pointer line in the
-operator-requests channel, never chat only; follow the role map's operator section.
+**Operator-only steps** (phone/physical approval, owner-only credential, physical action, reserved decision):
+file one row in the CLI's permanent operator list and one pointer in operator-requests, never chat only.
+Follow the role map's operator section.
 
 Never put an incident narrative, security finding, credential/secret detail, unprovisioned identity, internal
 topology, host name, or outage timeline in a GitHub issue, PR, comment, or commit message — "side quest" is
@@ -86,40 +84,46 @@ skills, agents, hooks).
 | Before merge | `agentops:review` |
 | Shipping, session end | `github-workflows:ship`, `resolve-pr-threads`, `merge-pr`, `promote-release`; `wrap-up` |
 
-**Delegation routing (binding, the only routing statement).** The lead never does delegable work itself: it plans,
-judges results, and merges, fanning every independent task out to subagents in parallel and keeping long-lived workers busy
-([fleet-utilization.md](agentsmd/rules/on-demand/fleet-utilization.md)). Every other skill, rule, agent definition
-and brief points here and never restates an executor order.
+**Delegation routing (binding, canonical).** The lead only orchestrates, decides, reviews and integrates/merges;
+delegate all executable work. Dispatch independent packets together and keep long-lived workers busy
+([fleet-utilization.md](agentsmd/rules/on-demand/fleet-utilization.md)). Other rules, skills, agents and briefs
+reference this routing, never restate it. Use event/background waits, never progress polling.
+Milestone reports: at most 25 lines, including evidence and blockers.
 
-1. **A Claude session orchestrates; it never runs Claude subagents.** It plans, decides, gates, integrates, and
-   reviews. No Claude subagent of any model (Haiku, Sonnet, Opus or Fable), no fork, and no teammate on the
-   session's model. A spawn that no non-Claude executor takes is refused and logged; nothing runs.
+**Herdr placement and names (global override).** Override upstream sibling panes: every new agent/session uses
+`herdr tab create --label <name>` and starts on its returned root pane. Give Herdr agents, tabs and CLI sessions
+descriptive, unique names wherever supported. Targets/fallback: [model-delegation.md](agentsmd/rules/on-demand/model-delegation.md).
+
+1. **No Claude subagents**, forks or teammates on the session's model. If no non-Claude executor takes a spawn,
+   refuse and log it; nothing runs.
 2. **The delegation hook places every spawn.** No session, skill, rule, agent pin or brief picks an executor by
    name. Tags beat the hook's classifier: `[class: text]` sends self-contained text work, with every input in the
-   prompt, to a local model; `[task: code] [repo: owner/repository]` marks coding work in that repository.
+   prompt, to a local model; `[task: code] [repo: owner/repository]` marks repository work, including read-only
+   GitHub inspection. Do not mark read-only GitHub work as open-web research.
    An executor is eligible for a task when it may see the payload and offers everything the task needs: a local
    workspace, repository egress, or the open web. `[needs: network]` with `[repo: owner/repository]` marks work
    that must push to that repository; `[needs: network]` alone marks open-web work. A public sandbox takes a
    brief whose full text, boilerplate included, has repository-relative paths and no auth, secret, credential,
    token, password or key; other work goes to a local-workspace executor.
-3. **The hook ranks dynamically.** Among the executors a task is eligible for, it picks the one with the most
-   headroom against its pace, from live quota, price and peak data. No executor is a favourite in code or text;
-   when the best subscription changes, nothing is edited and no person acts. Local models come first for small,
-   checkable work. A failed local call is never just abandoned: a subagent finds what went wrong and what to
-   improve. Headless harness rows rank last for every class.
+3. **Dynamic ranking.** Pick the eligible executor with most headroom against its pace from live quota, price
+   and peak data; no fixed favourite or manual update when subscriptions change. Local models come first for
+   small, checkable work. A subagent diagnoses every failed local call and identifies improvements.
+   Headless harness rows rank last for every class.
 4. **Executor kinds.**
-   - **No headless Claude.** No delegated work runs in a headless Claude Code CLI, with or without an Anthropic
-     account. Tool-using work runs in an own-CLI executor below or in the lead session. Router models are reached
-     through those executors or directly over the router's API.
+   - **No headless Claude**, with or without an Anthropic account. Tool-using work uses own-CLI executors or
+     authorized lead orchestration. Reach router models through those executors or the router API.
    - **Own-CLI executors.** CLI-tied subscriptions run there; untrusted ZCode/Qwen Cloud/OpenCode Go run in the
      `untrusted-job` sandbox; trusted local coding uses the local LLM; never proxy Claude.
-   - **Codex runs Luna at `xhigh`.** Luna is the only Codex model and `xhigh` the only Codex
-     effort. Every hook, wrapper, profile, script and brief passes both explicitly.
-   - **Antigravity (`agy`) runs Hydrogen at `medium`.** Hydrogen is the only Antigravity model and
-     `medium` the only Antigravity effort (`--model gemini-4-hydrogen-medium --effort medium`). Every hook,
-     wrapper, profile, script and brief passes both explicitly; never run Claude models through `agy`.
+   - **Codex lead model.** Resolve the latest Sol at runtime only from `codex debug models`: retain models with
+     `visibility=list` and slugs ending exactly `-sol`, exclude preview and mini variants, and select the highest
+     semantic version numerically (major-only versions count as major.0.0). Run the lead at `xhigh`, passing the
+     resolved model and effort explicitly. Never read `config.toml`, hardcode a model slug, or fall back to a
+     different family; if discovery fails or no model qualifies, stop. Worker models and efforts are selected
+     by the delegation ladder; the lead's model rule does not pin workers.
+   - **Antigravity (`agy`) uses only Hydrogen/medium.** Every hook, wrapper, profile, script and brief passes
+     `--model gemini-4-hydrogen-medium --effort medium`; never run Claude through `agy`.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;
-     Codex Luna; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
+     Codex; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
      repositories; their output is a ready PR that is leak-scanned before merge and never auto-merged.
      Open-internet research runs only in a separate untrusted, internet-open container.
 5. **Briefs are complete.** Follow `brief-delegates.md`, and give the full text of any file to create or test,
@@ -128,7 +132,6 @@ and brief points here and never restates an executor order.
 Never send secrets, credentials, inventory, or incident content to any executor. The one exception: a worker
 that must push holds one short-lived token scoped to the repository its task names. The operator's launcher
 places it in the worker's environment; it is never written in a brief, a command argument or a file.
-Antigravity (`agy`) is an eligible executor (ranked below Codex and all other subscriptions) as well as a
-second-opinion reviewer.
-The `jpe-ai-delegation` plugin's hook and `delegation-ladder` skill implement this statement;
+Antigravity ranks below Codex and other subscriptions; it also provides second opinions.
+The `jpe-ai-delegation` hook and `delegation-ladder` skill implement this contract;
 [model-delegation.md](agentsmd/rules/on-demand/model-delegation.md) holds the CLI procedure.
