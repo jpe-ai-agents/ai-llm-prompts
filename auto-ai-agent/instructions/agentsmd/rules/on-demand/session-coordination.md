@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -77,8 +77,9 @@ Before starting on an issue, bug, or feature:
 2. **Claim.** Self-assign the issue (when one exists) and open a PR **at first
    commit**. Open it ready for review unless it must wait; use a draft
    for a hold. The open PR is the presence signal every runtime
-   can read. Put the session id in the PR body. Follow the exact-head merge gate in
-   [git-flow.md](git-flow.md) before arming eligible PRs.
+   can read. Put the session id in the PR body. The org workflow arms eligible
+   PRs; agents never arm auto-merge. Only where the live ruleset requires the gate context,
+   [review-gate.md](review-gate.md) replaces this existing merge behavior.
 
 3. **Release.** Merging or closing releases the claim.
    An abandoned claim is steal-able: an open PR with no new commits and no

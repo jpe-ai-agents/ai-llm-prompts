@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -49,9 +49,9 @@ to the **action**, not to whoever asked for it.
   worktree. It never opens a privileged credential window.
 - An executor runs in its own sandbox: no credential store, no write beyond its one repository, never a merge.
 - A local agent holds one narrow login and acts inside one job.
-- The session that delegates owns the outcome and verifies exact-head classification and checks under
-  [review-gate.md](review-gate.md). RISKY changes require independent `agy` review; the lead need not manually
-  review every diff.
+- The session that delegates owns the outcome. Where the live ruleset requires the gate context, verify
+  exact-head classification/checks and independent `agy` review for RISKY under [review-gate.md](review-gate.md);
+  the lead need not manually review every diff. Elsewhere retain existing readiness behavior until the gate PR lands.
 - Routing tags and model selection have one authority: [AGENTS.md](../../../AGENTS.md), "Delegation routing".
   Public-sandbox App identities are risky under the deterministic [merge gate](review-gate.md); a leak scan and
   manual merge remain mandatory. A gate approval never grants a worker merge authority.

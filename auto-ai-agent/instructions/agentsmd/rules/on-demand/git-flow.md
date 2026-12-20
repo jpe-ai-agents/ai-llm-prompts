@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -26,8 +26,8 @@ uses rebase sync and perennial `main`/`develop`.
 
 ## Detect adoption first
 
-Before any branch, PR, or release work, detect the repo's remote default
-branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`
+Before branch/PR/release work, detect the remote default branch
+(`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`
 or `git remote show origin`).
 
 - Default branch `develop` → the repo is on git-flow; follow this file.
@@ -117,14 +117,13 @@ signal. This check applies to git-flow repos only; a trunk repo has no `develop`
    then merge a PR from the hotfix branch (never `main`) to `develop` with a merge commit.
 6. **Every change to `develop` requires a PR** — direct pushes fail ruleset checks
    (`GH013: Repository rule violations`). Always branch and open a PR.
-7. **Merging**: Follow the exact-head merge gate below. A draft holds a PR; promotion creation remains owned
-   by the promotion workflow.
+7. **Merging**: The org `pr-automerge` workflow and the promotion workflow arm
+   auto-merge. Agents never arm auto-merge; a draft holds a PR.
 
 ## Exact-head merge gate
 
-Follow [review-gate.md](review-gate.md#exact-head-merge-contract) for classification, required contexts,
-independent approval, exact-head verification and merge commands. These requirements apply to every merge;
-promotion creation remains workflow-owned as above.
+Only where the live ruleset requires the gate context, [review-gate.md](review-gate.md#exact-head-merge-contract)
+replaces the existing readiness/merge behavior. Otherwise keep item 7 and existing fast paths until the gate PR lands.
 
 ## Bot-owned files in rebases and merges
 

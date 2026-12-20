@@ -2,6 +2,9 @@
 
 ## 2026-12-20
 
+* **Fix (instructions)**: Bind Codex lead and worker roles to runtime-resolved Sol and Luna respectively at xhigh,
+  restore the effort floor and explicit Claude-subagent prohibition, and scope new merge gates to live ruleset adoption.
+
 * **Feature (instructions)**: Define role-based runtime model selection, event-driven orchestration, canonical
   Herdr session placement, atomic infrastructure units and exact-head merge gates in the review rule; align
   related references, replace mandatory manual diff review with gate verification, and keep shared instructions

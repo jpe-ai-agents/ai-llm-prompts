@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -48,7 +48,7 @@ editing, capture new knowledge after a change.
 
 ## Where things get written (routing law, no exceptions)
 
-Execute end to end in one shot, routed per this table.
+Execute end to end, routed below.
 GitHub is public, **pull requests only**; a PR body fills the template — objective, approach, changes,
 verification, related PRs as full URLs, trace line — never what was broken, an incident, or what's still weak.
 
@@ -58,7 +58,7 @@ verification, related PRs as full URLs, trace line — never what was broken, an
 | Private documentation, especially secret management | the private docs site |
 | Everything else, including side quests and follow-ups | the task tracker — **never a GitHub issue** |
 
-The operator's role map names each product ([example](agentsmd/docs/tool-role-map.example.md)).
+Products: operator role map ([example](agentsmd/docs/tool-role-map.example.md)).
 
 **Operator-only steps** (phone/physical approval, owner-only credential, physical action, reserved decision):
 file one row in the CLI's permanent operator list and one pointer in operator-requests, never chat only.
@@ -94,8 +94,8 @@ Milestone reports: at most 25 lines, including evidence and blockers.
 `herdr tab create --label <name>` and starts on its returned root pane. Give Herdr agents, tabs and CLI sessions
 descriptive, unique names wherever supported. Targets/fallback: [model-delegation.md](agentsmd/rules/on-demand/model-delegation.md).
 
-1. **No Claude subagents**, forks or teammates on the session's model. If no non-Claude executor takes a spawn,
-   refuse and log it; nothing runs.
+1. No Claude subagent of any model (Haiku, Sonnet, Opus or Fable), no fork, and no teammate on the session's model.
+   If no non-Claude executor takes a spawn, refuse and log it; nothing runs.
 2. **The delegation hook places every spawn.** No session, skill, rule, agent pin or brief picks an executor by
    name. Tags beat the hook's classifier: `[class: text]` sends self-contained text work, with every input in the
    prompt, to a local model; `[task: code] [repo: owner/repository]` marks repository work, including read-only
@@ -114,12 +114,11 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
      authorized lead orchestration. Reach router models through those executors or the router API.
    - **Own-CLI executors.** CLI-tied subscriptions run there; untrusted ZCode/Qwen Cloud/OpenCode Go run in the
      `untrusted-job` sandbox; trusted local coding uses the local LLM; never proxy Claude.
-   - **Codex lead model.** Resolve the latest Sol at runtime only from `codex debug models`: retain models with
-     `visibility=list` and slugs ending exactly `-sol`, exclude preview and mini variants, and select the highest
-     semantic version numerically (major-only versions count as major.0.0). Run the lead at `xhigh`, passing the
-     resolved model and effort explicitly. Never read `config.toml`, hardcode a model slug, or fall back to a
-     different family; if discovery fails or no model qualifies, stop. Worker models and efforts are selected
-     by the delegation ladder; the lead's model rule does not pin workers.
+   - **Codex models.** Only the lead uses latest Sol at `xhigh`. Resolve at runtime only from `codex debug models`:
+     require `visibility=list`, suffix `-sol`, no preview/mini, highest numeric semantic version (major-only =
+     major.0.0). **Codex workers: latest Luna at `xhigh`, resolved the same way**, using suffix `-luna`.
+     Pass model/effort explicitly; no `config.toml`, hardcoded slug or family fallback. Stop on failed discovery
+     or no match. The delegation ladder selects executors; these contracts bind Codex roles.
    - **Antigravity (`agy`) uses only Hydrogen/medium.** Every hook, wrapper, profile, script and brief passes
      `--model gemini-4-hydrogen-medium --effort medium`; never run Claude through `agy`.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;

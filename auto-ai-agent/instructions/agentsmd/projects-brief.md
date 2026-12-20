@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/projects-brief"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-20T19:59:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -80,8 +80,12 @@ system, privileged rebuilds, and every infrastructure converge or apply. When a 
   characters after `cse_` in `CLAUDE_CODE_REMOTE_SESSION_ID`, or of the local session ID.
 - Open a PR at your first commit; it is your claim on the work. If it must wait, keep it as a draft.
   Check for an open PR on the same change before you start.
-- Classification, approval and merge follow the [exact-head merge gate](rules/on-demand/git-flow.md).
-  Diff size and author-applied labels do not establish a trivial change.
+- The org `pr-automerge` workflow arms non-draft PRs; agents never arm auto-merge.
+- A PR under 15 changed lines and under 5 files gets `--label fast-path` at `gh pr create`. The gate then skips
+  the heavy test jobs and still runs the secret scan and commit checks. Add it at creation; a later label does not
+  rerun the gate.
+- Only where the live ruleset requires the gate context, the [merge contract](rules/on-demand/review-gate.md)
+  replaces existing readiness, fast-path and merge behavior; elsewhere retain them until the gate PR lands.
 - On a git-flow repository (default branch `develop`), PRs squash-merge into `develop`, and `develop` to `main` is a
   merge commit only.
 - Push work in progress at least every 30 minutes. The sandbox can restart from a fresh clone.
