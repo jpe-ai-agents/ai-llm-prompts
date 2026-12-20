@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.199.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.3...v1.199.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** judge top-level parents and customFields state; verify gateway callers ([#900](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/900)) ([0f509d8](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0f509d8e451da0c29812af1ee201526c68d4a9e1))
+
 ## [1.199.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.199.2...v1.199.3) (2026-12-20)
 
 
