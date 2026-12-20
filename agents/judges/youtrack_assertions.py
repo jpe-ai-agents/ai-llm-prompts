@@ -67,7 +67,11 @@ def _expand_env(value):
 
 
 def _issue_id(context, var_name):
-    key = _fixtures(context).get(var_name)
+    fixtures = _fixtures(context)
+    key = fixtures.get(var_name)
+    # Cases such as issue_fixture or parent_fixture name the per-run fixture var that holds the issue key.
+    if isinstance(key, str) and isinstance(fixtures.get(key), str) and fixtures[key]:
+        key = fixtures[key]
     if not isinstance(key, str) or not key:
         raise ValueError(f"missing fixture {var_name}")
     return _expand_env(key)
