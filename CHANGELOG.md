@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.202.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.201.1...v1.202.0) (2026-12-20)
+
+
+### Features
+
+* **instructions:** name ZCode among the untrusted sandbox executors ([#911](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/911)) ([141d062](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/141d06291aea54c658c3be98c8d43509c2f1200e))
+
 ## [1.201.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.201.0...v1.201.1) (2026-12-20)
 
 
