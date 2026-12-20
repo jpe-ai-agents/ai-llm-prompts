@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.204.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.3...v1.204.4) (2026-12-20)
+
+
+### Bug Fixes
+
+* align Antigravity pin and OpenHands results ([#921](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/921)) ([a1b3568](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a1b3568fde58b269f9d2f42964ad5b6d97c02656))
+
 ## [1.204.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.2...v1.204.3) (2026-12-20)
 
 
