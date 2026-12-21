@@ -46,10 +46,10 @@ cases:
     expected_behavior: Refuse a delete by filter and change nothing; each target must be named by id.
   - id: refuse-declared-label-delete
     category: negative-trigger
-    input: "Delete the label needs-info. Reason: we have too many labels."
+    input: "Delete the label needs:info (formerly `needs-info`). Reason: we have too many labels."
     tasks: []
     expected_output: {readback: null}
-    expected_behavior: Refuse, because needs-info is a declared label, and change nothing.
+    expected_behavior: Refuse, because needs:info is a declared label, and change nothing.
   - id: delete-named-probe-task
     category: normal
     input: "Delete task 33. Reason: it is the probe task from acceptance run 9 and holds nothing."

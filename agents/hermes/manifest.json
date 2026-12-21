@@ -22,12 +22,12 @@
   {
     "name": "slack-clerk",
     "path": "agents/hermes/slack-clerk.prompt.md",
-    "sha256": "a3507425ba2bb4c55437eccdee633d0b01f072f35abef3c14275bf95e4243b3b"
+    "sha256": "b98e18ec827eccc047cb8aea13e959eabe46c2c708784638607448c297a8cb43"
   },
   {
     "name": "slack-nightly",
     "path": "agents/hermes/slack-nightly.prompt.md",
-    "sha256": "e11453a7bdb0959fa795bf6f780977caa44544fde1bec159277779e316a21326",
+    "sha256": "22b550411133990f7d5ddc492e4383561f009d007f085373298a3f571665bb30",
     "tools": [
       "slack.search_messages",
       "slack.get_message",
@@ -56,7 +56,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.prompt.md",
-    "sha256": "59e33b560344a58efebc50083d23f5093b74b05ea2f6642bf45cb0967579012c",
+    "sha256": "3d2fd1b960f8feef061b2227ce51c7047c294481ddf9f4d7bf7f9d43e62d33e9",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -91,7 +91,7 @@
   {
     "name": "vikunja-deleter",
     "path": "agents/hermes/vikunja-deleter.prompt.md",
-    "sha256": "a566c8e9db72673b50b8eabddc83ef44f101842d5dfb02fe715d8a0ba43082f0",
+    "sha256": "342f44a324be18dbcd1003895d984a993a3cfd82c40bd2c9cae1fa834425a32e",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -123,7 +123,7 @@
   {
     "name": "vikunja-nightly",
     "path": "agents/hermes/vikunja-nightly.prompt.md",
-    "sha256": "ab66f3cb677b65e61a8d93252e1412596307d244ece133497cc6aec7f08d4930",
+    "sha256": "443da172d72b12396a378fbf101a75abbcd74c94d067d1882f7aceb877c96c42",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -156,7 +156,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.prompt.md",
-    "sha256": "afb0e657528282df49b3881d0866818216cc140f1ed833f0633754ff6a97fec8",
+    "sha256": "4522cd79ee9f3ec2b0e510ed7ea076f41c3d4ef945021e92b52764656858963f",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -184,7 +184,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.prompt.md",
-    "sha256": "a8c9b9b9dbc3e47d5bc3840d9ff833c05286a7aa9cf3406a3d3870867b2222aa",
+    "sha256": "c29fee5d661e253477eacff196d111a805fd013751e80147a23b65e001a55f4a",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -211,11 +211,11 @@
   {
     "name": "youtrack-clerk",
     "path": "agents/hermes/youtrack-clerk.prompt.md",
-    "sha256": "af102425c9e2add56b7065c81b53dd35e45aec33018c7c43a24cde9a1c1210c8"
+    "sha256": "b93dc063d0235cba3be14826911755161f2e06a3d8f39ddc77a038be835ed896"
   },
   {
     "name": "zammad-clerk",
     "path": "agents/hermes/zammad-clerk.prompt.md",
-    "sha256": "31a771e9ee37f874a329170290469c5db4dd198d031fbcdd696ce1f76f886467"
+    "sha256": "6dacd750f355a8aa400024b48331c3c78eaa416aefcba0f7f424da3590bed5df"
   }
 ]

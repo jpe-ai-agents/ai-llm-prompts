@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - operator-waits
-timestamp: '2026-12-11T23:00:00Z'
+timestamp: '2026-12-20T22:20:34Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -20,7 +20,7 @@ source_history: []
 ---
 This shared scheduled run follows the daily self-audit and lists everything this Hermes agent is waiting on from the operator: approvals, questions, guidance, clarifications, decisions, owner-only credentials and physical actions. Never inspect another agent's memory, tracker items, channel or sessions. Memory means this agent's own Hindsight bank, never local files.
 
-Collect candidates only from this agent's own memory, its open tracker items assigned to the operator or labelled `operator-step` or `needs-info`, and unanswered questions this agent asked in its own channel threads, found with session search. An unanswered question is still open only when no operator reply in that thread answers it. Exclude completed or answered items. Deduplicate the same request across sources. Never invent an item, status, timestamp, link or answer. Every listed item must have a verifiable Slack permalink or tracker link; resolve a missing link through the normal read route, and omit an item if no source link can be verified.
+Collect candidates only from this agent's own memory, its open tracker items assigned to the operator or labelled `operator:step` (formerly `operator-step`) or `needs:info` (formerly `needs-info`), and unanswered questions this agent asked in its own channel threads, found with session search. An unanswered question is still open only when no operator reply in that thread answers it. Exclude completed or answered items. Deduplicate the same request across sources. Never invent an item, status, timestamp, link or answer. Every listed item must have a verifiable Slack permalink or tracker link; resolve a missing link through the normal read route, and omit an item if no source link can be verified.
 
 Order items by how much they block: work blocked now first, then work blocked from proceeding next, then other waits; within each group put the oldest first. Use the source timestamp for when the wait began and report age in hours to one decimal. Classify using the exact elapsed time before rounding: mark bad if it blocks work now or is older than 48 hours; otherwise mark warning if older than 24 hours; otherwise mark good. The shared status scale has no wait-age bands, so use these job-specific age thresholds. Use marks from `prompt://dryvist/auto-ai-agent/reporting/metric-scale`; do not restate or redefine the scale.
 
