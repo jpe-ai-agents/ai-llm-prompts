@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.204.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.4...v1.204.5) (2026-12-21)
+
+
+### Bug Fixes
+
+* **vikunja:** use colon-separated labels ([5e4aad7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5e4aad719df81358d5db61c47b9416d83ce1f215))
+* **vikunja:** use colon-separated labels in prompt sources ([#925](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/925)) ([5e4aad7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5e4aad719df81358d5db61c47b9416d83ce1f215))
+
 ## [1.204.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.3...v1.204.4) (2026-12-20)
 
 
