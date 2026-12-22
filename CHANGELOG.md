@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.210.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.209.0...v1.210.0) (2026-12-22)
+
+
+### Features
+
+* **hermes:** record one standing access fault as an incident ([#945](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/945)) ([b8be510](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b8be5102c18e2a200e6d12373d494fc1b5ddfdc9))
+
 ## [1.209.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.208.1...v1.209.0) (2026-12-22)
 
 
