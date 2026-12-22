@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/rule-tiers
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-22T13:43:45Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -20,9 +20,9 @@ source_history:
 
 # Rule tiers
 
-Every tool loads one core in every session: `AGENTS.md`, `soul.md`, `operating-core.md`, `public-disclosure.md` and
-this index. A trusted tool also gets the operator's role map, and each tool one short file of its own. Read an
-on-demand file when you begin its activity: `~/.agents/agentsmd/rules/on-demand/<name>`.
+Every tool loads one core in every session: `AGENTS.md`, `operating-core.md`, `public-disclosure.md` and this index. A
+trusted tool also gets the operator's role map, and each tool one short file of its own. Every tool except Claude Code
+gets `soul.md` too. Read an on-demand file when you begin its activity: `~/.agents/agentsmd/rules/on-demand/<name>`.
 
 | When you are… | Read |
 | --- | --- |

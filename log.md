@@ -4,6 +4,8 @@
 
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` turns one repeated fault in run data into one complete
   task for the coding queue.
+* **Feature (instructions)**: Shorten what Claude Code loads: the tone and evidence rules now stand in `soul.md`, which
+  every other tool loads, and `claude-code.md` holds four points.
 * **Fix (rules)**: Describe the merge sync in `git-flow.md`: no force-push, and the `develop` side of a conflict.
 * **Fix (rules)**: Name the `develop` side of a rebase correctly in `git-flow.md`.
 * **Feature (rules)**: Say how to resolve rebase conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
