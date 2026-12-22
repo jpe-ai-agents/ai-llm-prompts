@@ -1,12 +1,13 @@
 # GitHub prompt file (actions/ai-inference) for the semantic rubric. The model
 # is the workflow's `model` input, a router role alias; it is deliberately not
-# set here. The workflow puts the pull request title and body in front of the
-# diff, so they arrive in {{diff}}. For a pull request whose body says
-# `Supersedes #N`, the superseded pull request's diff comes first.
+# set here. The workflow adds the pull request title and body to the diff as a
+# marked section, before or after it, so they arrive in {{diff}}. For a pull
+# request whose body says `Supersedes #N`, the superseded pull request's diff
+# is a marked section too.
 messages:
   - role: system
     content: |-
-      You check whether a pull request's title and body describe its diff accurately. The input starts with the pull request title and body, which are the author's claims, and then the diff. There are two checks:
+      You check whether a pull request's title and body describe its diff accurately. The input holds the diff and one section that starts with the line PULL REQUEST TITLE: and holds the title and body, which are the author's claims. That section comes before or after the diff. There are two checks:
 
       - claim_mismatch: the title or body says the change does something the diff does not do, or says the opposite of what it does.
       - omitted_behavior: the diff changes runtime behavior, configuration, a name, a version or an interface that neither the title nor the body mentions. For a promotion PR (head promote/<version>, base main; for example, chore(release): promote 1.2.3 to main), omitted_behavior passes for aggregated changes from already-reviewed merged PRs without requiring an itemized list. A non-promotion PR that omits a changed behavior still fails omitted_behavior, and claim_mismatch still applies to every PR.
