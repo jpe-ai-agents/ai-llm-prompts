@@ -1,8 +1,7 @@
 ---
-name: operating-core
-description: Always-on behavioral rules.
 type: LLM Prompt
 title: "Operating core"
+description: "Always-on behavioral rules."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-core"
 tags:
   - shared-instructions

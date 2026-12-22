@@ -1,8 +1,7 @@
 ---
-name: rule-tiers
-description: Index of the on-demand rule tier.
 type: LLM Prompt
 title: "Rule tiers"
+description: "Index of the on-demand rule tier."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/rule-tiers"
 tags:
   - shared-instructions

@@ -1,8 +1,7 @@
 ---
-name: soul
-description: Identity, tone, default posture.
 type: LLM Prompt
 title: "Soul"
+description: "Identity, tone, default posture."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/soul"
 tags:
   - shared-instructions

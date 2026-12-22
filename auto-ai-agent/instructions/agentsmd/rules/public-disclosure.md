@@ -1,8 +1,7 @@
 ---
-name: public-disclosure
-description: Public/committed artifacts disclose the minimum.
 type: LLM Prompt
 title: "Public Disclosure"
+description: "Public/committed artifacts disclose the minimum."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/public-disclosure"
 tags:
   - shared-instructions
