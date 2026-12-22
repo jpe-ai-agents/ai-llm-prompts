@@ -3,6 +3,8 @@
 ## 2026-12-22
 
 * **Fix (hermes)**: The maintenance-window sweep names the reply format and shows one filled example.
+* **Fix (automation)**: The OpenHands ticket prompt writes its result comment without reading the task's comments, and
+  takes earlier comments from the dispatch comment.
 * **Fix (hermes)**: The Vikunja clerk repeats an empty search with single words, because its search text matches as one
   phrase.
 * **Feature (automation)**: The OpenHands ticket prompt takes the `repo:` line and an optional plan from the dispatch
