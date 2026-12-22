@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T15:40:00Z"
+timestamp: "2026-12-22T15:09:33Z"
 status: active
 consumers:
   - dryvist/nix-ai
