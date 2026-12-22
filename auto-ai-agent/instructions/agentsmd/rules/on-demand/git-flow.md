@@ -21,8 +21,8 @@ source_history:
 
 # Git flow
 
-[Git Town](https://www.git-town.com) starts, syncs and proposes branches. Global Nix-managed configuration
-merges the parent into a branch on a sync and only fast-forwards the perennial `main` and `develop`.
+[Git Town](https://www.git-town.com) starts, syncs and proposes branches. Its defaults apply;
+the global configuration only marks `main` and `develop` as perennial.
 
 ## Detect adoption first
 
