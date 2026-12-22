@@ -70,8 +70,8 @@ skills, agents, hooks).
 Slack gets only what the operator must act on and real deliverables: a PR ready for them, a change read back live, a
 report they asked for. Routine success, "started" and "still checking" are never posted. Post an unrecovered failure
 once and its end once. Send as the bot with `openbao-slack-creds send <channel> <text>` inside the Doppler wrapper;
-never send with a Slack MCP tool, and never post to an alert channel directly. Read `agent-notifications.md` before
-your first post.
+never send with a Slack MCP tool, and never post to an alert channel directly. Mention the
+operator only for big results. Read `agent-notifications.md` before your first post.
 
 ## Standing skills: run unasked
 

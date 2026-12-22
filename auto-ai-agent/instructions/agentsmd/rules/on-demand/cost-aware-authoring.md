@@ -43,8 +43,8 @@ harness setting. The levers, ranked by impact:
 Pick the file by role before writing. Identity, tone and posture: `soul.md`, nothing else. Behavior rules:
 `operating-core.md`. Routing and the workflow index: `AGENTS.md`. Activity-specific rules: `on-demand/`, listed in
 `rule-tiers.md`. No agent adds a rule, tool name, command, path or workflow to `soul.md`.
-What only one tool needs goes in its own file (`claude-code.md`, `codex.md`, `antigravity.md`, `local-model.md`), and no
-line stands in two of these layers. Agents that call a model API directly derive from `auto-ai-agent/autonomous-base.md`.
+What only one tool needs goes in its own file (`claude-code.md`, `codex.md`, `antigravity.md`, `local-model.md`). Codex and
+Antigravity share `guided.md`. No line stands in two of these layers. Agents that call a model API directly derive from `auto-ai-agent/autonomous-base.md`.
 
 ## Sessions
 
