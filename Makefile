@@ -252,7 +252,7 @@ acceptance-sets:
 				unset ASK_AGENT_CALLER ASK_AGENT_TOKEN; \
 			else \
 				case "$$suite" in \
-					youtrack-clerk|zammad-clerk) ASK_AGENT_CALLER=claude-code; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_WORKSTATION:-$${ASK_AGENT_TOKEN:-}}" ;; \
+					youtrack-clerk|zammad-clerk|semaphore-converge) ASK_AGENT_CALLER=claude-code; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_WORKSTATION:-$${ASK_AGENT_TOKEN:-}}" ;; \
 					*) ASK_AGENT_CALLER=evals; ASK_AGENT_TOKEN="$${ASK_AGENT_TOKEN_EVALS:-$${ASK_AGENT_TOKEN:-}}" ;; \
 				esac; \
 				: "$${ASK_AGENT_TOKEN:?a caller token is required for $$suite}"; \
