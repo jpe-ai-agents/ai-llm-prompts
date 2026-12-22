@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` also fits run data that names a component, a script or a
+  setting instead of a role and a task.
 * **Fix (automation)**: Give the OpenHands review guide an order of work (touched files, findings, one confirming read
   each, submit) and a rule for a summarized context.
 * **Fix (instructions)**: Stop hiding eight skills by bare name in `skill-overrides.json`, so that Claude lists them in a
