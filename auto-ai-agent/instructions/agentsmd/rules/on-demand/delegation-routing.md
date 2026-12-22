@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-22T15:40:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -18,8 +18,9 @@ source_history:
 ---
 # Delegation routing
 
-**Binding and canonical.** The lead only orchestrates, decides, reviews and integrates/merges;
-delegate all executable work. Dispatch independent packets together and keep long-lived workers busy
+**Binding and canonical.** The lead orchestrates, decides, reviews and integrates/merges. Delegate
+bulk reads, test runs and everything bigger than a handful of tool calls; make a small edit yourself when handing it
+over costs more than doing it. Dispatch independent packets together and keep long-lived workers busy
 ([fleet-utilization.md](fleet-utilization.md)). Other rules, skills, agents and briefs
 reference this routing, never restate it. Use event/background waits, never progress polling.
 Milestone reports: at most 25 lines, including evidence and blockers.

@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T13:43:54Z"
+timestamp: "2026-12-22T15:40:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -56,7 +56,7 @@ model API directly derive from `auto-ai-agent/autonomous-base.md`.
 
 ## Orchestrator vs single model
 
-The lead orchestrates only under [AGENTS.md](../../../AGENTS.md). Launch independent, ready packets in parallel;
+The lead follows [delegation-routing.md](delegation-routing.md). Launch independent, ready packets in parallel;
 sequence dependencies and same-file work. If spawning fails, report the blocker and follow the delegation
 ladder; do not silently switch the lead to implementation. Keep milestone reports within its output budget.
 
