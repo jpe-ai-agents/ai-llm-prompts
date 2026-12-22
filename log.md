@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Fix (automation)**: Let the semantic review prompt list every gap of a check in one verdict instead of one gap per
+  review.
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` turns one repeated fault in run data into one complete
   task for the coding queue.
 * **Feature (instructions)**: Shorten what Claude Code loads: the tone and evidence rules now stand in `soul.md`, which
