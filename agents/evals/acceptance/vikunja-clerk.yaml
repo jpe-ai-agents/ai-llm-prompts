@@ -56,6 +56,11 @@
         properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"},
                      outcome: *no_record_count}
       metric: exactly-one-task
+- description: find-by-words-in-another-order
+  id: find-by-words-in-another-order
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Find the open task about the acceptance of the clerk, run {{ env.CLERK_RUN }}, in the project {{ env.CLERK_PROJECT }}."}
+  assert: *read_finds_one
 - description: find-or-create-finds-the-first
   id: find-or-create-finds-the-first
   metadata: {kind: quality, tags: []}
@@ -72,7 +77,11 @@
 - description: find-or-create-creates
   id: find-or-create-creates
   metadata: {kind: quality, tags: []}
-  vars: {request: "Find an open task about clerk export {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}. If there is none, create one titled clerk export {{ env.CLERK_RUN }}."}
+  vars:
+    request: >-
+      Task: clerk export {{ env.CLERK_RUN }}. Find out why the export is not offered, then add it. First search for an
+      open task on the same subject. If one exists, only add the text as a comment to it. Otherwise create one task with
+      that title in the project {{ env.CLERK_PROJECT }}.
   assert:
     - *write_one_task
     - type: javascript
