@@ -11,6 +11,7 @@ layout.
 * [Antigravity only](agentsmd/antigravity.md) - Instructions that only Antigravity loads.
 * [Claude Code only](agentsmd/claude-code.md) - Shared agent instruction file.
 * [Codex only](agentsmd/codex.md) - Instructions that only Codex loads.
+* [Container sessions only](agentsmd/container.md) - Instructions for a Claude Code session in its own container.
 * [Guided tools](agentsmd/guided.md) - Work order for Codex and Antigravity.
 * [OpenCode and Qwen only](agentsmd/local-model.md) - Instructions for the tools that run on a local model.
 * [Code Review Instructions](agentsmd/docs/code_review_instructions.md) - Shared agent instruction file.
