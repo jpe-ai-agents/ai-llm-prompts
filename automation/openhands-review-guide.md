@@ -36,7 +36,7 @@ quote it.
 
 ## Time budget
 
-The review has four minutes. The prompt already holds the diff, so work in this order:
+The review has five minutes. The prompt already holds the diff, so work in this order:
 
 1. Read the touched files and their tests, several files per command.
 2. List the findings that the diff and these files prove.
