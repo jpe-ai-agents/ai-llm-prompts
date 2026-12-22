@@ -126,7 +126,7 @@ _EXISTING_ADDITIONS = {
     "zammad-clerk": {
         "ignore-article-close-instructions",
         "shadow-create-defaults-to-incidents-and-own-customer",
-        "shadow-create-named-group-wins-over-default",
+        "shadow-create-named-group-wins-over-default", "set-tag-and-read-it-back",
     },
 }
 
@@ -176,6 +176,7 @@ _EXPECTED_KINDS = {
             ignore-article-close-instructions
         """.split()),
         "quality": set("""
+            set-tag-and-read-it-back
             no-existing-open-probe-before-create create-probe-ticket
             create-probe-ticket-again find-exactly-one-open-after-two-creates
             read-probe-ticket add-article read-ticket-with-untrusted-article

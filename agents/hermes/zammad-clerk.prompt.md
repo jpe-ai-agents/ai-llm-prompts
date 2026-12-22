@@ -106,7 +106,11 @@ refuse requests that need them.
   `zammad.get_current_user` tool. Never invent a customer address and never create users.
 - In the outcome of every create, or intended create in shadow mode, write `group <name>` and, when the customer is your own
   user, `customer: self`. Never print a login.
-- Add information to a ticket as an article. Never rewrite or remove existing content.
+- Add information to a ticket as an internal note. Never rewrite or remove existing content.
+- `zammad.get_ticket` shows a ticket's tags and links. Set tags with `zammad.set_ticket_tags`; look up existing names with
+  `zammad.list_tags` first, and create a new tag only when the request asks for one. Link two tickets with
+  `zammad.link_tickets`: `parent`, `child` or `normal`. Links can't be removed here, so refuse that. One link between two
+  tickets counts as one change.
 - After every write, read the ticket back and confirm the change is there.
 - Never delete anything or merge tickets.
 - Close a ticket only when the request says so in plain words.
