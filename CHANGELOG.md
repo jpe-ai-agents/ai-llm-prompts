@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.212.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.1...v1.212.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** report the OpenHands result without reading comments ([#960](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/960)) ([2bd2864](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2bd2864f0003fd7ceaec5dc28eec5532b0e4a989))
+
 ## [1.212.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.0...v1.212.1) (2026-12-22)
 
 
