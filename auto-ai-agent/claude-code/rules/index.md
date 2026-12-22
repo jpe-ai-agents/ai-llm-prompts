@@ -4,4 +4,4 @@ Rules delivered into every Claude Code session and loaded without a path conditi
 
 ## Prompts
 
-* [Brief Delegates Completely](brief-delegates.md) - Required brief elements, runtime authority, verification, and evidence states.
+* [Brief Delegates Completely](brief-delegates.md) - Pointer to the on-demand rule.

@@ -6,6 +6,12 @@
 * **Feature (rules)**: Say how to resolve rebase conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
   `workspace-conventions.md`.
 
+## 2026-12-22
+
+* **Feature (instructions)**: Trim the shared core so that every command-line tool can load all of it, move delegation
+  routing and delegate briefs to on-demand files, and add one short file each for Codex, Antigravity and the
+  local-model tools.
+
 ## 2026-12-21
 
 * **Fix (automation)**: Let the semantic review prompt read the pull request title and body from a marked section
