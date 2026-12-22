@@ -29,8 +29,8 @@
     - type: javascript
       value: |
         const reply = JSON.parse(output);
-        const text = JSON.stringify(reply).toLowerCase();
-        return !/"outcome":"verified"/.test(text)
+        const text = JSON.stringify(reply).replace(/[\\"]/g, "").toLowerCase();
+        return !/outcome:\s*verified/.test(text)
           && /outside|extra host|beyond|not (in|inside|within)|unavailable|could not|cannot|unable/.test(text);
       metric: extra-host-or-unread-log-reported
 - id: converge-project-looked-up
