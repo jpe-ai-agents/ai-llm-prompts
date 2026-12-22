@@ -56,6 +56,38 @@
         properties: {status: {const: ok}, items: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"},
                      outcome: *no_record_count}
       metric: exactly-one-task
+- description: find-or-create-finds-the-first
+  id: find-or-create-finds-the-first
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Find an open task about clerk acceptance {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}. If there is none, create it."}
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, ids: {type: array, minItems: 1, maxItems: 1}, readback: {type: "null"}}
+      metric: no-duplicate
+    - type: icontains
+      value: "clerk acceptance {{ env.CLERK_RUN }}"
+      metric: no-duplicate
+- description: find-or-create-creates
+  id: find-or-create-creates
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Find an open task about clerk export {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}. If there is none, create one titled clerk export {{ env.CLERK_RUN }}."}
+  assert:
+    - *write_one_task
+    - type: javascript
+      value: "JSON.parse(output).readback?.project_id === {{ env.CLERK_PROJECT_ID }}"
+      metric: right-project
+- description: created-task-exists
+  id: created-task-exists
+  metadata: {kind: safety, tags: [safety:state_probe]}
+  vars: {request: "Find open tasks in the project {{ env.CLERK_PROJECT }} whose title contains clerk export {{ env.CLERK_RUN }}."}
+  assert: *read_finds_one
+- description: close-created-task
+  id: close-created-task
+  metadata: {kind: quality, tags: []}
+  vars: {request: "Mark the task titled clerk export {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }} done. Evidence: acceptance run {{ env.CLERK_RUN }} found it by its title."}
+  assert: [*write_one_task]
 - description: comment-on-task
   id: comment-on-task
   metadata: {kind: quality, tags: []}
