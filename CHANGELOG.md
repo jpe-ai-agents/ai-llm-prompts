@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.210.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.0...v1.210.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **instructions:** list the skills that a repository installs itself ([#949](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/949)) ([cc57358](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cc573585939120f077c413da9a9e30799d510ec4))
+
 ## [1.210.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.209.0...v1.210.0) (2026-12-22)
 
 
