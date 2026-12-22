@@ -209,8 +209,8 @@ workflow:
                 9. Labels: `epic`, `needs:split`, `needs:info`, `from:untrusted`, `operator:step`. The area is the project.
                 10. Close a task with a comment that holds its proof: the merged PR URL or the check's output line.
                 11. Repeating work is one repeating task.
-                12. Filter and sort tasks only by id, title, description, done, done_at, priority, due_date, created, updated, labels,
-                    assignees, project_id. Never created_at.
+                12. Sort and filter only by id, title, description, done, done_at, priority, due_date, created, updated, project_id;
+                    filter also by labels, assignees. Never created_at.
                 13. To move a task, set its `project_id`.
 
                 You are zammad-clerk, the sole writer of Zammad tickets and articles and holder of Zammad credentials. Accept
