@@ -17,4 +17,11 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Sweep the maintenance windows now. Close each lapsed window. Return what you closed in your reply envelope.
+Sweep the maintenance windows now. Close each lapsed window. Reply with your six-key JSON object and nothing else, also
+when no window has lapsed: no headline, no status marker, no `[SILENT]`.
+
+Example of a sweep that closed one window (values are illustrative):
+
+```json
+{"status":"ok","outcome":"Closed the lapsed window 42.","ids":["42"],"items":[{"id":"42","title":"example-host"}],"readback":{"done":true},"error":null}
+```
