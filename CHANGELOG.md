@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.212.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.0...v1.212.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **hermes:** let the Vikunja clerk repeat an empty search with single words ([#958](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/958)) ([1a6f172](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1a6f1724767c2956106beb193b45aa55bb302fb7))
+
 ## [1.212.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.211.0...v1.212.0) (2026-12-22)
 
 
