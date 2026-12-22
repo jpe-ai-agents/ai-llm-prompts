@@ -1,13 +1,12 @@
 ---
-name: rule-tiers
-description: Index of the on-demand rule tier.
 type: LLM Prompt
 title: "Rule tiers"
+description: "Index of the on-demand rule tier."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/rule-tiers"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-22T03:07:43Z"
+timestamp: "2026-12-22T14:30:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -21,10 +20,9 @@ source_history:
 
 # Rule tiers
 
-`AGENTS.md`, `soul.md`, `operating-core.md`, `public-disclosure.md`, `agent-notifications.md` and this index load
-every session. Other rules load by `paths:` or this activity index. Roles: `soul.md` is identity and tone only;
-behavior rules go in `operating-core.md`; routing goes in `AGENTS.md`. Read the relevant on-demand file when you
-begin that activity.
+Every tool loads one core in every session: `AGENTS.md`, `soul.md`, `operating-core.md`, `public-disclosure.md` and
+this index. A trusted tool also gets the operator's role map, and each tool one short file of its own. Read an
+on-demand file when you begin its activity: `~/.agents/agentsmd/rules/on-demand/<name>`.
 
 | When you are… | Read |
 | --- | --- |
@@ -34,8 +32,10 @@ begin that activity.
 | Claiming a shared resource | `session-coordination.md` |
 | Spawning subagents | `subagent-resilience.md` |
 | Configuring deterministic recurring work | `loop-cadence.md` |
-| Delegating, or acting after a denial | `delegation-trust.md` |
-| Invoking another model or CLI | `model-delegation.md` for invocation; routing is in `AGENTS.md` |
+| Delegating for the first time in a session | `delegation-routing.md`, `brief-delegates.md` |
+| Acting after a denial, or trusting a delegate's result | `delegation-trust.md` |
+| Invoking another model or CLI | `model-delegation.md` |
+| Posting to Slack or paging | `../agent-notifications.md` |
 | Orchestrating worker sessions | `fleet-utilization.md` |
 | Running multi-repo work as a Claude project, or working as a project thread | `claude-projects.md` |
 | Running a `/skill` | `skill-execution-integrity.md` |
@@ -50,8 +50,7 @@ begin that activity.
 | Editing renovate config | `dependency-automation.md` |
 | Reading logs | `log-platform.md` |
 | Authoring a skill, rule, hook, agent, or harness setting | `cost-aware-authoring.md` |
-| Building or evaluating agents, skills, tools, or platform integrations | `agent-standards.md`, `agent-standards-platform.md`, and their source files: `agent-standards-sources.md`, `agent-standards-anthropic-sources.md`, `agent-standards-openai-sources.md`, `agent-standards-ecosystem-sources.md`, `agent-standards-platform-sources.md` |
+| Building or evaluating agents, skills, tools, or platform integrations | `agent-standards.md`, `agent-standards-platform.md` and the source files they name |
 | Designing an agent, prompt, job or routing rule that calls a local model | `local-llm-cache.md` |
-| Merging a change to behavior, config, a name, a version, or an endpoint in any repo | the private documentation source's `docs-sync` skill — find the pages that name the changed repo or file and bring them back in line in the same session |
 
 Machine-specific instructions: the operator's private skills.

@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-10-18T08:44:13-04:00"
+timestamp: "2026-12-22T14:30:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -43,6 +43,12 @@ not the improvisation.
   retry; a *storming* scheduler is gated, a *failed* run is not.
 - **Pick the interval from the probed system,** not from zero: a poller may
   never fire faster than the watched state can change.
+
+## Start times
+
+Nothing starts exactly on :00, :15, :30 or :45. With native skew, keep the nominal time: systemd `RandomizedDelaySec`
+with `FixedRandomDelay=true`, or Splunk `allow_skew`. Without it (cron, Proxmox jobs, GitHub Actions), set an odd
+minute. Keep the skew inside the job's window.
 
 ## Snippet (bash, reusable)
 

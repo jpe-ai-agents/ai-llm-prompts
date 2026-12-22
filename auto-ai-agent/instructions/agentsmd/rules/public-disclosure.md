@@ -1,13 +1,12 @@
 ---
-name: public-disclosure
-description: Public/committed artifacts disclose the minimum.
 type: LLM Prompt
 title: "Public Disclosure"
+description: "Public/committed artifacts disclose the minimum."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/public-disclosure"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-15T03:40:00Z"
+timestamp: "2026-12-22T14:30:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -21,32 +20,17 @@ source_history:
 
 # Public Disclosure
 
-A public, git-committed artifact (file content, commit messages, PR/issue titles/bodies) is published forever:
-search-indexed, archived, cross-referenced. A PR description on a public repo is committed text, not a private
-note to the reviewer.
+Anything committed to a public repository or written in its PRs, issues and commit messages is published forever.
 
-**State what, never unpublished specifics.** Committed text states what the code does now — never roadmap or
-hardware/vendor names for a swappable backend. Rationale appears only as a pull request's objective and approach
-(what was chosen, what was considered), in public-safe terms: never an incident, weakness or topology detail.
-Use a capability-neutral name (a role, not a make/model) reached by a stable identifier. A tool evaluation the
-user explicitly asked for is fine — factual, about the tool, not the surrounding infra.
-
-**Minimum topology disclosure.** Never characterize a private system's topology — hosts, addresses, ports, data
-flows, what depends on what — nor gesture at one ("the internal data repo"). The bare product/tool name is fine
-where routing/clarity needs it. Topology is as sensitive as a literal secret. Environment-specific identity
-goes behind a variable sourced from the runtime secret store — the committed reference is only the variable
-name. Avoid naming an individual lower-trust/self-hosted component when a whole-system description suffices.
-Claude project settings and memory follow this rule too: `claude-projects.md`.
-
-**Documentation: private source only, never straight to public.** All AI-authored documentation goes to the
-private documentation source; an agent never classifies content as public/private and never writes to the
-public docs site directly — the publisher projection alone turns private source into a generated public-docs
-PR. When a change lands in any repo, update the pages that describe it in the private source in the same
-session (its `docs-sync` skill does this). The private source may record sensitive facts; it never carries a
-raw live secret, private key, or recovery code — those live only in the secret store.
-For what belongs in docs, see [Documentation scope](on-demand/okf.md#documentation-scope).
-
-**Describe scrubs in categories, not mappings.** A sanitization sweep's PR/commit names the **category**
-removed ("real hostnames → placeholders"), never the **real-value → placeholder mapping**
-("`prod-db-3` → `db-example`") — that re-leaks what was scrubbed. Same for verification: "zero real values
-remain" is fine; the grep pattern used is not.
+- **State what, never unpublished specifics.** Say what the code does now. Never a roadmap, or the hardware or vendor
+  behind a swappable backend. Rationale appears only as a PR's objective and approach, never as an incident, weakness
+  or topology detail. An evaluation the user asked for is fine when it is about the tool alone.
+- **Never describe a private system's topology**: hosts, addresses, ports, data flows, what depends on what, or a hint
+  such as "the internal data repo". Use a role name, not a make or model; a bare product name is
+  fine where the text needs it. Environment-specific identity stays behind
+  a variable from the secret store; the committed text holds only the variable's name.
+- **Documentation goes to the private source only.** Never write to the public docs site or classify content as public
+  yourself; the publisher does that. When a change lands, update the pages that describe it in the same session with
+  the private source's `docs-sync` skill. The source never holds a raw secret, private key or recovery code.
+- **Describe a scrub by category, never by mapping.** "Real hostnames → placeholders" is fine; the real value, the
+  pair or the search pattern leaks it again.

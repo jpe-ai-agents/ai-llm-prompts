@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-26T20:24:51Z"
+timestamp: "2026-12-22T14:30:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -87,6 +87,10 @@ caller and every template repository. Never patch one repo and leave the class a
 - **Every source-of-truth question has a metric.** A decommissioned thing emits a positive signal; silence is not
   proof.
 - **No required check depends on a single external service without a named fallback.**
+
+## Changing a workflow
+
+Test the change by dispatch from its branch, and release it once it works.
 
 ## When a CI failure appears
 

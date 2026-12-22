@@ -5,6 +5,9 @@
 * **Fix (rules)**: Name the `develop` side of a rebase correctly in `git-flow.md`.
 * **Feature (rules)**: Say how to resolve rebase conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
   `workspace-conventions.md`.
+* **Feature (instructions)**: Trim the shared core so that every command-line tool can load all of it, move delegation
+  routing and delegate briefs to on-demand files, and add one short file each for Codex, Antigravity and the
+  local-model tools, plus one work order that Codex and Antigravity share.
 
 ## 2026-12-21
 

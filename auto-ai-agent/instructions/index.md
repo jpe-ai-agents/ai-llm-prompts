@@ -8,7 +8,11 @@ layout.
 
 * [AI Agents Configuration](AGENTS.md) - Shared agent instruction file.
 * [AI Agents Configuration](CLAUDE.md) - Shared agent instruction file.
+* [Antigravity only](agentsmd/antigravity.md) - Instructions that only Antigravity loads.
 * [Claude Code only](agentsmd/claude-code.md) - Shared agent instruction file.
+* [Codex only](agentsmd/codex.md) - Instructions that only Codex loads.
+* [Guided tools](agentsmd/guided.md) - Work order for Codex and Antigravity.
+* [OpenCode and Qwen only](agentsmd/local-model.md) - Instructions for the tools that run on a local model.
 * [Code Review Instructions](agentsmd/docs/code_review_instructions.md) - Shared agent instruction file.
 * [Issue Resolver](agentsmd/docs/issue-resolver.md) - Shared agent instruction file.
 * [Permission System](agentsmd/docs/permission-system.md) - Shared agent instruction file.
@@ -22,11 +26,13 @@ layout.
 * [Agent authoring standards sources](agentsmd/rules/on-demand/agent-standards-sources.md) - Dated authoring source table.
 * [Platform integration building standards](agentsmd/rules/on-demand/agent-standards-platform.md) - Dify and LiteLLM rules f–g.
 * [Platform integration standards sources](agentsmd/rules/on-demand/agent-standards-platform-sources.md) - Dated platform source table.
+* [Brief delegates completely](agentsmd/rules/on-demand/brief-delegates.md) - What every delegate brief states.
 * [CI Resilience](agentsmd/rules/on-demand/ci-resilience.md) - Shared agent instruction file.
 * [Claude Projects](agentsmd/rules/on-demand/claude-projects.md) - Shared agent instruction file.
 * [Cost-aware authoring](agentsmd/rules/on-demand/cost-aware-authoring.md) - Shared agent instruction file.
 * [Data pipeline](agentsmd/rules/on-demand/data-pipeline.md) - Shared agent instruction file.
 * [Delegation Trust](agentsmd/rules/on-demand/delegation-trust.md) - Shared agent instruction file.
+* [Delegation routing](agentsmd/rules/on-demand/delegation-routing.md) - Who may take delegated work, and the tags that place it.
 * [Dependency automation](agentsmd/rules/on-demand/dependency-automation.md) - Shared agent instruction file.
 * [Fleet utilization](agentsmd/rules/on-demand/fleet-utilization.md) - Shared agent instruction file.
 * [Git flow](agentsmd/rules/on-demand/git-flow.md) - Shared agent instruction file.
