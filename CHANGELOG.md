@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.208.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.207.0...v1.208.0) (2026-12-22)
+
+
+### Features
+
+* **instructions:** give Claude Code only what it needs ([#939](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/939)) ([99113f3](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/99113f3b01e6afd65ff9a0e477ebeb2462f6d00c))
+
 ## [1.207.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.206.0...v1.207.0) (2026-12-22)
 
 
