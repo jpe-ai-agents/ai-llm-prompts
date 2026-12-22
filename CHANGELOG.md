@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.213.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.3...v1.213.0) (2026-12-22)
+
+
+### Features
+
+* **automation:** add the two prompts that list and prove semantic gaps ([#966](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/966)) ([e4cb042](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e4cb04257d76d28055bc25abc2245f3270162938))
+
 ## [1.212.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.2...v1.212.3) (2026-12-22)
 
 
