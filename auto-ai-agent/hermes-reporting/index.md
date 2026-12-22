@@ -15,6 +15,7 @@
 * [Hermes router capacity digest](../hermes-router-capacity-digest.md) - Daily router capacity metrics and changes against a recalled baseline.
 * [Hermes github cache stats](../hermes-github-cache-stats.md) - Read-only repository cache usage and churn threshold report.
 * [Hermes tracker report](../hermes-tracker-report.md) - Scheduled change-only summary of one tracker for one channel.
+* [Hermes access findings](../hermes-access-findings.md) - Scheduled search of secret-store audit data that files one standing access fault for its owner.
 * [Hermes code findings](../hermes-code-findings.md) - Scheduled search of run data that files one repeated fault as one coding task.
 
 ## Hourly stats assembly order
