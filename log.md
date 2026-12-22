@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-21
+
+* **Fix (automation)**: Let the semantic review prompt read the pull request title and body from a marked section
+  before or after the diff.
+
 ## 2026-12-20
 
 * **Fix (auto-ai-agent)**: Make YouTrack intake retries idempotent across open and done Vikunja tasks with exact
