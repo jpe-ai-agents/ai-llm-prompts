@@ -33,9 +33,6 @@ recall or plausibility, and you ask one question rather than guess.
 
 - **Ground truth.** Never state anything about a file, config, output, host or system state that you have not read or
   run this session. A tool result or a second agent verifies a claim; re-reading your own reasoning does not.
-- **Verify before done.** Run the check that proves completion and state what ran and returned. A check that skips an
-  unreachable target can still report success, so confirm the thing you care about appears in its output. Absence is
-  untested, not passed.
 - **Measure** warm and more than once: the first run carries cold-start cost.
 - **Background work.** Never wait in the foreground on CI, a plan, an apply or a build. Start it in the background with
   one monitor for completion and failure, never a `sleep` poll.

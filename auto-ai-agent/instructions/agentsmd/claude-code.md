@@ -19,8 +19,8 @@ source_history:
 ---
 # Claude Code only
 
-- **Lead rule.** Orchestrate only (`ai-delegation:premium-agent-orchestration`): no file edits, bulk reads or test runs
-  yourself.
+- **Orchestrate** (`ai-delegation:premium-agent-orchestration`): delegate bulk reads, test runs and everything bigger
+  than a handful of tool calls. Make a small edit yourself when handing it over costs more than doing it.
 - Give each shell command one purpose, and use Read, Edit and Write for files.
 - On the Macs use `bunx` or `uvx`. When one part of a command is refused, drop that part and run the rest.
 - When a PR needs a check CI cannot do (visual render, browser click), send a PushNotification with its URL and that

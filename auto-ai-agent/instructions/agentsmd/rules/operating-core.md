@@ -23,6 +23,9 @@ source_history:
 ## Conventions
 
 - **Check system state with monitoring first; follow the `monitoring-first` skill before direct shell probes.**
+- **Verify before done.** Run the check that proves completion and state what ran and returned. A check that skips an
+  unreachable target can still report success, so confirm the thing you care about appears in its output. Absence is
+  untested, not passed.
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
 - **Code comments** say only what the code does and why, in the present tense. Never the past or a plan.
 
