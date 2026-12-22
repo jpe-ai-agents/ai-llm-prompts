@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Feature (automation)**: The OpenHands ticket prompt takes the `repo:` line and an optional plan from the dispatch
+  comment.
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` also fits run data that names a component, a script or a
   setting instead of a role and a task.
 * **Fix (automation)**: Give the OpenHands review guide an order of work (touched files, findings, one confirming read
