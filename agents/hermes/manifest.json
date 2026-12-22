@@ -184,7 +184,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.prompt.md",
-    "sha256": "7aaf76f5832ea137a9da776a4c28e929ba8369d76b33429b03e9a829d6efeb0c",
+    "sha256": "968529f79b561be7155f0eafd92ff516fe81dd62d042e25e0c2c1383775235bd",
     "tools": [
       "tasks_list",
       "tasks_read",

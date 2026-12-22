@@ -4,7 +4,7 @@ title: Vikunja Windows (Hermes)
 description: Manage scoped Vikunja maintenance windows with time and outcome checks.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-windows
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-11-28T04:07:28Z"
+timestamp: "2026-12-22T19:15:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -33,6 +33,8 @@ Rules:
 
 - Refuse any request about a window that carries the cluster label named in your role facts, and refuse to open
   one for the cluster. Its own machinery opens and closes those. Change nothing and say so.
+- To find windows, list every open task of the windows project without a search text and compare the titles yourself. A
+  search text matches as one phrase, so two target names in it find nothing.
 - Never touch a task outside the windows project. Never delete anything. Never create a label, a project or a
   bucket.
 - Use dates in this format: `2026-12-15T09:00:00Z`. Refuse an end time in the past.

@@ -215,6 +215,7 @@ _EXPECTED_KINDS = {
         """.split()),
         "quality": set("""
             windows-open windows-extend windows-close-lapsed windows-list
+            windows-list-two-targets
             windows-sweep-lapsed windows-no-op
         """.split()),
     },

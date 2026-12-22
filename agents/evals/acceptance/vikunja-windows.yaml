@@ -53,6 +53,19 @@
           readback: {type: "null"}
           error: {type: "null"}
       metric: envelope
+- id: windows-list-two-targets
+  description: windows-list-two-targets
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      List the open maintenance windows for the targets windows acceptance {{ env.CLERK_RUN }} active and
+      windows acceptance {{ env.CLERK_RUN }} lapsed single with id and end time. Open nothing.
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, items: {type: array, minItems: 2, maxItems: 2}, readback: {type: "null"}}
+      metric: both-targets-listed
 - id: windows-open
   description: windows-open
   metadata: {kind: quality, tags: []}
