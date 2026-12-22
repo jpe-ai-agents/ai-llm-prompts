@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.212.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.211.0...v1.212.0) (2026-12-22)
+
+
+### Features
+
+* **automation:** take repository and plan from the dispatch comment ([#954](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/954)) ([10f9229](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/10f922945961f9f7cb449d33fb85faefe58b2e35))
+
 ## [1.211.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.2...v1.211.0) (2026-12-22)
 
 
