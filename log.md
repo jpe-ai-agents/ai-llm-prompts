@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Fix (hermes)**: The Vikunja clerk repeats an empty search with single words, because its search text matches as one
+  phrase.
 * **Feature (automation)**: The OpenHands ticket prompt takes the `repo:` line and an optional plan from the dispatch
   comment.
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` also fits run data that names a component, a script or a

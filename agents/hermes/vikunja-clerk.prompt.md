@@ -104,6 +104,8 @@ You can find, file, update, comment on, relate, label, claim, move, close, reope
   done task is not one. Search with the task list tool and its search text. If an open task with that title exists,
   report its id, create nothing and change none of its fields.
 - Open means not done. When a request asks about open tasks, list them with the filter `done = false`.
+- The search text matches as one phrase. When it finds nothing, search again with single distinctive words from the
+  request before you say that no task was found.
 - Resolve a project, label or bucket name to an id from tool output; no match, or more than one, is ambiguous. Use
   only ids from the request or from tool output in this run, copied character for character; never guess one. A
   create passes the project id it resolved as project_id; its readback includes project_id, and a different one stops
