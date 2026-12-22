@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T01:23:38Z"
+timestamp: "2026-12-22T01:42:55Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -116,7 +116,7 @@ signal. This check applies to git-flow repos only; a trunk repo has no `develop`
 5. Hotfix exception: branch `hotfix/*` from `main` and merge its PR to `main` (merge commit, never squash),
    then merge a PR from the hotfix branch (never `main`) to `develop` with a merge commit.
 6. **Every change to `develop` requires a PR** — direct pushes fail ruleset checks
-   (`GH013: Repository rule violations`). Always branch and open a PR.
+   (`GH013: Repository rule violations`).
 7. **Merging**: The org `pr-automerge` workflow and the promotion workflow arm
    auto-merge. Agents never arm auto-merge; a draft holds a PR.
 
@@ -125,19 +125,16 @@ signal. This check applies to git-flow repos only; a trunk repo has no `develop`
 Only where the live ruleset requires the gate context, [review-gate.md](review-gate.md#exact-head-merge-contract)
 replaces the existing readiness/merge behavior. Otherwise keep item 7 and existing fast paths until the gate PR lands.
 
-## Bot-owned files in rebases and merges
+## Conflicts in a rebase
 
-release-please owns `CHANGELOG.md` and its manifest files. When a rebase or
-merge onto `develop` conflicts on a bot-owned file, always take the incoming
-`develop` side (`git checkout --theirs <file>` during rebase) — never
+release-please owns `CHANGELOG.md` and its manifest files. On a conflict there,
+take the `develop` side (`git checkout --ours <file>` during a rebase). Never
 hand-merge bot content, and never add a `merge=ours` gitattribute for it
 (that silently discards release history). Squash your own commits into one
 before rebasing across bot commits to cut the conflict surface.
 
-## Other conflicts
-
-Never assume the newer side is right. Read the commits behind both sides (`git log --merge -p <file>`), keep
-the intent of each, and rerun the checks that cover the file.
+In any other file, read the commits behind both sides and keep the intent of
+each. The newer side isn't always right.
 
 ## CI and automation on git-flow repos
 

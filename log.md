@@ -1,12 +1,13 @@
 # Change Log
 
-## 2026-12-21
+## 2026-12-22
 
 * **Fix (automation)**: Let the semantic review prompt read the pull request title and body from a marked section
   before or after the diff.
 
 ## 2026-12-21
 
+* **Fix (rules)**: Name the `develop` side of a rebase correctly in `git-flow.md`.
 * **Feature (rules)**: Say how to resolve merge conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
   `workspace-conventions.md`.
 
