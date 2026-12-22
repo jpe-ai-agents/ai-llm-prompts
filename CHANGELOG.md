@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.208.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.208.0...v1.208.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** list every gap in one semantic review ([#942](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/942)) ([e1b9aac](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e1b9aac6bc580fff75afaeb4a7f89ad72d5cc002))
+
 ## [1.208.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.207.0...v1.208.0) (2026-12-22)
 
 
