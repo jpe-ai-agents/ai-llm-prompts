@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-10-18T12:18:06-04:00"
+timestamp: "2026-12-22T01:23:38Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -47,6 +47,7 @@ direnv file that loads it. Tooling comes from that shell.
 Never install a tool with an ad-hoc package manager to get past a missing
 binary — add it to the flake, or run it from a throwaway shell. Reaching for a
 language package manager is how a machine acquires tools nothing declares.
+A `pip` or `pipx` install also points at a Nix store Python, so it breaks after the next garbage collection.
 
 ## A worktree per change
 

@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T19:59:26Z"
+timestamp: "2026-12-22T01:23:38Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -133,6 +133,11 @@ merge onto `develop` conflicts on a bot-owned file, always take the incoming
 hand-merge bot content, and never add a `merge=ours` gitattribute for it
 (that silently discards release history). Squash your own commits into one
 before rebasing across bot commits to cut the conflict surface.
+
+## Other conflicts
+
+Never assume the newer side is right. Read the commits behind both sides (`git log --merge -p <file>`), keep
+the intent of each, and rerun the checks that cover the file.
 
 ## CI and automation on git-flow repos
 
