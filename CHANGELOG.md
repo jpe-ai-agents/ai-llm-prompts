@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.206.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.205.0...v1.206.0) (2026-12-22)
+
+
+### Features
+
+* **instructions:** make one core that every tool can load ([#931](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/931)) ([ffe2d79](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ffe2d79234967f87601c43bc8950fd36732cd4e6))
+
 ## [1.205.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.6...v1.205.0) (2026-12-22)
 
 
