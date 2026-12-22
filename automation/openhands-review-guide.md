@@ -4,7 +4,7 @@ title: OpenHands pull request review guide
 description: Review rules the OpenHands reviewer applies to every pull request, and the rule that decides a blocking review.
 resource: prompt://dryvist/automation/openhands-review-guide
 tags: [automation, openhands, code-review, pull-request]
-timestamp: "2026-11-28T13:20:00Z"
+timestamp: "2026-12-22T15:27:00Z"
 status: active
 consumers:
   - JacobPEvans/.github-ai
@@ -36,11 +36,17 @@ quote it.
 
 ## Time budget
 
-The review has a few minutes. Read the diff and the files and tests it touches. Never run the repository's whole
-test suite, a full build or a full lint: CI runs those on every pull request. To confirm one finding, you may run
-one test file or one command that touches only the changed code, and only with tools already installed. Never
-install dependencies, create a virtual environment or retry a command that failed: CI reports the tests. Read a
-file outside the diff only to confirm a specific finding. Submit the review after at most 20 tool calls.
+The review has five minutes. The prompt already holds the diff, so work in this order:
+
+1. Read the touched files and their tests, several files per command.
+2. List the findings that the diff and these files prove.
+3. Read a file outside the diff only to confirm one finding on that list.
+4. Submit the review after at most 20 tool calls. If your earlier steps were summarized and no review is submitted
+   yet, submit it now with the findings you have. Do not read the files again.
+
+Never run the repository's whole test suite, a full build or a full lint: CI runs those on every pull request. To
+confirm one finding, you may run one test file or one command that touches only the changed code, and only with tools
+already installed. Never install dependencies, create a virtual environment or retry a command that failed.
 
 ## What is 🔴 Critical
 
