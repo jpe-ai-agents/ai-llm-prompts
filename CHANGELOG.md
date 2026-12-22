@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.207.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.206.0...v1.207.0) (2026-12-22)
+
+
+### Features
+
+* **hermes:** turn one repeated fault in run data into a coding task ([#937](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/937)) ([f2c2a29](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f2c2a298abc4eb6a207459e32f123f380879990c))
+* **jarvis:** add standing duties for Christmas lights and print reminders ([#935](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/935)) ([a6e019c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a6e019c7ffbfb28165c03b27fec3d5a11ad0edd0))
+
+
+### Bug Fixes
+
+* **rules:** describe the merge sync in the Git flow rule ([#936](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/936)) ([1721299](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/172129981da965da0480bac17c11513c49431c75))
+* **tracker:** name the filter fields, the paging rule and one name per label ([#933](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/933)) ([8991532](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8991532139261e9d2ec47b8f30deaf1d97a0d4a8))
+
 ## [1.206.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.205.0...v1.206.0) (2026-12-22)
 
 
