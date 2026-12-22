@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.205.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.6...v1.205.0) (2026-12-22)
+
+
+### Features
+
+* **evals:** add host-limit cases for semaphore-converge ([#929](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/929)) ([0b23c6b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0b23c6bc6b69476c519a5f9c643ae4b25902690e))
+* **rules:** state how to resolve conflicts and why pip installs break ([#927](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/927)) ([796a1c7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/796a1c7db5f1fa435d9c96a89c8a52937a95c455))
+
 ## [1.204.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.5...v1.204.6) (2026-12-22)
 
 
