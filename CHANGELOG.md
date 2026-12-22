@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.204.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.5...v1.204.6) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** accept the pull request text before or after the diff ([#928](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/928)) ([84dd085](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/84dd0858f5ecea14f7f87f6731d9cb8d97d2c7a8))
+
 ## [1.204.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.204.4...v1.204.5) (2026-12-21)
 
 
