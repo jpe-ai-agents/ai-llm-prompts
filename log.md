@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Feature (instructions)**: Add `container.md`, the short extra file for a Claude Code session that runs in its own
+  container.
 * **Fix (automation)**: Let the semantic review prompt list every gap of a check in one verdict instead of one gap per
   review.
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` turns one repeated fault in run data into one complete
