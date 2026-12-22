@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.212.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.2...v1.212.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **hermes:** name the reply format in the window sweep ([#962](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/962)) ([aaea63f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/aaea63f0d09c83f6f97444144b7ac800e6c00993))
+
 ## [1.212.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.1...v1.212.2) (2026-12-22)
 
 
