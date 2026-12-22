@@ -14,4 +14,4 @@ From the repository root, `make render-policy-prompts` regenerates the five `aut
 `make check-policy-prompts` renders into a temporary directory and compares every output byte with its committed copy.
 The existing CI command `make check-dify` and `make test` include this drift check.
 
-The docs-drift, repo-hygiene, and thread-triage prompt files remain standalone copies with their own output structures.
+The docs-drift, repo-hygiene, thread-triage, semantic-gaps, and semantic-proof prompt files remain standalone copies with their own output structures.
