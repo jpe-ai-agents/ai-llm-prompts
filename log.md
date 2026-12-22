@@ -3,7 +3,7 @@
 ## 2026-12-22
 
 * **Feature (hermes)**: `auto-ai-agent/hermes-access-findings.md` turns one standing access fault in the secret-store
-  audit data into one task for its owner.
+  audit data into one incident for its owner.
 * **Fix (automation)**: Let the semantic review prompt list every gap of a check in one verdict instead of one gap per
   review.
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` turns one repeated fault in run data into one complete
