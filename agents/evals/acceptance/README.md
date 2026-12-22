@@ -28,8 +28,10 @@ The authorization value includes its scheme, such as `Bearer`. The A2A configura
 | --- | --- |
 | `ASK_AGENT_URL` | The router address |
 | `ASK_AGENT_TOKEN_EVALS` | The evals caller, for the Vikunja suites |
-| `ASK_AGENT_TOKEN_WORKSTATION` | The workstation caller, for the YouTrack and Zammad suites |
+| `ASK_AGENT_TOKEN_WORKSTATION` | The workstation caller, for the YouTrack, Zammad and converge suites |
 | `ASK_AGENT_TOKEN` | The fallback when a caller token above is unset |
+| `CONVERGE_SCRIPT_TEMPLATE`, `CONVERGE_LIMIT` | The script template and host limit in the converge suite |
+| `CONVERGE_WIDE_TASK`, `CONVERGE_WIDE_LIMIT` | A finished task that ran on more hosts than its limit, and that limit |
 | `ACCEPTANCE_UNTRUSTED_TOKEN` | The untrusted caller case in the Vikunja clerk suite |
 | `ACCEPTANCE_SEED_URL`, `ACCEPTANCE_SEED_TOKEN` | Seeding the Vikunja suites, and reading the id of `CLERK_PROJECT` |
 | `YOUTRACK_SEED_URL`, `YOUTRACK_SEED_TOKEN` | The per-run tag in the YouTrack suite (see below) |
