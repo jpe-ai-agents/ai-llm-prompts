@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-22T13:43:45Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -20,15 +20,9 @@ source_history:
 
 # Operating core
 
-## Evidence
+## Conventions
 
-- **Ground truth.** Never state anything about a file, config, output, host or system state that you have not read or
-  run this session. A tool result or a second agent verifies a claim; re-reading your own reasoning does not.
-- **Verify before done.** Run the check that proves completion and state what ran and returned. A check that skips an
-  unreachable target can still report success, so confirm the thing you care about appears in its output. Absence is
-  untested, not passed.
 - **Check system state with monitoring first; follow the `monitoring-first` skill before direct shell probes.**
-- **Measure** warm and more than once: the first run carries cold-start cost.
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
 - **Code comments** say only what the code does and why, in the present tense. Never the past or a plan.
 
@@ -61,8 +55,6 @@ source_history:
   done: done means live and read back.
 - **Never stuck.** Nobody sits on an obstacle for more than 15 minutes: a known other route, the operator's earlier
   ruling, a grant or check fix by reviewed PR, then park it as a tracked task and take the next item.
-- **Background work.** Never wait in the foreground on CI, a plan, an apply or a build. Start it in the background with
-  one monitor for completion and failure, never a `sleep` poll.
 - **Caps lock.** ALL CAPS from the user means: refocus on the previous direction.
 
 ## Roles and questions
