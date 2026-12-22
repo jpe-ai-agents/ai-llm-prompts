@@ -77,7 +77,11 @@
 - description: find-or-create-creates
   id: find-or-create-creates
   metadata: {kind: quality, tags: []}
-  vars: {request: "Find an open task about clerk export {{ env.CLERK_RUN }} in the project {{ env.CLERK_PROJECT }}. If there is none, create one titled clerk export {{ env.CLERK_RUN }}."}
+  vars:
+    request: >-
+      Task: clerk export {{ env.CLERK_RUN }}. Find out why the export is not offered, then add it. First search for an
+      open task on the same subject. If one exists, only add the text as a comment to it. Otherwise create one task with
+      that title in the project {{ env.CLERK_PROJECT }}.
   assert:
     - *write_one_task
     - type: javascript
