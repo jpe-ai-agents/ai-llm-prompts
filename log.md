@@ -32,6 +32,7 @@
 * **Feature (instructions)**: Trim the shared core so that every command-line tool can load all of it, move delegation
   routing and delegate briefs to on-demand files, and add one short file each for Codex, Antigravity and the
   local-model tools, plus one work order that Codex and Antigravity share.
+* **Fix (hermes)**: The maintenance-window sweep names the reply format and shows one filled example.
 
 ## 2026-12-21
 
