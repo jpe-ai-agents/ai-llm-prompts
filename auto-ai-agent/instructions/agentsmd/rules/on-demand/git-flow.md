@@ -1,13 +1,13 @@
 ---
 name: git-flow
-description: Branching and merge model — develop is the default integration branch, main is production; squash into develop, merge commits only into main; atomic commits; Git Town starts and syncs branches by rebase
+description: Branching and merge model — develop is the default integration branch, main is production; squash into develop, merge commits only into main; atomic commits; Git Town starts and syncs branches
 type: LLM Prompt
 title: "Git flow"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/git-flow"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T01:42:55Z"
+timestamp: "2026-12-22T13:28:43Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -22,7 +22,7 @@ source_history:
 # Git flow
 
 [Git Town](https://www.git-town.com) starts, syncs and proposes branches. Global Nix-managed configuration
-uses rebase sync and perennial `main`/`develop`.
+merges the parent into a branch on a sync and only fast-forwards the perennial `main` and `develop`.
 
 ## Detect adoption first
 
@@ -125,13 +125,12 @@ signal. This check applies to git-flow repos only; a trunk repo has no `develop`
 Only where the live ruleset requires the gate context, [review-gate.md](review-gate.md#exact-head-merge-contract)
 replaces the existing readiness/merge behavior. Otherwise keep item 7 and existing fast paths until the gate PR lands.
 
-## Conflicts in a rebase
+## Conflicts in a sync
 
 release-please owns `CHANGELOG.md` and its manifest files. On a conflict there,
-take the `develop` side (`git checkout --ours <file>` during a rebase). Never
+take the `develop` side (`git checkout --theirs <file>` during the sync's merge). Never
 hand-merge bot content, and never add a `merge=ours` gitattribute for it
-(that silently discards release history). Squash your own commits into one
-before rebasing across bot commits to cut the conflict surface.
+(that silently discards release history).
 
 In any other file, read the commits behind both sides and keep the intent of
 each. The newer side isn't always right.
@@ -149,9 +148,8 @@ each. The newer side isn't always right.
 - **Start:** `git town hack <name>`. Never branch from a local `main` or
   `develop`; the agent hooks deny `checkout -b`, `switch -c` and a worktree add
   whose start point is not `origin/…`.
-- **Sync:** `git town sync` rebases the branch onto the fresh parent and
-  pushes with lease. Never merge the base into a PR branch: a merge commit
-  fails the org's Conventional Commit ruleset.
+- **Sync:** only with `git town sync`. It merges the fresh parent into the branch and pushes without force, so
+  a reviewed commit stays in the branch.
 - **Propose:** `git town propose` opens the PR against the parent.
 - **Hotfix:** `git worktree add --no-track -b hotfix/<name> <abs-path> origin/main`.
 - **Per-repo config:** a git-flow repo sets `git-town.main-branch=develop`
