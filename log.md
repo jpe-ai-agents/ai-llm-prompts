@@ -8,7 +8,7 @@
 ## 2026-12-21
 
 * **Fix (rules)**: Name the `develop` side of a rebase correctly in `git-flow.md`.
-* **Feature (rules)**: Say how to resolve merge conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
+* **Feature (rules)**: Say how to resolve rebase conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
   `workspace-conventions.md`.
 
 ## 2026-12-20
