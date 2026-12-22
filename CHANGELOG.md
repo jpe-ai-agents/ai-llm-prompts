@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.209.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.208.1...v1.209.0) (2026-12-22)
+
+
+### Features
+
+* **instructions:** add a file for container sessions ([#946](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/946)) ([cbd65c1](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cbd65c10f7df3bd3191f21c9fe6a57d78449f9a9))
+
 ## [1.208.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.208.0...v1.208.1) (2026-12-22)
 
 
