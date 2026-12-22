@@ -2,7 +2,6 @@
 
 ## 2026-12-22
 
-* **Fix (hermes)**: The maintenance-window sweep names the reply format and shows one filled example.
 * **Fix (automation)**: The OpenHands ticket prompt writes its result comment without reading the task's comments, and
   takes earlier comments from the dispatch comment.
 * **Fix (hermes)**: The Vikunja clerk repeats an empty search with single words, because its search text matches as one
@@ -33,6 +32,7 @@
 * **Feature (instructions)**: Trim the shared core so that every command-line tool can load all of it, move delegation
   routing and delegate briefs to on-demand files, and add one short file each for Codex, Antigravity and the
   local-model tools, plus one work order that Codex and Antigravity share.
+* **Fix (hermes)**: The maintenance-window sweep names the reply format and shows one filled example.
 
 ## 2026-12-21
 
