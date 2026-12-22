@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.213.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.0...v1.213.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** stop the leak rubric flagging public repository references ([#968](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/968)) ([6ba233c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6ba233ca9ba9f2f1e3eb2335a2fdaa5a923236e7))
+
 ## [1.213.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.3...v1.213.0) (2026-12-22)
 
 
