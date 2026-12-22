@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.211.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.2...v1.211.0) (2026-12-22)
+
+
+### Features
+
+* **hermes:** let the code findings prompt read any kind of run data ([#955](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/955)) ([1bfc2f2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1bfc2f2b2cdd5232ce0df12e71af70012cdac349))
+
 ## [1.210.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.1...v1.210.2) (2026-12-22)
 
 
