@@ -2,6 +2,9 @@
 
 ## 2026-12-22
 
+* **Fix (instructions)**: Stop hiding eight skills by bare name in `skill-overrides.json`, so that Claude lists them in a
+  repository that installs them itself.
+* **Fix (rules)**: Use one wording for what the lead does itself in `delegation-routing.md` and `cost-aware-authoring.md`.
 * **Feature (hermes)**: `auto-ai-agent/hermes-access-findings.md` turns one standing access fault in the secret-store
   audit data into one incident for its owner.
 * **Feature (instructions)**: Add `container.md`, the short extra file for a Claude Code session that runs in its own
