@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` turns one repeated fault in run data into one complete
+  task for the coding queue.
 * **Fix (rules)**: Describe the merge sync in `git-flow.md`: no force-push, and the `develop` side of a conflict.
 * **Fix (rules)**: Name the `develop` side of a rebase correctly in `git-flow.md`.
 * **Feature (rules)**: Say how to resolve rebase conflicts in `git-flow.md` and why `pip` and `pipx` installs break in
