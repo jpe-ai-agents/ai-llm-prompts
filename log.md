@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+* **Fix (automation)**: The leak rubric no longer flags a repository written as `owner/name` as a private host, or a
+  public repository used as a download source as internal topology.
 * **Fix (hermes)**: `vikunja-windows` finds windows by listing the open ones and comparing titles, because its search text
   matches as one phrase.
 * **Fix (automation)**: The OpenHands ticket prompt writes its result comment without reading the task's comments, and
