@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.217.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.216.0...v1.217.0) (2026-12-23)
+
+
+### Features
+
+* **hermes:** answer comments on the operator's action list ([#990](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/990)) ([bdc4842](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/bdc4842cc7076b9cf9be7293d37d8a190594fc26))
+
 ## [1.216.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.215.1...v1.216.0) (2026-12-23)
 
 
