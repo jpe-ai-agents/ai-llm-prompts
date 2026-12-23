@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.214.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.0...v1.214.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **acceptance:** run --teardown for every suite, even after a failed run ([#981](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/981)) ([beca1b7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/beca1b79cc2545186d7421c35e333bd5e6b7c4d6))
+
 ## [1.214.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.4...v1.214.0) (2026-12-23)
 
 
