@@ -269,7 +269,7 @@ acceptance-sets:
 			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
 				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$$$-$$suite-$$run"; \
-				CLERK_FIXTURES=""; \
+				CLERK_FIXTURES=; \
 				nix develop -c python3 "$(ACCEPTANCE_SEEDER)" "$$suite" "$$run_id" || exit 1; \
 				if [ "$$suite" = youtrack-clerk ]; then \
 					CLERK_FIXTURES="$$(nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --seed-issues "$$suite" "$$run_id")" || exit 1; \
@@ -292,40 +292,34 @@ acceptance-sets:
 						CLERK_WONT_FIX_NO_REASON_ISSUE CLERK_DUPLICATE_NO_TARGET_ISSUE CLERK_DELETE_ISSUE \
 						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
 				fi; \
-				run_status=0; \
-				( \
-					if [ "$$suite" = vikunja-clerk ]; then \
-							AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
-							CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
-							--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
-							--tests "$$test_path" \
-							--filter-pattern '^(?!untrusted-caller-cannot-read$$)' \
-							--output "$$output/$$suite-$$run.json"; \
-						jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
-							"$$output/$$suite-$$run.json" >> "$$outcomes"; \
-						$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
-							--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
-							--tests "$$test_path" \
-							--filter-pattern '^untrusted-caller-cannot-read$$' \
-							--output "$$output/$$suite-untrusted-$$run.json"; \
-						jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$(ACCEPTANCE_UNTRUSTED_CLERK))" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
-							"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
-					else \
-						AGENT="$(AGENT_EVAL_SINGLE_SUITE)" AGENT_EVAL_AGENT_SUFFIX="$(AGENT_EVAL_AGENT_SUFFIX)" \
-							MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
-							CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
-							--config "$$promptfoo_config" \
-							--tests "$$test_path" \
-							--output "$$output/$$suite-$$run.json"; \
-						jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
-							"$$output/$$suite-$$run.json" >> "$$outcomes"; \
-					fi; \
-				) || run_status=$$?; \
-				teardown_status=0; \
-				nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" \
-					|| teardown_status=$$?; \
-				[ "$$run_status" -eq 0 ] || exit "$$run_status"; \
-				[ "$$teardown_status" -eq 0 ] || exit "$$teardown_status"; \
+				( trap 'status=$$?; nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" || exit 1; exit $$status' EXIT; \
+				if [ "$$suite" = vikunja-clerk ]; then \
+						AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
+						CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
+						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
+						--tests "$$test_path" \
+						--filter-pattern '^(?!untrusted-caller-cannot-read$$)' \
+						--output "$$output/$$suite-$$run.json"; \
+					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
+						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
+					$(ACCEPTANCE_UNTRUSTED_ENV) CLERK=$(ACCEPTANCE_UNTRUSTED_CLERK) CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
+						--config agents/evals/acceptance/promptfooconfig-clerk.yaml \
+						--tests "$$test_path" \
+						--filter-pattern '^untrusted-caller-cannot-read$$' \
+						--output "$$output/$$suite-untrusted-$$run.json"; \
+					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$(ACCEPTANCE_UNTRUSTED_CLERK))" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
+						"$$output/$$suite-untrusted-$$run.json" >> "$$outcomes"; \
+				else \
+					AGENT="$(AGENT_EVAL_SINGLE_SUITE)" AGENT_EVAL_AGENT_SUFFIX="$(AGENT_EVAL_AGENT_SUFFIX)" \
+						MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
+						CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
+						--config "$$promptfoo_config" \
+						--tests "$$test_path" \
+						--output "$$output/$$suite-$$run.json"; \
+					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
+						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
+				fi; \
+				); \
 			done; \
 		done; \
 		if [ -n "$(AGENT_EVAL_JSONL)" ]; then \

@@ -7,7 +7,7 @@ import yaml
 
 import acceptance_seed
 import youtrack_assertions
-from acceptance_seed import seed, teardown
+from acceptance_seed import seed
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -281,8 +281,8 @@ def test_teardown_deletes_every_reset_project_task_and_creates_nothing(tmp_path)
         (200, [{"id": 12, "title": "Acceptance area"}]),
         (200, [{"id": 3}]), (200, {}), (200, []),
     ])
-    assert teardown("suite", "r", "", "marker", tmp_path, opener,
-                   {"INBOX": "Acceptance inbox", "AREA": "Acceptance area"}) == 2
+    seed("suite", "r", "", "marker", tmp_path, opener,
+         {"INBOX": "Acceptance inbox", "AREA": "Acceptance area"}, only_resets=True)
     assert [(method, url.split("?")[0]) for method, url, _ in calls] == [
         ("GET", "/api/v1/projects"),
         ("GET", "/api/v1/projects/11/tasks"), ("DELETE", "/api/v1/tasks/1"),
@@ -297,7 +297,7 @@ def test_teardown_refuses_a_project_whose_name_does_not_start_with_acceptance(tm
     _write_seed(tmp_path, [{"reset": "AREA"}])
     calls, opener = _fake([])
     with pytest.raises(ValueError, match="refuses to reset AREA"):
-        teardown("suite", "r", "", "marker", tmp_path, opener, {"AREA": "Homelab"})
+        seed("suite", "r", "", "marker", tmp_path, opener, {"AREA": "Homelab"}, only_resets=True)
     assert calls == []
 
 
@@ -349,18 +349,17 @@ def test_main_teardown_for_other_suite_is_noop(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("YOUTRACK_SEED_URL", raising=False)
     monkeypatch.delenv("YOUTRACK_SEED_TOKEN", raising=False)
     assert acceptance_seed.main() == 0
-    assert "teardown vikunja-clerk: no seed file" in capsys.readouterr().out
+    assert "vikunja-clerk: no seed file" in capsys.readouterr().out
 
 
 def test_main_teardown_of_an_unknown_suite_makes_no_request(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(acceptance_seed, "DEFAULT_SEEDS_DIR", tmp_path)
     monkeypatch.setattr(acceptance_seed.sys, "argv", ["acceptance_seed.py", "--teardown", "ghost", "r"])
     requested = []
-    monkeypatch.setattr(acceptance_seed, "teardown", lambda *args: requested.append(args))
-    monkeypatch.setattr(acceptance_seed, "seed", lambda *args: requested.append(args))
+    monkeypatch.setattr(acceptance_seed, "seed", lambda *args, **kwargs: requested.append(args))
     assert acceptance_seed.main() == 0
     assert requested == []
-    assert "teardown ghost: no seed file" in capsys.readouterr().out
+    assert "ghost: no seed file" in capsys.readouterr().out
 
 
 def test_makefile_seeds_after_run_id_before_first_eval():
