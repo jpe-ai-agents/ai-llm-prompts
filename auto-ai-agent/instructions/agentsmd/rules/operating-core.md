@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T13:43:45Z"
+timestamp: "2026-12-23T17:15:38Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -72,6 +72,12 @@ tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a p
 
 ## Laws for jobs and prompts
 
+- **Fast by default.** Before you add or change anything that downloads, builds, tests, deploys or calls a model, ask
+  how it can do less work. Take packages, images and collections from our caches or a prepared image. Never fetch or
+  build the same thing twice. Handle only what changed. Run independent parts at the same time, use the direct
+  connection, and set a time limit. Put an improvement at the highest level where it is true, so that every similar
+  repository gets it: shared workflow, shared check file, module default. Measure before and after, and write both
+  numbers in the pull request. Which cache serves what: the page "Caches" in the private docs.
 - **Cache prefix.** A predefined prompt for a local model puts static text first and per-run text last, in one block. No
   run-specific token goes in the static part: `local-llm-cache.md`.
 - **Schedules.** Nothing starts exactly on :00, :15, :30 or :45. Use the tool's native skew, or an odd minute if it has
