@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.213.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.2...v1.213.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** pass the model key to the shared repair workflow ([#973](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/973)) ([1b711e6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1b711e63631b68fb59bbee8b48a1360c9c861df6))
+
 ## [1.213.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.1...v1.213.2) (2026-12-23)
 
 
