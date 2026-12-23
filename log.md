@@ -6,6 +6,8 @@
   work on his board and proposes skill changes for approval.
 * **Fix (hermes)**: The Vikunja clerk filters by a label's id, read with `labels_list`, because Vikunja refuses a
   filter by the label's name, and `labels` is no value for `expand` because labels are always part of a task.
+* **Fix (hermes)**: `auto-ai-agent/hermes.md` calls a tool only when the answer needs its result, asks for a missing
+  value, declines a request that breaks a hard rule before any tool call, and calls a claim without evidence unverified.
 
 ## 2026-12-22
 
