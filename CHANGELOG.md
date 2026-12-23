@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.214.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.4...v1.214.0) (2026-12-23)
+
+
+### Features
+
+* **hermes:** point Jarvis's standing duties at his smart-home skills ([#979](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/979)) ([cd542df](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cd542df24c4a2599a3aa18c01385560c9e7cf835))
+
+
+### Bug Fixes
+
+* **hermes:** say when to call a tool, ask, decline or call a claim unverified ([#978](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/978)) ([65189e7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/65189e7ae06571a3c849bc747067f9a09fdb4f74))
+
 ## [1.213.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.3...v1.213.4) (2026-12-23)
 
 
