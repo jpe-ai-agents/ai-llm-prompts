@@ -41,7 +41,6 @@ in GitHub Actions on a GitHub App token — so it and the one fragment it includ
 * [Dependency Update Risk Review](ai-workflows-dep-review.md) - Advisory dependency-update risk review prompt.
 * [DRY Principles](ai-workflows-dry-principles-fragment.md) - Reusable code-simplification and duplication rules.
 * [Issue Analysis](ai-workflows-issue-analysis-fragment.md) - Reusable issue categorization and duplicate-detection rules.
-* [Issue Backlog Sweep](ai-workflows-issue-backlog-sweep.md) - Read-only issue-backlog triage prompt.
 * [Issue Hygiene](ai-workflows-issue-hygiene.md) - Issue duplicate and housekeeping analysis prompt.
 * [Issue Linker](ai-workflows-issue-linker.md) - PR-to-issue association and lifecycle prompt.
 * [Issue Auto-Resolver](ai-workflows-issue-resolver.md) - Prompt for implementing a minimal fix for one GitHub issue.
