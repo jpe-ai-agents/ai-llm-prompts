@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.218.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.217.1...v1.218.0) (2026-12-23)
+
+
+### Features
+
+* **rules:** name the deciding role operator ([#993](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/993)) ([284d599](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/284d59927574d7f1d050637c57702f9a4bc26343))
+
 ## [1.217.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.217.0...v1.217.1) (2026-12-23)
 
 
