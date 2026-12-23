@@ -30,6 +30,16 @@ already exists, or a value hard-coded for one consumer that should be a paramete
 These are not custom code: configuration of existing software, including a unit or schedule that a maintained package ships, a maintained tool's own plugin or module, and a test case
 that runs under the test framework the repository already uses. A new test runner, harness, or helper script is custom code.
 
+## Weakened checks
+
+The session that reads a pull request judges weakened checks itself, on every pull request, whatever the AI review
+says: a test, lint rule or CI check that can no longer catch a failure while the behavior it verifies stays, such as
+an added `failed_when: false`, `ignore_errors`, skip or `noqa`. Such a change is CHANGES. A check removed together
+with its feature is fine.
+
+An AI review without an answer is no verdict. Repeat it, at most three tries for one head; after the third the review
+stays open and red, and nobody merges the pull request on it.
+
 ## Who launches the review
 
 The review that feeds a merge gate is launched by a seat that did not author the head. Its verdict file carries
