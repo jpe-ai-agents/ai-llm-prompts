@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.217.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.217.0...v1.217.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **security-review:** put approvals by a person first ([#992](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/992)) ([dba2a75](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/dba2a7585b5dd7b6c80a41ae4cacbcb751764dd1))
+
 ## [1.217.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.216.0...v1.217.0) (2026-12-23)
 
 
