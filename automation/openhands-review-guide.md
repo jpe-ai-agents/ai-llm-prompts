@@ -4,7 +4,7 @@ title: OpenHands pull request review guide
 description: Review rules the OpenHands reviewer applies to every pull request, and the rule that decides a blocking review.
 resource: prompt://dryvist/automation/openhands-review-guide
 tags: [automation, openhands, code-review, pull-request]
-timestamp: "2026-12-22T15:27:00Z"
+timestamp: "2026-12-23T19:03:00Z"
 status: active
 consumers:
   - JacobPEvans/.github-ai
@@ -47,6 +47,15 @@ The review has five minutes. The prompt already holds the diff, so work in this 
 Never run the repository's whole test suite, a full build or a full lint: CI runs those on every pull request. To
 confirm one finding, you may run one test file or one command that touches only the changed code, and only with tools
 already installed. Never install dependencies, create a virtual environment or retry a command that failed.
+
+## Large pull request
+
+This section applies when the prompt marks at least one patch as omitted. It overrides every instruction to read all
+files or to check every caller.
+
+1. Review only the patches that the prompt shows. Do not open the files whose patch is omitted.
+2. Make at most 10 tool calls before you submit. Use them to confirm findings, not to look for more.
+3. Then submit the review. Start its body with `Partial review: this pull request is too large to read in full.`
 
 ## What is 🔴 Critical
 
