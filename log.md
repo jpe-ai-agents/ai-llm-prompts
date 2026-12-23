@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+* **Feature (hermes)**: `auto-ai-agent/hermes-slack-list-comments.md` answers each comment on the operator's action list
+  and hands it to the session that owns the row.
 * **Feature (hermes)**: Jarvis's standing duties name the smart-home skill that holds each procedure, and he tracks his own
   work on his board and proposes skill changes for approval.
 * **Fix (hermes)**: The Vikunja clerk filters by a label's id, read with `labels_list`, because Vikunja refuses a

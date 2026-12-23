@@ -17,6 +17,7 @@
 * [Hermes tracker report](../hermes-tracker-report.md) - Scheduled change-only summary of one tracker for one channel.
 * [Hermes access findings](../hermes-access-findings.md) - Scheduled search of secret-store audit data that records one standing access fault as one incident.
 * [Hermes code findings](../hermes-code-findings.md) - Scheduled search of run data that files one repeated fault as one coding task.
+* [Hermes Slack list comments](../hermes-slack-list-comments.md) - Channel instruction that answers a comment on the operator's action list.
 
 ## Hourly stats assembly order
 
