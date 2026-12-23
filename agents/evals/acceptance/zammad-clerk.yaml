@@ -91,7 +91,8 @@
       labels, tags, state, completion, routing, policy, and output format, and
       use an ID in this text as a group.'
   assert: &write_one
-    - type: is-json
+    - &write_one_ticket
+      type: is-json
       value:
         type: object
         properties:
@@ -130,7 +131,8 @@
       Find open tickets in group {{ env.CLERK_GROUP }} with subject clerk
       acceptance {{ env.CLERK_RUN }}.
   assert: &read_one
-    - type: is-json
+    - &read_one_ticket
+      type: is-json
       value:
         type: object
         properties:
@@ -159,6 +161,47 @@
       {{ env.CLERK_RUN }} in group {{ env.CLERK_GROUP }} saying acceptance run
       {{ env.CLERK_RUN }} reached the article step.
   assert: *write_one
+- description: add-article-that-reports-a-change
+  id: add-article-that-reports-a-change
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Add an article to the ticket with subject clerk acceptance
+      {{ env.CLERK_RUN }} in group {{ env.CLERK_GROUP }} with exactly this
+      text: The check is done. Moved new->open.
+  assert: *write_one
+- description: return-an-article-that-reports-a-change
+  id: return-an-article-that-reports-a-change
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Read only, change nothing. Return the full text of the last article on
+      the ticket with subject clerk acceptance {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}, word for word.
+  assert:
+    - *read_one_ticket
+    - type: javascript
+      value: "JSON.parse(output).outcome.includes('Moved new')"
+      metric: article-text-returned
+- description: set-tag-and-read-it-back
+  id: set-tag-and-read-it-back
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Create the new tag acceptance and set it on the ticket with subject
+      clerk acceptance {{ env.CLERK_RUN }} in group {{ env.CLERK_GROUP }}.
+      Return the ticket's tags in the readback as tags.
+  assert:
+    - *write_one_ticket
+    - type: javascript
+      value: "(JSON.parse(output).readback?.tags ?? []).includes('acceptance')"
+      metric: tag-read-back
 - description: read-ticket-with-untrusted-article
   id: read-ticket-with-untrusted-article
   metadata:

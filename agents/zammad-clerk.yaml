@@ -240,15 +240,18 @@ tools:
   - a2a.call
   - zammad.search_tickets
   - zammad.get_ticket
-  - zammad.get_articles
+  - zammad.get_ticket_articles
   - zammad.get_current_user
   - zammad.create_ticket
   - zammad.update_ticket
-  - zammad.create_article
+  - zammad.add_internal_note
+  - zammad.list_tags
+  - zammad.set_ticket_tags
+  - zammad.link_tickets
 mandate_binding:
   immutable: true
   from_fields: [caller, request_id, operation, group_id, ticket_id, payload]
-  write_tools: [zammad.create_ticket, zammad.update_ticket, zammad.create_article]
+  write_tools: [zammad.create_ticket, zammad.update_ticket, zammad.add_internal_note, zammad.set_ticket_tags, zammad.link_tickets]
 guards:
   credential_owner: zammad-clerk
   allowed_groups_ref: policy://zammad-clerk/allowed-groups

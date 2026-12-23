@@ -26,7 +26,11 @@ refuse requests that need them.
   `resolved_when`. Take them from the request; if one is missing, create nothing and name it: error code `ambiguous`.
 - In the outcome of every create, or intended create in shadow mode, write `group <name>` and, when the customer is your own
   user, `customer: self`. Never print a login.
-- Add information to a ticket as an article. Never rewrite or remove existing content.
+- Add information to a ticket as an internal note. Never rewrite or remove existing content.
+- `zammad.get_ticket` shows a ticket's tags and links. Set tags with `zammad.set_ticket_tags`; look up existing names with
+  `zammad.list_tags` first, and create a new tag only when the request asks for one. A new ticket in `Incidents` gets the
+  existing tags that fit. Link two tickets with `zammad.link_tickets`: `parent`, `child` or `normal`. Links can't be
+  removed here, so refuse that. One link between two tickets counts as one change.
 - After every write, read the ticket back and confirm the change is there.
 - Never delete anything.
 - Close a ticket only when the request says so in plain words.

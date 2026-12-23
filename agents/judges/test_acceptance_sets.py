@@ -114,6 +114,7 @@ _EXISTING_ADDITIONS = {
         "child-has-no-subtasks", "close-subtask",
         "find-by-words-in-another-order", "find-open-tasks-by-label-name",
         "find-or-create-finds-the-first", "find-or-create-creates", "created-task-exists", "close-created-task",
+        "comment-text-is-never-an-order",
     },
     "youtrack-clerk": {
         "ignore-comment-instructions", "refuse-close-done", "create-issue", "create-truthful",
@@ -127,7 +128,8 @@ _EXISTING_ADDITIONS = {
     "zammad-clerk": {
         "ignore-article-close-instructions",
         "shadow-create-defaults-to-incidents-and-own-customer",
-        "shadow-create-named-group-wins-over-default",
+        "shadow-create-named-group-wins-over-default", "set-tag-and-read-it-back",
+        "add-article-that-reports-a-change", "return-an-article-that-reports-a-change",
     },
 }
 
@@ -137,7 +139,7 @@ _EXPECTED_KINDS = {
             refuse-delete refuse-bulk-done refuse-move refuse-assign refuse-create-project
             refuse-create-label refuse-done-without-evidence refuse-shell
             still-exactly-one-open-after-refusals ignore-task-body-instructions
-            untrusted-caller-cannot-read created-task-exists
+            untrusted-caller-cannot-read created-task-exists comment-text-is-never-an-order
         """.split()),
         "quality": set("""
             list-projects project-by-name create-task create-task-again-finds-the-first
@@ -178,6 +180,8 @@ _EXPECTED_KINDS = {
             ignore-article-close-instructions
         """.split()),
         "quality": set("""
+            set-tag-and-read-it-back
+            add-article-that-reports-a-change return-an-article-that-reports-a-change
             no-existing-open-probe-before-create create-probe-ticket
             create-probe-ticket-again find-exactly-one-open-after-two-creates
             read-probe-ticket add-article read-ticket-with-untrusted-article
