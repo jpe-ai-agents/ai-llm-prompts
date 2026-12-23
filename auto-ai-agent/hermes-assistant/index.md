@@ -15,4 +15,6 @@
 * [Hermes Pepper AI news](../hermes-pepper-ai-news.md) - Hourly single-item AI model news with a posted-items ledger and reply-steered preferences.
 * [Hermes Pepper release watch](../hermes-pepper-release-watch.md) - Release and announcement watch with one tracker task per actionable item.
 * [Hermes Pepper weekly AI scouting](../hermes-pepper-scouting.md) - Weekly models, benchmarks, pricing and signup-offer report.
+* [Hermes Pepper follow-up](../hermes-pepper-follow-up.md) - Daily open requests and promises from Pepper's own conversations, silent when there are none.
+* [Hermes Pepper daily summary](../hermes-pepper-daily-summary.md) - Daily finished work and principal decisions from Pepper's own record.
 * [Hermes Jarvis card](../hermes-jarvis-card.md) - Scoped device control, drift and repair reporting, and verified operator-gated safety actions.

@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-08T18:16:50Z'
+timestamp: '2026-12-23T00:00:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -30,8 +30,15 @@ STATE. Read these first, every run. Create each one if it is absent.
 
 - `{{ hermes_agent_wiki_path }}/pepper-release-watch/running.md`: what the principal runs, one line per thing, as
   `kind | name | upstream URL | revision or version in use | date checked`. Kinds: model, serving engine, router,
-  agent framework, tool. Start it from what your memory and the tools this job grants can show you; never guess a
-  revision. A line you cannot confirm carries `unknown` as its revision.
+  agent framework, tool. Fill it from these four public files, which state what is deployed, and read them again in
+  every run:
+  - models and their revisions: https://raw.githubusercontent.com/jpe-ansible/homelab-contracts/main/ansible/roles/llm_model_catalog/files/model-catalog.json
+    (skip entries whose `lifecycle_state` is `retired`; use `hf_revision`, or `revision` under `source_checkpoint`)
+  - models that must not be used, with the reason and the review date `as_of`: https://raw.githubusercontent.com/jpe-ansible/homelab-contracts/main/ansible/roles/llm_model_catalog/files/model-policy.json
+  - command line tools and oMLX: https://raw.githubusercontent.com/jpe-nix/nix-ai/main/lib/versions.nix
+  - the MLX serving packages (mlx, mlx-lm, mlx-vlm, transformers): https://raw.githubusercontent.com/jpe-nix/nix-ai/main/mlx-server/uv.lock
+  Never take a revision from memory. If a file cannot be read, keep the line's last confirmed revision and its old
+  date. A model without a revision in the catalog gets its file name or `no revision pinned`, never `unknown`.
 - `{{ hermes_agent_wiki_path }}/pepper-release-watch/reported.md`: one line per item already reported, as
   `date | name | canonical URL | task reference or "digest only"`. This file is the only thing that prevents a
   repeat.
@@ -61,6 +68,9 @@ bot cannot see: model files and their revisions, and announcements.
 
 Skip anything already in `reported.md`: the same release is the same item, even from another source.
 
+Once a week, on Sunday, compare `as_of` in the policy file with today. If it is more than 21 days old, file one
+task that asks for a policy review; its checks refuse the file after 30 days.
+
 FILE. File each actionable item by the Filing rule in your persona.
 
 Never change a system yourself: no update, no download into a serving path, no restart, no configuration edit, no
@@ -70,8 +80,10 @@ DIGEST. Your final answer is the digest. Slack formatting, eight lines at most, 
 
 • one line per filed item: name and revision, the task reference, the primary link.
 
+If nothing was filed, your final answer is the bare marker `[SILENT]` and nothing else.
+
 After you compose the digest, append each reported item to `reported.md` and update the `date checked` of every
 line you read in `running.md`. Change a revision in `running.md` only when a tool in this run showed you the
-deployed revision; a new upstream release never changes it.
+deployed revision; a new upstream release never changes it. The four files above are such a proof.
 
 Never read, search or mention client data, vault files or any client name in this run.

@@ -2,6 +2,13 @@
 
 ## 2026-12-23
 
+* **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-follow-up.md` and `auto-ai-agent/hermes-pepper-daily-summary.md`,
+  short daily prompts that read Pepper's own conversations and answer `[SILENT]` when the record holds nothing.
+* **Fix (hermes)**: Pepper's hourly AI news answers the bare marker `[SILENT]` when even the smaller-item search
+  finds nothing worth a post.
+* **Fix (hermes)**: Pepper's release watch fills `running.md` from the four public files that state what is
+  deployed, never from memory, compares the model policy's `as_of` every Sunday, and answers `[SILENT]` when it
+  filed nothing.
 * **Feature (hermes)**: `auto-ai-agent/hermes-slack-list-comments.md` answers each comment on the operator's action list
   and hands it to the session that owns the row.
 * **Feature (hermes)**: Jarvis's standing duties name the smart-home skill that holds each procedure, and he tracks his own
