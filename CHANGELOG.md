@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.213.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.1...v1.213.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **automation:** let the security rubric pass a permission that a called workflow requires ([#970](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/970)) ([45aacaa](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/45aacaa6d98767bc3e4f2760867dcd52c36ee785))
+
 ## [1.213.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.0...v1.213.1) (2026-12-22)
 
 
