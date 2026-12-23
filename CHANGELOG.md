@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.214.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.1...v1.214.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **hermes:** look tickets up by display number and copy titles from the tool ([#983](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/983)) ([2f104f0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2f104f0ee14e60e74b5137e2da0826f68ca2465a))
+
 ## [1.214.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.0...v1.214.1) (2026-12-23)
 
 
