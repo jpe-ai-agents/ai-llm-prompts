@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.215.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.215.0...v1.215.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **policy-gate:** let a second session take over the reading of a pull request ([#987](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/987)) ([798ceaf](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/798ceafcb98d9d622305354bd8e8b216e95a7c88))
+
 ## [1.215.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.2...v1.215.0) (2026-12-23)
 
 
