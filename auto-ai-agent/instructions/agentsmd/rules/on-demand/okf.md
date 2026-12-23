@@ -22,7 +22,7 @@ source_history:
 # Open Knowledge Format (OKF)
 
 OKF is a minimalist spec for encoding knowledge as markdown files with YAML frontmatter. Documents are
-human-readable, agent-parseable, and version-control compatible. There is no central schema registry and
+plain to read, agent-parseable, and version-control compatible. There is no central schema registry and
 no required tooling — plain text readers can consume any OKF bundle.
 
 Canonical spec: [GoogleCloudPlatform/knowledge-catalog — okf/SPEC.md](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
@@ -56,7 +56,7 @@ Every concept document opens with a `---`-delimited YAML block.
 | Field | Status | Type | Notes |
 | --- | --- | --- | --- |
 | `type` | **Required** | string | Free-form label; not registered centrally. Consumers must tolerate unknown types. |
-| `title` | Recommended | string | Human-readable display name; consumers may derive from filename if absent. |
+| `title` | Recommended | string | Display name; consumers may derive from filename if absent. |
 | `description` | Recommended | string | Single sentence — powers index pages and search previews. |
 | `resource` | Recommended | URI string | Uniquely identifies the underlying asset; omit for abstract concepts. |
 | `tags` | Recommended | list of strings | Cross-cutting categorization (domain, status, technology, etc.). |

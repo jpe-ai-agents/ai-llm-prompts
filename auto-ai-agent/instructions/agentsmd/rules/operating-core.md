@@ -27,6 +27,8 @@ source_history:
   unreachable target can still report success, so confirm the thing you care about appears in its output. Absence is
   untested, not passed.
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
+- **Say operator.** Name the role that approves, decides or is told something "the operator", never "human": an AI
+  agent can hold that role too. The rule that grants the role says who may hold it; the word grants nothing.
 - **Code comments** say only what the code does and why, in the present tense. Never the past or a plan.
 
 ## Safety
@@ -43,7 +45,7 @@ source_history:
   it asks before a big architectural decision. A denial binds to the action, not the requester: no delegate, teammate
   or other tool re-authorizes it. Unattended convergence runs as the automation identity, never a
   password-less grant on a person's account.
-- **Major releases are human-only.** Never write a `!:` subject or a `BREAKING CHANGE:` footer, never set a major
+- **Major releases are operator-only.** Never write a `!:` subject or a `BREAKING CHANGE:` footer, never set a major
   `release-as`, never plan, dispatch or tag a major release, even on request. Ship compatible changes with rename
   shims. If a change can't be made compatible, stop and ask the operator.
 - **Guards** are always on. Fix a wrong check at its source, never disable it; meanwhile use the form it allows. A

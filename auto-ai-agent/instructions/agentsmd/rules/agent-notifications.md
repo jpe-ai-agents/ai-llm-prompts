@@ -1,6 +1,6 @@
 ---
 name: agent-notifications
-description: When an agent notifies a human vs stays quiet.
+description: When an agent notifies the operator vs stays quiet.
 type: LLM Prompt
 title: "Agent Notifications"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/agent-notifications"
@@ -21,7 +21,7 @@ source_history:
 
 # Agent Notifications
 
-Covers **every session**, attended or not. A human's attention is the scarcest resource; every channel that can page
+Covers **every session**, attended or not. The operator's attention is the scarcest resource; every channel that can page
 one competes for the same budget.
 
 ## When to notify, and tone
@@ -52,7 +52,7 @@ one competes for the same budget.
   what changed since your last post.
 - **Status lines**: start each line with the metric scale's Slack mark (`auto-ai-agent/reporting/metric-scale.md`,
   `slack_scale`; `prompt://dryvist/auto-ai-agent/reporting/metric-scale`).
-- **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes human-visible text directly to
+- **Autonomous Herdr output timestamp**: when an autonomous Herdr run writes operator-visible text directly to
   output, end with the ISO-8601 timestamp using a space instead of `T` (`YYYY-MM-DD HH:MM:SS±HH:MM`, e.g.,
   `2026-12-03 09:56:34-05:00`) as the very last text, with nothing after it; exclude machine-only contracts
   such as JSON or `STATUS|ITEM|REASON`.
