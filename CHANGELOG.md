@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.220.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.219.1...v1.220.0) (2026-12-23)
+
+
+### Features
+
+* **agent:** qwen-code-qwencloud run j-fc8ebbdcb6587bdc ([741341c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/741341c922f50076de1df0446a45cce6168cdc7c))
+* **pepper:** deployed versions from public files, short daily prompts, silence when empty ([#1002](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1002)) ([741341c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/741341c922f50076de1df0446a45cce6168cdc7c))
+
 ## [1.219.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.219.0...v1.219.1) (2026-12-23)
 
 
