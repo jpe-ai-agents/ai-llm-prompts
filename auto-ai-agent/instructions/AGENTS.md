@@ -79,6 +79,7 @@ operator only for an approval or tap, or for a big result. Read `agent-notificat
 | --- | --- |
 | Routine checkable steps | `ai-delegation:local-subagents`, `ai-delegation:fast-subagent` |
 | Planning | `agentops:plan`; end with a `/goal` line from `ai-cli-harness-better-practices:goal` |
+| Any request to an app's clerk agent (tasks, client issues, incidents), from any repo | `ask-clerk` |
 | Any credential, secret, or git auth | `secrets`, `github` (`openbao-secrets` for paths) |
 | Session start in a repo | `github-workflows:refresh-repo` |
 | Before merge | `agentops:review` |
