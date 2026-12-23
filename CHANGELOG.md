@@ -1,5 +1,129 @@
 # Changelog
 
+## [1.214.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.0...v1.214.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **acceptance:** run --teardown for every suite, even after a failed run ([#981](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/981)) ([beca1b7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/beca1b79cc2545186d7421c35e333bd5e6b7c4d6))
+
+## [1.214.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.4...v1.214.0) (2026-12-23)
+
+
+### Features
+
+* **hermes:** point Jarvis's standing duties at his smart-home skills ([#979](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/979)) ([cd542df](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cd542df24c4a2599a3aa18c01385560c9e7cf835))
+
+
+### Bug Fixes
+
+* **hermes:** say when to call a tool, ask, decline or call a claim unverified ([#978](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/978)) ([65189e7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/65189e7ae06571a3c849bc747067f9a09fdb4f74))
+
+## [1.213.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.3...v1.213.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **hermes:** filter Vikunja tasks by a label's id, not its name ([#975](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/975)) ([daed752](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/daed7529e78a1c682b2487a5293ea0eb43b5446a))
+
+## [1.213.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.2...v1.213.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** pass the model key to the shared repair workflow ([#973](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/973)) ([1b711e6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1b711e63631b68fb59bbee8b48a1360c9c861df6))
+
+## [1.213.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.1...v1.213.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **automation:** let the security rubric pass a permission that a called workflow requires ([#970](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/970)) ([45aacaa](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/45aacaa6d98767bc3e4f2760867dcd52c36ee785))
+
+## [1.213.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.0...v1.213.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** stop the leak rubric flagging public repository references ([#968](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/968)) ([6ba233c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6ba233ca9ba9f2f1e3eb2335a2fdaa5a923236e7))
+
+## [1.213.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.3...v1.213.0) (2026-12-22)
+
+
+### Features
+
+* **automation:** add the two prompts that list and prove semantic gaps ([#966](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/966)) ([e4cb042](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e4cb04257d76d28055bc25abc2245f3270162938))
+
+## [1.212.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.2...v1.212.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **hermes:** name the reply format in the window sweep ([#962](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/962)) ([aaea63f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/aaea63f0d09c83f6f97444144b7ac800e6c00993))
+
+## [1.212.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.1...v1.212.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** report the OpenHands result without reading comments ([#960](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/960)) ([2bd2864](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2bd2864f0003fd7ceaec5dc28eec5532b0e4a989))
+
+## [1.212.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.212.0...v1.212.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **hermes:** let the Vikunja clerk repeat an empty search with single words ([#958](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/958)) ([1a6f172](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1a6f1724767c2956106beb193b45aa55bb302fb7))
+
+## [1.212.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.211.0...v1.212.0) (2026-12-22)
+
+
+### Features
+
+* **automation:** take repository and plan from the dispatch comment ([#954](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/954)) ([10f9229](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/10f922945961f9f7cb449d33fb85faefe58b2e35))
+
+## [1.211.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.2...v1.211.0) (2026-12-22)
+
+
+### Features
+
+* **hermes:** let the code findings prompt read any kind of run data ([#955](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/955)) ([1bfc2f2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1bfc2f2b2cdd5232ce0df12e71af70012cdac349))
+
+## [1.210.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.1...v1.210.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** give the OpenHands review an order of work ([#952](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/952)) ([579fb1b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/579fb1b9b1c1358be61a74ce11ce6dbc19a907f0))
+
+## [1.210.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.210.0...v1.210.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **instructions:** list the skills that a repository installs itself ([#949](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/949)) ([cc57358](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cc573585939120f077c413da9a9e30799d510ec4))
+
+## [1.210.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.209.0...v1.210.0) (2026-12-22)
+
+
+### Features
+
+* **hermes:** record one standing access fault as an incident ([#945](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/945)) ([b8be510](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b8be5102c18e2a200e6d12373d494fc1b5ddfdc9))
+
+## [1.209.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.208.1...v1.209.0) (2026-12-22)
+
+
+### Features
+
+* **instructions:** add a file for container sessions ([#946](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/946)) ([cbd65c1](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cbd65c10f7df3bd3191f21c9fe6a57d78449f9a9))
+
+## [1.208.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.208.0...v1.208.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **automation:** list every gap in one semantic review ([#942](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/942)) ([e1b9aac](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e1b9aac6bc580fff75afaeb4a7f89ad72d5cc002))
+
 ## [1.208.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.207.0...v1.208.0) (2026-12-22)
 
 

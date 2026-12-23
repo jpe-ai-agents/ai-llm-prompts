@@ -1,13 +1,7 @@
 name: Langfuse Prompt Sync
 
 on:
-  push:
-    tags: ['v*']
-  pull_request:
-    paths:
-      - agents/prompts/**
-      - agents/judges/test_langfuse_prompt_sync.py
-      - .github/workflows/langfuse-prompt-sync.yml
+  workflow_dispatch:
   workflow_call:
     inputs:
       runner_label:

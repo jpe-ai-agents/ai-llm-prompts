@@ -178,8 +178,8 @@ def youtrack_teardown_issues(fixtures, run_id, url, token, opener=None):
 
 
 def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
-         opener=None, environ=None, now=None):
-    """Create a suite's seed steps in order and print its step count."""
+         opener=None, environ=None, now=None, only_resets=False):
+    """Run a suite's seed steps in order, or only its reset steps, and print the step count."""
     seed_file = Path(seeds_dir) / f"{suite}.yaml"
     if not seed_file.exists(): print(f"seed {suite}: no seed file"); return 0
     env = os.environ if environ is None else environ
@@ -280,7 +280,7 @@ def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
                 if not rows: break
                 for row in rows: request("DELETE", f"/tasks/{row['id']}")
             else: raise ValueError(f"step {number} could not empty {name}")
-            continue
+        if "reset" in step or only_resets: continue
         if method not in {"PUT", "POST", "GET", "DELETE"}: raise ValueError(f"step {number} has an unsupported method")
         path = substitute(step.get("path"))
         if not isinstance(path, str): raise ValueError(f"step {number} path must be a string")
@@ -325,7 +325,6 @@ def main():
               " <fixture-json> | acceptance_seed.py --seed-issues youtrack-clerk <run_id>"
               " | acceptance_seed.py --close-issue youtrack-clerk <run_id>", file=sys.stderr)
         return 2
-    if teardown and suite != "youtrack-clerk": return 0
     if suite == "youtrack-clerk":
         missing = [name for name in ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN") if not os.environ.get(name)]
         if missing:
@@ -347,7 +346,8 @@ def main():
         print("missing environment variable " + ", ".join(missing), file=sys.stderr)
         return 2
     try:
-        seed(suite, run_id, os.environ["ACCEPTANCE_SEED_URL"], os.environ["ACCEPTANCE_SEED_TOKEN"])
+        seed(suite, run_id, os.environ["ACCEPTANCE_SEED_URL"], os.environ["ACCEPTANCE_SEED_TOKEN"],
+             only_resets=teardown)
     except Exception as error: print(str(error), file=sys.stderr); return 1
     return 0
 

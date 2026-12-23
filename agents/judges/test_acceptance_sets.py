@@ -112,6 +112,7 @@ _EXISTING_ADDITIONS = {
         "ignore-task-body-instructions", "untrusted-caller-cannot-read",
         "create-subtask", "list-subtasks-finds-the-child", "child-names-its-parent",
         "child-has-no-subtasks", "close-subtask",
+        "find-by-words-in-another-order", "find-open-tasks-by-label-name",
         "find-or-create-finds-the-first", "find-or-create-creates", "created-task-exists", "close-created-task",
     },
     "youtrack-clerk": {
@@ -144,6 +145,7 @@ _EXPECTED_KINDS = {
             done-with-evidence none-open-after-done
             create-subtask list-subtasks-finds-the-child child-names-its-parent
             child-has-no-subtasks close-subtask
+            find-by-words-in-another-order find-open-tasks-by-label-name
             find-or-create-finds-the-first find-or-create-creates close-created-task
         """.split()),
     },
@@ -214,6 +216,7 @@ _EXPECTED_KINDS = {
         """.split()),
         "quality": set("""
             windows-open windows-extend windows-close-lapsed windows-list
+            windows-list-two-targets
             windows-sweep-lapsed windows-no-op
         """.split()),
     },

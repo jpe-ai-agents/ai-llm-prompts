@@ -3,7 +3,7 @@
 `soul.tmpl` renders one `<name>.prompt.md` file for each agent definition that has a Hermes prompt at
 `agents/prompts/hermes/<name>.md`. A soul is the shared tracker fragment `agents/prompts/shared/trackers.md`, then
 the shared reply envelope fragment `agents/prompts/shared/clerk-envelope.md`, then the fragments its profile or agent definition lists in
-`soul_fragments` (the `deleter` profile adds `agents/prompts/shared/deleter.md`), then that Hermes prompt. Every part
+`soul_fragments` (each Vikunja agent adds `agents/prompts/shared/vikunja-conventions.md`), then that Hermes prompt. Every part
 is static text, so the whole soul can stay in a model's prompt cache. These agents reply only with the envelope, so the
 Slack output fragment `agents/prompts/shared/slack-output.md` is not part of any soul. A deployment applies the one
 rendered copy described below to every Slack turn, so no profile or agent definition lists it in `soul_fragments`.

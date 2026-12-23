@@ -3,3 +3,4 @@ extends: connector
 shared_prefix:
   - agents/prompts/shared/homelab.md
   - agents/prompts/shared/trackers.md
+  - agents/prompts/shared/vikunja-conventions.md

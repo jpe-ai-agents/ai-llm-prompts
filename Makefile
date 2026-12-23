@@ -269,6 +269,7 @@ acceptance-sets:
 			fi; \
 			for run in $$(seq 1 $(ACCEPTANCE_RUNS)); do \
 				run_id="$$(date -u +%Y%m%dT%H%M%SZ)-$$$$-$$suite-$$run"; \
+				CLERK_FIXTURES=; \
 				nix develop -c python3 "$(ACCEPTANCE_SEEDER)" "$$suite" "$$run_id" || exit 1; \
 				if [ "$$suite" = youtrack-clerk ]; then \
 					CLERK_FIXTURES="$$(nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --seed-issues "$$suite" "$$run_id")" || exit 1; \
@@ -291,6 +292,7 @@ acceptance-sets:
 						CLERK_WONT_FIX_NO_REASON_ISSUE CLERK_DUPLICATE_NO_TARGET_ISSUE CLERK_DELETE_ISSUE \
 						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
 				fi; \
+				( trap 'status=$$?; nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" || exit 1; exit $$status' EXIT; \
 				if [ "$$suite" = vikunja-clerk ]; then \
 						AGENT="$(AGENT_EVAL_SINGLE_SUITE)" MODEL="$(MODEL)" PRODUCTION_MODEL="$(PRODUCTION_MODEL)" \
 						CLERK="$$clerk" CLERK_RUN="$$run_id" nix develop -c npx -y promptfoo@0.126.0 eval \
@@ -317,10 +319,7 @@ acceptance-sets:
 					jq -c --arg suite "$$suite" --arg run_id "$$run_id" --arg agent "$(if $(AGENT_EVAL_SINGLE_SUITE),$(AGENT_EVAL_SINGLE_SUITE),$$clerk)" --arg model "$${MODEL:-$${CANDIDATE_MODEL:-production}}" $(ACCEPTANCE_OUTCOME_JQ) \
 						"$$output/$$suite-$$run.json" >> "$$outcomes"; \
 				fi; \
-				if [ "$$suite" = youtrack-clerk ]; then \
-					nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" \
-						|| exit 1; \
-				fi; \
+				); \
 			done; \
 		done; \
 		if [ -n "$(AGENT_EVAL_JSONL)" ]; then \

@@ -1,7 +1,39 @@
 # Change Log
 
+## 2026-12-23
+
+* **Feature (hermes)**: Jarvis's standing duties name the smart-home skill that holds each procedure, and he tracks his own
+  work on his board and proposes skill changes for approval.
+* **Fix (hermes)**: The Vikunja clerk filters by a label's id, read with `labels_list`, because Vikunja refuses a
+  filter by the label's name, and `labels` is no value for `expand` because labels are always part of a task.
+* **Fix (hermes)**: `auto-ai-agent/hermes.md` calls a tool only when the answer needs its result, asks for a missing
+  value, declines a request that breaks a hard rule before any tool call, and calls a claim without evidence unverified.
+
 ## 2026-12-22
 
+* **Fix (automation)**: The leak rubric no longer flags a repository written as `owner/name` as a private host, or a
+  public repository used as a download source as internal topology.
+* **Fix (hermes)**: `vikunja-windows` finds windows by listing the open ones and comparing titles, because its search text
+  matches as one phrase.
+* **Fix (automation)**: The OpenHands ticket prompt writes its result comment without reading the task's comments, and
+  takes earlier comments from the dispatch comment.
+* **Fix (hermes)**: The Vikunja clerk repeats an empty search with single words, because its search text matches as one
+  phrase.
+* **Feature (automation)**: The OpenHands ticket prompt takes the `repo:` line and an optional plan from the dispatch
+  comment.
+* **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` also fits run data that names a component, a script or a
+  setting instead of a role and a task.
+* **Fix (automation)**: Give the OpenHands review guide an order of work (touched files, findings, one confirming read
+  each, submit) and a rule for a summarized context.
+* **Fix (instructions)**: Stop hiding eight skills by bare name in `skill-overrides.json`, so that Claude lists them in a
+  repository that installs them itself.
+* **Fix (rules)**: Use one wording for what the lead does itself in `delegation-routing.md` and `cost-aware-authoring.md`.
+* **Feature (hermes)**: `auto-ai-agent/hermes-access-findings.md` turns one standing access fault in the secret-store
+  audit data into one incident for its owner.
+* **Feature (instructions)**: Add `container.md`, the short extra file for a Claude Code session that runs in its own
+  container.
+* **Fix (automation)**: Let the semantic review prompt list every gap of a check in one verdict instead of one gap per
+  review.
 * **Feature (hermes)**: `auto-ai-agent/hermes-code-findings.md` turns one repeated fault in run data into one complete
   task for the coding queue.
 * **Feature (instructions)**: Shorten what Claude Code loads: the tone and evidence rules now stand in `soul.md`, which
@@ -13,6 +45,7 @@
 * **Feature (instructions)**: Trim the shared core so that every command-line tool can load all of it, move delegation
   routing and delegate briefs to on-demand files, and add one short file each for Codex, Antigravity and the
   local-model tools, plus one work order that Codex and Antigravity share.
+* **Fix (hermes)**: The maintenance-window sweep names the reply format and shows one filled example.
 
 ## 2026-12-21
 

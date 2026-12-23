@@ -1,5 +1,6 @@
 name: vikunja-nightly
 extends: connector
+soul_fragments: [agents/prompts/shared/vikunja-conventions.md]
 description: |
   Use when: the nightly schedule tidies recent tasks in the named domain projects.
   Do not use when: work is outside the 14-day scope, outside those projects, or asks for deletion.
