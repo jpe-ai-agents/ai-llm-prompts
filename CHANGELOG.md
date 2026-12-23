@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.215.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.2...v1.215.0) (2026-12-23)
+
+
+### Features
+
+* **security-review:** fail a change that weakens a check ([#985](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/985)) ([2c4244a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2c4244a69766eeef2036483adce85759537334ff))
+
 ## [1.214.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.214.1...v1.214.2) (2026-12-23)
 
 
