@@ -1,4 +1,4 @@
-# Generated from agents/zammad-triage.yaml, agents/dify-src/agent.tmpl, and agents/prompts/shared/homelab.md + agents/prompts/shared/trackers.md + agents/prompts/zammad-triage.md; edit sources, then run make render-dify.
+# Generated from agents/zammad-triage.yaml, agents/dify-src/agent.tmpl, and agents/prompts/shared/homelab.md + agents/prompts/shared/trackers.md + agents/prompts/shared/vikunja-conventions.md + agents/prompts/zammad-triage.md; edit sources, then run make render-dify.
 app:
   description: Scheduled, policy-scoped Zammad triage with guarded shadow and live branches.
   mode: workflow

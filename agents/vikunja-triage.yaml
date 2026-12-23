@@ -1,5 +1,6 @@
 name: vikunja-triage
 extends: tracker-batch
+soul_fragments: [agents/prompts/shared/vikunja-conventions.md]
 description: |
   Use when: a task webhook or rotation catch-up needs scoped triage.
   Do not use when: the request needs task creation, deletion, or reassignment.

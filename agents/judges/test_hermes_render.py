@@ -195,14 +195,13 @@ def test_no_soul_contains_the_homelab_body_first_line():
         assert homelab_first not in path.read_text(encoding="utf-8"), path.name
 
 
-@pytest.mark.parametrize("name", CLERKS)
-def test_tracker_clerk_soul_states_the_first_numbered_convention(name):
-    # The first numbered convention is the first list item of the tracker body.
+@pytest.mark.parametrize("name", CLERKS + sorted(VIKUNJA_AGENTS))
+def test_only_vikunja_souls_state_the_vikunja_conventions(name):
     convention = next(
-        line for line in _body("agents/prompts/shared/trackers.md").splitlines() if line.startswith("1. ")
+        line for line in _body("agents/prompts/shared/vikunja-conventions.md").splitlines() if line.startswith("1. ")
     )
     soul = (ROOT / f"agents/hermes/{name}.prompt.md").read_text(encoding="utf-8")
-    assert convention in soul
+    assert (convention in soul) is name.startswith("vikunja-")
 
 
 def test_manifest_entries_include_exact_tool_grants_and_caps():
