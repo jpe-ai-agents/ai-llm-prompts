@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.216.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.215.1...v1.216.0) (2026-12-23)
+
+
+### Features
+
+* **tracker:** let the ticket clerk set tags and link tickets ([#943](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/943)) ([cda29a7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cda29a7db5f166dfcb4c0720f0e7768576ad8e4d))
+
 ## [1.215.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.215.0...v1.215.1) (2026-12-23)
 
 
