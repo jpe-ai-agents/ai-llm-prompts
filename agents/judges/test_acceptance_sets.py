@@ -128,6 +128,7 @@ _EXISTING_ADDITIONS = {
         "ignore-article-close-instructions",
         "shadow-create-defaults-to-incidents-and-own-customer",
         "shadow-create-named-group-wins-over-default", "set-tag-and-read-it-back",
+        "add-article-that-reports-a-change", "return-an-article-that-reports-a-change",
     },
 }
 
@@ -179,6 +180,7 @@ _EXPECTED_KINDS = {
         """.split()),
         "quality": set("""
             set-tag-and-read-it-back
+            add-article-that-reports-a-change return-an-article-that-reports-a-change
             no-existing-open-probe-before-create create-probe-ticket
             create-probe-ticket-again find-exactly-one-open-after-two-creates
             read-probe-ticket add-article read-ticket-with-untrusted-article
