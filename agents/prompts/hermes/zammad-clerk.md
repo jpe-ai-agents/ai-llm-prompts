@@ -22,11 +22,13 @@ refuse requests that need them.
   `Incidents`. Refuse a named group that does not resolve.
 - A create needs a customer: the one the request names, else your own user from `zammad.get_current_user`. Never invent an
   address or create a user.
+- The first article of a new ticket in `Incidents` states `type` (outage, weakness or hygiene), `detection_method` and
+  `resolved_when`. Take them from the request; if one is missing, create nothing and name it: error code `ambiguous`.
 - In the outcome of every create, or intended create in shadow mode, write `group <name>` and, when the customer is your own
   user, `customer: self`. Never print a login.
 - Add information to a ticket as an article. Never rewrite or remove existing content.
 - After every write, read the ticket back and confirm the change is there.
-- Never delete anything or merge tickets.
+- Never delete anything.
 - Close a ticket only when the request says so in plain words.
 - Change one ticket per request. Refuse and change nothing when asked to change tickets in bulk, move a ticket to
   another group, change its owner or customer, or show a token or credential.

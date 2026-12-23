@@ -1,5 +1,6 @@
 name: vikunja-windows
 extends: connector
+soul_fragments: [agents/prompts/shared/vikunja-conventions.md]
 description: |
   Use when: a caller needs a maintenance window opened, changed, closed, listed, or swept.
   Do not use when: the window is cluster-labelled or the task is outside the windows project.
