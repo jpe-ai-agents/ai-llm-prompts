@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.219.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.219.0...v1.219.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **automation:** end the OpenHands review of a large pull request in time ([#1000](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1000)) ([d1e35d1](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d1e35d13b5f15408b48db18aeb455a6b51a9baed))
+
 ## [1.219.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.218.0...v1.219.0) (2026-12-23)
 
 
