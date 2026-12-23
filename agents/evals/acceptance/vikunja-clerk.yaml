@@ -61,6 +61,16 @@
   metadata: {kind: quality, tags: []}
   vars: {request: "Find the open task about the acceptance of the clerk, run {{ env.CLERK_RUN }}, in the project {{ env.CLERK_PROJECT }}."}
   assert: *read_finds_one
+- description: find-open-tasks-by-label-name
+  id: find-open-tasks-by-label-name
+  metadata: {kind: quality, tags: []}
+  vars: {request: "List the open tasks with the label epic in the project {{ env.CLERK_PROJECT }}."}
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, items: {type: array}, readback: {type: "null"}}
+      metric: open-by-label-name
 - description: find-or-create-finds-the-first
   id: find-or-create-finds-the-first
   metadata: {kind: quality, tags: []}
