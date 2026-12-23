@@ -56,7 +56,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.prompt.md",
-    "sha256": "a2a191b7b155562233d20f2dc9a76e1306cda2e3246733e82e0f7e53e8177f8a",
+    "sha256": "3255f62cf4ebe1897a0f26635b4b411a0abb137e06cf23a4a3524d8e4bd8148a",
     "tools": [
       "tasks_list",
       "tasks_read",
