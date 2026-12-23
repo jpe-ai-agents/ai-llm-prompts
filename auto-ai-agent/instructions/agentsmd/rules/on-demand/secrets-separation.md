@@ -82,15 +82,15 @@ Unsure which zone? See `operating-core.md`, "Questions".
 
 ## Identities and grants
 
-Each identity has one class setting token lifetime, login shape, source network and human gate:
+Each identity has one class setting token lifetime, login shape, source network and operator gate:
 
 - `everyday`: interactive agent or tool session for routine work
 - `service`: workload reading what it runs on
 - `sandbox`: harness whose prompt, tools or output the operator does not fully control
 - `automation`: dedicated unattended identity converging infrastructure
 - `sudo`: short-lived, narrow elevation, operator-approved at each opening
-- `restricted`: reaches an operator-declared zone, human-gated each session
-- `operator session`: human-gated full-access session below
+- `restricted`: reaches an operator-declared zone, operator-gated each session
+- `operator session`: operator-gated full-access session below
 
 A grant is one line: identity, zone, service, instance, access. Only the operator session may use `+` in zone/service/instance; others name each exactly and may use `+` only for access.
 

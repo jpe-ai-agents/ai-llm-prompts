@@ -71,7 +71,7 @@ A promotion to `main` is complete only when:
    (flake inputs) or a `>=N,<N+1` range pick up the release with no bump PR.
    Verify the tag points at the release commit. Consumers' `flake.lock` files
    catch up in Renovate's weekend lock maintenance; nothing pushes into
-   another repo. A new major (`vN+1`) is human-only: see `operating-core.md`.
+   another repo. A new major (`vN+1`) is operator-only: see `operating-core.md`.
 
 Report a promotion as complete only with both done.
 

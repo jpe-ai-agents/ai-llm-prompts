@@ -136,7 +136,7 @@ Lock record, one KV entry per resource at `secret/locks/<domain>/<resource>`:
   and artifacts, so work from a stale holder is detectable after a steal.
 - **TTL sizing.** `expires_at` = now + expected work + margin; keep it short
   (minutes, not hours) — crashed sessions are the norm, and expiry is the
-  cleanup. Sessions die without releasing; that must never require a human.
+  cleanup. Sessions die without releasing; that must never require the operator.
 
 ## Workspace locks (IaC platform)
 
