@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.213.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.3...v1.213.4) (2026-12-23)
+
+
+### Bug Fixes
+
+* **hermes:** filter Vikunja tasks by a label's id, not its name ([#975](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/975)) ([daed752](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/daed7529e78a1c682b2487a5293ea0eb43b5446a))
+
 ## [1.213.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.213.2...v1.213.3) (2026-12-23)
 
 
