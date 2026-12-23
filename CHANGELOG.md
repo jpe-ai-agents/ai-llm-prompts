@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.219.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.218.0...v1.219.0) (2026-12-23)
+
+
+### Features
+
+* **rules:** ask how a change can do less work ([#996](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/996)) ([5f30f0f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5f30f0fd1bef8bbdeb785c0d4c3d4d9d1e490498))
+
+
+### Bug Fixes
+
+* **clerks:** store the whole text up to its last sentence ([#997](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/997)) ([91602e0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/91602e0a8de40f6ead2247ed35feb1bed723b538))
+
 ## [1.218.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.217.1...v1.218.0) (2026-12-23)
 
 
