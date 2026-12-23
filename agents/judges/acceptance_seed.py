@@ -177,6 +177,16 @@ def youtrack_teardown_issues(fixtures, run_id, url, token, opener=None):
     print(f"teardown youtrack-clerk {run_id}: per-run issues set to Done and tag removed")
 
 
+def _reset_project(step_number, name, env_value, project, request):
+    if not env_value(name).startswith("Acceptance"): raise ValueError(f"step {step_number} refuses to reset {name}")
+    project_id = project(name)
+    for _ in range(40):
+        rows = request("GET", f"/projects/{project_id}/tasks?per_page=50") or []
+        if not rows: break
+        for row in rows: request("DELETE", f"/tasks/{row['id']}")
+    else: raise ValueError(f"step {step_number} could not empty {name}")
+
+
 def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
          opener=None, environ=None, now=None):
     """Create a suite's seed steps in order and print its step count."""
@@ -272,14 +282,7 @@ def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
         key, method = step.get("key"), step.get("method")
         context.update(number=number, key=key if key is not None else "<none>")
         if "reset" in step:  # empty an acceptance project so every run starts from the same state
-            name = step["reset"]
-            if not env_value(name).startswith("Acceptance"): raise ValueError(f"step {number} refuses to reset {name}")
-            project_id = project(name)
-            for _ in range(40):
-                rows = request("GET", f"/projects/{project_id}/tasks?per_page=50") or []
-                if not rows: break
-                for row in rows: request("DELETE", f"/tasks/{row['id']}")
-            else: raise ValueError(f"step {number} could not empty {name}")
+            _reset_project(number, step["reset"], env_value, project, request)
             continue
         if method not in {"PUT", "POST", "GET", "DELETE"}: raise ValueError(f"step {number} has an unsupported method")
         path = substitute(step.get("path"))
@@ -290,6 +293,42 @@ def seed(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR,
         if key is not None and isinstance(data, dict) and "id" in data: ids[key] = int(data["id"])
     print(f"seed {suite} {run_id}: {len(steps)} steps")
     return len(steps)
+
+
+def teardown(suite, run_id, base_url, token, seeds_dir=DEFAULT_SEEDS_DIR, opener=None, environ=None):
+    """Run only a suite's reset steps so its test projects start empty."""
+    seed_file = Path(seeds_dir) / f"{suite}.yaml"
+    if not seed_file.exists(): print(f"teardown {suite}: no seed file"); return 0
+    env = os.environ if environ is None else environ
+    api_root, send = base_url.rstrip("/") + "/api/v1", opener or _urllib_opener(token)
+    cache = {}
+
+    def request(method, path, body=None):
+        try: status, data = send(method, api_root + path, body)
+        except Exception: raise ValueError(f"teardown {suite} {method} {path} request failed") from None
+        if not 200 <= status < 300: raise ValueError(f"teardown {suite} {method} {path} status {status}")
+        return data
+    def env_value(name):
+        value = env.get(name)
+        if not value: raise ValueError(f"missing environment variable {name}")
+        return value
+    def project(name):
+        title = env_value(name)
+        path = "/projects?" + urlencode({"s": title, "per_page": 50})
+        if ("project", title) not in cache:
+            cache[("project", title)] = _exact(request("GET", path), "title", title, f"project {name}")
+        return cache[("project", title)]
+
+    steps = yaml.safe_load(seed_file.read_text(encoding="utf-8"))
+    if not isinstance(steps, list): raise ValueError("seed file must contain a YAML list")
+    resets = 0
+    for number, step in enumerate(steps, 1):
+        if not isinstance(step, dict): raise ValueError(f"step {number} must be a mapping")
+        if "reset" in step:
+            _reset_project(number, step["reset"], env_value, project, request)
+            resets += 1
+    print(f"teardown {suite} {run_id}: {resets} reset steps")
+    return resets
 
 
 def main():
@@ -315,24 +354,23 @@ def main():
         except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
         return 0
     if len(sys.argv) in {4, 5} and sys.argv[1] == "--teardown":
-        teardown = True
+        is_teardown = True
         suite, run_id = sys.argv[2:4]
     elif len(sys.argv) == 3:
-        teardown = False
+        is_teardown = False
         suite, run_id = sys.argv[1:]
     else:
         print("usage: acceptance_seed.py <suite> <run_id> | acceptance_seed.py --teardown <suite> <run_id>"
               " <fixture-json> | acceptance_seed.py --seed-issues youtrack-clerk <run_id>"
               " | acceptance_seed.py --close-issue youtrack-clerk <run_id>", file=sys.stderr)
         return 2
-    if teardown and suite != "youtrack-clerk": return 0
     if suite == "youtrack-clerk":
         missing = [name for name in ("YOUTRACK_SEED_URL", "YOUTRACK_SEED_TOKEN") if not os.environ.get(name)]
         if missing:
             print("missing environment variable " + ", ".join(missing), file=sys.stderr)
             return 2
         try:
-            if teardown:
+            if is_teardown:
                 if len(sys.argv) != 5:
                     raise ValueError("YouTrack teardown requires the per-run fixture JSON")
                 youtrack_teardown_issues(json.loads(sys.argv[4]), run_id,
@@ -341,13 +379,15 @@ def main():
                 youtrack_tag("create", run_id, os.environ["YOUTRACK_SEED_URL"], os.environ["YOUTRACK_SEED_TOKEN"])
         except (ValueError, OSError) as error: print(str(error), file=sys.stderr); return 1
         return 0
-    if not (DEFAULT_SEEDS_DIR / f"{suite}.yaml").exists(): print(f"seed {suite}: no seed file"); return 0
+    if not (DEFAULT_SEEDS_DIR / f"{suite}.yaml").exists():
+        print(f"{'teardown' if is_teardown else 'seed'} {suite}: no seed file"); return 0
     missing = [name for name in ("ACCEPTANCE_SEED_URL", "ACCEPTANCE_SEED_TOKEN") if not os.environ.get(name)]
     if missing:
         print("missing environment variable " + ", ".join(missing), file=sys.stderr)
         return 2
     try:
-        seed(suite, run_id, os.environ["ACCEPTANCE_SEED_URL"], os.environ["ACCEPTANCE_SEED_TOKEN"])
+        action = teardown if is_teardown else seed
+        action(suite, run_id, os.environ["ACCEPTANCE_SEED_URL"], os.environ["ACCEPTANCE_SEED_TOKEN"])
     except Exception as error: print(str(error), file=sys.stderr); return 1
     return 0
 
