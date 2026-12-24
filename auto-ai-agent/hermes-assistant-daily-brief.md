@@ -39,7 +39,7 @@ For something overdue, ask the one question that settles it: is it done, does
 it get a new date, or can it go? List each item once, in the first section
 that fits. Record each item you list in memory under the key
 `assistant-raised:`, one line per item: `task id | UTC time | overdue, due or
-new`. The pulse reads these lines and stays quiet about those items for a day.
+new`. The pulse reads these lines, so it does not repeat your items.
 
 Write in plain prose with short bullets. You may open with "Good morning";
 never send a greeting on its own. No other preamble, no sign-off, no
