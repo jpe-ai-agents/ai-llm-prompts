@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+* **Fix (instructions)**: `skill-overrides.json` holds bare skill names only. Claude Code applies the setting to
+  personal and project skills, and `nix-ai` decides which marketplace plugin skills are listed.
 * **Feature (instructions)**: "Native first, least code" is the first section of the shared instructions and of the
   autonomous base, and one line of the Hermes base. It merges the tool ladder with the Ponytail rules, so every tool
   and agent reads one version. A coding brief names the native option and a maximum of added lines.
