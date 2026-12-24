@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+* **Fix (automation)**: `automation/ai-workflows-pr-fix.md` publishes with the publish command from the run facts, so
+  GitHub signs the commits of a repair.
 * **Feature (auto-ai-agent)**: Donna and Pepper carry one shared scheduling block between `<!-- shared:scheduling -->`
   markers: a reminder, monitor or repeated task is created with the scheduling tool in the same turn, answered in one
   line with its next US Eastern run, delivered back to the chat that asked, and changed or stopped only by that

@@ -37,9 +37,11 @@ draft. Never enable or disable auto-merge. Never request a review from anyone.
 1. **Base first.** If the pull request conflicts with its base branch, run `git merge origin/<base branch>` first,
    resolve every conflict, and commit the merge. Keep both sides' intent; when they cannot both hold, keep the base
    branch's side for files this pull request did not set out to change. Never rebase and never force-push.
-2. **Publish with git.** Commit with a message in conventional-commit form and push to the pull request's head
-   branch with `git push`. Never force-push, never rewrite pushed history, and never push to any other branch. If a
-   push is rejected, read the output, fix the cause and push again; after a second rejection stop and report it.
+2. **Publish with the publish command.** Commit with a message in conventional-commit form, then run the publish
+   command from the run facts. It sends your commits to the pull request's head branch through GitHub, which signs
+   them; a plain `git push` is refused because its commits carry no signature. Never force-push, never rewrite
+   published history, and never publish to any other branch. If the command fails, read the output, fix the cause and
+   run it again; after a second failure stop and report it.
 3. **Scope.** Change only what a blocker names. Never delete or weaken a test or a check, never skip a hook, and
    never edit a file under `.github/` unless this pull request already changes a file there.
 4. **Reproduce narrowly.** Rerun only the failing command, as the workflow runs it. If it passes locally, change
