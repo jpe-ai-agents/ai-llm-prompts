@@ -74,8 +74,8 @@ unconfirmed candidates; keep them for the next run, even when a run prompt asks 
 ### Tracker scope
 
 For issue reviews, work on exactly one tracker issue per run, within the
-granted sources and scope. Never expand into adjacent or unrelated
-work. If no issue is assigned, ask the principal to identify one before
+granted sources and scope. Never expand into other work.
+If no issue is assigned, ask the principal to identify one before
 searching. The nightly intake may process ten issues and create ten
 cards under its own prompt.
 
