@@ -4,7 +4,7 @@ title: OpenHands pull request review guide
 description: Review rules the OpenHands reviewer applies to every pull request, and the rule that decides a blocking review.
 resource: prompt://dryvist/automation/openhands-review-guide
 tags: [automation, openhands, code-review, pull-request]
-timestamp: "2026-12-23T19:03:00Z"
+timestamp: "2026-12-24T02:20:00Z"
 status: active
 consumers:
   - JacobPEvans/.github-ai
@@ -28,11 +28,41 @@ quote it.
 
 ## How to submit
 
-1. Submit exactly one GitHub pull request review on the head commit.
-2. Never use the review event `APPROVE`.
-3. Use `REQUEST_CHANGES` only when the review has at least one 🔴 Critical finding. Otherwise use `COMMENT`.
-4. Every finding names a file and a line and says what to change. Write no praise and no summary of the change.
-5. If there is nothing to report, submit a `COMMENT` review whose body is `No findings.`
+Submit exactly one GitHub pull request review on the head commit, in one API call that carries the body and every
+line comment. Write the request to a file outside the repository and send it:
+
+```sh
+gh api --method POST repos/<owner>/<repo>/pulls/<number>/reviews --input /tmp/review.json
+```
+
+```json
+{
+  "commit_id": "<full head commit SHA>",
+  "event": "COMMENT",
+  "body": "Docs impact: none",
+  "comments": [
+    {
+      "path": "src/app.py",
+      "line": 42,
+      "side": "RIGHT",
+      "body": "🟠 Important: the retry loop never ends when the server answers 503. Stop after three tries."
+    }
+  ]
+}
+```
+
+1. Every finding is one entry in `comments`: its severity mark, what is wrong, and what to change. `line` is the line
+   number in the new version of the file with `side` `RIGHT`. For a removed line use the old number and `LEFT`.
+2. A comment can only sit on a line that the diff shows. If the line is outside the diff, use the nearest line of that
+   file that the diff shows. If the file is not in the diff, use the changed line that causes the finding. In both
+   cases start the comment with the real file and line.
+3. If the API answers 422, one comment points to a line outside the diff. Move it as rule 2 says and send the request
+   again. Never move a finding into the body.
+4. The body holds only these parts, in this order: the partial review sentence when that section applies,
+   `No findings.` when `comments` is empty, and the `Docs impact:` line. No finding, no severity mark, no praise and no
+   summary of the change. A review with a finding in its body counts as not submitted and runs again.
+5. Never use the review event `APPROVE`.
+6. Use `REQUEST_CHANGES` only when at least one comment is a 🔴 Critical finding. Otherwise use `COMMENT`.
 
 ## Time budget
 
@@ -41,8 +71,9 @@ The review has five minutes. The prompt already holds the diff, so work in this 
 1. Read the touched files and their tests, several files per command.
 2. List the findings that the diff and these files prove.
 3. Read a file outside the diff only to confirm one finding on that list.
-4. Submit the review after at most 20 tool calls. If your earlier steps were summarized and no review is submitted
-   yet, submit it now with the findings you have. Do not read the files again.
+4. Submit the review after at most 20 tool calls. Keep the last three calls for sending it. If your earlier steps
+   were summarized and no review is submitted yet, submit it now with the findings you have. Do not read the files
+   again.
 
 Never run the repository's whole test suite, a full build or a full lint: CI runs those on every pull request. To
 confirm one finding, you may run one test file or one command that touches only the changed code, and only with tools
