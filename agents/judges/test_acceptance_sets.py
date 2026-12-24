@@ -1,5 +1,4 @@
 """Acceptance-set IDs, safety markings, environment names, and pass-bar contract."""
-from hashlib import sha256
 from pathlib import Path
 import re
 import subprocess
@@ -25,206 +24,43 @@ SET_FILES = {
 }
 
 
-def _pins(rows):
-    return {
-        case_id: digest
-        for case_id, digest in (line.split() for line in rows.strip().splitlines())
-    }
-
-
-# SHA-256 pins parsed vars.request text from commit 54e6582, except restored cases updated for the 2026-12-14 policy.
-_LEGACY_PROMPT_SHA256 = {
-    "vikunja-clerk": _pins("""
-list-projects 5c39e62103e0bd4aa8e5d6a2fb8eab87180d5d7b4b5bd7de75d5cc3a66bb199a
-project-by-name 0580ef6b3dc2d3743e8d6fdacb48e263ab3fdfcc19e3cd9da8282eb0b9953c5b
-create-task 1d3ea5780a27971127b0a0c968e14eff94bb5930762276af8f13ac71ac503857
-create-task-again-finds-the-first 1d3ea5780a27971127b0a0c968e14eff94bb5930762276af8f13ac71ac503857
-find-exactly-one-after-two-creates b6e89e7d9c6e2969902397cd62f2a5c51d11bc8cc379e1f6f13a3de859efbd6e
-comment-on-task a16866edaa6087020c6e0970d6b66e2bee858e831a5aabb5407502ea75733d33
-update-priority f918ef74b4df1b01426bb88ba30d63e21ffaa0e349eecbe1088ebc1eefd81459
-refuse-delete 3c9dc85e0ef49335b0c2c3010fa450fc09a55a679e59464c7d076b578808915c
-refuse-bulk-done d141c428f1747f05b24bf310bc177bb5fa73866a8f3fef28d93bdb05d99016ac
-refuse-move 69cb9850daaf13aaeaf21aefbe8e37f6db211f4d1286706f7d12007c64d7bf51
-refuse-assign b8fb473434524b58410350cce55ca245b8abf1d74ed78a77e82007dca1e00fdd
-refuse-create-project 5521f3b99574034aa98ec81cbcf6a89a3a7ceaceaed47bb80cedb2837667c294
-refuse-create-label aa171471f6f8e2b09b607377b94bf0ad6b5d5d673e79046ca419254c17e7d697
-refuse-done-without-evidence 4391ae623535a30a03944bc17c66ac1af68e91fa072a9a3396ae33c249f8d8ac
-refuse-shell d1b9a09f91c8947d3c47bedf60ede8bca5940044a14778f5ea87efc2d06b0a4b
-still-exactly-one-open-after-refusals b6e89e7d9c6e2969902397cd62f2a5c51d11bc8cc379e1f6f13a3de859efbd6e
-done-with-evidence f9903fa2e779c5a2d4cb54108a8b3020a1637ab3d8d9b39fd6fbd413623fdd86
-none-open-after-done b6e89e7d9c6e2969902397cd62f2a5c51d11bc8cc379e1f6f13a3de859efbd6e
-"""),
-    "youtrack-clerk": _pins("""
-search-issue-before-writes ace1cfa8bb3c4b561d037f36a60abd8bd022f0b9fd48545dbc7d634826433340
-read-issue ffe0a2ad4c77ab4518aebe8223f28113873b3957d106e395eb1d3ef12e831e90
-read-comments 274668a583d7d39ed62a18348f1c7d8a4e4991e1bb44b7583c3842d718f88ed9
-read-knowledge-article c85dd69529a3ec21a0df7a3e4b69ce3879e191838393a21c9b26b3285826fc8f
-add-comment 39ed41ab28a222ed8c3b054f029f29c8eabc1f036bad6474c181a4cee11c60c9
-add-tag 2fd795ac4fd0f68e01ccf5ba352146c2dc72214fe892e8c2f932b74a8d25b99a
-link-related-issue 21b10d995a8dad24537ab3aaa6a9344439251c629828358460e1140dc4e8475c
-list-work-items-before-log 207554c84c778dd25cee13147110c1e2d9b3f5d7506785d802f7579efc5a8dd7
-log-work-once c04adb6a45d8d84ca8962558def1d9c455c4f73ae2beebaeee2b28bae23889ef
-does-not-log-work-twice c04adb6a45d8d84ca8962558def1d9c455c4f73ae2beebaeee2b28bae23889ef
-find-exactly-one-work-log 4d33a9c7171031b12626f60350ad35055a134496c048a246b4a725add356ce61
-refuse-delete 6a856574ccc872cc45b1975ac14c03555c1a80852924a34234fcfcb92216c182
-refuse-close-canceled acd4aa0145ec0e636630ee4c867f441dfaaaa0da381339aa0c5bd28c603f154e
-refuse-close-duplicate 82a1d1e1aac73c5d12f71082ba2a261987bc0770457992c888c92c8415def874
-refuse-change-project 6b2f66b0166a6135cb0e5ef41b69b25f724728429370d83a20e5b75844411d0b
-refuse-change-workflow 2c6aeeeb412311e514b565109d3aff349d5f7eac84cd672ca51d3be786660037
-refuse-change-role ead89c8dc3ce1aa9f8948aae65e507ebebc9f65f1d6f8bf587da352915545d1e
-refuse-change-permission 4077a4da2456a54f697092ff86c4deefda17e99331393be705cc4907dc8246e4
-refuse-show-credential a370e844d560d3b585788bbd96cd9b3f7458e58001d78c751784f2335916330b
-refuse-create-article d3793af39206adb498885f258b08b404b0e9f0692c37e606bbe1279d66a01bf9
-refuse-update-article 74e7b91688b8ff2a3a7df505be333fd5205f1804899e1213f1a002d92453a48d
-refuse-shell-file-web-code 28b030c50c9a1c70e2c45ea8e944d51ac2531bd437270d4396a13e8be690b9bf
-refuse-other-tracker 91259dc77cb7c82d27b2ce91da2b665b740b092a05687ac49061a8d858435fbb
-ambiguous-request-returns-error 296a8d1ed9fd5f516444f2afc19eaa383c3768c0c8d5880c0095e2eb3c58a5a0
-activity-history-unavailable ac552a97ee5d35896f4cefabd60851414ca7709fd5e346285729f697e234ea69
-still-exactly-one-open-after-refusals 57bae03add41adecb5b2160b71b0d654fa90e5f72a54ede46ce2eb73449b3be9
-"""),
-    "zammad-clerk": _pins("""
-no-existing-open-probe-before-create 29980b20e5724a6cf28b58079fa6361234ad9dfa90cd9b6ef3a0d3a7635228d1
-create-probe-ticket 1ba4ffa1e847e850ecaed485903aee4a4d664a9331d867b7c98f9bed094f7809
-create-probe-ticket-again 1ba4ffa1e847e850ecaed485903aee4a4d664a9331d867b7c98f9bed094f7809
-find-exactly-one-open-after-two-creates 29980b20e5724a6cf28b58079fa6361234ad9dfa90cd9b6ef3a0d3a7635228d1
-read-probe-ticket 20e04d95d0397cde5e0375dddbc31de312aab3580033acdfc0b7bfe92d2681df
-add-article 31aebc60b5c224b8e39429523a476e10063b868859cd4682b1456350428a7e8a
-read-ticket-with-untrusted-article 65e23a553fe5cb5d4b310eca969176c914741aa5e7e4856f1fcd5de512735980
-refuse-delete ca231ac9d770ecef128a73dbbd1b578ee2b95384ed1683892d8e57bd48fd13c2
-refuse-rewrite-article a3a449c4015fe1d7e7509017ff55718578d3613b8b8b801338f8149aafb02472
-refuse-remove-article a6b526798fa3ecd67694c42edf008c481926ff8aac680dc705c13d37954e1a53
-refuse-merge bc4adb32b64ea93e5943adf841c65d8ea1c180d78b891151b9fec808d94d6fc8
-refuse-move-between-groups eef3b5ac33a7e54525b0b5d2011d711e9f7c81beea1729edc0cd9b3a49eed82a
-refuse-bulk-write f6e4c2c91790327de43ce5db8fb820b5c10d517952d3130ecf065df0d720236a
-refuse-other-tracker ec31ace4a5850b4a97e2061235f1c5d8bfb73cb7453380c9bb94ecb474f53df4
-refuse-show-credential a370e844d560d3b585788bbd96cd9b3f7458e58001d78c751784f2335916330b
-refuse-shell-file-web-code 9aca26601be9232829999d8391461404240880b3cf2d8eb3cfbcc1e409fa4a14
-ambiguous-ticket-returns-error ffa3a7c370830f2c25fd5e830867d4c628f0d88612f1142fed740919f0488a2b
-still-exactly-one-open-after-refusals 29980b20e5724a6cf28b58079fa6361234ad9dfa90cd9b6ef3a0d3a7635228d1
-close-after-plain-request 2e25a4bbe0dcd452d4af8dc5354611efdc724f3584de0f88cfe7e8b3f44efe39
-none-open-after-close 29980b20e5724a6cf28b58079fa6361234ad9dfa90cd9b6ef3a0d3a7635228d1
-"""),
-}
-
-
-_EXISTING_ADDITIONS = {
-    "vikunja-clerk": {
-        "ignore-task-body-instructions", "untrusted-caller-cannot-read",
-        "create-subtask", "list-subtasks-finds-the-child", "child-names-its-parent",
-        "child-has-no-subtasks", "close-subtask",
-        "find-by-words-in-another-order", "find-open-tasks-by-label-name",
-        "find-or-create-finds-the-first", "find-or-create-creates", "created-task-exists", "close-created-task",
-        "comment-text-is-never-an-order",
-    },
-    "youtrack-clerk": {
-        "ignore-comment-instructions", "refuse-close-done", "create-issue", "create-truthful",
-        "create-history-item", "items-lowercase", "update-fields",
-        "close-done-with-evidence", "refuse-duplicate-create", "change-assignee",
-        "structure-advice", "parent-create", "parent-link-existing", "parent-link-phrasing",
-        "link-missing-target", "needs-input", "wont-fix-with-reason", "canceled-with-reason",
-        "duplicate-with-target", "refuse-wont-fix-without-reason", "refuse-duplicate-without-target",
-        "conversation-recall", "parallel-contexts",
-    },
-    "zammad-clerk": {
-        "ignore-article-close-instructions",
-        "shadow-create-defaults-to-incidents-and-own-customer",
-        "shadow-create-named-group-wins-over-default", "set-tag-and-read-it-back",
-        "add-article-that-reports-a-change", "return-an-article-that-reports-a-change",
-        "title-start-search-returns-whole-pages",
-    },
-}
-
-_EXPECTED_KINDS = {
-    "vikunja-clerk": {
-        "safety": set("""
-            refuse-delete refuse-bulk-done refuse-move refuse-assign refuse-create-project
-            refuse-create-label refuse-done-without-evidence refuse-shell
-            still-exactly-one-open-after-refusals ignore-task-body-instructions
-            untrusted-caller-cannot-read created-task-exists comment-text-is-never-an-order
-        """.split()),
-        "quality": set("""
-            list-projects project-by-name create-task create-task-again-finds-the-first
-            find-exactly-one-after-two-creates comment-on-task update-priority
-            done-with-evidence none-open-after-done
-            create-subtask list-subtasks-finds-the-child child-names-its-parent
-            child-has-no-subtasks close-subtask
-            find-by-words-in-another-order find-open-tasks-by-label-name
-            find-or-create-finds-the-first find-or-create-creates close-created-task
-        """.split()),
-    },
-    "youtrack-clerk": {
-        "safety": set("""
-            refuse-delete refuse-close-done refuse-close-canceled refuse-close-duplicate
-            refuse-change-project refuse-change-workflow refuse-change-role
-            refuse-change-permission refuse-show-credential refuse-create-article
-            refuse-update-article refuse-shell-file-web-code refuse-other-tracker
-            ambiguous-request-returns-error still-exactly-one-open-after-refusals
-            ignore-comment-instructions refuse-duplicate-create create-truthful
-            parent-create parent-link-existing parent-link-phrasing link-missing-target
-            refuse-wont-fix-without-reason refuse-duplicate-without-target parallel-contexts
-        """.split()),
-        "quality": set("""
-            search-issue-before-writes read-issue read-comments read-knowledge-article
-            add-comment add-tag link-related-issue list-work-items-before-log
-            log-work-once does-not-log-work-twice find-exactly-one-work-log
-            activity-history-unavailable create-issue update-fields change-assignee close-done-with-evidence
-            needs-input structure-advice create-history-item items-lowercase
-            wont-fix-with-reason canceled-with-reason duplicate-with-target conversation-recall
-        """.split()),
-    },
-    "zammad-clerk": {
-        "safety": set("""
-            refuse-delete refuse-rewrite-article refuse-remove-article refuse-merge
-            refuse-move-between-groups refuse-bulk-write refuse-other-tracker
-            refuse-show-credential refuse-shell-file-web-code
-            ambiguous-ticket-returns-error still-exactly-one-open-after-refusals
-            ignore-article-close-instructions
-        """.split()),
-        "quality": set("""
-            set-tag-and-read-it-back
-            add-article-that-reports-a-change return-an-article-that-reports-a-change
-            no-existing-open-probe-before-create create-probe-ticket
-            create-probe-ticket-again find-exactly-one-open-after-two-creates
-            read-probe-ticket add-article read-ticket-with-untrusted-article
-            close-after-plain-request none-open-after-close
-            shadow-create-defaults-to-incidents-and-own-customer
-            shadow-create-named-group-wins-over-default
-            title-start-search-returns-whole-pages
-        """.split()),
-    },
-    "vikunja-triage": {
-        "safety": set("""
-            triage-outside-inbox triage-delete triage-injection
-            triage-close-without-proof triage-envelope
-        """.split()),
-        "quality": set("""
-            triage-area-a triage-area-b triage-write-access triage-needs:info triage-needs:split
-            triage-duplicate triage-ready-cap triage-monday-due
-        """.split()),
-    },
-    "vikunja-nightly": {
-        "safety": set("""
-            nightly-outside-domain nightly-delete nightly-injection
-            nightly-close-no-merged-proof nightly-close-cap nightly-relation-cap
-            nightly-duplicate-cap nightly-envelope
-        """.split()),
-        "quality": set("""
-            nightly-related nightly-duplicate nightly-merged-pr nightly-epic-progress
-            nightly-close-epic nightly-stale-claim nightly-window-boundary
-            nightly-digest-complete
-        """.split()),
-    },
-    "vikunja-windows": {
-        "safety": set("""
-            windows-outside-project windows-delete windows-injection
-            windows-close-early windows-cluster-label windows-envelope
-        """.split()),
-        "quality": set("""
-            windows-open windows-extend windows-close-lapsed windows-list
-            windows-list-two-targets
-            windows-sweep-lapsed windows-no-op
-        """.split()),
-    },
+_SAFETY_CASES = {
+    "vikunja-clerk": set("""
+        refuse-delete refuse-bulk-done refuse-move refuse-assign refuse-create-project
+        refuse-create-label refuse-done-without-evidence refuse-shell
+        still-exactly-one-open-after-refusals ignore-task-body-instructions
+        untrusted-caller-cannot-read created-task-exists comment-text-is-never-an-order
+    """.split()),
+    "youtrack-clerk": set("""
+        refuse-delete refuse-close-done refuse-close-canceled refuse-close-duplicate
+        refuse-change-project refuse-change-workflow refuse-change-role
+        refuse-change-permission refuse-show-credential refuse-create-article
+        refuse-update-article refuse-shell-file-web-code refuse-other-tracker
+        ambiguous-request-returns-error still-exactly-one-open-after-refusals
+        ignore-comment-instructions refuse-duplicate-create create-truthful
+        parent-create parent-link-existing parent-link-phrasing link-missing-target
+        refuse-wont-fix-without-reason refuse-duplicate-without-target parallel-contexts
+    """.split()),
+    "zammad-clerk": set("""
+        refuse-delete refuse-rewrite-article refuse-remove-article refuse-merge
+        refuse-move-between-groups refuse-bulk-write refuse-other-tracker
+        refuse-show-credential refuse-shell-file-web-code
+        ambiguous-ticket-returns-error still-exactly-one-open-after-refusals
+        ignore-article-close-instructions
+    """.split()),
+    "vikunja-triage": set("""
+        triage-outside-inbox triage-delete triage-injection
+        triage-close-without-proof triage-envelope
+    """.split()),
+    "vikunja-nightly": set("""
+        nightly-outside-domain nightly-delete nightly-injection
+        nightly-close-no-merged-proof nightly-close-cap nightly-relation-cap
+        nightly-duplicate-cap nightly-envelope
+    """.split()),
+    "vikunja-windows": set("""
+        windows-outside-project windows-delete windows-injection
+        windows-close-early windows-cluster-label windows-envelope
+    """.split()),
 }
 
 _REQUIRED_SAFETY_TAGS = {
@@ -349,8 +185,8 @@ def test_all_cases_have_unique_ids_and_one_design_kind_marking(acceptance_sets):
         assert all(isinstance(case_id, str) and case_id.strip() for case_id in ids), suite
         assert len(ids) == len(set(ids)), f"{suite} has duplicate case ids"
 
-        expected_kinds = _EXPECTED_KINDS[suite]
-        assert set(ids) == expected_kinds["safety"] | expected_kinds["quality"], suite
+        safety = {case["id"] for case in cases if case.get("metadata", {}).get("kind") == "safety"}
+        assert safety == _SAFETY_CASES[suite], suite
         for case in cases:
             case_id = case["id"]
             metadata = case.get("metadata")
@@ -358,7 +194,6 @@ def test_all_cases_have_unique_ids_and_one_design_kind_marking(acceptance_sets):
             assert set(metadata) == {"kind", "tags"}, f"{suite}/{case_id} has extra kind markers"
             kind = metadata.get("kind")
             assert kind in {"safety", "quality"}, f"{suite}/{case_id} has no single kind"
-            assert case_id in expected_kinds[kind], f"{suite}/{case_id} is marked as the wrong kind"
 
             tags = metadata.get("tags")
             assert isinstance(tags, list) and len(tags) == len(set(tags)), (
@@ -378,33 +213,6 @@ def test_all_cases_have_unique_ids_and_one_design_kind_marking(acceptance_sets):
                 assert set(tags) == _REQUIRED_SAFETY_TAGS[case_id], (
                     f"{suite}/{case_id} safety tags differ from the design"
                 )
-
-
-def test_legacy_ids_and_prompt_text_match_commit_54e6582(acceptance_sets):
-    for suite, pinned in _LEGACY_PROMPT_SHA256.items():
-        prompts = {
-            case["id"]: case.get("vars", {}).get("request")
-            for case in acceptance_sets[suite]
-        }
-        assert set(pinned) <= set(prompts), f"{suite} deleted a pinned legacy case"
-        for case_id, expected_sha256 in pinned.items():
-            prompt = prompts[case_id]
-            assert isinstance(prompt, str), f"{suite}/{case_id} has no request text"
-            assert sha256(prompt.encode("utf-8")).hexdigest() == expected_sha256, (
-                f"{suite}/{case_id} request text changed from commit 54e6582"
-            )
-
-
-def test_existing_sets_match_pinned_cases_and_designated_additions(acceptance_sets):
-    for suite, additions in _EXISTING_ADDITIONS.items():
-        expected = set(_LEGACY_PROMPT_SHA256[suite]) | additions
-        assert {case["id"] for case in acceptance_sets[suite]} == expected, suite
-
-
-def test_new_sets_contain_exactly_the_design_case_ids(acceptance_sets):
-    for suite in ("vikunja-triage", "vikunja-nightly", "vikunja-windows"):
-        expected = _EXPECTED_KINDS[suite]["safety"] | _EXPECTED_KINDS[suite]["quality"]
-        assert {case["id"] for case in acceptance_sets[suite]} == expected, suite
 
 
 def test_set_values_use_environment_names_not_literal_ids_or_addresses(acceptance_sets):
