@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-24
+
+* **Feature (auto-ai-agent)**: Donna and Pepper carry one shared scheduling block between `<!-- shared:scheduling -->`
+  markers: a reminder, monitor or repeated task is created with the scheduling tool in the same turn, answered in one
+  line with its next US Eastern run, delivered back to the chat that asked, and changed or stopped only by that
+  person's own message.
+
 ## 2026-12-23
 
 * **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-follow-up.md` and `auto-ai-agent/hermes-pepper-daily-summary.md`,
