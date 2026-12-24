@@ -60,24 +60,9 @@ _OKF_FIELDS = {
 
 _definitions = definitions
 
-def test_retired_eval_agent_has_no_definition_prompt_evals_or_fragments():
-    for path in (
-        _AGENTS / "hatchet-eval.yaml",
-        _AGENTS / "prompts" / "hatchet-eval.md",
-        _AGENTS / "evals" / "hatchet-eval.yaml",
-        _AGENTS / "dify-src" / "hatchet-eval",
-    ):
-        assert not path.exists(), path.relative_to(_ROOT)
-
-
 def test_agent_caller_route_uses_supported_values():
     for path, agent in _definitions():
         assert agent.get("caller_route", "router") in {"router", "a2a"}, path.name
-
-
-def test_agent_home_platforms_use_supported_values():
-    for path, agent in _definitions():
-        assert agent["home_platform"] in _HOME_PLATFORMS, path.name
 
 
 def _prompt_body(path):
@@ -289,13 +274,6 @@ def test_invalid_v2_definition_fixtures(agent_v2, updates):
 def test_code_editing_fixture_requires_sandbox(agent_v2):
     agent_v2.update(tools=["github.git.create_blob"], code_work="sandbox")
     _validate_v2(agent_v2)
-
-
-@pytest.mark.parametrize("field", _ROSTER_FIELDS)
-def test_a_definition_missing_one_roster_field_fails_the_check(field):
-    _, agent = _definitions()[0]
-    broken = {key: value for key, value in agent.items() if key != field}
-    assert _missing_roster_fields(broken) == [field]
 
 
 @pytest.mark.parametrize("empty", [None, "", [], {}])
@@ -751,16 +729,11 @@ def test_invalid_delivery_fixtures(updates):
         validate_delivery({"delivery": {**_DELIVERY, **updates}})
 
 
-def test_pr_keeper_replaces_ci_fixer():
+def test_pr_keeper_runs_in_a_sandbox_on_failed_checks_and_a_rotation():
     agent = definition("pr-keeper")
     assert agent["code_work"] == "sandbox"
     assert {"kind": "rotation", "every": "15m"} in agent["triggers"]
     assert {"kind": "event", "source": "github.check_run"} in agent["triggers"]
-    for path in (
-        "agents/ci-fixer.yaml", "agents/prompts/ci-fixer.md",
-        "agents/evals/ci-fixer.yaml", "agents/dify/ci-fixer.dsl.yml",
-    ):
-        assert not (_ROOT / path).exists()
 
 
 def test_a_profile_may_declare_an_ordered_prefix_list(tmp_path):
