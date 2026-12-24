@@ -1,15 +1,6 @@
 # Automation
 
-Prompts and reusable fragments for repository automation, cloud routines, and retired workflow references.
-
-The cloud-routine bodies and their shared fragments were retired on 2026-08-06 when the
-Anthropic cloud-routine substrate they ran on was decommissioned. They are kept here as
-history, not as runnable prompts. Each retired entry's `source_history` note records where
-its content went — Hermes jobs under `auto-ai-agent/`, an existing skill, or nowhere because
-a native feature already covered it.
-
-`issue-solver` is the exception and is still active. It never ran on that substrate — it runs
-in GitHub Actions on a GitHub App token — so it and the one fragment it includes stay live.
+Prompts and reusable fragments for repository automation, and dormant workflow references.
 
 ## Prompts
 
@@ -66,27 +57,9 @@ in GitHub Actions on a GitHub App token — so it and the one fragment it includ
 * [Vikunja task to pull request](openhands-vikunja-ticket-to-pr.md) - OpenHands prompt that turns one Vikunja task into a ready-for-review pull request.
 * [Public Docs Updater](public-docs-updater.md) - Reviews recent public repository activity and prepares one safe documentation update.
 * [Repository Health Audit](repo-health-audit.md) - Audits repository automation, security, and maintenance health and files structured findings.
-* [Bot PR Merge](bot-pr-merge.md) - Retired 2026-08-06. Security triage and allowlisted bot pull-request merge routine prompt.
 * [Deploy Routines Reference](deploy-reference.md) - Historical auto-deployment prompt retained from the broken RemoteTrigger workflow.
-* [Documentation Polish](docs-polish.md) - Retired 2026-08-06. Documentation quality improvement routine prompt.
-* [Documentation Sync](docs-sync.md) - Retired 2026-08-06. Cross-site documentation synchronization routine prompt.
-* [Estate Briefing](estate-briefing.md) - Retired 2026-08-06. Read-only daily GitHub estate briefing routine prompt.
-* [Estate Janitor](estate-janitor.md) - Retired 2026-08-06. GitHub estate maintenance routine prompt.
-* [Bot PR Security Triage](fragment-bot-pr-security-triage.md) - Retired 2026-08-06. Phase A CodeQL/Dependabot triage and auto-label gate for bot-pr-merge.
-* [Bot PR Merge Gates](fragment-bot-pr-merge-gates.md) - Retired 2026-08-06. Phase B allowlist and merge gates for bot-pr-merge.
-* [Docs-Sync Draft PR Authoring](fragment-docs-sync-pr-authoring.md) - Retired 2026-08-06. Step 8 draft-PR authoring and provenance for docs-sync.
-* [Attribution](fragment-attribution.md) - Retired 2026-08-06. Shared provenance and attribution rules for cloud routines.
-* [Hard Rules](fragment-hard-rules.md) - Retired 2026-08-06. Shared load-bearing safety and mutation rules for cloud routines.
-* [Connectivity Preflight](fragment-preflight.md) - Retired 2026-08-06. Shared authentication and egress preflight for cloud routines.
 * [Issue Solver](issue-solver.md) - GitHub Actions task-driver prompt for resolving one Linear task.
 * [Prerequisites](fragment-prerequisites.md) - Shared runtime tools and environment prerequisites; still consumed by issue-solver.
-* [Redaction](fragment-redaction.md) - Retired 2026-08-06. Shared sensitive-data redaction rules for cloud routines.
-* [Skip List](fragment-skip-list.md) - Retired 2026-08-06. Shared repository exclusions for cloud routines.
-* [Slack Output](fragment-slack-output.md) - Retired 2026-08-06. Shared Slack output and sanitization rules for cloud routines.
-* [State File](fragment-state-file.md) - Retired 2026-08-06. Shared durable cross-run state contract for cloud routines.
-* [State Migration](fragment-state-migrate.md) - Retired 2026-08-06. Shared one-run state migration fragment for renamed routines.
-* [Pre-Commit Bump](precommit-bump.md) - Retired 2026-08-06. Estate-wide pre-commit hook update routine prompt.
-* [Repository Audit](repo-audit.md) - Retired 2026-08-06. Rotating estate-wide repository audit routine prompt.
 * [Sub-Issue Closer](sub-issue-closer.md) - Recursively closes parent issues after every tracked sub-issue is complete.
 * [Untrusted Sandbox Preflight Hello](agent-sandbox-zcode-preflight.md) - One-line preflight prompt that proves the
   untrusted sandbox model path answers before a job starts.
