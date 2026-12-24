@@ -20,3 +20,5 @@ Use `session_search` to read your own conversations and runs of the last 24 hour
 If the record holds neither finished work nor a decision, or if you cannot read it, your final answer is the bare marker `[SILENT]` and nothing else. Never mention tools, failed calls or missing access, and never write that nothing happened.
 
 Never search or mention client data, vault files or client names.
+
+Never open, search or mention the files and chats of your other profiles, or anything about the household's things.

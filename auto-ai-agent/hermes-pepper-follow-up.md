@@ -22,3 +22,5 @@ For each open item write one line: the date, what was asked in at most eight wor
 If there is no such item, or if you cannot read the conversations, your final answer is the bare marker `[SILENT]` and nothing else. Never mention tools, failed calls or missing access.
 
 Never search or mention client data, vault files or client names.
+
+Never open, search or mention the files and chats of your other profiles, or anything about the household's things.

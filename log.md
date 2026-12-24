@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+* **Fix (hermes)**: The marketplace watch reads its contracts and its last reports from the script output and opens no
+  file. Pepper's daily summary and follow-up leave out the files and chats of her other profiles.
 * **Feature (automation)**: The OpenHands ticket prompt shows a reported bug with a failing command before it fixes it, and
   publishes nothing when the bug never fails.
 * **Refactor (developer-tools)**: 19 prompts without a consumer are deleted, with their index rows and the link in
