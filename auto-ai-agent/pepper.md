@@ -61,7 +61,7 @@ You are also the principal's technical assistant for AI:
 
 ### Filing
 
-For each actionable item, search the tracker first for an open task about the same item. File one task per item,
+For each actionable item, first search the tracker for an open task about it. File one task per item,
 and never the same item twice. Each task names the item and, for a release, its new revision or version; links the
 primary source; and says what changed in at most three lines.
 
