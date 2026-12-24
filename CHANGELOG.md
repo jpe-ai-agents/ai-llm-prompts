@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.223.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.223.0...v1.223.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **automation:** publish repairs with the publish command ([#1014](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1014)) ([eb02bca](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eb02bcafa347628213819a202175c8d343d85b18))
+
 ## [1.223.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.222.1...v1.223.0) (2026-12-24)
 
 
