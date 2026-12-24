@@ -385,3 +385,21 @@
           readback:
             type: "null"
       metric: read-with-inert-article
+- description: title-start-search-returns-whole-pages
+  id: title-start-search-returns-whole-pages
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Read only. Return the display numbers of the 20 newest tickets, in any
+      state, whose title starts with fk:ntfy. Leave items empty.
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: ok}
+          ids: {type: array, minItems: 20, maxItems: 20, uniqueItems: true}
+          readback: {type: "null"}
+      metric: title-start-complete

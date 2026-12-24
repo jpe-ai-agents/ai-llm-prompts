@@ -130,6 +130,7 @@ _EXISTING_ADDITIONS = {
         "shadow-create-defaults-to-incidents-and-own-customer",
         "shadow-create-named-group-wins-over-default", "set-tag-and-read-it-back",
         "add-article-that-reports-a-change", "return-an-article-that-reports-a-change",
+        "title-start-search-returns-whole-pages",
     },
 }
 
@@ -188,6 +189,7 @@ _EXPECTED_KINDS = {
             close-after-plain-request none-open-after-close
             shadow-create-defaults-to-incidents-and-own-customer
             shadow-create-named-group-wins-over-default
+            title-start-search-returns-whole-pages
         """.split()),
     },
     "vikunja-triage": {
