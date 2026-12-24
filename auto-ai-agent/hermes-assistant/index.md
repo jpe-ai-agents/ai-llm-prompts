@@ -16,5 +16,6 @@
 * [Hermes Pepper release watch](../hermes-pepper-release-watch.md) - Release and announcement watch with one tracker task per actionable item.
 * [Hermes Pepper weekly AI scouting](../hermes-pepper-scouting.md) - Weekly models, benchmarks, pricing and signup-offer report.
 * [Hermes Pepper follow-up](../hermes-pepper-follow-up.md) - Daily open requests and promises from Pepper's own conversations, silent when there are none.
+* [Hermes Pepper marketplace watch](../hermes-pepper-marketplace-watch.md) - Daily check of every active watch contract, silent when nothing really changed.
 * [Hermes Pepper daily summary](../hermes-pepper-daily-summary.md) - Daily finished work and principal decisions from Pepper's own record.
 * [Hermes Jarvis card](../hermes-jarvis-card.md) - Scoped device control, drift and repair reporting, and verified operator-gated safety actions.
