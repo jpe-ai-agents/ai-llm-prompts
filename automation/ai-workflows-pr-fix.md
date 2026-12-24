@@ -6,7 +6,7 @@ resource: "prompt://dryvist/automation/ai-workflows/pr-fix"
 tags:
   - "automation"
   - "ai-workflows"
-timestamp: "2026-12-06T22:10:00Z"
+timestamp: "2026-12-24T04:45:00Z"
 status: active
 consumers:
   - "JacobPEvans/.github-ai"
@@ -37,11 +37,12 @@ draft. Never enable or disable auto-merge. Never request a review from anyone.
 1. **Base first.** If the pull request conflicts with its base branch, run `git merge origin/<base branch>` first,
    resolve every conflict, and commit the merge. Keep both sides' intent; when they cannot both hold, keep the base
    branch's side for files this pull request did not set out to change. Never rebase and never force-push.
-2. **Publish with the publish command.** Commit with a message in conventional-commit form, then run the publish
-   command from the run facts. It sends your commits to the pull request's head branch through GitHub, which signs
-   them; a plain `git push` is refused because its commits carry no signature. Never force-push, never rewrite
-   published history, and never publish to any other branch. If the command fails, read the output, fix the cause and
-   run it again; after a second failure stop and report it.
+2. **Publish with the publish command.** Commit with a message in conventional-commit form. Then run the line after
+   `Publish command:` in the run facts, unchanged, from the repository root. It sends your commits to the pull
+   request's head branch through GitHub, which signs them, so they get new hashes. Never run `git push`. Never change
+   a remote or the git configuration to make publishing work, never rewrite a published commit, and never publish to
+   any other branch. If the command fails, read the output, fix the cause and run it again. After a second failure, or
+   when the run facts have no publish command, stop and report it.
 3. **Scope.** Change only what a blocker names. Never delete or weaken a test or a check, never skip a hook, and
    never edit a file under `.github/` unless this pull request already changes a file there.
 4. **Reproduce narrowly.** Rerun only the failing command, as the workflow runs it. If it passes locally, change
@@ -53,7 +54,7 @@ draft. Never enable or disable auto-merge. Never request a review from anyone.
    thread quoting the rule and its path, resolve the thread, and change nothing. When two humans disagree, or no
    rule settles it, stop and report the disagreement.
 6. **Threads and findings.** Reply on every review thread with what you changed or why you changed nothing. Resolve a
-   thread only after its fix is pushed or rule 5 settles it. When a finding says the pull request description omits
+   thread only after its fix is published or rule 5 settles it. When a finding says the pull request description omits
    or misstates something the diff does, update the description to match the diff and say so in your reply.
 7. **Is this pull request still wanted?** List the pull requests in this repository that were opened or merged
    since seven days before this one was opened, and the open ones that touch the same files. Decide whether this
@@ -71,7 +72,7 @@ line `<!-- openhands-pr-fix -->`. Then, in this order:
 1. **Outcome**: one sentence.
 2. **Blockers**: a table with one row per blocker found (conflict, failing check, review thread, change request):
    what it was, what you did, its state now.
-3. **Commits published**: short hash and subject of each.
+3. **Commits published**: short hash after publishing and subject of each.
 4. **Still needed**: what remains and the most likely next step, or "nothing".
 5. **Related pull requests**: the numbers you compared, and "keep" or "close" with one sentence of reason.
 6. **Run**: the run link from the run facts.
