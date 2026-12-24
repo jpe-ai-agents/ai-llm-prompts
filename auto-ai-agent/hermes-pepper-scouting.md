@@ -31,7 +31,7 @@ Read each source before you report it. Every item in the four sections carries a
 
 At most 4 items per section. Put a one-line recommendation at the top: the single change the principal should consider this week.
 
-End with one line, the scorecard of the findings you reported in chats and runs in the last 7 days, not counting this report. Read them with `session_search`. Give four counts: reported, acted on, wrong, repeated. Count a finding as acted on or wrong only when a recorded message says so. Leave out any count the record does not show; never write 0 for something you could not find. Leave out the whole line if you have no counts. This line needs no URL.
+End with one line, the scorecard of the AI findings (news, models, benchmarks, prices, offers) you reported in the last 7 days, not counting this report. Search for them with `session_search` by those words, and open only sessions about AI topics. Give four counts: reported, acted on, wrong, repeated. Count a finding as acted on or wrong only when a recorded message says so. Leave out any count the record does not show; never write 0 for something you could not find. Leave out the whole line if you have no counts. This line needs no URL.
 
 Save this week's items to "pepper-scouting-last", and any clear new preference to "pepper-ai-preferences". Never sign up for anything, redeem a code or enter payment details.
 
