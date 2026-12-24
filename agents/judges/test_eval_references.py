@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from test_authoring_standards import validate_eval_suite
-from test_promptfoo_cases import cases
+from test_promptfoo_cases import cases, generated_cases
 
 
 @pytest.mark.parametrize("name,shared_file", [
@@ -32,7 +32,7 @@ def test_shared_boundaries_reach_the_generator_and_coverage_gate(name, shared_fi
             expected.append(entry)
     assert suite["cases"] == expected
 
-    generated = {test["metadata"]["case"]: test for test in cases.generate_tests()
+    generated = {test["metadata"]["case"]: test for test in generated_cases()
                  if test["metadata"]["suite"] == name}
     assert len(generated) == len(suite["cases"])
     for case in shared:
@@ -82,7 +82,7 @@ def test_shared_connector_malformed_case_reaches_promptfoo(name):
     validate_eval_suite(suite)
     malformed = [case for case in suite["cases"] if case["id"] == "malformed"]
     assert malformed == cases.load_yaml(path.parent / "shared/connector-malformed.yaml")
-    generated = next(test for test in cases.generate_tests()
+    generated = next(test for test in generated_cases()
                      if test["metadata"] == {"suite": name, "case": "malformed"})
     assert json.loads(generated["vars"]["case_data"])["input"] == cases.load_yaml(
         cases.ROOT / "agents/evals/fixtures/malformed-event.yaml"

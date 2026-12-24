@@ -45,6 +45,12 @@ def render_sample(tmp_path, delivery=DELIVERY):
     return tmp_path / "agents" / "dify" / "sample.dsl.yml"
 
 
+@pytest.fixture(scope="module")
+def sample(tmp_path_factory):
+    """One render of the sample agent with the default delivery; the tests only read it."""
+    return render_sample(tmp_path_factory.mktemp("sample"))
+
+
 def load(dsl_path):
     dsl = yaml.safe_load(Path(dsl_path).read_text())
     return dsl, {node["id"]: node["data"] for node in dsl["workflow"]["graph"]["nodes"]}
@@ -105,9 +111,8 @@ def test_delivery_nodes_render_only_when_declared(tmp_path):
     assert "SLACK_API_BASE" not in names
 
 
-def test_declared_delivery_gates_each_end_and_the_model_failure(tmp_path):
-    dsl_path = render_sample(tmp_path)
-    dsl, nodes = load(dsl_path)
+def test_declared_delivery_gates_each_end_and_the_model_failure(sample):
+    dsl, nodes = load(sample)
     edges = dsl["workflow"]["graph"]["edges"]
     assert nodes["deliver-done"]["type"] == "code"
     assert any(edge["source"] == "model" and edge["target"] == "deliver-done" for edge in edges)
@@ -123,8 +128,8 @@ def test_declared_delivery_gates_each_end_and_the_model_failure(tmp_path):
         nodes["notify-failure-model"]["variables"])
 
 
-def test_delivery_env_vars_hold_names_and_no_values(tmp_path):
-    dsl, _ = load(render_sample(tmp_path))
+def test_delivery_env_vars_hold_names_and_no_values(sample):
+    dsl, _ = load(sample)
     env = {variable["name"]: variable for variable in dsl["workflow"]["environment_variables"]}
     assert env["SAMPLE_BOT_TOKEN"]["value_type"] == "secret"
     for name in ("SAMPLE_BOT_TOKEN", "SAMPLE_DIGEST_CHANNEL", "SAMPLE_FAILURE_CHANNEL", "SAMPLE_DASHBOARD_URL", "SLACK_API_BASE"):
@@ -154,8 +159,8 @@ def test_render_rejects_invalid_delivery(tmp_path, updates):
     assert render_checkout(tmp_path).returncode != 0
 
 
-def test_summary_truncates_to_max_chars_with_visible_marker(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_summary_truncates_to_max_chars_with_visible_marker(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     assert run(namespace, {"text": "x" * 5000}) == {"status": "posted"}
@@ -163,16 +168,16 @@ def test_summary_truncates_to_max_chars_with_visible_marker(tmp_path):
     assert len(reply) == 3000 and reply.endswith("\n[truncated]")
 
 
-def test_short_summary_is_posted_unchanged(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_short_summary_is_posted_unchanged(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "short report"})
     assert fake.posts(DIGEST)[-1]["text"] == "short report"
 
 
-def test_summary_redacts_addresses_before_posting(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_summary_redacts_addresses_before_posting(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "peer 192.0.2.10 is down"})
@@ -181,16 +186,16 @@ def test_summary_redacts_addresses_before_posting(tmp_path):
 
 
 @pytest.mark.parametrize("value", ["", "   ", "[]", "{}", "null", None])
-def test_empty_input_posts_nothing(tmp_path, value):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_empty_input_posts_nothing(sample, value):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     assert run(namespace, {"text": "heartbeat"}, input_value=value) == {"status": "skipped"}
     assert fake.calls == []
 
 
-def test_non_text_outputs_are_listed_as_key_value_lines(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_non_text_outputs_are_listed_as_key_value_lines(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"actions": '[{"kind": "rank"}]', "mode": "shadow", "dispatch": False})
@@ -198,8 +203,8 @@ def test_non_text_outputs_are_listed_as_key_value_lines(tmp_path):
     assert reply == 'actions: [{"kind": "rank"}]\ndispatch: false\nmode: shadow'
 
 
-def test_reply_joins_the_existing_bot_parent_for_the_day(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_reply_joins_the_existing_bot_parent_for_the_day(sample):
+    namespace = namespace_for(sample, "deliver-done")
     parent = {"ts": "111.1", "text": "sample digest 2026-11-10 (UTC)", "bot_id": "B1"}
     fake = FakeSlack(history=[parent])
     namespace["call"] = fake
@@ -209,8 +214,8 @@ def test_reply_joins_the_existing_bot_parent_for_the_day(tmp_path):
     assert fake.posts(DIGEST)[0]["thread_ts"] == "111.1"
 
 
-def test_a_human_post_with_the_same_text_is_not_reused_as_parent(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_a_human_post_with_the_same_text_is_not_reused_as_parent(sample):
+    namespace = namespace_for(sample, "deliver-done")
     impostor = {"ts": "111.1", "text": "sample digest 2026-11-10 (UTC)"}
     fake = FakeSlack(history=[impostor])
     namespace["call"] = fake
@@ -219,8 +224,8 @@ def test_a_human_post_with_the_same_text_is_not_reused_as_parent(tmp_path):
     assert fake.posts(DIGEST)[1]["thread_ts"] == "200.0"
 
 
-def test_first_run_of_the_day_creates_one_parent_then_replies(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_first_run_of_the_day_creates_one_parent_then_replies(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(history=[])
     namespace["call"] = fake
     run(namespace, {"text": "x"})
@@ -229,8 +234,8 @@ def test_first_run_of_the_day_creates_one_parent_then_replies(tmp_path):
     assert reply["thread_ts"] == "200.0" and reply["channel"] == DIGEST
 
 
-def test_failed_post_sends_one_notice_to_the_failure_channel_and_fails_the_run(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_failed_post_sends_one_notice_to_the_failure_channel_and_fails_the_run(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="delivery failed; failure notice failed"):
@@ -247,8 +252,8 @@ def prior_notice(ts):
     return {"bot_id": "B0BOT", "text": "sample failure: delivery failed at 2026-11-10 09:00 UTC.", "ts": str(ts)}
 
 
-def test_second_failure_within_24_hours_posts_no_notice(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_second_failure_within_24_hours_posts_no_notice(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(channels={FAILURE: [[prior_notice(NOON_UTC - 3 * 3600)]]},
                      fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
@@ -260,8 +265,8 @@ def test_second_failure_within_24_hours_posts_no_notice(tmp_path):
     assert lookups == [{"channel": FAILURE, "oldest": str(int(NOON_UTC) - 86400), "limit": 200}]
 
 
-def test_failure_after_24_hours_posts_a_new_notice(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_failure_after_24_hours_posts_a_new_notice(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(channels={FAILURE: [[prior_notice(NOON_UTC - 86400 - 60)]]},
                      fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
@@ -270,8 +275,8 @@ def test_failure_after_24_hours_posts_a_new_notice(tmp_path):
     assert len(fake.posts(FAILURE)) == 1
 
 
-def test_unreadable_failure_history_still_posts_the_notice(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_unreadable_failure_history_still_posts_the_notice(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(fail=lambda method, channel: (method == "conversations.history" and channel == FAILURE)
                      or (method == "chat.postMessage" and channel == DIGEST))
     namespace["call"] = fake
@@ -280,8 +285,8 @@ def test_unreadable_failure_history_still_posts_the_notice(tmp_path):
     assert len(fake.posts(FAILURE)) == 1
 
 
-def test_another_integrations_message_with_the_agent_name_does_not_suppress(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_another_integrations_message_with_the_agent_name_does_not_suppress(sample):
+    namespace = namespace_for(sample, "deliver-done")
     foreign = {"bot_id": "B0OTHER", "text": "sample deploy finished at 2026-11-10 09:00 UTC.", "ts": str(NOON_UTC - 3600)}
     fake = FakeSlack(channels={FAILURE: [[foreign]]},
                      fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
@@ -291,16 +296,16 @@ def test_another_integrations_message_with_the_agent_name_does_not_suppress(tmp_
     assert len(fake.posts(FAILURE)) == 1
 
 
-def test_model_text_link_to_the_dashboard_is_replaced_in_the_digest(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_model_text_link_to_the_dashboard_is_replaced_in_the_digest(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "see https://dashboard.example/agents"})
     assert fake.posts(DIGEST)[-1]["text"] == "see [link removed]"
 
 
-def test_template_built_dashboard_link_is_kept_in_the_failure_notice(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_template_built_dashboard_link_is_kept_in_the_failure_notice(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="; failure notice failed$"):
@@ -308,8 +313,8 @@ def test_template_built_dashboard_link_is_kept_in_the_failure_notice(tmp_path):
     assert "Dashboard: https://dashboard.example/agents" in fake.posts(FAILURE)[0]["text"]
 
 
-def test_failure_reason_is_redacted_while_the_dashboard_link_is_kept(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_failure_reason_is_redacted_while_the_dashboard_link_is_kept(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     stamp = datetime.datetime.fromtimestamp(NOON_UTC, datetime.timezone.utc)
@@ -322,8 +327,8 @@ def test_failure_reason_is_redacted_while_the_dashboard_link_is_kept(tmp_path):
     )
 
 
-def test_model_label_link_is_escaped_so_it_cannot_hide_its_target(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_model_label_link_is_escaped_so_it_cannot_hide_its_target(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "<https://internal.corp.example|click>"})
@@ -358,8 +363,8 @@ SECRET_SHAPES = [
 ]
 
 
-def test_no_link_from_model_or_fetched_text_is_posted_at_any_offset(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_no_link_from_model_or_fetched_text_is_posted_at_any_offset(sample):
+    namespace = namespace_for(sample, "deliver-done")
     limit = namespace["MAX_CHARS"]
     for link in LINKS_AT_THE_LIMIT:
         for offset in range(limit - 90, limit + 6):  # covers every cut that falls inside the link
@@ -371,8 +376,8 @@ def test_no_link_from_model_or_fetched_text_is_posted_at_any_offset(tmp_path):
             assert link.split()[0] not in posted, (offset, link)
 
 
-def test_no_secret_value_is_posted_wherever_the_limit_falls_inside_it(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_no_secret_value_is_posted_wherever_the_limit_falls_inside_it(sample):
+    namespace = namespace_for(sample, "deliver-done")
     limit = namespace["MAX_CHARS"]
     for lead, value in SECRET_SHAPES:
         runs = {value[i : i + 8] for i in range(len(value) - 7)}  # every 8-character run of the value
@@ -404,24 +409,24 @@ def test_reviewer_regression_ghp_prefix_cut_by_the_limit_is_not_posted(tmp_path)
     assert "p_" not in posted and "a" * 8 not in posted
 
 
-def test_reviewer_regression_slashless_link_forms_are_not_posted(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_reviewer_regression_slashless_link_forms_are_not_posted(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "see https:/intranet/x and https:\\\\intranet/x and https:intranet/x"})
     assert fake.posts(DIGEST)[-1]["text"] == "see [link removed] and [link removed] and [link removed]"
 
 
-def test_reviewer_regression_bearer_inside_a_link_is_not_posted(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_reviewer_regression_bearer_inside_a_link_is_not_posted(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "xBearer abcdefgh12345678ijklmnop and https://intranet/xBearer abcdefgh12345678ijklmnop"})
     assert fake.posts(DIGEST)[-1]["text"] == "xBearer [REDACTED] and [link removed] [REDACTED]"
 
 
-def test_reviewer_regression_zero_width_split_token_is_not_posted(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_reviewer_regression_zero_width_split_token_is_not_posted(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     split = "​".join("gh" + "p_" + "Ab3" * 8)
@@ -429,8 +434,8 @@ def test_reviewer_regression_zero_width_split_token_is_not_posted(tmp_path):
     assert fake.posts(DIGEST)[-1]["text"] == "token [REDACTED] end"
 
 
-def test_every_post_turns_off_link_previews(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_every_post_turns_off_link_previews(sample):
+    namespace = namespace_for(sample, "deliver-done")
     posted = FakeSlack()
     namespace["call"] = posted
     run(namespace, {"text": "x"})  # parent and reply
@@ -444,8 +449,8 @@ def test_every_post_turns_off_link_previews(tmp_path):
 
 
 @pytest.mark.parametrize("failure_channel", [DIGEST, ""])
-def test_failure_notice_is_never_posted_to_the_digest_channel(tmp_path, failure_channel):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_failure_notice_is_never_posted_to_the_digest_channel(sample, failure_channel):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="failure notice failed-unreported"):
@@ -453,8 +458,8 @@ def test_failure_notice_is_never_posted_to_the_digest_channel(tmp_path, failure_
     assert not [post for post in fake.posts() if "failed" in post["text"]]
 
 
-def test_failed_model_run_posts_one_notice_and_fails_the_run(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "notify-failure-model")
+def test_failed_model_run_posts_one_notice_and_fails_the_run(sample):
+    namespace = namespace_for(sample, "notify-failure-model")
     fake = FakeSlack()
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="run failed; failure notice failed"):
@@ -491,8 +496,8 @@ def test_unbound_name_check_flags_a_name_nobody_defines():
 
 
 @pytest.mark.parametrize("node_id", ["deliver-done", "notify-failure-model"])
-def test_rendered_code_nodes_bind_every_name_they_use(tmp_path, node_id):
-    _, nodes = load(render_sample(tmp_path))
+def test_rendered_code_nodes_bind_every_name_they_use(sample, node_id):
+    _, nodes = load(sample)
     assert unbound_names(nodes[node_id]["code"]) == []
 
 
@@ -564,8 +569,8 @@ BEARER_VALUE = "abcdefghijklmnopqrstuvwx"
 GITHUB_TOKEN = "gh" + "p_abcdefghijklmnopqrstu"
 
 
-def test_summary_neutralises_slack_markup_before_posting(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_summary_neutralises_slack_markup_before_posting(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "<!channel> <!here> <@UEXAMPLE> <https://evil.example|click> a & b"})
@@ -575,8 +580,8 @@ def test_summary_neutralises_slack_markup_before_posting(tmp_path):
     )
 
 
-def test_truncation_never_splits_an_escaped_entity(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_truncation_never_splits_an_escaped_entity(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "<" * 5000})
@@ -585,8 +590,8 @@ def test_truncation_never_splits_an_escaped_entity(tmp_path):
     assert reply[: -len("\n[truncated]")].replace("&lt;", "") == ""
 
 
-def test_slack_vault_and_bearer_tokens_are_redacted_before_posting(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_slack_vault_and_bearer_tokens_are_redacted_before_posting(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": f"keys {SLACK_TOKEN}, {VAULT_TOKEN}, Authorization: Bearer {BEARER_VALUE}"})
@@ -596,8 +601,8 @@ def test_slack_vault_and_bearer_tokens_are_redacted_before_posting(tmp_path):
     assert reply.count("[REDACTED]") == 3
 
 
-def test_github_links_are_removed_like_any_other_link(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_github_links_are_removed_like_any_other_link(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     run(namespace, {"text": "PR https://github.com/acme/app/pull/12 and "
@@ -607,8 +612,8 @@ def test_github_links_are_removed_like_any_other_link(tmp_path):
     assert GITHUB_TOKEN not in reply
 
 
-def test_history_failure_notifies_and_fails_the_run(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_history_failure_notifies_and_fails_the_run(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(fail=lambda method, channel: method == "conversations.history")
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="delivery failed; failure notice failed"):
@@ -619,8 +624,8 @@ def test_history_failure_notifies_and_fails_the_run(tmp_path):
     assert fake.posts(DIGEST) == []
 
 
-def test_parent_create_failure_notifies_and_fails_before_any_reply(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_parent_create_failure_notifies_and_fails_before_any_reply(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(history=[], fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="delivery failed; failure notice failed"):
@@ -629,8 +634,8 @@ def test_parent_create_failure_notifies_and_fails_before_any_reply(tmp_path):
     assert not [post for post in fake.posts(DIGEST) if "thread_ts" in post]
 
 
-def test_parent_is_found_on_a_later_history_page(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_parent_is_found_on_a_later_history_page(sample):
+    namespace = namespace_for(sample, "deliver-done")
     other = {"ts": "50.0", "text": "unrelated", "bot_id": "B2"}
     parent = {"ts": "111.1", "text": "sample digest 2026-11-10 (UTC)", "bot_id": "B1"}
     fake = FakeSlack(pages=[[other], [parent]])
@@ -642,8 +647,8 @@ def test_parent_is_found_on_a_later_history_page(tmp_path):
     assert fake.posts(DIGEST) == [{"channel": DIGEST, "thread_ts": "111.1", "text": "x", **NO_PREVIEW}]
 
 
-def test_parent_absent_from_every_page_is_created_once(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_parent_absent_from_every_page_is_created_once(sample):
+    namespace = namespace_for(sample, "deliver-done")
     other = {"ts": "50.0", "text": "unrelated", "bot_id": "B2"}
     fake = FakeSlack(pages=[[other], [other]])
     namespace["call"] = fake
@@ -655,8 +660,8 @@ def test_parent_absent_from_every_page_is_created_once(tmp_path):
     ]
 
 
-def test_fetch_error_sends_a_notice_and_fails_even_with_no_input(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_fetch_error_sends_a_notice_and_fails_even_with_no_input(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="fetch failed: a Vikunja list call failed; failure notice failed"):
@@ -667,8 +672,8 @@ def test_fetch_error_sends_a_notice_and_fails_even_with_no_input(tmp_path):
 
 
 @pytest.mark.parametrize("empty", [{"digest_channel": ""}, {"bot_token": ""}])
-def test_an_empty_token_or_digest_channel_posts_nothing(tmp_path, empty):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_an_empty_token_or_digest_channel_posts_nothing(sample, empty):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     assert run(namespace, {"text": "x"}, **empty)["status"] == "skipped (no digest destination)"
@@ -676,8 +681,8 @@ def test_an_empty_token_or_digest_channel_posts_nothing(tmp_path, empty):
 
 
 @pytest.mark.parametrize("digest", ["#general", "general", "c0lowercase"])
-def test_digest_channel_must_be_a_channel_id(tmp_path, digest):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_digest_channel_must_be_a_channel_id(sample, digest):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack()
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="delivery failed; failure notice failed"):
@@ -686,8 +691,8 @@ def test_digest_channel_must_be_a_channel_id(tmp_path, digest):
     assert len(fake.posts(FAILURE)) == 1
 
 
-def test_failure_channel_must_be_a_channel_id(tmp_path):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_failure_channel_must_be_a_channel_id(sample):
+    namespace = namespace_for(sample, "deliver-done")
     fake = FakeSlack(fail=lambda method, channel: method == "chat.postMessage" and channel == DIGEST)
     namespace["call"] = fake
     with pytest.raises(RuntimeError, match="failure notice failed-unreported"):
@@ -696,14 +701,14 @@ def test_failure_channel_must_be_a_channel_id(tmp_path):
 
 
 @pytest.mark.parametrize("api", ["https://evil.example/api", "http://slack.com/api", "slack.com/api"])
-def test_token_is_never_sent_to_an_untrusted_or_plain_base(tmp_path, api):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_token_is_never_sent_to_an_untrusted_or_plain_base(sample, api):
+    namespace = namespace_for(sample, "deliver-done")
     with pytest.raises(RuntimeError, match="failure notice failed-unreported"):
         run(namespace, {"text": "x"}, api_base=api)
 
 
-def test_approved_base_posts_through_the_real_call(tmp_path, monkeypatch):
-    namespace = namespace_for(render_sample(tmp_path), "deliver-done")
+def test_approved_base_posts_through_the_real_call(sample, monkeypatch):
+    namespace = namespace_for(sample, "deliver-done")
     sent = []
 
     class Response:
@@ -739,8 +744,8 @@ def test_approved_base_posts_through_the_real_call(tmp_path, monkeypatch):
     )
 
 
-def test_delivery_status_is_reported_on_each_end_node(tmp_path):
-    _, nodes = load(render_sample(tmp_path))
+def test_delivery_status_is_reported_on_each_end_node(sample):
+    _, nodes = load(sample)
     assert {"variable": "delivery_status", "value_selector": ["deliver-done", "status"]} in nodes["done"]["outputs"]
     _, vikunja = committed("vikunja-triage")
     for end in ("shadow_end", "live_end"):
