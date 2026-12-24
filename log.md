@@ -2,6 +2,9 @@
 
 ## 2026-12-24
 
+* **Feature (instructions)**: "Native first, least code" is the first section of the shared instructions and of the
+  autonomous base, and one line of the Hermes base. It merges the tool ladder with the Ponytail rules, so every tool
+  and agent reads one version. A coding brief names the native option and a maximum of added lines.
 * **Fix (automation)**: `automation/ai-workflows-pr-fix.md` publishes with the publish command from the run facts, so
   GitHub signs the commits of a repair.
 * **Feature (auto-ai-agent)**: Donna and Pepper carry one shared scheduling block between `<!-- shared:scheduling -->`

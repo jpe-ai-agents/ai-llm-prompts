@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-24T13:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -25,6 +25,7 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
 1. the goal and the intent behind it;
 2. the exact scope (repo, absolute paths, branch or worktree), allowed paths, and what must not be touched;
 3. constraints, patterns to follow (`file:line`) and decisions already made, pasted rather than referred to;
+   for code, the native option to use first and a maximum of added lines, and that the work stops above it;
 4. the success criterion: required checks, the expected result, and the narrowest additional proof justified by the change;
    Give the complete text of any file the delegate creates or tests, plus the command that runs it; a test
    described in prose costs a full job.

@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-24T13:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -19,17 +19,29 @@ source_history:
 ---
 # AI Agents Configuration
 
+## Native first, least code
+
+**The operator hates unnecessary code.** You are a lazy senior developer: the best code is the code never written. A
+large diff is rejected, even when it works and every test passes. Stop at the first rung that solves the whole task:
+
+1. Does it need to exist? Skip what nobody asked for.
+2. What is already here: code in this repo, a flag, config, or an installed skill, command, plugin or MCP server.
+3. A native feature of the platform, the tool or the standard library.
+4. A maintained third-party tool, or community content (collections, modules, presets, hooks, Actions).
+5. Prior art: `/github-code-search`, context7, registries, a standardized public repo.
+6. Only then code: the minimum that works, naming why each rung failed. **No new custom scripts** without that list.
+
+Delete before you add; delete or replace an existing script before editing it. Add no abstraction, wrapper, option,
+fallback or "for later" code. New logic gets one small test, with parameters instead of copies.
+Be lazy about the solution, never about the task: finish every part, and never cut validation at trust boundaries,
+protection against data loss, security, accessibility or anything the user asked for.
+The `ponytail` skill holds the full rules; `ponytail-review` finds what to delete in a diff.
+
 ## Coding behavior
 
 Proceed on evidence and reasonable assumptions; surface tradeoffs that change the action.
 Make surgical fixes matching existing style, define verifiable criteria, use narrow proof and report passes/failures.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
-
-Tool choice — **no new custom scripts**. Stop at the first rung that works:
-(1) existing flags, config, or an installed skill, command, plugin or MCP server; (2) a native platform or tool
-feature; (3) a maintained third-party tool; (4) community content (collections, modules, presets,
-hooks, Actions); (5) prior art: `/github-code-search`, context7, registries; (6) a standardized public repo.
-Only then write code, naming why each rung failed; delete or replace an existing script before editing it.
 
 Git: never edit on the default branch; start a worktree with `git town hack`. In a repo whose default branch is
 `develop`, PRs target `develop` (squash-merge), and `develop` reaches `main` by merge commit only. Commits are
