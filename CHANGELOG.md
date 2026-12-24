@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.222.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.221.0...v1.222.0) (2026-12-24)
+
+
+### Features
+
+* **automation:** put every OpenHands review finding on its line ([#1007](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1007)) ([4019cac](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4019cacdc952c42e613e395d0fa37bd46ba1d8eb))
+* **instructions:** point every session at ask-clerk for clerk requests ([#999](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/999)) ([7c9bb24](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7c9bb2488097f811c09592cf6d40e2b626614cd2))
+
 ## [1.221.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.220.0...v1.221.0) (2026-12-24)
 
 
