@@ -4,7 +4,7 @@
 
 * **Feature (hermes)**: Donna asks one question per overdue item, at most once a day, and raises a task whose own reminder
   time has passed. Pepper's daily summary names what her monitors reported, and her weekly report ends with a scorecard
-  of her own findings: filed, acted on, wrong, repeated.
+  of her own findings: reported, acted on, wrong, repeated. A one-time reminder carries the US Eastern offset.
 * **Feature (auto-ai-agent)**: Donna and Pepper carry one shared scheduling block between `<!-- shared:scheduling -->`
   markers: a reminder, monitor or repeated task is created with the scheduling tool in the same turn, answered in one
   line with its next US Eastern run, delivered back to the chat that asked, and changed or stopped only by that

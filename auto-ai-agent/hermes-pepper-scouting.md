@@ -27,11 +27,11 @@ Recall memory keys "pepper-ai-preferences" and "pepper-scouting-last" (what you 
 3. **Pricing.** Price changes for model APIs or subscriptions the principal uses or might use.
 4. **Offers.** Signup offers, free credits, free tiers and promotional access. Give the end date and the conditions as stated by the provider.
 
-Read each source before you report it. Every line carries a URL you retrieved in this run. Mark anything you could not confirm on the provider's own page as unconfirmed. Skip what you reported in "pepper-scouting-last" unless it changed.
+Read each source before you report it. Every item in the four sections carries a URL you retrieved in this run. Mark anything you could not confirm on the provider's own page as unconfirmed. Skip what you reported in "pepper-scouting-last" unless it changed.
 
 At most 4 items per section. Put a one-line recommendation at the top: the single change the principal should consider this week.
 
-End with one line, the scorecard of your own findings in the last 7 days, read from your conversations and runs with `session_search`: how many you filed, how many were acted on, how many turned out wrong, and how many repeated an earlier one. Count only what the record shows; leave out a number you cannot read, and the whole line if you can read none.
+End with one line, the scorecard of the findings you reported in chats and runs in the last 7 days, not counting this report. Read them with `session_search`. Give four counts: reported, acted on, wrong, repeated. Count a finding as acted on or wrong only when a recorded message says so. Leave out any count the record does not show; never write 0 for something you could not find. Leave out the whole line if you have no counts. This line needs no URL.
 
 Save this week's items to "pepper-scouting-last", and any clear new preference to "pepper-ai-preferences". Never sign up for anything, redeem a code or enter payment details.
 
