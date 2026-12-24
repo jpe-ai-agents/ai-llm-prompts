@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+* **Feature (automation)**: The OpenHands ticket prompt shows a reported bug with a failing command before it fixes it, and
+  publishes nothing when the bug never fails.
 * **Fix (instructions)**: `skill-overrides.json` holds bare skill names only. Claude Code applies the setting to
   personal and project skills, and `nix-ai` decides which marketplace plugin skills are listed.
 * **Feature (instructions)**: "Native first, least code" is the first section of the shared instructions and of the
