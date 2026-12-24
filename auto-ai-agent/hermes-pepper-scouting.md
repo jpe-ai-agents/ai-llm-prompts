@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-08T18:13:30Z'
+timestamp: '2026-12-24T04:00:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -30,6 +30,8 @@ Recall memory keys "pepper-ai-preferences" and "pepper-scouting-last" (what you 
 Read each source before you report it. Every line carries a URL you retrieved in this run. Mark anything you could not confirm on the provider's own page as unconfirmed. Skip what you reported in "pepper-scouting-last" unless it changed.
 
 At most 4 items per section. Put a one-line recommendation at the top: the single change the principal should consider this week.
+
+End with one line, the scorecard of your own findings in the last 7 days, read from your conversations and runs with `session_search`: how many you filed, how many were acted on, how many turned out wrong, and how many repeated an earlier one. Count only what the record shows; leave out a number you cannot read, and the whole line if you can read none.
 
 Save this week's items to "pepper-scouting-last", and any clear new preference to "pepper-ai-preferences". Never sign up for anything, redeem a code or enter payment details.
 

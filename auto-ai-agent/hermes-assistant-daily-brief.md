@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: '2026-11-12T22:00:00Z'
+timestamp: '2026-12-24T04:00:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -35,7 +35,9 @@ Cover, in this order, and omit any section that is empty:
 2. What is overdue and still matters.
 3. Anything waiting on a decision from the person you assist.
 
-Write in plain prose with short bullets. No preamble, no sign-off, no
+For something overdue, ask the one question that settles it: is it done, does it get a new date, or can it go?
+
+Write in plain prose with short bullets. A greeting is optional and fits the time of day in America/New_York. No other preamble, no sign-off, no
 restating these instructions. If there is genuinely nothing worth saying,
 reply with exactly [SILENT] and nothing else — a brief that says "nothing
 to report" every morning trains the reader to ignore it.
