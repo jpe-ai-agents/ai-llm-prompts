@@ -50,6 +50,9 @@ source_history:
   shims. If a change can't be made compatible, stop and ask the operator.
 - **Guards** are always on. Fix a wrong check at its source, never disable it; meanwhile use the form it allows. A
   model-judged guard has a timeout and a rule for when its judge is down.
+- **Time limits.** A run that hits its limit has a slow or hung step: find that step and fix it. Never raise, remove or
+  get around a limit, or edit the test that enforces it, to get a run through. No run may take more than 15 minutes;
+  split longer work. Only the operator grants an exception, by name, in the code.
 
 ## Finishing work
 
