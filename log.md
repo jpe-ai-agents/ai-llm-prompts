@@ -2,6 +2,11 @@
 
 ## 2026-12-24
 
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` continues the pull request a review finding names: when the
+  finding points at an open pull request of the task's repository whose head branch begins with
+  `openhands/vikunja-<task id>-`, the run checks out that branch, publishes one more commit on it, and updates the
+  pull request's body only when the description no longer fits. A finding the change shows to be wrong ends the run as
+  `finding-not-valid`.
 * **Feature (automation)**: The OpenHands ticket prompt shows a reported bug with a failing command before it fixes it, and
   publishes nothing when the bug never fails.
 * **Refactor (developer-tools)**: 19 prompts without a consumer are deleted, with their index rows and the link in
