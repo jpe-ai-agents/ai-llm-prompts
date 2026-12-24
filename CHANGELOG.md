@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.226.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.226.0...v1.226.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **hermes:** give Pepper's marketplace watch its contracts as text ([#1030](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1030)) ([5bfbdf7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/5bfbdf7a4a5b902bca9f0fd4f7c201332aeeffd9))
+
 ## [1.226.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.225.1...v1.226.0) (2026-12-24)
 
 
