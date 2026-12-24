@@ -2,6 +2,10 @@
 
 ## 2026-12-24
 
+* **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-marketplace-watch.md`, a daily check of every active watch
+  contract. It reports only real changes and never contacts a seller.
+* **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-computer-use-watch.md`, the top three open alternatives to
+  OpenAI Skydive twice a week.
 * **Fix (instructions)**: `skill-overrides.json` holds bare skill names only. Claude Code applies the setting to
   personal and project skills, and `nix-ai` decides which marketplace plugin skills are listed.
 * **Feature (instructions)**: "Native first, least code" is the first section of the shared instructions and of the
