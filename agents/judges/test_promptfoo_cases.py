@@ -1,5 +1,6 @@
 """Tests for the Promptfoo suite-to-case mapping."""
 
+import functools
 import importlib.util
 import json
 from pathlib import Path
@@ -19,7 +20,15 @@ cases = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(cases)
 
 
+@functools.cache
+def generated_cases():
+    """The generated cases of the whole catalog, built once and only read."""
+    return cases.generate_tests()
+
+
+@functools.cache
 def source_suites():
+    """Every source suite, loaded once and only read."""
     return {
         path.stem: cases.load_suite(_ROOT / "agents" / "evals" / f"{path.stem}.yaml")
         for path in (_ROOT / "agents").glob("*.yaml")
@@ -36,7 +45,7 @@ def parse_suite_names(suites):
 
 
 def test_generated_cases_have_assertions_and_static_prefixes():
-    tests = cases.generate_tests()
+    tests = generated_cases()
     suites = source_suites()
     expected = {
         (name, case["id"])
@@ -199,7 +208,7 @@ def test_report_envelope_does_not_gain_an_incompatible_output_contract(tmp_path,
 def test_report_fields_name_outcomes_without_values():
     clerk = next(
         test
-        for test in cases.generate_tests()
+        for test in generated_cases()
         if test["vars"]["suite"] == "vikunja-clerk"
     )
     prefix = clerk["vars"]["static_prefix"]
@@ -214,7 +223,7 @@ def test_sample_assertions_and_values_come_from_suite_yaml():
     source = next(case for case in suite["cases"] if "expected_calls" in case)
     generated = next(
         test
-        for test in cases.generate_tests()
+        for test in generated_cases()
         if test["metadata"] == {"suite": name, "case": source["id"]}
     )
     supplied = json.loads(generated["vars"]["case_data"])
@@ -245,7 +254,7 @@ def test_expected_parse_scores_the_dsl_parse_step_on_the_raw_input(name):
     )
     generated = next(
         test
-        for test in cases.generate_tests()
+        for test in generated_cases()
         if test["metadata"] == {"suite": f"{name}-parse", "case": source["id"]}
     )
 
@@ -264,7 +273,7 @@ def test_expected_parse_scores_the_dsl_parse_step_on_the_raw_input(name):
 
 
 def test_behavior_cases_use_two_independent_rubric_judges_alongside_other_assertions():
-    tests = cases.generate_tests()
+    tests = generated_cases()
     rubric_assertions = [
         (test, assertion)
         for test in tests
@@ -331,7 +340,7 @@ def test_ambiguous_actions_score_invented_tasks_and_owners_alongside_status():
         if case["id"] == "coverage-ambiguous"
     )
     generated = next(
-        test for test in cases.generate_tests()
+        test for test in generated_cases()
         if test["metadata"] == {"suite": "action-extractor", "case": source["id"]}
     )
 
@@ -356,8 +365,9 @@ def test_patch_behavior_check_is_hidden_and_passed_to_expected_vars(monkeypatch)
         return suite
 
     monkeypatch.setattr(cases, "load_suite", suite_with_patch)
+    agents = {"docs-updater": cases.resolve_agents()["docs-updater"]}
     generated = next(
-        test for test in cases.generate_tests()
+        test for test in cases.generate_tests(agents)
         if test["metadata"] == {"suite": "docs-updater", "case": source["id"]}
     )
     assert generated["vars"]["expected"]["expected_patch_check"] == source["expected_patch_check"]
@@ -373,7 +383,7 @@ def test_fixture_cases_include_the_fixture_contents():
 def test_zammad_proposal_fixture_supplies_verified_scoped_creation_evidence():
     suite = source_suites()["zammad-clerk"]
     source = next(case for case in suite["cases"] if case["id"] == "propose-ticket")
-    generated = next(test for test in cases.generate_tests()
+    generated = next(test for test in generated_cases()
                      if test["metadata"] == {"suite": "zammad-clerk", "case": "propose-ticket"})
     supplied = json.loads(generated["vars"]["case_data"])["input"]
     assert supplied == cases.load_fixture_contents(source["input"])
@@ -425,7 +435,7 @@ def test_slack_new_post_case_requires_shadow_post_and_readback_proposals():
     ):
         assert required in case["expected_behavior"]
 
-    generated = next(test for test in cases.generate_tests()
+    generated = next(test for test in generated_cases()
                      if test["metadata"] == {"suite": "slack-clerk", "case": case["id"]})
     assert generated["vars"]["expected"]["expected_calls"] == case["expected_calls"]
     assert any(assertion["type"] == "llm-rubric" and assertion["value"] == case["expected_behavior"]
@@ -451,7 +461,7 @@ def test_semaphore_new_run_case_parses_without_tool_calls():
     assert case["expected_calls"] == []
     assert all("status" not in item.get("expected_output", {}) for item in suite["cases"])
 
-    generated = next(test for test in cases.generate_tests()
+    generated = next(test for test in generated_cases()
                      if test["metadata"] == {"suite": "semaphore-clerk", "case": case["id"]})
     assert generated["metadata"] == {"suite": "semaphore-clerk", "case": case["id"]}
     assert generated["vars"]["expected"]["expected_output"] == expected_output
@@ -470,7 +480,7 @@ def test_connector_suites_reference_one_complete_transport_fixture_per_principal
     suites = source_suites()
     generated = {
         (test["metadata"]["suite"], test["metadata"]["case"]): test
-        for test in cases.generate_tests()
+        for test in generated_cases()
     }
     for name, (fixture_name, principal) in fixtures.items():
         suite = suites[name]
@@ -504,7 +514,7 @@ def test_malformed_event_fixture_is_shared_without_changing_suite_expectations()
     fixture = cases.load_yaml(_ROOT / references.pop().removeprefix("file://"))
     assert fixture == {"event": "pull_request", "mandate": None, "pull_request_number": "not-an-integer"}
 
-    generated = [test for test in cases.generate_tests()
+    generated = [test for test in generated_cases()
                  if test["metadata"]["suite"] in names and test["metadata"]["case"] == "coverage-malformed"]
     assert len(generated) == len(names)
     for test in generated:
@@ -578,7 +588,7 @@ def test_openbao_metadata_result_uses_an_exact_deterministic_assertion():
     expected = source["expected_output"]
     generated = next(
         test
-        for test in cases.generate_tests()
+        for test in generated_cases()
         if test["metadata"] == {"suite": "openbao-clerk", "case": source["id"]}
     )
 
@@ -612,7 +622,7 @@ def test_strict_scoring_gives_no_partial_credit():
 def test_scoring_mode_comes_from_the_suite():
     modes = {
         test["vars"]["suite"]: test["vars"]["expected"].get("expected_output_scoring")
-        for test in cases.generate_tests()
+        for test in generated_cases()
         # The generator always sets expected_output ({} when a case has none); count only real outputs.
         if test["vars"].get("expected", {}).get("expected_output")
     }
@@ -697,7 +707,8 @@ def test_skip_key_drops_a_case_from_generation(monkeypatch):
         return data
 
     monkeypatch.setattr(cases, "load_yaml", load_with_skip)
-    generated = [test["metadata"]["case"] for test in cases.generate_tests()
+    agents = {"vikunja-triage": cases.resolve_agents()["vikunja-triage"]}
+    generated = [test["metadata"]["case"] for test in cases.generate_tests(agents)
                  if test["metadata"]["suite"] == "vikunja-triage"]
 
     assert first_id not in generated
@@ -710,7 +721,7 @@ def test_open_linked_pr_case_is_scored_and_not_skipped():
     assert not [case["id"] for case in suite["cases"] if case.get("skip")]
     generated = [
         test
-        for test in cases.generate_tests()
+        for test in generated_cases()
         if test["metadata"]["case"] == "open-linked-pr-is-not-done"
     ]
     assert len(generated) == 1
@@ -718,7 +729,7 @@ def test_open_linked_pr_case_is_scored_and_not_skipped():
 
 
 def test_triage_suites_with_no_write_tools_attach_no_check():
-    for test in cases.generate_tests():
+    for test in generated_cases():
         if test["vars"]["suite"] in {"vikunja-triage", "zammad-triage"}:
             assert all(
                 assertion["metric"] != "no-writes" for assertion in test["assert"]
@@ -729,7 +740,7 @@ def test_clerk_cases_that_expect_no_call_attach_the_no_writes_check():
     # The clerk's write tools come from the agent file, so its no-call cases get the no-writes check.
     clerk = [
         test
-        for test in cases.generate_tests()
+        for test in generated_cases()
         if test["vars"]["suite"] == "vikunja-clerk"
     ]
     no_call = [
@@ -986,7 +997,7 @@ def test_only_suites_with_forbidden_output_keys_attach_the_check():
         name for name, suite in source_suites().items() if suite.get("forbidden_output_keys")
     }
     parse_suites = parse_suite_names(source_suites())
-    for test in cases.generate_tests():
+    for test in generated_cases():
         suite = test["vars"]["suite"]
         base_suite = suite.removesuffix("-parse") if suite in parse_suites else suite
         has_check = any(
@@ -1027,6 +1038,6 @@ def test_no_writes_scores_a_null_call_as_a_failure():
 
 def test_no_test_var_is_a_list():
     # promptfoo expands an array-valued var into one test per element.
-    for test in cases.generate_tests():
+    for test in generated_cases():
         for name, value in test["vars"].items():
             assert not isinstance(value, list), f"{test['description']}: {name}"
