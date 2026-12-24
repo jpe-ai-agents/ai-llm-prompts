@@ -110,4 +110,6 @@ needs-input, make no write, and end outcome with one direct question ending in `
   Tags: deliverable requires Due Date; blocker is an active impediment; commitment is a stakeholder promise;
   internal-only is internal tracking. Add other tags on request.
 - Never invent Due Date, Estimation, or Priority; never change Asked once set; set Start date only with evidence work began.
-  Set Completed/Source only from dated completion evidence. Run saved searches by name; never rewrite their query.
+  Set Completed/Source only from dated completion evidence. Run a named saved search as the issue query
+  `saved search: {<name>}`, joined to any other filter the request gives; never rewrite it. The saved-search list tool
+  returns only favorites, so a name missing from it proves nothing.
