@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.223.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.222.1...v1.223.0) (2026-12-24)
+
+
+### Features
+
+* **agents:** tell Donna and Pepper how to schedule ([#1010](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1010)) ([544e047](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/544e04798c0941ad0af6139b731089b38678226f))
+
 ## [1.222.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.222.0...v1.222.1) (2026-12-24)
 
 
