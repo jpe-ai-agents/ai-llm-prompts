@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.224.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.224.0...v1.224.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **instructions:** keep only bare names in the skill overrides ([#1021](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1021)) ([d6c10d4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d6c10d4356dff1dd61e8a0e2c602cb9f941ff4ac))
+
 ## [1.224.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.223.1...v1.224.0) (2026-12-24)
 
 
