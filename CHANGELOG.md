@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.226.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.225.1...v1.226.0) (2026-12-24)
+
+
+### Features
+
+* **automation:** show a reported bug failing before the ticket agent fixes it ([#1028](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1028)) ([57d47d8](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/57d47d8299fbb879a344bf24b4902214e449b778))
+
 ## [1.225.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.225.0...v1.225.1) (2026-12-24)
 
 
