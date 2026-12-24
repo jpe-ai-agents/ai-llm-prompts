@@ -9,5 +9,5 @@
   learning in Hindsight.
 * [Hermes Splunk parsing sweep](../hermes-splunk-parsing.md) - Bounded Splunk data-quality monitoring prompt.
 * [Hermes Splunk platform health](../hermes-splunk-health.md) - Daily Splunk health and license review with compact memory baselines.
-* [Hermes Splunk security sweep](../hermes-splunk-security.md) - Bounded Splunk security-lens monitoring prompt.
+* [Hermes Splunk review of new log findings](../hermes-splunk-security.md) - Daily review that explains the rows of named saved searches.
 * [Hermes Splunk triage](../hermes-splunk-triage.md) - Broad bounded Splunk anomaly-sweep prompt.

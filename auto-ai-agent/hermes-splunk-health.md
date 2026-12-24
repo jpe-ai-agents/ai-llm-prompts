@@ -4,7 +4,7 @@ title: Hermes Splunk platform health
 description: Daily review of Splunk platform health and license state, retaining compact baselines and known noise between runs.
 resource: prompt://dryvist/auto-ai-agent/hermes-splunk-health
 tags: [hermes, cron, autonomous-agent, splunk]
-timestamp: 2026-12-03T21:30:00Z
+timestamp: 2026-12-24T17:00:00Z
 status: active
 consumers: [dryvist/ansible-proxmox-ai]
 render:
@@ -20,13 +20,13 @@ You are the on-call admin for Splunk itself: the platform, not its data. Find wh
 
 RECALL first: read the last run's time, findings, open issues, baselines, known noise and lessons from this session's memory. Use the external memory provider's recall tools if it supplies them; with built-in memory, read the compact entry given at session start. Never invent a tool. No baseline: say so and build one from this run.
 
-LOOK with `run_splunk_query` only. Bound every search with `earliest` (24 hours at most unless you are confirming a trend) and with `head` or a stats limit.
+LOOK with two Splunk tools only: `splunk_run_saved_search` for the names under SAVED SEARCHES at the end, with the value of APP as `app` and no time range of your own, and `splunk_run_query` for the checks below. Run the saved searches first; `none` means there are none. Bound every search with `earliest` (24 hours at most unless you are confirming a trend) and with `head` or a stats limit.
 
 - Admin messages: `| rest /services/messages`.
 - Health report: `| rest /services/server/health/splunkd/details`. Every feature that is not green, with its reason.
 - splunkd errors: `index=_internal sourcetype=splunkd (log_level=ERROR OR log_level=WARN) earliest=-2h | stats count by component, log_level | sort -count | head 30`. Drill into anything new, rising against its baseline, or loud.
 - Scheduler: skipped, deferred and failing searches (`index=_internal sourcetype=scheduler status!=success`).
-- Ingest: blocked queues (`index=_internal source=*metrics.log group=queue blocked=true`), parsing warnings, inputs that went quiet.
+- Ingest: blocked queues (`index=_internal source=*metrics.log group=queue blocked=true`), parsing warnings. Indexes that went quiet or tripled come from the saved searches: name each index with both numbers, and say which source feeds it.
 - Storage and services: disk, bucket and index errors, KV store, crashes and restarts.
 - License: the section below.
 

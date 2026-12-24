@@ -20,6 +20,9 @@
   contract. It reports only real changes and never contacts a seller.
 * **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-computer-use-watch.md`, the top three open alternatives to
   OpenAI Skydive twice a week.
+* **Feature (hermes)**: The daily Splunk review runs saved searches by name and only explains their rows. The searches
+  hold the comparison with the 7 days before, so the prompt has no threshold and no search text. The platform health
+  review runs its index-volume search the same way.
 * **Fix (instructions)**: `skill-overrides.json` holds bare skill names only. Claude Code applies the setting to
   personal and project skills, and `nix-ai` decides which marketplace plugin skills are listed.
 * **Feature (instructions)**: "Native first, least code" is the first section of the shared instructions and of the
