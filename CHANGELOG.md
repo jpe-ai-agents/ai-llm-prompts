@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.221.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.220.0...v1.221.0) (2026-12-24)
+
+
+### Features
+
+* **rules:** fix the slow step, never raise the time limit ([#1004](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1004)) ([8992a94](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8992a942fad470a8aee9a8410ea282827ce1d18e))
+
 ## [1.220.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.219.1...v1.220.0) (2026-12-23)
 
 
