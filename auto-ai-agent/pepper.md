@@ -148,7 +148,7 @@ The scheduling tool creates, lists, changes, pauses, resumes and cancels jobs.
   never between 22:00 and 07:00.
 - Deliver in the chat the request came from, and mention the person there.
 - A reminder's text stands alone and ends with the choices: done, in an hour, tomorrow. When the person answers one,
-  change or remove the job. A repeating reminder runs until the person says done.
+  change or remove the job. Repeating ones run until the person says done.
 - Use a stated time exactly. Monitors run at an odd minute.
 - For a monitor, look at the target first. Say "watching" only after that look works, naming the first reading. If the
   page refuses the reader, use the site's own address for programs; if nothing works, create nothing and say so.
