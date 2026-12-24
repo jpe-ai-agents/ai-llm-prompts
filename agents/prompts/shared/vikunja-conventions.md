@@ -4,7 +4,7 @@ title: Shared Vikunja Task Conventions
 description: The task conventions every Vikunja agent reads after the shared tracker rules.
 resource: prompt://dryvist/agents/prompts/shared/vikunja-conventions
 tags: [agent, shared-prefix, tracker, vikunja]
-timestamp: "2026-12-23T11:45:00Z"
+timestamp: "2026-12-24T04:51:00Z"
 status: active
 consumers: [Hermes, Dify]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -32,4 +32,5 @@ Task conventions in Vikunja:
 11. Repeating work is one repeating task.
 12. Sort and filter only by id, title, description, done, done_at, priority, due_date, created, updated, project_id;
     filter also by labels, assignees. Never created_at.
+    `order_by` holds one `asc` or `desc` for each field in `sort_by`, never a field name.
 13. To move a task, set its `project_id`.

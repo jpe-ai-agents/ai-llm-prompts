@@ -317,7 +317,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/vikunja-clerk.dsl.yml",
-    "sha256": "d589cc70fc6ef996b116a3ae320246049f528b0530073e206cb6f875333dc380"
+    "sha256": "3804ee56df714505f01ea6352860a6ef67a40014b723518ba235e7e6a59ef43e"
   },
   {
     "name": "vikunja-triage",
@@ -325,7 +325,7 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/vikunja-triage.dsl.yml",
-    "sha256": "e5d34aca9a118d16438544090901d01525325b6319c4ba131bd74911ea298cc0"
+    "sha256": "3d0cfb41266ba71129512d32ac4954c09c51a0c9aa89593358557cee6b809828"
   },
   {
     "name": "voice-learn",
@@ -349,7 +349,7 @@
     "tier": 0,
     "kind": "agent",
     "path": "agents/dify/zammad-clerk.dsl.yml",
-    "sha256": "77c26845109a05452693621d7a5940170f940fc0535efdffeba8ea0df8bbbc69"
+    "sha256": "a75724907eb25878f3da55e9307a52ef1dd1a2f279d63b30df2599d65652788e"
   },
   {
     "name": "zammad-triage",
@@ -357,6 +357,6 @@
     "tier": 2,
     "kind": "agent",
     "path": "agents/dify/zammad-triage.dsl.yml",
-    "sha256": "09c2d75bf7ee6b778672a9726d3517a298edc3778385cebfcd6492535b212f53"
+    "sha256": "ec2ed6f6fcd00e30a273305757158e8c4752470d05b4a15237830016d3a5f251"
   }
 ]
