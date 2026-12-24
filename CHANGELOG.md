@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.225.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.225.0...v1.225.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **rules:** keep the main checkout current before a sync, drop unused prompts ([#1026](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1026)) ([9e2323b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9e2323be3d520c2898c551858f55002e94885c62))
+
+## [1.225.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.224.1...v1.225.0) (2026-12-24)
+
+
+### Features
+
+* **hermes:** add two scheduled watch prompts for Pepper ([#1024](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1024)) ([b67ed73](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b67ed7313479ab8e6c7cd5af3cc3020d4c3fc781))
+
 ## [1.224.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.224.0...v1.224.1) (2026-12-24)
 
 

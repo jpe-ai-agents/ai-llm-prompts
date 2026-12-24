@@ -4,6 +4,15 @@
 
 * **Feature (automation)**: The OpenHands ticket prompt shows a reported bug with a failing command before it fixes it, and
   publishes nothing when the bug never fails.
+* **Refactor (developer-tools)**: 19 prompts without a consumer are deleted, with their index rows and the link in
+  `auto-ai-agent/github-specialist.md`: the texts of 18 hooks that `claude-code-plugins` no longer has, and the review
+  text of a workflow that `nix-darwin` no longer has.
+* **Fix (rules)**: `git-flow.md` says that `git town sync` merges the local parent, so the main checkout must be
+  current first, and names the command that checks the result.
+* **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-marketplace-watch.md`, a daily check of every active watch
+  contract. It reports only real changes and never contacts a seller.
+* **Feature (hermes)**: Add `auto-ai-agent/hermes-pepper-computer-use-watch.md`, the top three open alternatives to
+  OpenAI Skydive twice a week.
 * **Fix (instructions)**: `skill-overrides.json` holds bare skill names only. Claude Code applies the setting to
   personal and project skills, and `nix-ai` decides which marketplace plugin skills are listed.
 * **Feature (instructions)**: "Native first, least code" is the first section of the shared instructions and of the

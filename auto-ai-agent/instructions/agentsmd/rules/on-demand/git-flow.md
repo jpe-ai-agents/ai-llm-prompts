@@ -148,8 +148,9 @@ each. The newer side isn't always right.
 - **Start:** `git town hack <name>`. Never branch from a local `main` or
   `develop`; the agent hooks deny `checkout -b`, `switch -c` and a worktree add
   whose start point is not `origin/…`.
-- **Sync:** only with `git town sync`. It merges the fresh parent into the branch and pushes without force, so
-  a reviewed commit stays in the branch.
+- **Sync:** only with `git town sync`. It merges the parent into the branch and pushes without force. In a
+  worktree it merges the local parent, so fast-forward the main checkout first; afterwards
+  `git rev-list --count HEAD..origin/<default>` must print 0.
 - **Propose:** `git town propose` opens the PR against the parent.
 - **Hotfix:** `git worktree add --no-track -b hotfix/<name> <abs-path> origin/main`.
 - **Per-repo config:** a git-flow repo sets `git-town.main-branch=develop`

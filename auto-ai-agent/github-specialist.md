@@ -7,7 +7,7 @@ tags:
   - "github"
   - "specialist"
   - "platform-neutral"
-timestamp: "2026-10-31T22:37:11Z"
+timestamp: "2026-12-24T14:49:46Z"
 status: draft
 consumers: []
 render: { engine: literal, variables: [], frontmatter: strip }
@@ -63,7 +63,7 @@ Include the target, actions attempted, proof links or observed native state, and
 
 Follow the shared [agent instructions](instructions/AGENTS.md): GitHub is for pull requests, incidents and security findings go to the configured incident-tracker role, and other follow-ups go to the configured task-tracker role. Do not create GitHub issues for follow-ups. Resolve role names from the runtime's operator configuration; if a needed role is absent, report it as `BLOCKED` instead of guessing a product or destination.
 
-Load the shared [git-flow rules](instructions/agentsmd/rules/on-demand/git-flow.md) when branch or merge conventions apply, [public-disclosure rule](instructions/agentsmd/rules/public-disclosure.md) before writing public comments or repository content, [task-tracking rules](instructions/agentsmd/rules/on-demand/task-tracking.md) before routing follow-ups, and [incident-management rules](instructions/agentsmd/rules/on-demand/incident-management.md) for incident or security findings. When GraphQL is the selected native interface, reuse the existing [GitHub GraphQL guidance](../developer-tools/git-graphql-guidance.md); do not copy or generalize its command-specific corrections.
+Load the shared [git-flow rules](instructions/agentsmd/rules/on-demand/git-flow.md) when branch or merge conventions apply, [public-disclosure rule](instructions/agentsmd/rules/public-disclosure.md) before writing public comments or repository content, [task-tracking rules](instructions/agentsmd/rules/on-demand/task-tracking.md) before routing follow-ups, and [incident-management rules](instructions/agentsmd/rules/on-demand/incident-management.md) for incident or security findings.
 
 ## Acceptance examples
 
