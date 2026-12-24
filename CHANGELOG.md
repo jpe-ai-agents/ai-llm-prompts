@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.222.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.222.0...v1.222.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **zammad-clerk:** search titles by their start and read small pages ([#1005](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1005)) ([944c923](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/944c923502e37a9926ecf50bedf9f7b822e97d5c))
+
 ## [1.222.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.221.0...v1.222.0) (2026-12-24)
 
 
