@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.224.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.223.1...v1.224.0) (2026-12-24)
+
+
+### Features
+
+* **instructions:** make "native first, least code" the first rule everywhere ([#1017](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1017)) ([3f1a83c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3f1a83ced99de5afa5da3ff22567814e188bd0c2))
+
 ## [1.223.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.223.0...v1.223.1) (2026-12-24)
 
 
