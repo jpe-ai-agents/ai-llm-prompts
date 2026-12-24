@@ -2,6 +2,9 @@
 
 ## 2026-12-24
 
+* **Refactor (developer-tools)**: 19 prompts without a consumer are deleted, with their index rows and the link in
+  `auto-ai-agent/github-specialist.md`: the texts of 18 hooks that `claude-code-plugins` no longer has, and the review
+  text of a workflow that `nix-darwin` no longer has.
 * **Fix (rules)**: `git-flow.md` says that `git town sync` merges the local parent, so the main checkout must be
   current first, and names the command that checks the result.
 * **Fix (instructions)**: `skill-overrides.json` holds bare skill names only. Claude Code applies the setting to
