@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.234.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.1...v1.234.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **automation:** keep tests, checks and error messages out of the line count ([#1054](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1054)) ([17a6b31](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/17a6b31f3f286d4c5336a97b916a78e7c366bd96))
+
 ## [1.234.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.0...v1.234.1) (2026-12-25)
 
 
