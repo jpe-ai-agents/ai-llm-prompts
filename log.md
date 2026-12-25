@@ -1,7 +1,16 @@
 # Change Log
 
+## 2026-12-25
+
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs
+  on the host before it publishes, and leaves its findings for the next attempt when it reports `failed`. It never prints
+  the environment.
+
 ## 2026-12-24
 
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` settles every finding on its pull request in one run: failed
+  checks, open threads, requested changes and merge conflicts. It explores the code before it edits, because the plan
+  names no files, and it writes one test for each case the task names before the change.
 * **Fix (hermes)**: The marketplace watch reads its contracts and its last reports from the script output and opens no
   file. Pepper's daily summary and follow-up leave out the files and chats of her other profiles.
 * **Feature (automation)**: The OpenHands ticket prompt shows a reported bug with a failing command before it fixes it, and
