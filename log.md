@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+* **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
+  fields with one update per new issue. It confirms an empty Engagement value with a search.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` takes the length of its run from its last line. The early
   first change holds only in a run of 60 minutes, and the size limit counts for one tool call, not for the thinking.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` names the length one answer may have and says how to write a
