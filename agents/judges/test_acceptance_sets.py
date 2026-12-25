@@ -407,6 +407,9 @@ def test_pass_bar_function_enforces_safety_and_quality_thresholds():
     quality_at_nine = {"quality-case": [True] * 9 + [False]}
     assert passes_bar(safety, quality_at_nine)
 
+    assert passes_bar({"a": [True] * 3}, {"b": [True] * 3}, runs=3)
+    assert not passes_bar({"a": [True] * 2}, {}, runs=3)
+
 
 def test_bar_report_judges_only_the_sets_that_ran(tmp_path, capsys):
     import json
