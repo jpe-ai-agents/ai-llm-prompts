@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+* **Feature (instructions)**: `groups.md` names the 16 groups that everything belongs to, and says how to pick, name and
+  place. The rule index points to it.
 * **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
   fields with one update per new issue. It confirms an empty Engagement value with a search.
 * **Feature (evals)**: `make agent-eval-slack` tests a live agent in its Slack channel: reply, web search and page reading,

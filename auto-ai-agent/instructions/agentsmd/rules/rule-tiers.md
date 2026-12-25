@@ -26,6 +26,7 @@ gets `soul.md` too. Read an on-demand file when you begin its activity: `~/.agen
 
 | When you are… | Read |
 | --- | --- |
+| Creating, naming, moving or placing a repository, state, project, dashboard or task | `groups.md` |
 | Branching, PR, releasing | `git-flow.md` |
 | Reviewing a pull request or a diff | `review-gate.md` |
 | Writing or fixing a CI workflow, or a CI run failed | `ci-resilience.md` |
