@@ -1,5 +1,40 @@
 # Changelog
 
+## [1.234.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.1...v1.234.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **automation:** keep tests, checks and error messages out of the line count ([#1054](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1054)) ([17a6b31](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/17a6b31f3f286d4c5336a97b916a78e7c366bd96))
+
+## [1.234.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.0...v1.234.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** set the fields of a new issue with one update ([#1048](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1048)) ([d734257](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d7342579a10bb0946475f77099a4e2957f5d6511))
+
+## [1.234.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.233.0...v1.234.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** make the fewest lines a condition for the coder and its reviewer ([#1051](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1051)) ([3b4af80](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3b4af809fd5f8de625cd8b0ae1bdc5ef988bf81b))
+
+## [1.233.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.232.0...v1.233.0) (2026-12-25)
+
+
+### Features
+
+* **evals:** test a live agent in its Slack channel ([#1049](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1049)) ([7efc7c9](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7efc7c92efe6383d173ad3395ce8d8e0542c6483))
+
+## [1.232.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.231.0...v1.232.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** take the length of a coding run from its last line ([#1046](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1046)) ([455f846](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/455f846be0ff030aa79efeff4d0066992447de0d))
+
 ## [1.231.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.230.0...v1.231.0) (2026-12-25)
 
 

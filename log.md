@@ -5,6 +5,13 @@
 * **Fix (instructions)**: The core that every tool loads is 13,988 bytes, and the build fails above 14,000. Rules for one
   activity stand only in their on-demand file: start times in `loop-cadence.md`, the order of a prompt in
   `local-llm-cache.md`, and which repository holds rules, permissions and plugins in `cost-aware-authoring.md`.
+* **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
+  fields with one update per new issue. It confirms an empty Engagement value with a search.
+* **Fix (evals)**: the Slack test asks for its task on the board of the checks, where the test may remove it.
+* **Feature (evals)**: `make agent-eval-slack` tests a live agent in its Slack channel: reply, web search and page reading,
+  a label photo, a task created and closed, and its own systems. The weekly pass bar follows the number of runs.
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` takes the length of its run from its last line. The early
+  first change holds only in a run of 60 minutes, and the size limit counts for one tool call, not for the thinking.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` names the length one answer may have and says how to write a
   larger file.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs

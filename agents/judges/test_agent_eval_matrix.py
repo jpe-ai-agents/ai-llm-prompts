@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def test_matrix_dry_run_prints_one_command_per_declared_model():
     result = subprocess.run(
-        ["make", "agent-eval-matrix", "AGENT=youtrack-clerk", "RUNS=1", "DRY_RUN=1"],
+        ["make", "--no-print-directory", "agent-eval-matrix", "AGENT=youtrack-clerk", "RUNS=1", "DRY_RUN=1"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -25,7 +25,7 @@ def test_matrix_dry_run_prints_one_command_per_declared_model():
 
 def test_matrix_nightly_dry_run_uses_declared_runs_per_model():
     result = subprocess.run(
-        ["make", "agent-eval-matrix", "AGENT=youtrack-clerk", "MODE=nightly", "DRY_RUN=1"],
+        ["make", "--no-print-directory", "agent-eval-matrix", "AGENT=youtrack-clerk", "MODE=nightly", "DRY_RUN=1"],
         cwd=ROOT,
         capture_output=True,
         text=True,
