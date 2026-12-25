@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.234.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.233.0...v1.234.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** make the fewest lines a condition for the coder and its reviewer ([#1051](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1051)) ([3b4af80](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3b4af809fd5f8de625cd8b0ae1bdc5ef988bf81b))
+
 ## [1.233.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.232.0...v1.233.0) (2026-12-25)
 
 
