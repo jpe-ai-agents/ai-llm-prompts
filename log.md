@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-25
+
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs
+  on the host before it publishes, and leaves its findings for the next attempt when it reports `failed`. It never prints
+  the environment.
+
 ## 2026-12-24
 
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` settles every finding on its pull request in one run: failed
