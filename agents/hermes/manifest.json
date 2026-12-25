@@ -156,7 +156,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.prompt.md",
-    "sha256": "d9207953e18211300cb545eabb96d9bba6287337fd53a7b98571c29ce31a3bde",
+    "sha256": "13ee36871ecb4684253f8221456414ac1d6a5b777b7d030451ffa1cc9db17bb6",
     "tools": [
       "tasks_list",
       "tasks_read",
