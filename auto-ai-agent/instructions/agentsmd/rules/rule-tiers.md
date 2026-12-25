@@ -38,6 +38,7 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - incident-management: outage or security weakness
 - infrastructure-conventions: changing live infra
 - secrets-separation: unattended converge, credential creation/move, or "not authenticated"
+- groups: creating, naming, moving or placing anything
 - workspace-conventions: cloning/setting up a repo, starting a change
 - tool-use: choosing tools/subagent types
 - okf: OKF bundle
@@ -45,8 +46,7 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - dependency-automation: editing renovate config
 - log-platform: reading logs
 - cost-aware-authoring: authoring a skill, rule, hook, agent or harness setting
-- agent-standards, agent-standards-platform and the source files they name: building or evaluating agents, skills, tools
-  or platform integrations
+- agent-standards, agent-standards-platform: building or evaluating agents, skills, tools or platform integrations
 - local-llm-cache: designing an agent, prompt, job or routing rule that calls a local model
 
 Machine-specific instructions: the operator's private skills.

@@ -37,6 +37,7 @@ layout.
 * [Dependency automation](agentsmd/rules/on-demand/dependency-automation.md) - Shared agent instruction file.
 * [Fleet utilization](agentsmd/rules/on-demand/fleet-utilization.md) - Shared agent instruction file.
 * [Git flow](agentsmd/rules/on-demand/git-flow.md) - Shared agent instruction file.
+* [Groups](agentsmd/rules/on-demand/groups.md) - The 16 groups that everything belongs to, and how to name and place it.
 * [Incident management](agentsmd/rules/on-demand/incident-management.md) - Shared agent instruction file.
 * [Infrastructure conventions](agentsmd/rules/on-demand/infrastructure-conventions.md) - Shared agent instruction file.
 * [Local model prompt cache](agentsmd/rules/on-demand/local-llm-cache.md) - Shared agent instruction file.

@@ -2,6 +2,10 @@
 
 ## 2026-12-25
 
+* **Feature (instructions)**: `groups.md` names the 16 groups that everything belongs to, and says how to pick, name and
+  place. The rule index points to it.
+* **Feature (instructions)**: `brief-delegates.md` lists the lines that every coding brief carries, and the core says that
+  the most valuable work comes first.
 * **Fix (instructions)**: The core that every tool loads is 13,988 bytes, and the build fails above 14,000. Rules for one
   activity stand only in their on-demand file: start times in `loop-cadence.md`, the order of a prompt in
   `local-llm-cache.md`, and which repository holds rules, permissions and plugins in `cost-aware-authoring.md`.

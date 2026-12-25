@@ -35,6 +35,18 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
 7. difficulty and risk in plain words, never a model name. Routing picks the cheapest tier the brief justifies, so
    a thin brief buys the weakest executor.
 
+## Lines that every coding brief carries
+
+Small models break these without being told, so paste them, and check each one in the diff before you keep a result:
+
+- Search and write only inside the given folder; start no background job and no second test run beside the first.
+- Delete no file, entry or test outside the task, and never let a check compare less than before.
+- A value that had to be set stays required: a missing one still fails and never becomes an empty text.
+- Copy an existing value or expression from Git word for word; never retype it from memory.
+- Invent no variable, option or path. A new one needs a default, a description and a caller.
+- Keep the shape of input data and pass on every parameter that a call already passes.
+- Keep each file under the repository's size limit; split it where the content divides.
+
 ## Runtime authority
 
 State explicitly whether the delegate may edit, create files, access the network, contact internal services, install
