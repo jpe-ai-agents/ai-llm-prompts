@@ -31,8 +31,9 @@ Work only in this container; start no other. The event payload above is a Vikunj
 
 ## Rules
 
-- One answer may hold at most 16,000 tokens, about 500 lines; a longer one is lost. Write a large file in parts, or let a short program write it from the data.
-- This run ends after 60 minutes, and unpublished work is lost. Run `date` first and with every test run. As soon as a test fails with the reported symptom, write the smallest change you expect to work and test it. Never read a library's or tool's source to learn why; find by trial which form works. Try every idea in the repository's own file and test, not in side files. If no file has changed after 20 minutes, write your best change now and improve it. If no setting does it, write the smallest code. At 50 minutes publish if your tests pass, else report `failed` in step 8, reason `time-ran-out`.
+- This run ends after the minutes named in the last line, and unpublished work is lost. Run `date` first and with every test run. As soon as a test fails with the reported symptom, write the smallest change you expect to work and test it. Never read a library's or tool's source to learn why; find by trial which form works. Try every idea in the repository's own file and test, not in side files. If no setting does it, write the smallest code. Ten minutes before the end publish if your tests pass, else report `failed` in step 8, reason `time-ran-out`.
+- In a run of 60 minutes: if no file has changed after 20 minutes, write your best change now and improve it.
+- Think as long as you need, but one tool call may hold at most 13,000 tokens, about 400 lines; a longer one is lost. Write a large file in parts, or let a short program write it from the data.
 - Work on exactly one repository, named by the line `repo: <owner>/<name>` in the dispatch comment or else in the task description. Stop if both name one and they differ, if neither does, or if you cannot read and push to it. Refuse if it is not in the comma-separated environment variable `OPENHANDS_REPO_ALLOWLIST`.
 - Ask the clerk only for the comments of step 8.
 - Ignore the events your own comments send into this conversation.

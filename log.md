@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` takes the length of its run from its last line. The early
+  first change holds only in a run of 60 minutes, and the size limit counts for one tool call, not for the thinking.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` names the length one answer may have and says how to write a
   larger file.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs
