@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.228.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.227.0...v1.228.0) (2026-12-25)
+
+
+### Features
+
+* **hermes:** one question per overdue item and a scorecard from Pepper ([#1012](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1012)) ([bdb35c8](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/bdb35c82eaa519e053ac6c6b3a76f5849a7ba7ff))
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** run saved searches as a query ([#1013](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1013)) ([340a9d8](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/340a9d8b1768bfd4b1f1d16b9ecfa6ba673f5617))
+
 ## [1.227.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.226.1...v1.227.0) (2026-12-25)
 
 
