@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.235.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.235.0...v1.235.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **instructions:** keep the core below its size limit ([#1045](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1045)) ([4917c0f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4917c0feb7e2ab92bc3a45e441eb36f9c24c4283))
+
 ## [1.235.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.3...v1.235.0) (2026-12-25)
 
 
