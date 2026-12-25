@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.231.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.230.0...v1.231.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** tell the coder how long one answer may be ([#1043](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1043)) ([53ce6a2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/53ce6a26bb135c97e2c96127bab7666a5f40e60e))
+
 ## [1.230.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.229.0...v1.230.0) (2026-12-25)
 
 
