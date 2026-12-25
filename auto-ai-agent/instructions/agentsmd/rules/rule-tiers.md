@@ -24,7 +24,7 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 
 - git-flow: branching, PR, releasing
 - review-gate: reviewing a PR or a diff
-- ci-resilience: writing or fixing a CI workflow, or a CI run failed
+- ci-resilience: writing or fixing a CI workflow, or a failed CI run
 - session-coordination: claiming a shared resource
 - subagent-resilience: spawning subagents
 - loop-cadence: deterministic recurring work, or any scheduled start
@@ -32,7 +32,7 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - model-delegation: invoking another model or CLI
 - ../agent-notifications: posting to Slack or paging
 - fleet-utilization: orchestrating worker sessions
-- claude-projects: multi-repo work as a Claude project, or working as a project thread
+- claude-projects: multi-repo work as a Claude project or project thread
 - skill-execution-integrity: running a `/skill`
 - task-tracking: side quest, deferred work, maintenance window
 - incident-management: outage or security weakness

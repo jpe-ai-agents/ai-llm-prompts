@@ -28,7 +28,7 @@ Anything committed to a public repository or written in its PRs, issues and comm
 - **Never describe a private system's topology**: hosts, addresses, ports, data flows, what depends on what, or a hint
   such as "the internal data repo". Use a role name, not a make or model; a bare product name is fine where the text
   needs it. Environment-specific identity stays behind a variable from the secret store; the committed text holds only
-  its name.
+  the variable's name.
 - **Documentation goes to the private source only.** Never write to the public docs site or classify content as public
   yourself; the publisher does that. When a change lands, update the pages that describe it in the same session with
   the private source's `docs-sync` skill. The source never holds a raw secret, private key or recovery code.

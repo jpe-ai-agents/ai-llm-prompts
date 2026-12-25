@@ -61,9 +61,9 @@ Execute end to end, routed below.
 
 Products: operator role map ([example](agentsmd/docs/tool-role-map.example.md)).
 
-GitHub is public, **pull requests only**. A PR body fills the template: objective, approach, changes, verification,
-related PRs as full URLs, trace line. No issue, PR, comment or commit message ever says what was broken or is still
-weak, or holds an incident narrative, outage timeline, security finding, credential/secret detail, unprovisioned
+GitHub is public, **pull requests only**. A PR body fills the template (objective, approach, changes, verification,
+related PRs as full URLs, trace line) and never says what was broken or is still weak. No GitHub issue, PR, comment or
+commit message holds an incident narrative, outage timeline, security finding, credential/secret detail, unprovisioned
 identity, internal topology or host name; "side quest" is not an exemption.
 
 **Operator-only steps** (phone/physical approval, owner-only credential, physical action, reserved decision):

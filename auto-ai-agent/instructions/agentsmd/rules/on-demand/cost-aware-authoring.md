@@ -41,8 +41,8 @@ harness setting. The levers, ranked by impact:
 ## Where a rule goes
 
 Every tool loads one core in every session: `AGENTS.md`, `operating-core.md`, `public-disclosure.md` and
-`rule-tiers.md`, plus one short file of its own; a trusted tool also gets the operator's role map. The core holds at
-most 14,000 bytes, and the build checks it.
+`rule-tiers.md`, and `soul.md` too, except for Claude Code. Each tool adds one short file of its own, and a trusted tool
+also gets the operator's role map. The core holds at most 14,000 bytes, and the build checks it.
 
 Pick the file by role before writing. Tone and evidence, for every tool except Claude Code, which does this
 unprompted: `soul.md`, nothing else. Behavior rules: `operating-core.md`. Routing and the workflow index: `AGENTS.md`.

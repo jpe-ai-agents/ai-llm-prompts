@@ -77,7 +77,8 @@
             render-ai-llm-prompts-instructions ${./auto-ai-agent/instructions} "$out"
             # What every tool loads in every session; nix-ai holds the same limit.
             cd "$out"
-            test "$(cat AGENTS.md agentsmd/rules/{operating-core,public-disclosure,rule-tiers,soul}.md | wc -c)" -le 14000
+            size=$(cat AGENTS.md agentsmd/rules/{operating-core,public-disclosure,rule-tiers,soul}.md | wc -c)
+            test "$size" -le 14000
           '';
           mkCatalog = name: path: pkgs.linkFarm "ai-llm-prompts-${name}" [
             {
