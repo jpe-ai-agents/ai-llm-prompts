@@ -407,7 +407,7 @@ workflow:
 
                 1. One task is one AI session with one verified change.
                 2. A task body is a brief: Goal, Scope, Done-check, Links. A code change adds `repo: <owner>/<name>`, a Done-check on
-                   its files and a Live-check, or `not proven live`.
+                   its files and a private Live-check, or `not proven live`.
                 3. Larger work is an epic: a parent task labelled `epic` with no work of its own.
                    - To make task C a subtask of task P, create the relation on P: other task C, kind `subtask`.
                    - Then read task C. P must be under C's `parenttask`. If P is under `subtask` instead, the link is backwards:
