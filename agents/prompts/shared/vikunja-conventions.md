@@ -4,7 +4,7 @@ title: Shared Vikunja Task Conventions
 description: The task conventions every Vikunja agent reads after the shared tracker rules.
 resource: prompt://dryvist/agents/prompts/shared/vikunja-conventions
 tags: [agent, shared-prefix, tracker, vikunja]
-timestamp: "2026-12-25T01:45:00Z"
+timestamp: "2026-12-25T03:46:46Z"
 status: active
 consumers: [Hermes, Dify]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -13,15 +13,16 @@ source_history: []
 
 Task conventions in Vikunja:
 
-1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
-2. A task body is a brief: Goal, Scope, Done-check, Links.
+1. One task is one AI session with one verified change. Larger work is an epic.
+2. A task body is a brief: Goal, Scope, Done-check, Links. A code change adds `repo: <owner>/<name>` and a Done-check on
+   the repository's files.
 3. An epic is a parent task with the label `epic` and no work of its own.
    - To make task C a subtask of task P, create the relation on P: other task C, kind `subtask`.
    - Then read task C. P must be under C's `parenttask`. If P is under `subtask` instead, the link is backwards:
      return status error with error code `relation_backwards`, name both task ids, and change nothing else.
-   - P's subtasks are exactly the tasks under P's own `subtask`, never a task whose lists name P.
+   - P's subtasks are exactly the tasks under P's own `subtask`.
 4. Relations: `blocking`/`blocked` for a hard dependency, `precedes`/`follows` for order, `duplicateof` for
-   a duplicate (then close it), `related` for context.
+   a duplicate, `related` for context.
 5. Buckets: Backlog, Ready, In progress, Blocked, Done. Ready holds at most 10 tasks, each meeting rules 1 and 2 with
    no open `blocked` relation.
 6. To claim a task, assign the caller's bot and move it to In progress. One assignee.

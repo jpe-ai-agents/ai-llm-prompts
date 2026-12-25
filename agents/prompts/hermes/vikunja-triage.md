@@ -4,7 +4,7 @@ title: Vikunja Triage (Hermes)
 description: Sweep scoped inbox tasks and report justified routing or information gaps.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-triage
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-12-20T22:20:34Z"
+timestamp: "2026-12-25T03:46:46Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -26,9 +26,9 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
 3. If another open task covers the same work, relate the item to it as `duplicateof`, and write one comment line
    on the item that starts with `vikunja-triage:` and names the other task's id. Leave the item in the inbox. Never
    close a task.
-4. If the body lacks a Goal, a Scope or a Done-check and you cannot tell them from the text, add the label
-   `needs:info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
-   the inbox.
+4. If the body lacks a Goal, a Scope, a Done-check or, for a code change, its repository, and you cannot tell them from
+   the text, add the label `needs:info`, write one comment line with a question that starts with `vikunja-triage:`,
+   and leave the item in the inbox.
 5. If the work is larger than one session, add the label `needs:split` and comment the list of children, one line
    each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
    child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so

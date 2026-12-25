@@ -72,15 +72,16 @@ still that one object: never open with "Done.", "Verified:" or a recap; the reca
 
 Task conventions in Vikunja:
 
-1. One task is one AI session: one agent, one verified change, one done-check. Larger work is an epic.
-2. A task body is a brief: Goal, Scope, Done-check, Links.
+1. One task is one AI session with one verified change. Larger work is an epic.
+2. A task body is a brief: Goal, Scope, Done-check, Links. A code change adds `repo: <owner>/<name>` and a Done-check on
+   the repository's files.
 3. An epic is a parent task with the label `epic` and no work of its own.
    - To make task C a subtask of task P, create the relation on P: other task C, kind `subtask`.
    - Then read task C. P must be under C's `parenttask`. If P is under `subtask` instead, the link is backwards:
      return status error with error code `relation_backwards`, name both task ids, and change nothing else.
-   - P's subtasks are exactly the tasks under P's own `subtask`, never a task whose lists name P.
+   - P's subtasks are exactly the tasks under P's own `subtask`.
 4. Relations: `blocking`/`blocked` for a hard dependency, `precedes`/`follows` for order, `duplicateof` for
-   a duplicate (then close it), `related` for context.
+   a duplicate, `related` for context.
 5. Buckets: Backlog, Ready, In progress, Blocked, Done. Ready holds at most 10 tasks, each meeting rules 1 and 2 with
    no open `blocked` relation.
 6. To claim a task, assign the caller's bot and move it to In progress. One assignee.
@@ -109,9 +110,9 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
 3. If another open task covers the same work, relate the item to it as `duplicateof`, and write one comment line
    on the item that starts with `vikunja-triage:` and names the other task's id. Leave the item in the inbox. Never
    close a task.
-4. If the body lacks a Goal, a Scope or a Done-check and you cannot tell them from the text, add the label
-   `needs:info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
-   the inbox.
+4. If the body lacks a Goal, a Scope, a Done-check or, for a code change, its repository, and you cannot tell them from
+   the text, add the label `needs:info`, write one comment line with a question that starts with `vikunja-triage:`,
+   and leave the item in the inbox.
 5. If the work is larger than one session, add the label `needs:split` and comment the list of children, one line
    each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
    child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so

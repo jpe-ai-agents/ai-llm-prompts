@@ -1,5 +1,11 @@
 # Change Log
 
+## 2026-12-25
+
+* **Feature (tracker)**: A task for a code change names its repository on a `repo:` line and starts its Done-check with a
+  command. The ticket clerk writes the same brief as one internal note when an incident needs a code change, without
+  any text of the ticket.
+
 ## 2026-12-24
 
 * **Fix (hermes)**: The marketplace watch reads its contracts and its last reports from the script output and opens no
