@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.227.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.226.1...v1.227.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** continue the reviewed pull request on a retry ([#1033](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1033)) ([45331f7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/45331f7a8c94f055d8d795dd945ad896a8b96098))
+
 ## [1.226.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.226.0...v1.226.1) (2026-12-24)
 
 
