@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.235.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.3...v1.235.0) (2026-12-25)
+
+
+### Features
+
+* **instructions:** hand work over with a plain Agent call ([#1058](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1058)) ([fa27673](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/fa27673772769b8195ef6ad95e00e5f9ffd4ab38))
+
+## [1.234.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.2...v1.234.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **evals:** ask for the test task on the board of the checks ([#1056](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1056)) ([e2bfee2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e2bfee2e8574cecd4ba746a3884cc73fe66b251b))
+
 ## [1.234.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.1...v1.234.2) (2026-12-25)
 
 

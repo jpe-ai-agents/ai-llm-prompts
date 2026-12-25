@@ -5,6 +5,8 @@
 * **Fix (instructions)**: The core that every tool loads is 13,988 bytes, and the build fails above 14,000. Rules for one
   activity stand only in their on-demand file: start times in `loop-cadence.md`, the order of a prompt in
   `local-llm-cache.md`, and which repository holds rules, permissions and plugins in `cost-aware-authoring.md`.
+* **Feature (instructions)**: a session hands work over with a plain `Agent` call. Only work that must push carries a tag
+  line. `delegation-routing.md` is read for that work or after a refusal, not before every first delegation.
 * **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
   fields with one update per new issue. It confirms an empty Engagement value with a search.
 * **Fix (evals)**: the Slack test asks for its task on the board of the checks, where the test may remove it.
