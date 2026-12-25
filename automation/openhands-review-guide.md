@@ -97,6 +97,9 @@ Only the items in this list. Everything else is 🟠 Important, 🟡 Suggestion 
 - A test, assertion, lint rule or security check that is deleted, skipped or weakened so a check passes.
 - A security hole this diff adds: injection, a workflow that runs untrusted code with secrets, or wider permissions
   than the change needs.
+- On a branch that begins with `openhands/` or `agent/`: new code that is much longer than it has to be, such as a
+  program inside an Ansible task, a helper used once, or an option or fallback nobody asked for. Name the setting,
+  module, existing helper or deletion that replaces it, and which lines go.
 - A third-party GitHub Action or reusable workflow added or changed without a full commit SHA. Repositories owned
   by `JacobPEvans`, `JacobPEvans-ai`, `jpe-ai-agents`, `jpe-ansible`, `jpe-claude`, `jpe-cribl`, `jpe-nix`,
   `jpe-splunk`, `jpe-openbao-plugin-secrets`, `jpe-private`, or `dryvist` are first-party, including
