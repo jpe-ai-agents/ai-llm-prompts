@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.236.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.235.1...v1.236.0) (2026-12-25)
+
+
+### Features
+
+* **instructions:** put every new thing into one of the 16 groups ([#1061](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1061)) ([1423222](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/142322212bec135a5cc9b161cce450455f0bc0a3))
+
 ## [1.235.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.235.0...v1.235.1) (2026-12-25)
 
 
