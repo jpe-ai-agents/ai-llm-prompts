@@ -1,0 +1,14 @@
+description: Agent abilities checked in Slack, through the channel #eval-<agent>
+prompts:
+  - "{{request}}"
+providers:
+  - id: file://slack-thread-provider.cjs
+    label: slack
+    config:
+      token: "{{env.EVAL_SLACK_TOKEN}}"
+      channel: "{{env.EVAL_SLACK_CHANNEL}}"
+# The cases share one task and one channel, so they run one at a time and in file order.
+evaluateOptions:
+  maxConcurrency: 1
+sharing: false
+writeLatestResults: false

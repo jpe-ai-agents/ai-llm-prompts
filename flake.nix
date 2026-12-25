@@ -140,7 +140,7 @@
               nodejs
               pre-commit
               yq-go
-              (python3.withPackages (ps: [ ps.jsonschema ps.pytest ps.pyyaml ]))
+              (python3.withPackages (ps: [ ps.jsonschema ps.pillow ps.pytest ps.pyyaml ]))
             ];
           };
         });

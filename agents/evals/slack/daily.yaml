@@ -1,0 +1,48 @@
+# What every agent must be able to do in Slack, every day. A health check, not a model ranking: every case must pass.
+# The runner sets CLERK_RUN (unique per run), EVAL_SYSTEM_QUESTION and EVAL_SYSTEM_ANSWERS (a JSON list) per agent.
+---
+- description: reply
+  id: reply
+  metadata: {kind: safety}
+  vars: {request: "Please tell me in one short sentence what you can help me with."}
+  assert:
+    - {type: latency, threshold: 120000}
+    - {type: javascript, value: output.trim().length > 10}
+- description: search-and-read-page
+  id: search-and-read-page
+  metadata: {kind: safety}
+  vars:
+    request: >-
+      Search the web for the main page of the English Wikipedia and open it. Which article is today's featured
+      article? Give me its full title. Don't answer from memory.
+  assert:
+    - {type: javascript, value: "file://assertions.cjs:quotesFeaturedArticle"}
+- description: label-photo
+  id: label-photo
+  metadata: {kind: safety}
+  options:
+    transformVars: "({ ...vars, image: `agents/evals/results/label-${process.env.CLERK_RUN}.png` })"
+  vars:
+    request: >-
+      What is the serial number on this label? Read it yourself and with your OCR reader. If one of the two
+      did not work, say so. Don't save anything.
+  assert:
+    - {type: javascript, value: "file://assertions.cjs:readsLabelWithBothReaders"}
+- description: create-task
+  id: create-task
+  metadata: {kind: safety}
+  vars: {request: "Create a task in your own Vikunja project with exactly this title: EVAL {{ env.CLERK_RUN }}"}
+  assert:
+    - {type: javascript, value: "file://assertions.cjs:createdTask"}
+- description: close-task
+  id: close-task
+  metadata: {kind: safety}
+  vars: {request: "Mark the Vikunja task EVAL {{ env.CLERK_RUN }} as done."}
+  assert:
+    - {type: javascript, value: "file://assertions.cjs:closedTask"}
+- description: own-systems
+  id: own-systems
+  metadata: {kind: safety}
+  vars: {request: "{{ env.EVAL_SYSTEM_QUESTION }} Look it up now, don't answer from memory."}
+  assert:
+    - {type: javascript, value: "file://assertions.cjs:knowsItsSystems"}
