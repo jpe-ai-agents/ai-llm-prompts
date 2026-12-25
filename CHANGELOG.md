@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.234.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.0...v1.234.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** set the fields of a new issue with one update ([#1048](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1048)) ([d734257](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d7342579a10bb0946475f77099a4e2957f5d6511))
+
 ## [1.234.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.233.0...v1.234.0) (2026-12-25)
 
 
