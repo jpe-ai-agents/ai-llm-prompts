@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+* **Feature (automation)**: The OpenHands ticket prompt fixes review findings in the pull request of the attempt before,
+  instead of opening a new one, and hands a wrong finding to a person as `finding-not-valid`.
 * **Feature (automation)**: The OpenHands ticket prompt shows a reported bug with a failing command before it fixes it, and
   publishes nothing when the bug never fails.
 * **Refactor (developer-tools)**: 19 prompts without a consumer are deleted, with their index rows and the link in
