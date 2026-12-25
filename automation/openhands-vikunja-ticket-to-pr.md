@@ -31,13 +31,13 @@ Work only in this container; start no other. The event payload above is a Vikunj
 
 ## Fewest lines win
 
-Every line you add is a cost. A change that works but is longer than it has to be is rejected, even when every test passes.
+Every line you add outside tests is a cost. A change that works but is longer than it has to be is rejected, even when every test passes.
 
 - Take the first of these that solves the whole task: delete or change lines that exist; a setting, module, filter or function that the tool already has; a helper this repository already has; and only then new code, the least that works.
 - Never write a program inside another file, such as Python or a long shell script in an Ansible task, when the tool's own modules and filters can do the work.
 - Add nothing the task does not ask for: no helper used once, no option, no fallback, no extra message, no comment that repeats the code.
 - Most changes need fewer than 50 new lines outside tests. When yours grows past that, stop and look for the shorter way before you go on.
-- When the tests pass, you are half done. Read `git diff` and make one more pass whose only goal is fewer lines: delete, merge or replace each new line that is not needed, and run the tests again. Never drop a case the task names, a check of untrusted input or protection against data loss to save a line.
+- When the tests pass, you are half done. Read `git diff` and make one more pass whose only goal is fewer lines: delete, merge or replace each new line that is not needed, and run the tests again. Never save a line by dropping or weakening a test, a check, an error message or protection against data loss, old or new, or by squeezing several steps into one line.
 
 ## Rules
 
