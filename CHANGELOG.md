@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.232.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.231.0...v1.232.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** take the length of a coding run from its last line ([#1046](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1046)) ([455f846](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/455f846be0ff030aa79efeff4d0066992447de0d))
+
 ## [1.231.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.230.0...v1.231.0) (2026-12-25)
 
 
