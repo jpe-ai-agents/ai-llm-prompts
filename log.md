@@ -2,6 +2,10 @@
 
 ## 2026-12-25
 
+* **Feature (tracker)**: A task for a code change names its repository on a `repo:` line, a Done-check on that repository's
+  files and a Live-check on the real system, or says `not proven live`. The ticket clerk writes the same brief as one
+  internal note when an incident needs a code change, without any text of the ticket. The triage agent keeps a priority a
+  task already has.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` names the length one answer may have and says how to write a
   larger file.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs
