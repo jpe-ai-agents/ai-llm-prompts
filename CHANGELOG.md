@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.230.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.229.0...v1.230.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** settle every finding on a pull request in one run ([#1040](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1040)) ([c31caad](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/c31caadce7ea009a2f35916e7e4a1ce304c81e88))
+
 ## [1.229.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.228.1...v1.229.0) (2026-12-25)
 
 
