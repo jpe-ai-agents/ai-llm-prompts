@@ -2,6 +2,9 @@
 
 ## 2026-12-25
 
+* **Fix (instructions)**: The core that every tool loads is 13,943 bytes, and the build fails above 14,000. Rules for one
+  activity stand only in their on-demand file: start times in `loop-cadence.md`, the order of a prompt in
+  `local-llm-cache.md`, and which repository holds rules, permissions and plugins in `cost-aware-authoring.md`.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` names the length one answer may have and says how to write a
   larger file.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs

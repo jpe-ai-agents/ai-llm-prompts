@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-25T12:10:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -48,7 +48,7 @@ not the improvisation.
 
 Nothing starts exactly on :00, :15, :30 or :45. With native skew, keep the nominal time: systemd `RandomizedDelaySec`
 with `FixedRandomDelay=true`, or Splunk `allow_skew`. Without it (cron, Proxmox jobs, GitHub Actions), set an odd
-minute. Keep the skew inside the job's window.
+minute. Keep the skew inside the job's window. Declare the schedule in the source of truth; add no scripts.
 
 ## Snippet (bash, reusable)
 
