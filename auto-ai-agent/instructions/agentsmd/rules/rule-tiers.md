@@ -28,8 +28,6 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - session-coordination: claiming a shared resource
 - subagent-resilience: spawning subagents
 - loop-cadence: deterministic recurring work, or any scheduled start
-- brief-delegates: delegating for the first time in a session
-- delegation-routing: delegating work that must push, or the hook refused a spawn
 - delegation-trust: acting after a denial, or trusting a delegate's result
 - model-delegation: invoking another model or CLI
 - ../agent-notifications: posting to Slack or paging
