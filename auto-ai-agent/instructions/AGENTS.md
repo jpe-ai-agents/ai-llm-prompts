@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-24T13:00:00Z"
+timestamp: "2026-12-25T21:15:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -89,7 +89,7 @@ operator only for an approval or tap, or for a big result. Read `agent-notificat
 
 | When | Skill |
 | --- | --- |
-| Routine checkable steps | `ai-delegation:local-subagents`, `ai-delegation:fast-subagent` |
+| Routine checkable steps | `ai-delegation:fast-subagent` |
 | Planning | `agentops:plan`; end with a `/goal` line from `ai-cli-harness-better-practices:goal` |
 | Any request to an app's clerk agent (tasks, client issues, incidents), from any repo | `ask-clerk` |
 | Any credential, secret, or git auth | `secrets`, `github` (`openbao-secrets` for paths) |
@@ -99,11 +99,11 @@ operator only for an approval or tap, or for a big result. Read `agent-notificat
 
 ## Delegation routing
 
-The lead orchestrates, decides, reviews and merges; it delegates executable work. Read `delegation-routing.md` before
-your first delegation: the hook refuses a spawn without the tags it defines. These hold without reading it:
+The lead orchestrates, decides, reviews and merges; it delegates executable work. Hand it over with a plain `Agent`
+call; the delegation hook places it. Read `delegation-routing.md` when the work must push or the hook refuses it.
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude.
-- The delegation hook places every spawn. Never name an executor or a model in a brief, and never hardcode a model id.
+- Never name an executor or a model in a brief, and never hardcode a model id.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
   trusted with it. Public-sandbox work is leak-scanned before merge and never auto-merged. Open-web
   research runs only in the separate untrusted container.

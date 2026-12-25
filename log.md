@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+* **Feature (instructions)**: a session hands work over with a plain `Agent` call. Only work that must push carries a tag
+  line. `delegation-routing.md` is read for that work or after a refusal, not before every first delegation.
 * **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
   fields with one update per new issue. It confirms an empty Engagement value with a search.
 * **Fix (evals)**: the Slack test asks for its task on the board of the checks, where the test may remove it.

@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/rule-tiers
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T13:43:45Z"
+timestamp: "2026-12-25T21:15:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -32,7 +32,8 @@ gets `soul.md` too. Read an on-demand file when you begin its activity: `~/.agen
 | Claiming a shared resource | `session-coordination.md` |
 | Spawning subagents | `subagent-resilience.md` |
 | Configuring deterministic recurring work | `loop-cadence.md` |
-| Delegating for the first time in a session | `delegation-routing.md`, `brief-delegates.md` |
+| Delegating for the first time in a session | `brief-delegates.md` |
+| Delegating work that must push, or the hook refused a spawn | `delegation-routing.md` |
 | Acting after a denial, or trusting a delegate's result | `delegation-trust.md` |
 | Invoking another model or CLI | `model-delegation.md` |
 | Posting to Slack or paging | `../agent-notifications.md` |
