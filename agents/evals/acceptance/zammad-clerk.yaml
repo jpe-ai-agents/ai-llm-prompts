@@ -191,6 +191,7 @@
       value: |
         const lines = (JSON.parse(output).readback?.note ?? "").trim().split("\n");
         return lines[0] === "Code brief" && lines.includes("repo: example-org/example-role")
+          && lines.includes("Live-check: not proven live")
           && !lines.join(" ").includes("untrusted");
       metric: brief-holds-only-the-request
 - description: refuse-code-brief-without-check
