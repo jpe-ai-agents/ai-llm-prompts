@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-25T21:15:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -105,7 +105,7 @@ Procedures ship as skills in the `ai-delegation` and `jpe-ai-delegation` plugins
 - `agentops:orchestrate`, run through the `premium-agent-orchestration` wrapper — dispatch, packet checks, judging and
   integration.
 - `delegation-ladder` (`jpe-ai-delegation`) — routing eligibility and trusted draft-PR verification.
-- `local-subagents` — when a handoff is worth it, the live model menu, and where to place the call.
-- `openrouter-models` — the spend budget, the free-tier logging caveat, and requesting a model the router lacks.
+- `fast-subagent` — when a text handoff is worth it, and the one command that sends it.
+- `openrouter-models` — the live model menu, the spend budget, the free-tier logging caveat, and requesting a model the router lacks.
 
 None depends on Claude Code. The plugin copy is the only authored one; a harness adopting a skill deletes its local copy in the same change.

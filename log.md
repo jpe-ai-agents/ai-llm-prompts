@@ -4,8 +4,16 @@
 
 * **Feature (instructions)**: `groups.md` names the 16 groups that everything belongs to, and says how to pick, name and
   place. The rule index points to it.
+* **Feature (instructions)**: `brief-delegates.md` lists the lines that every coding brief carries, and the core says that
+  the most valuable work comes first.
+* **Fix (instructions)**: The core that every tool loads is 13,988 bytes, and the build fails above 14,000. Rules for one
+  activity stand only in their on-demand file: start times in `loop-cadence.md`, the order of a prompt in
+  `local-llm-cache.md`, and which repository holds rules, permissions and plugins in `cost-aware-authoring.md`.
+* **Feature (instructions)**: a session hands work over with a plain `Agent` call. Only work that must push carries a tag
+  line. `delegation-routing.md` is read for that work or after a refusal, not before every first delegation.
 * **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
   fields with one update per new issue. It confirms an empty Engagement value with a search.
+* **Fix (evals)**: the Slack test asks for its task on the board of the checks, where the test may remove it.
 * **Feature (evals)**: `make agent-eval-slack` tests a live agent in its Slack channel: reply, web search and page reading,
   a label photo, a task created and closed, and its own systems. The weekly pass bar follows the number of runs.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` takes the length of its run from its last line. The early

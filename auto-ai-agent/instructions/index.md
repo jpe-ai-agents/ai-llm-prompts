@@ -33,7 +33,7 @@ layout.
 * [Cost-aware authoring](agentsmd/rules/on-demand/cost-aware-authoring.md) - Shared agent instruction file.
 * [Data pipeline](agentsmd/rules/on-demand/data-pipeline.md) - Shared agent instruction file.
 * [Delegation Trust](agentsmd/rules/on-demand/delegation-trust.md) - Shared agent instruction file.
-* [Delegation routing](agentsmd/rules/on-demand/delegation-routing.md) - Who may take delegated work, and the tags that place it.
+* [Delegation routing](agentsmd/rules/on-demand/delegation-routing.md) - Who may take delegated work, and how it is placed.
 * [Dependency automation](agentsmd/rules/on-demand/dependency-automation.md) - Shared agent instruction file.
 * [Fleet utilization](agentsmd/rules/on-demand/fleet-utilization.md) - Shared agent instruction file.
 * [Git flow](agentsmd/rules/on-demand/git-flow.md) - Shared agent instruction file.
