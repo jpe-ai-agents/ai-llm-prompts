@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.229.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.228.1...v1.229.0) (2026-12-25)
+
+
+### Features
+
+* **hermes:** let the Splunk reviews run saved searches by name ([#1038](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1038)) ([608d82e](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/608d82e00515aeb8d519a6b581b0734c3e66a9e5))
+
 ## [1.228.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.228.0...v1.228.1) (2026-12-25)
 
 
