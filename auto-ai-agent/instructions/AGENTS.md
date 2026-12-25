@@ -88,10 +88,11 @@ only for an approval or tap, or for a big result. Read `agent-notifications.md` 
 ## Delegation routing
 
 The lead orchestrates, decides, reviews and merges; it delegates executable work. Before your first delegation read
-`delegation-routing.md` (executors, sandboxes, and the tags without which the hook refuses a spawn) and
-`brief-delegates.md`. These hold without reading them:
+`delegation-routing.md` (the hook refuses a spawn without its tags) and `brief-delegates.md`. These hold without
+reading them:
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude.
 - The delegation hook places every spawn. Never name an executor or a model in a brief, and never hardcode a model id.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
-  trusted with it.
+  trusted with it. Public-sandbox work: leak scan, never auto-merged. Open-web research only in the untrusted
+  container.

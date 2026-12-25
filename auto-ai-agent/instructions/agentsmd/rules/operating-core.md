@@ -77,6 +77,5 @@ tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a p
 - **Fast by default.** Before you add or change anything that downloads, builds, tests, deploys or calls a model, make it
   do less: take packages, images and collections from our caches or a prepared image, never fetch or build the same
   thing twice, handle only what changed, run independent parts at the same time, use the direct connection and set a
-  time limit. Put an improvement at the highest level where it is true (shared workflow, shared check file, module
-  default), so every similar repository gets it. Measure before and after, and write both numbers in the PR. Which cache
-  serves what: page "Caches" in the private docs.
+  time limit. Put an improvement at the highest level where it is true, so every similar repository gets it. Measure
+  before and after, and write both numbers in the PR. Which cache serves what: page "Caches" in the private docs.
