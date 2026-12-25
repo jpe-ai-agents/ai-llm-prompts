@@ -20,38 +20,33 @@ source_history:
 
 # Rule tiers
 
-Every tool loads one core in every session: `AGENTS.md`, `operating-core.md`, `public-disclosure.md` and this index. A
-trusted tool also gets the operator's role map, and each tool one short file of its own. Every tool except Claude Code
-gets `soul.md` too. Read an on-demand file when you begin its activity: `~/.agents/agentsmd/rules/on-demand/<name>`.
+When you begin an activity below, first read its file, `~/.agents/agentsmd/rules/on-demand/<name>.md`:
 
-| When you are… | Read |
-| --- | --- |
-| Branching, PR, releasing | `git-flow.md` |
-| Reviewing a pull request or a diff | `review-gate.md` |
-| Writing or fixing a CI workflow, or a CI run failed | `ci-resilience.md` |
-| Claiming a shared resource | `session-coordination.md` |
-| Spawning subagents | `subagent-resilience.md` |
-| Configuring deterministic recurring work | `loop-cadence.md` |
-| Delegating for the first time in a session | `brief-delegates.md` |
-| Delegating work that must push, or the hook refused a spawn | `delegation-routing.md` |
-| Acting after a denial, or trusting a delegate's result | `delegation-trust.md` |
-| Invoking another model or CLI | `model-delegation.md` |
-| Posting to Slack or paging | `../agent-notifications.md` |
-| Orchestrating worker sessions | `fleet-utilization.md` |
-| Running multi-repo work as a Claude project, or working as a project thread | `claude-projects.md` |
-| Running a `/skill` | `skill-execution-integrity.md` |
-| Side quest, deferred work, maintenance window | `task-tracking.md` |
-| Outage or security weakness | `incident-management.md` |
-| Changing live infra | `infrastructure-conventions.md` |
-| Unattended converge, credential creation/move, or "not authenticated" | `secrets-separation.md` |
-| Cloning/setting up a repo, starting a change | `workspace-conventions.md` |
-| Choosing tools/subagent types | `tool-use.md` |
-| OKF bundle | `okf.md` |
-| Observability or data-feed change | `data-pipeline.md` |
-| Editing renovate config | `dependency-automation.md` |
-| Reading logs | `log-platform.md` |
-| Authoring a skill, rule, hook, agent, or harness setting | `cost-aware-authoring.md` |
-| Building or evaluating agents, skills, tools, or platform integrations | `agent-standards.md`, `agent-standards-platform.md` and the source files they name |
-| Designing an agent, prompt, job or routing rule that calls a local model | `local-llm-cache.md` |
+- git-flow: branching, PR, releasing
+- review-gate: reviewing a PR or a diff
+- ci-resilience: writing or fixing a CI workflow, or a failed CI run
+- session-coordination: claiming a shared resource
+- subagent-resilience: spawning subagents
+- loop-cadence: deterministic recurring work, or any scheduled start
+- delegation-trust: acting after a denial, or trusting a delegate's result
+- model-delegation: invoking another model or CLI
+- ../agent-notifications: posting to Slack or paging
+- fleet-utilization: orchestrating worker sessions
+- claude-projects: multi-repo work as a Claude project or project thread
+- skill-execution-integrity: running a `/skill`
+- task-tracking: side quest, deferred work, maintenance window
+- incident-management: outage or security weakness
+- infrastructure-conventions: changing live infra
+- secrets-separation: unattended converge, credential creation/move, or "not authenticated"
+- workspace-conventions: cloning/setting up a repo, starting a change
+- tool-use: choosing tools/subagent types
+- okf: OKF bundle
+- data-pipeline: observability or data-feed change
+- dependency-automation: editing renovate config
+- log-platform: reading logs
+- cost-aware-authoring: authoring a skill, rule, hook, agent or harness setting
+- agent-standards, agent-standards-platform and the source files they name: building or evaluating agents, skills, tools
+  or platform integrations
+- local-llm-cache: designing an agent, prompt, job or routing rule that calls a local model
 
 Machine-specific instructions: the operator's private skills.

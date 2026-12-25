@@ -43,10 +43,9 @@ Proceed on evidence and reasonable assumptions; surface tradeoffs that change th
 Make surgical fixes matching existing style, define verifiable criteria, use narrow proof and report passes/failures.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
-Git: never edit on the default branch; start a worktree with `git town hack`. In a repo whose default branch is
-`develop`, PRs target `develop` (squash-merge), and `develop` reaches `main` by merge commit only. Commits are
-**atomic**, one fix, feature or section each. Instruction-behavior changes are `feat:`/`fix:`, never `docs:`;
-subjects follow `docs.jacobpevans.com/conventions/commit-conventions`.
+Git: never edit on the default branch; start a worktree with `git town hack`. Where `develop` is the default branch,
+PRs squash-merge into it, and it reaches `main` by merge commit only. Commits are **atomic**. Instruction-behavior
+changes are `feat:`/`fix:`, never `docs:`; subjects follow `docs.jacobpevans.com/conventions/commit-conventions`.
 A vault's root `AGENTS.md` overrides the global git, worktree and tracker defaults.
 
 Prose a person will read follows `~/.agents/voice.md` when that file exists. Documentation follows
@@ -55,56 +54,45 @@ Prose a person will read follows `~/.agents/voice.md` when that file exists. Doc
 ## Where things get written (routing law, no exceptions)
 
 Execute end to end, routed below.
-GitHub is public, **pull requests only**; a PR body fills the template — objective, approach, changes,
-verification, related PRs as full URLs, trace line — never what was broken, an incident, or what's still weak.
 
-| Content | Destination |
-| --- | --- |
-| Incidents, outages, security findings, weaknesses | the incident tracker |
-| Private documentation, especially secret management | the private docs site |
-| Everything else, including side quests and follow-ups | the task tracker — **never a GitHub issue** |
+- Incidents, outages, security findings, weaknesses: the incident tracker
+- Private documentation, especially secret management: the private docs site
+- Everything else, including side quests and follow-ups: the task tracker, **never a GitHub issue**
 
 Products: operator role map ([example](agentsmd/docs/tool-role-map.example.md)).
+
+GitHub is public, **pull requests only**. A PR body fills the template (objective, approach, changes, verification,
+related PRs as full URLs, trace line) and never says what was broken or is still weak. No GitHub issue, PR, comment or
+commit message holds an incident narrative, outage timeline, security finding, credential/secret detail, unprovisioned
+identity, internal topology or host name; "side quest" is not an exemption.
 
 **Operator-only steps** (phone/physical approval, owner-only credential, physical action, reserved decision):
 one row in the CLI's permanent operator list plus one pointer in operator-requests, never chat only (per role map).
 
-Never put an incident narrative, security finding, credential/secret detail, unprovisioned identity, internal
-topology, host name, or outage timeline in a GitHub issue, PR, comment, or commit message — "side quest" is
-not an exemption.
-
-Repo boundaries: `jpe-ai-agents/ai-llm-prompts` `auto-ai-agent/instructions` (rules, `AGENTS.md`, workflows),
-`dryvist/nix-claude-code` `data/permissions` (tool permissions), `dryvist/claude-code-plugins` (commands,
-skills, agents, hooks).
-
 ## Telling a person
 
-Slack gets only what the operator must act on and real deliverables: a PR ready for them, a change read back live, a
-report they asked for. Routine success, "started" and "still checking" are never posted. Post an unrecovered failure
-once and its end once. Send as the bot with `openbao-slack-creds send <channel> <text>` inside the Doppler wrapper;
-never send with a Slack MCP tool, and never post to an alert channel directly. Mention the
-operator only for an approval or tap, or for a big result. Read `agent-notifications.md` before your first post.
+Slack gets only what the operator must act on and real deliverables, never routine success, "started" or "still
+checking". Send as the bot, never with a Slack MCP tool, and never to an alert channel directly. Mention the operator
+only for an approval or tap, or for a big result. Read `agent-notifications.md` before your first post.
 
 ## Standing skills: run unasked
 
-| When | Skill |
-| --- | --- |
-| Routine checkable steps | `ai-delegation:fast-subagent` |
-| Planning | `agentops:plan`; end with a `/goal` line from `ai-cli-harness-better-practices:goal` |
-| Any request to an app's clerk agent (tasks, client issues, incidents), from any repo | `ask-clerk` |
-| Any credential, secret, or git auth | `secrets`, `github` (`openbao-secrets` for paths) |
-| Session start in a repo | `github-workflows:refresh-repo` |
-| Before merge | `agentops:review` |
-| Shipping, session end | `github-workflows:ship`, `resolve-pr-threads`, `merge-pr`, `promote-release`; `wrap-up` |
+- Routine checkable steps: `ai-delegation:fast-subagent`
+- Planning: `agentops:plan`; end with a `/goal` line from `ai-cli-harness-better-practices:goal`
+- Any request to an app's clerk agent (tasks, client issues, incidents), from any repo: `ask-clerk`
+- Any credential, secret, or git auth: `secrets`, `github` (`openbao-secrets` for paths)
+- Session start in a repo: `github-workflows:refresh-repo`
+- Before merge: `agentops:review`
+- Shipping, session end: `github-workflows:ship`, `resolve-pr-threads`, `merge-pr`, `promote-release`; `wrap-up`
 
 ## Delegation routing
 
 The lead orchestrates, decides, reviews and merges; it delegates executable work. Hand it over with a plain `Agent`
 call; the delegation hook places it. Read `delegation-routing.md` when the work must push or the hook refuses it.
+Every brief is complete: `brief-delegates.md`.
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude.
 - Never name an executor or a model in a brief, and never hardcode a model id.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
-  trusted with it. Public-sandbox work is leak-scanned before merge and never auto-merged. Open-web
-  research runs only in the separate untrusted container.
-- Every brief is complete: `brief-delegates.md`.
+  trusted with it. Public-sandbox work: leak scan, never auto-merged. Open-web research only in the untrusted
+  container.
