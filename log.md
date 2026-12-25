@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+* **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
+  fields with one update per new issue. It confirms an empty Engagement value with a search.
 * **Feature (evals)**: `make agent-eval-slack` tests a live agent in its Slack channel: reply, web search and page reading,
   a label photo, a task created and closed, and its own systems. The weekly pass bar follows the number of runs.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` takes the length of its run from its last line. The early
