@@ -4,7 +4,7 @@ title: Vikunja task to pull request
 description: OpenHands prompt that turns one Vikunja webhook task into a ready-for-review pull request.
 resource: prompt://dryvist/automation/openhands-vikunja-ticket-to-pr
 tags: [automation, openhands, vikunja, pull-request]
-timestamp: "2026-12-24T23:37:41Z"
+timestamp: "2026-12-25T01:10:00Z"
 status: active
 consumers:
   - dryvist/ansible-proxmox-apps
