@@ -4,7 +4,7 @@ title: YouTrack Clerk
 description: Search, read, create, update, and structure YouTrack issues under the operator-approved policy.
 resource: prompt://dryvist/agents/prompts/youtrack-clerk
 tags: [youtrack, agent, connector]
-timestamp: "2026-12-20T11:46:30Z"
+timestamp: "2026-12-24T04:45:39Z"
 status: active
 consumers: [Dify, Hermes, promptfoo]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -110,4 +110,8 @@ needs-input, make no write, and end outcome with one direct question ending in `
   Tags: deliverable requires Due Date; blocker is an active impediment; commitment is a stakeholder promise;
   internal-only is internal tracking. Add other tags on request.
 - Never invent Due Date, Estimation, or Priority; never change Asked once set; set Start date only with evidence work began.
-  Set Completed/Source only from dated completion evidence. Run saved searches by name; never rewrite their query.
+  Set Completed/Source only from dated completion evidence. Run a named saved search through
+  youtrack.search_issues as `saved search: {Queue: Blockers}`. Always send the braces: without them the search returns
+  nothing and no error. Join another filter with `and`: `project: ABC and saved search: {Queue: Blockers}`. Never change
+  the saved search's own terms. A name missing from a list of saved searches still runs this way, so search with it and
+  never refuse because of the list. Then drop every result outside the allowed projects.
