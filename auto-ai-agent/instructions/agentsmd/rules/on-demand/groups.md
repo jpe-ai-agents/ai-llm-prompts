@@ -13,6 +13,10 @@ consumers:
   - dryvist/nix-ai
   - dryvist/nix-claude-code
 render: { engine: literal, variables: [], frontmatter: strip }
+source_history:
+  - repository: jpe-ansible/homelab-contracts
+    path: "schemas/groups-v1.json"
+    note: The names and what each group holds come from this file.
 ---
 
 # Groups
