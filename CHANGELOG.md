@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.228.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.228.0...v1.228.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **prompts:** say which values the Vikunja sort order takes ([#1015](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1015)) ([e08767d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e08767d6bcad44dcde17ccf39b0d0cdd0a9456b3))
+
 ## [1.228.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.227.0...v1.228.0) (2026-12-25)
 
 
