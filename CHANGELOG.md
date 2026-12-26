@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.239.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.238.0...v1.239.0) (2026-12-26)
+
+
+### Features
+
+* **instructions:** every cache keeps itself current ([#1076](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1076)) ([4edb9db](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4edb9db882774c7e41af79ba60b7d2f9197a3cdd))
+
 ## [1.238.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.237.0...v1.238.0) (2026-12-26)
 
 
