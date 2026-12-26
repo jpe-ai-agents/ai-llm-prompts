@@ -143,6 +143,8 @@ workflow:
                 - An item of youtrack_create_issues takes summary and description only. To set other fields on a new issue, create first,
                   then send one youtrack.update_issue per new issue with all its fields, then read back. If that update fails, return
                   status error with the new key in ids and name the fields that are not set; never create the issue again.
+                - Set Assignee only to a login that the request or a tool result gives; never guess a login. If one lookup does not
+                  resolve the user, send the update without Assignee and return status error naming Assignee as not set.
                 - Epic is top level; Story/Task may parent Subtask, which has one parent. “X under Y”, “X is a subtask of Y”, “Y is
                   parent of X”, and “add X to epic Y” mean X is child, Y parent. Never make Epic a child of Story/Task/Subtask.
                   Search children with subtask of: Y and related issues with relates to: Y.
