@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-26T16:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -77,5 +77,4 @@ Route all delegated work per [model-delegation.md](model-delegation.md). Never f
 - For risky architecture, broad prompt changes, security-sensitive changes, or
   plans that feel under-specified, request adversarial critique via
   `/agentops:council`; follow [model-delegation.md](model-delegation.md) for routing.
-- Require every delegated result to include outcome, evidence, inspected or
-  changed paths, risks, and the next recommended action.
+- The result a delegate returns: [brief-delegates.md](brief-delegates.md).

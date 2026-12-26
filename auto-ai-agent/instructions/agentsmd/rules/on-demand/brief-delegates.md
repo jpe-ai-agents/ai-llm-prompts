@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-24T13:00:00Z"
+timestamp: "2026-12-26T16:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -65,7 +65,7 @@ Supply the smallest relevant examples, tests, and references. Require whole-repo
 needs it. Allow reasonable assumptions for routine choices within the stated scope. Run required checks and the
 narrowest additional proof; broaden verification only for new failures, changes, or unresolved concerns.
 
-Require the final output to identify:
+Require the final output to identify, leaving out a line that has nothing to say, except failed or unrun checks:
 
 - changed artifacts, with exact paths;
 - checks passed, with commands and results;

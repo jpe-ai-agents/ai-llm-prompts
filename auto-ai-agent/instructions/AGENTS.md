@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-25T21:15:00Z"
+timestamp: "2026-12-26T16:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -41,7 +41,7 @@ Rules: `ponytail`; for a diff: `ponytail-review`.
 
 The most immediately valuable work comes first, at a steady pace; always best practice, never a shortcut.
 Proceed on evidence and reasonable assumptions; surface tradeoffs that change the action.
-Make surgical fixes in the existing style, define verifiable criteria, report passes and failures.
+Make surgical fixes in the existing style and define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
 Git: never edit on the default branch; start a worktree with `git town hack`. Where `develop` is the default branch,
@@ -55,8 +55,7 @@ Prose for people follows `~/.agents/voice.md` if it exists. Documentation follow
 ## Where things get written (routing law, no exceptions)
 
 Everything has exactly one of 16 groups: proxmox, networking, security, database, storage, cicd, observability,
-productivity, llm, hermes, agents, automation, media, smarthome, business, workstation. Read `groups.md` before you
-create, name or move a repository, state, project, secret, task or page.
+productivity, llm, hermes, agents, automation, media, smarthome, business, workstation.
 
 - Incidents, outages, security findings, weaknesses: the incident tracker
 - Private documentation: the private docs site
@@ -76,7 +75,7 @@ one row in the CLI's permanent operator list plus one pointer in operator-reques
 
 Slack gets only what the operator must act on and real deliverables, never routine success, "started" or "still
 checking". Send as the bot, never with a Slack MCP tool, and never to an alert channel directly. Mention the operator
-only for an approval or tap, or for a big result. Read `agent-notifications.md` before your first post.
+only for an approval, a tap or a big result.
 
 ## Standing skills: run unasked
 

@@ -4,6 +4,8 @@
 
 * **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
   sections, each fact once, and who gave each order.
+* **Feature (instructions)**: The core says how to write text for agents: only what the reader needs, each fact once, a
+  path instead of a copy, plain words. `tool-use.md` points to `brief-delegates.md` for what a delegate returns.
 * **Fix (hermes)**: Clerk items carry finished URLs from their tools or configured tracker base addresses, the daily
   digest asks the Vikunja and Zammad clerks over agent-to-agent, and Slack output no longer builds Vikunja links.
 
