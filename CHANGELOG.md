@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.236.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.0...v1.236.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** keep the other fields when an assignee does not resolve ([#1063](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1063)) ([b9c997d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b9c997d2c711d68445ac58e00d25fc13a2f78f4a))
+
 ## [1.236.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.235.1...v1.236.0) (2026-12-25)
 
 
