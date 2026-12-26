@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T12:00:00Z"
+timestamp: "2026-12-26T18:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -134,6 +134,11 @@ ordinal name (`-1`, `-2`, `-01`) to a new guest.
 An existing guest with an ordinal name moves to the generated name in its own
 rename wave. Re-address it in state (a `moved` block, never a destroy and
 recreate), and re-pin its SSH host key in the same change.
+
+## A cache keeps itself current
+
+Every cache uses its native way to stay current: it refreshes itself, or a client names a version and the proxy fetches
+it on the first request. Never fill a cache by hand.
 
 ## Credentials at the least-shared tier
 
