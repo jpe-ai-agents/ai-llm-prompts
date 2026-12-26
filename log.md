@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+* **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
+  sections, each fact once, and who gave each order.
 * **Fix (hermes)**: Clerk items carry finished URLs from their tools or configured tracker base addresses, the daily
   digest asks the Vikunja and Zammad clerks over agent-to-agent, and Slack output no longer builds Vikunja links.
 
