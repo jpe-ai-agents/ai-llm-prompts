@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+* **Feature (instructions)**: `infrastructure-conventions.md` says that every cache keeps itself current by its native
+  means.
 * **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
   sections, each fact once, and who gave each order.
 * **Feature (instructions)**: The core says how to write text for agents: only what the reader needs, each fact once, a
