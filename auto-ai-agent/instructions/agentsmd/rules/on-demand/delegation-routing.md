@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-25T21:15:00Z"
+timestamp: "2026-12-26T01:13:12Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -38,10 +38,11 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
    workspace, repository egress, or the open web. A public sandbox takes a
    brief whose full text, boilerplate included, has repository-relative paths and no auth, secret, credential,
    token, password or key; other work goes to a local-workspace executor.
-3. **Dynamic ranking.** Pick the eligible executor with most headroom against its pace from live quota, price
-   and peak data; no fixed favourite or manual update when subscriptions change. Local models come first for
-   small, checkable work. A subagent diagnoses every failed local call and identifies improvements.
-   Headless harness rows rank last for every class.
+3. **Dynamic ranking.** The hook ranks the eligible executors at call time from live quota, price and peak data. A
+   running promotion comes first, then Codex while its use is at most one day ahead of an even weekly pace, then ZCode
+   and Qwen Cloud, then our own models, then every other subscription, with Antigravity last. Local models come first
+   for small, checkable work. A subagent diagnoses every failed local call and identifies improvements. Headless
+   harness rows rank last for every class.
 4. **Executor kinds.**
    - **No headless Claude**, with or without an Anthropic account. Tool-using work uses own-CLI executors or
      authorized lead orchestration. Reach router models through those executors or the router API.
