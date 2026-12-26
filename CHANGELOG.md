@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.236.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.1...v1.236.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **delegation:** state the current executor order ([#1065](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1065)) ([1405655](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1405655090b9e5d21557fd491e489b552a032fa4))
+
 ## [1.236.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.0...v1.236.1) (2026-12-26)
 
 
