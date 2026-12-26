@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-26
+
+* **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
+  sections, each fact once, and who gave each order.
+
 ## 2026-12-25
 
 * **Fix (agents)**: `youtrack-clerk` sets an assignee only from a login that the request or a tool result gives. When a
