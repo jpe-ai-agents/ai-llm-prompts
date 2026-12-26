@@ -10,6 +10,7 @@ layout.
 * [AI Agents Configuration](CLAUDE.md) - Shared agent instruction file.
 * [Antigravity only](agentsmd/antigravity.md) - Instructions that only Antigravity loads.
 * [Claude Code only](agentsmd/claude-code.md) - Shared agent instruction file.
+* [Compaction instructions](agentsmd/compaction.md) - Text that a Claude Code hook prints before a compaction.
 * [Codex only](agentsmd/codex.md) - Instructions that only Codex loads.
 * [Container sessions only](agentsmd/container.md) - Instructions for a Claude Code session in its own container.
 * [Guided tools](agentsmd/guided.md) - Work order for Codex and Antigravity.
