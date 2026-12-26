@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.238.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.237.0...v1.238.0) (2026-12-26)
+
+
+### Features
+
+* **instructions:** say how to write text for agents ([#1073](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1073)) ([e2b0f86](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e2b0f86b9188653faca91ba578d20d3447200268))
+
 ## [1.237.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.4...v1.237.0) (2026-12-26)
 
 
