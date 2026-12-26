@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+* **Feature (instructions)**: The core says that every setting that keeps history keeps it forever, and what does not
+  count as history.
 * **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
   sections, each fact once, and who gave each order.
 * **Feature (instructions)**: The core says how to write text for agents: only what the reader needs, each fact once, a
