@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.237.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.4...v1.237.0) (2026-12-26)
+
+
+### Features
+
+* **instructions:** add the text that shapes a compaction summary ([#1071](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1071)) ([440cb04](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/440cb04fe6f58b98fddf605a3849c3378f8337a1))
+
 ## [1.236.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.3...v1.236.4) (2026-12-26)
 
 
