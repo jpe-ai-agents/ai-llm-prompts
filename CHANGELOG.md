@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.236.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.2...v1.236.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **hermes:** give the shared Slack rules the right form of Vikunja links ([#1067](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1067)) ([7f75c1f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7f75c1f019e21fc311a3a1cb563a272f3843a9fb))
+
 ## [1.236.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.1...v1.236.2) (2026-12-26)
 
 
