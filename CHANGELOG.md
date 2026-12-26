@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.236.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.3...v1.236.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **hermes:** return tracker links in clerk items ([#1069](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1069)) ([eb61451](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eb614510ae638f0def09f351616530cbbc21912f))
+
 ## [1.236.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.2...v1.236.3) (2026-12-26)
 
 
