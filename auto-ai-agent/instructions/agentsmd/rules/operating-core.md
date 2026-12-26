@@ -80,4 +80,4 @@ tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a p
   do less: take packages, images and collections from our caches or a prepared image, never fetch or build the same
   thing twice, handle only what changed, run independent parts at the same time, use the direct connection and set a
   time limit. Put an improvement at the highest level where it is true, so every similar repository gets it. Measure
-  before and after, and write both numbers in the PR. Caches: that page in the private docs.
+  before and after, and write both numbers in the PR. Caches: page "Caches" in private docs.
