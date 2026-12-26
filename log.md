@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-26
+
+* **Fix (hermes)**: Clerk items carry finished URLs from their tools or configured tracker base addresses, the daily
+  digest asks the Vikunja and Zammad clerks over agent-to-agent, and Slack output no longer builds Vikunja links.
+
 ## 2026-12-25
 
 * **Fix (agents)**: `youtrack-clerk` sets an assignee only from a login that the request or a tool result gives. When a
