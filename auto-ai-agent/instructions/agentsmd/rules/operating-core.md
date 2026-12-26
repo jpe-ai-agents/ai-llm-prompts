@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-25T12:10:00Z"
+timestamp: "2026-12-26T16:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -26,6 +26,8 @@ source_history:
 - **Verify before done.** Run the check that proves completion and state what ran and returned. A check that skips an
   unreachable target can still pass, so confirm that your target appears in its output. Absence is untested, not passed.
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
+- **Text for agents** (briefs, reports, handovers): only what the reader needs, each fact once, a path instead of a
+  copy, plain words, no made-up abbreviations. Orders, limits, ids and paths stay verbatim.
 - **Say operator.** The role that approves, decides or is told something is "the operator", never "human": an AI agent
   can hold it too. The rule that grants the role says who may hold it; the word grants nothing.
 - **Code comments** say only what the code does and why, in the present tense, never the past or a plan.
@@ -78,4 +80,4 @@ tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a p
   do less: take packages, images and collections from our caches or a prepared image, never fetch or build the same
   thing twice, handle only what changed, run independent parts at the same time, use the direct connection and set a
   time limit. Put an improvement at the highest level where it is true, so every similar repository gets it. Measure
-  before and after, and write both numbers in the PR. Which cache serves what: page "Caches" in the private docs.
+  before and after, and write both numbers in the PR. Caches: that page in the private docs.
