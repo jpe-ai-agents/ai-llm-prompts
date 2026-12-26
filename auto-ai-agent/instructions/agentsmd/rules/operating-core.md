@@ -77,10 +77,10 @@ tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a p
 ## Laws for jobs
 
 - **History is forever.** Settings that keep history (sessions, requests, metrics, logs, runs, audit) keep it
-  forever, or 36500 days if a tool needs a number. Not history: caches, temporary files, build output, login sessions,
-  and retention at outside model providers, which stays zero. Never limit or delete history to make room: move it to
-  larger storage, then ask the operator.
+  forever, or 36500 days if a number is needed. Not history: caches, temporary files, build output, backup copies,
+  logins, and retention at outside model providers, which stays zero. Never limit or delete history to make room: move
+  it to larger storage, then ask the operator.
 - **Fast by default.** Anything that downloads, builds, tests, deploys or calls a model takes packages, images and
-  collections from our caches or a prepared image, never fetches or builds the same thing twice, handles only what
-  changed, runs independent parts at the same time, uses the direct connection and has a time limit. Put an improvement
-  at the highest level where it is true. The PR shows before and after. Caches: page "Caches" in private docs.
+  collections from our caches or a prepared image, never fetches or builds anything twice, handles only what changed,
+  runs independent parts in parallel, uses the direct connection and has a time limit. Put an improvement at the highest
+  level where it is true. The PR shows both numbers, before and after. Caches: page "Caches" in private docs.
