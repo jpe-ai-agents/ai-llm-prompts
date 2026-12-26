@@ -2,6 +2,8 @@
 
 ## 2026-12-25
 
+* **Fix (agents)**: `youtrack-clerk` sets an assignee only from a login that the request or a tool result gives. When a
+  user does not resolve, it still sets the other fields and names Assignee as not set.
 * **Feature (instructions)**: `groups.md` names the 16 groups that everything belongs to, and says how to pick, name and
   place. The rule index points to it.
 * **Feature (instructions)**: `brief-delegates.md` lists the lines that every coding brief carries, and the core says that
