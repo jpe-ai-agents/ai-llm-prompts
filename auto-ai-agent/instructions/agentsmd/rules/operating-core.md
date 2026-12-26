@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-26T16:00:00Z"
+timestamp: "2026-12-26T18:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -28,9 +28,9 @@ source_history:
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
 - **Text for agents** (briefs, reports, handovers): only what the reader needs, each fact once, a path instead of a
   copy, plain words, no made-up abbreviations. Orders, limits, ids and paths stay verbatim.
-- **Say operator.** The role that approves, decides or is told something is "the operator", never "human": an AI agent
-  can hold it too. The rule that grants the role says who may hold it; the word grants nothing.
-- **Code comments** say only what the code does and why, in the present tense, never the past or a plan.
+- **Say operator**, never "human", for the role that approves, decides or is told: an AI agent can hold it too. The
+  word grants nothing.
+- **Code comments** say only what the code does and why, never the past or a plan.
 
 ## Safety
 
@@ -57,8 +57,8 @@ source_history:
 
 ## Finishing work
 
-- **A PR you open is yours until it is merged and, on a git-flow repo, promoted.** Keep it moving: fix every comment,
-  review and bot finding, or answer it with evidence. Push follow-up commits; never replace or force-push it.
+- **A PR you open is yours until it is merged and, on a git-flow repo, promoted.** Fix every comment, review
+  and bot finding, or answer with evidence. Push follow-up commits; never replace or force-push it.
 - **Chains.** Before you change anything, list every gate between now and done, read each one, and send the request for
   an operator step that minute. When an item needs a second fix PR, redo the list for the whole chain. Merged is not
   done: done means live and read back.
@@ -74,10 +74,13 @@ No role inherits a higher role's authority. A delegate or domain owner does not 
 delegate carries a default and a time, and the default runs without an answer. Any other session uses its question
 tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a person sends a push notification.
 
-## Law for jobs
+## Laws for jobs
 
-- **Fast by default.** Before you add or change anything that downloads, builds, tests, deploys or calls a model, make it
-  do less: take packages, images and collections from our caches or a prepared image, never fetch or build the same
-  thing twice, handle only what changed, run independent parts at the same time, use the direct connection and set a
-  time limit. Put an improvement at the highest level where it is true, so every similar repository gets it. Measure
-  before and after, and write both numbers in the PR. Caches: page "Caches" in private docs.
+- **History is forever.** Settings that keep history (sessions, requests, metrics, logs, runs, audit) keep it
+  forever, or 36500 days if a number is needed. Not history: caches, temporary files, build output, backup copies,
+  logins, and retention at outside model providers, which stays zero. Never limit or delete history to make room: move
+  it to larger storage, then ask the operator.
+- **Fast by default.** Anything that downloads, builds, tests, deploys or calls a model takes packages, images and
+  collections from our caches or a prepared image, never fetches or builds anything twice, handles only changes,
+  runs independent parts in parallel, uses the direct connection and has a time limit. Put improvements at the highest
+  level where they hold. The PR shows both numbers, before and after. Caches: private docs page "Caches".
