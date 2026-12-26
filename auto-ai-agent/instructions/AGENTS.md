@@ -33,7 +33,7 @@ large diff is rejected, even when it works. Stop at the first rung that solves t
 
 Delete before you add; delete or replace an existing script before editing it. Add no abstraction, wrapper, option,
 fallback or "for later" code. New logic gets one small test, with parameters instead of copies.
-Finish every part, and never cut validation at trust boundaries, protection against data loss, security, accessibility
+Finish every part; never cut validation at trust boundaries, protection against data loss, security, accessibility
 or anything the user asked for.
 Rules: `ponytail`; for a diff: `ponytail-review`.
 

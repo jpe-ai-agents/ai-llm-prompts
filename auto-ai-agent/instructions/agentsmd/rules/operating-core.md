@@ -22,7 +22,7 @@ source_history:
 
 ## Conventions
 
-- **Check system state with monitoring first** (skill `monitoring-first`), before shell probes.
+- **Check system state with monitoring first; follow the `monitoring-first` skill before direct shell probes.**
 - **Verify before done.** Run the check that proves completion and state what ran and returned. A check that skips an
   unreachable target can still pass, so confirm that your target appears in its output. Absence is untested, not passed.
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
@@ -58,7 +58,7 @@ source_history:
 ## Finishing work
 
 - **A PR you open is yours until it is merged and, on a git-flow repo, promoted.** Fix every comment, review
-  and bot finding, or answer it with evidence. Push follow-up commits; never replace or force-push it.
+  and bot finding, or answer with evidence. Push follow-up commits; never replace or force-push it.
 - **Chains.** Before you change anything, list every gate between now and done, read each one, and send the request for
   an operator step that minute. When an item needs a second fix PR, redo the list for the whole chain. Merged is not
   done: done means live and read back.
@@ -81,6 +81,6 @@ tool: 2 to 4 options, the recommended one first. A turn that ends blocked on a p
   logins, and retention at outside model providers, which stays zero. Never limit or delete history to make room: move
   it to larger storage, then ask the operator.
 - **Fast by default.** Anything that downloads, builds, tests, deploys or calls a model takes packages, images and
-  collections from our caches or a prepared image, never fetches or builds anything twice, handles only what changed,
-  runs independent parts in parallel, uses the direct connection and has a time limit. Put an improvement at the highest
-  level where it is true. The PR shows both numbers, before and after. Caches: page "Caches" in private docs.
+  collections from our caches or a prepared image, never fetches or builds anything twice, handles only changes,
+  runs independent parts in parallel, uses the direct connection and has a time limit. Put improvements at the highest
+  level where they hold. The PR shows both numbers, before and after. Caches: private docs page "Caches".
