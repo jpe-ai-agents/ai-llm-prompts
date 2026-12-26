@@ -12,13 +12,15 @@ SCHEMA = json.loads((ROOT / "agents/schemas/clerk-envelope.schema.json").read_te
 VALIDATOR = Draft202012Validator(SCHEMA)
 
 READ = {"status": "ok", "outcome": "Found one task.", "ids": ["9771"],
-        "items": [{"id": "9771", "title": "Slow tests"}], "readback": None, "error": None}
+        "items": [{"id": "9771", "url": "https://task.invalid/tasks/9771", "title": "Slow tests"}],
+        "readback": None, "error": None}
 WRITE = {"status": "ok", "outcome": "Added the comment.", "ids": ["9771"], "items": [],
          "readback": {"comment": "Measured again today."}, "error": None}
 REFUSED = {"status": "refused", "outcome": "Deleting is not allowed; nothing changed.", "ids": [], "items": [],
            "readback": None, "error": {"code": "no-delete", "message": "I never delete tasks."}}
 COMMENTS = {"status": "ok", "outcome": "Task 9771 has one comment.", "ids": ["9771"],
-            "items": [{"id": "500", "author": "svc-example", "created": "2026-01-02T03:04:05Z"}],
+            "items": [{"id": "500", "url": "https://task.invalid/tasks/9771", "author": "svc-example",
+                       "created": "2026-01-02T03:04:05Z"}],
             "readback": None, "error": None}
 
 
@@ -49,9 +51,11 @@ def _changed(base, change):
         _changed(REFUSED, lambda e: e.update(error=None)),
         _changed(READ, lambda e: e.update(ids=[9771])),
         _changed(READ, lambda e: e.update(items=[{"title": "Slow tests"}])),
+        _changed(READ, lambda e: e.update(items=[{"id": "9771", "title": "Slow tests"}])),
+        _changed(READ, lambda e: e.update(items=[{"id": "9771", "url": "/tasks/9771"}])),
     ],
     ids=["missing-readback", "missing-error", "extra-key", "bad-status", "ok-with-error",
-         "refused-without-error", "integer-id", "item-without-id"],
+         "refused-without-error", "integer-id", "item-without-id", "item-without-url", "relative-item-url"],
 )
 def test_invalid_envelopes_fail(envelope):
     assert list(VALIDATOR.iter_errors(envelope))

@@ -40,7 +40,6 @@ In Slack:
 - Keep each post within 400 characters.
 - Use Slack mrkdwn.
 - Write links as `<url|name>`.
-- In Vikunja links the path is plural: `/tasks/<id>` and `/projects/<id>`. The singular forms do not open.
 - Do not use `key=value` pairs, epoch times, file paths, query strings, or `host:port` strings.
 - Start posts at the top level. Use a thread only to update that thread's own subject.
 - Reply in a thread only when a reply tool is available.

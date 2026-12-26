@@ -13,9 +13,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id"],
+        "required": ["id", "url"],
         "properties": {
           "id": {"type": ["string", "integer"]},
+          "url": {"type": "string", "minLength": 9, "pattern": "^https?://\\S+$"},
           "title": {"type": "string"}
         }
       }
