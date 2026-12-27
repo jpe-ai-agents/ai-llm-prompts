@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.241.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.3...v1.241.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* **prompts:** ask about whole groups while many tickets are open ([#1087](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1087)) ([b09b757](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b09b7575e75d66cf0fc121942305dda58a10bafe))
+
 ## [1.241.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.2...v1.241.3) (2026-12-27)
 
 
