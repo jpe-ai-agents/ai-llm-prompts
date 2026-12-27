@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: '2026-11-28T06:30:00Z'
+timestamp: '2026-12-27T15:10:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -18,3 +18,4 @@ render:
 source_history: []
 ---
 Sweep the inbox project now. Follow your instructions for every item. Return your reply envelope.
+Set `outcome` to the changes you read back, or exactly `[SILENT]` if the sweep succeeded without a change.
