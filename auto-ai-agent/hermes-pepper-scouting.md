@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-24T04:00:00Z'
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -18,7 +18,7 @@ render:
   frontmatter: strip
 source_history: []
 ---
-This is a scheduled AI run: the weekly scouting report. Use only the tools this job grants you. Never write, save or run a script, and never create a scratch file.
+Use only the tools this job grants you. Never write, save or run a script, and never create a scratch file.
 
 Recall memory keys "pepper-ai-preferences" and "pepper-scouting-last" (what you reported last week). Then cover four sections, searching the web for the last 7 days:
 
@@ -29,9 +29,12 @@ Recall memory keys "pepper-ai-preferences" and "pepper-scouting-last" (what you 
 
 Read each source before you report it. Every item in the four sections carries a URL you retrieved in this run. Mark anything you could not confirm on the provider's own page as unconfirmed. Skip what you reported in "pepper-scouting-last" unless it changed.
 
-At most 4 items per section. Put a one-line recommendation at the top: the single change the principal should consider this week.
+Recommend one change this week. Group details, at most 4 items per section.
 
-End with one line, the scorecard of the AI findings (news, models, benchmarks, prices, offers) you reported in the last 7 days, not counting this report. Search for them with `session_search` by those words, and open only sessions about AI topics. Give four counts: reported, acted on, wrong, repeated. Count a finding as acted on or wrong only when a recorded message says so. Leave out any count the record does not show; never write 0 for something you could not find. Leave out the whole line if you have no counts. This line needs no URL.
+End with one unlinked scorecard line for the previous 7 days excluding this report.
+Search `session_search` for news, models, benchmarks, prices and offers. Open only AI sessions.
+Count reported, acted on, wrong and repeated findings. Acted on and wrong require explicit recorded messages.
+Omit unknown counts instead of guessing zero. Omit the line if all unknown.
 
 Save this week's items to "pepper-scouting-last", and any clear new preference to "pepper-ai-preferences". Never sign up for anything, redeem a code or enter payment details.
 

@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: '2026-12-08T12:00:00Z'
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -18,4 +18,15 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Review Zammad incidents created or closed today across all groups, using the scheduler's run date as today. For each ticket closed today, read its closing article and state the resolution evidence it cites: a probe result, a merged pull request link, or a done linked task. A closed ticket whose closing article cites none of these is flagged NO EVIDENCE. List each ticket created today with its current state. Post only when something changed since the last run: a ticket created or closed today, or a ticket flagged NO EVIDENCE. Before posting, read memory key "zammad-ops-posted" and skip any finding recorded there within the last 24 hours. After posting, record each posted finding and its time in "zammad-ops-posted". Lead the reply with the counts: created=<n> closed=<n> closed_without_evidence=<n>. Then one line per ticket. If nothing changed, post nothing.
+Use the scheduler's date across all groups. Check the state of each ticket created today and closing article of each closed today.
+Flag a closure NO EVIDENCE unless it cites a probe result, merged PR link or linked done task. If any lack evidence, lead with that count.
+Post only for new openings, closures or flags since last run. Skip findings in `zammad-ops-posted` from the last 24h.
+Save each posted finding and time there after posting. Example:
+
+🟢 22 incidents opened today, 23 closed. 10 of the new ones are still open; 1 needs you: <url|two owners claim the same backup job>.
+[DETAILS]
+*Still open from today*
+• <url|short title>: who acts, next step
+*Closed*
+• 21 failed health probes, all recovered by themselves
+• <url|short title>: fixed by <url|pull request title>
