@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.241.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.5...v1.241.6) (2026-12-27)
+
+
+### Bug Fixes
+
+* **hermes:** name the memory key and the limits in three short prompts ([#1091](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1091)) ([f150304](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f15030419f50addd81235e4f763a58f182ef318a))
+
 ## [1.241.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.4...v1.241.5) (2026-12-27)
 
 
