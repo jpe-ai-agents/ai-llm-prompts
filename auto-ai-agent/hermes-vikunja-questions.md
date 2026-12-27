@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - vikunja
-timestamp: '2026-12-27T17:36:00Z'
+timestamp: '2026-12-27T17:57:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -30,7 +30,8 @@ Keep at most 3 unanswered questions under 24 hours old across all rounds. Fill o
 Which competing top priorities (5 and 4) should drop? Are two tasks duplicates? Keep, lower, or close a task
 inactive for 30 days? What does a task too thin to start need? Settle what the task or a remembered rule answers yourself.
 
-Return one Slack post. Number each new question, give each task link and title, one line on why it matters,
+Return one Slack post. Link each task by its own id on the tracker's web address with the path `/tasks/<id>`; `/task/<id>` does
+not open. Never link a range of tasks. Number each new question, give each task link and title, one line on why it matters,
 2 to 4 lettered options with A recommended, and what happens after 24 hours of silence. Save the round time,
 task IDs, numbers, choices, and decisions in memory as `vikunja-questions-last`. End with a matching thread reply example like `1A 2B 3A`.
 With no new question or automatic change, return only `[SILENT]`.
