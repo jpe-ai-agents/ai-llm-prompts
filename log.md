@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-27
+
+* **Feature (tracker)** The Vikunja and Zammad rounds ask up to three questions in Slack. Vikunja sweeps report
+  verified changes and stay silent when nothing changed.
+
 ## 2026-12-26
 
 * **Feature (instructions)**: `infrastructure-conventions.md` says that every cache keeps itself current by its native

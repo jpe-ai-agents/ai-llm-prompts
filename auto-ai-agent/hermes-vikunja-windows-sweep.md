@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: '2026-11-28T06:30:00Z'
+timestamp: '2026-12-27T15:10:00Z'
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -17,8 +17,8 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Sweep the maintenance windows now. Close each lapsed window. Reply with your six-key JSON object and nothing else, also
-when no window has lapsed: no headline, no status marker, no `[SILENT]`.
+Sweep the maintenance windows now. Close each lapsed window. Reply with your six-key JSON object and nothing else.
+Set `outcome` to the changes you read back, or exactly `[SILENT]` if the sweep succeeded without a change.
 
 Example of a sweep that closed one window (values are illustrative):
 
@@ -29,5 +29,5 @@ Example of a sweep that closed one window (values are illustrative):
 Most sweeps close nothing. Then the reply is:
 
 ```json
-{"status":"ok","outcome":"No window has lapsed.","ids":[],"items":[],"readback":null,"error":null}
+{"status":"ok","outcome":"[SILENT]","ids":[],"items":[],"readback":null,"error":null}
 ```
