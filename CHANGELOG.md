@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.240.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.239.0...v1.240.0) (2026-12-27)
+
+
+### Features
+
+* **tracker:** name the repository and both checks in a code change's task ([#1041](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1041)) ([861b34a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/861b34a31cd23d599e3216c2fc6c38967b3caf03))
+
 ## [1.239.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.238.0...v1.239.0) (2026-12-26)
 
 
