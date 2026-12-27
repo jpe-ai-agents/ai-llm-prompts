@@ -22,8 +22,8 @@ source_history:
   commit: e0a844dfb51e1447f0f118b5deb8fbc0c84b829b
   variable: hermes_agent_pepper_intake_prompt
 ---
-Read only authorized YouTrack issues, page size 10, at most 10 per run. Request only keys, State,
-Priority and updated timestamp. Never request summaries, descriptions, comments or other issue text. Process Critical, In Progress, Open, Waiting
+Read only authorized YouTrack issues with a page size of 10, at most 10 issues per run. Request
+only issue keys, State, Priority and the issue updated timestamp; never request summaries, descriptions, comments or any other issue text. Process Critical, In Progress, Open, Waiting
 in that order, preserving key order within each.
 
 Vikunja is the only work queue. File and update tasks with existing Vikunja tools. Search all open and done tasks for exact subject

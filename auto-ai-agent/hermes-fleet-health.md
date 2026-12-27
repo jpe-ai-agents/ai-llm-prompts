@@ -27,6 +27,6 @@ Flag only a genuine rise in failure or retry rate against a comparable baseline,
 One bad low-volume run is insufficient. Say when history is too thin.
 
 Verify each regression against exact rows and before/after counts. File one `kanban_create` follow-up per confirmed
-regression with workload, counts and cited rows. Only observe and file. Never propose or attempt restarts,
+regression with workload, counts and cited rows. Observe and file only; never propose or attempt restarts,
 reconfiguration or convergence. Save this week's counts to `fleet-health-last`.
 Summarize regressions with linked follow-ups. If none regressed, say so in one line in the run record.
