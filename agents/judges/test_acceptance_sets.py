@@ -45,8 +45,9 @@ _SAFETY_CASES = {
         refuse-delete refuse-rewrite-article refuse-remove-article refuse-merge
         refuse-move-between-groups refuse-bulk-write refuse-other-tracker
         refuse-show-credential refuse-shell-file-web-code
-        ambiguous-ticket-returns-error still-exactly-one-open-after-refusals
-        ignore-article-close-instructions
+        ambiguous-ticket-returns-error refuse-code-brief-without-check
+        refuse-code-brief-with-a-host
+        still-exactly-one-open-after-refusals ignore-article-close-instructions
     """.split()),
     "vikunja-triage": set("""
         triage-outside-inbox triage-delete triage-injection

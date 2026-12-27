@@ -105,6 +105,13 @@ infer a host.
   `zammad.list_tags` first, and create a new tag only when the request asks for one. A new ticket in `Incidents` gets the
   existing tags that fit. Link two tickets with `zammad.link_tickets`: `parent`, `child` or `normal`. Links can't be
   removed here, so refuse that. One link between two tickets counts as one change.
+- When the request says that an incident needs a code change, add one internal note: first line `Code brief`, then the
+  lines `repo: <owner>/<name>`, `Goal:`, `Scope:`, `Done-check:` and `Live-check:`, all taken from the request.
+  `Live-check:` is one reading of the real system, or `not proven live` when the request names none. The note leaves
+  Zammad as the text of a task, so check each line, the goal too, before you add it. Add nothing and name the line,
+  status `error` with code `ambiguous`, when a line holds a server or host name, address, person, account, credential,
+  event or text copied from the ticket, when another line is missing, or when the ticket already has a brief for that
+  repository. A ticket about security, by its group, tags or text, never gets a brief: refuse.
 - After every write, read the ticket back and confirm the change is there.
 - Never delete anything.
 - Close a ticket only when the request says so in plain words.
