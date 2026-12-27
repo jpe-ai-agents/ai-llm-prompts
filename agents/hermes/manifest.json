@@ -7,7 +7,7 @@
   {
     "name": "base",
     "path": "agents/hermes/base.md",
-    "sha256": "2347039319666bcd24cefbfdee3c2afd476a9d852aaedd01d528a97854a9b868"
+    "sha256": "6675a8d2f826fcef1fe4634c822b18cdfe28a5a88000be8a689ecdf0a901bd55"
   },
   {
     "name": "clerk-envelope-schema",
@@ -17,7 +17,7 @@
   {
     "name": "no-repeat-and-bots",
     "path": "agents/hermes/no-repeat-and-bots.md",
-    "sha256": "61ef53c84d64a0e1b568887ba23d8ec1b63623df167126758e0e01bb34d89aac"
+    "sha256": "871408c00447db872344c0024b032a94f9d4c9faacdd67865cdd26470d0da988"
   },
   {
     "name": "slack-clerk",
@@ -51,7 +51,7 @@
   {
     "name": "slack-output",
     "path": "agents/hermes/slack-output.md",
-    "sha256": "c072da49b6689724479a3101d8e509c9eeaa79d18e624bf9e5bd37b5d25ee344"
+    "sha256": "75145dfb0166f6fbcfe6b5cb3f698a479029cc03554346c57c26736d80070d78"
   },
   {
     "name": "vikunja-clerk",

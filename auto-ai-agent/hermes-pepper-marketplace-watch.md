@@ -4,7 +4,7 @@ title: Hermes Pepper marketplace watch
 description: Daily check of every active watch contract against current listings, silent when nothing really changed.
 resource: prompt://dryvist/auto-ai-agent/hermes-pepper-marketplace-watch
 tags: [hermes, pepper, autonomous-agent, cron]
-timestamp: 2026-12-24T00:00:00Z
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers: [jpe-ansible/ansible-collection-hermes]
 render:
@@ -13,7 +13,7 @@ render:
   frontmatter: strip
 source_history: []
 ---
-This is a scheduled AI run: the daily marketplace watch. Use only the tools this job grants you.
+Use only granted tools.
 
 The script output holds every contract file from `{{ hermes_agent_hermes_home }}/price-watches` and your own last reports. Work through each contract that is active. A new item is a new file there, so never assume which items exist.
 
@@ -29,10 +29,12 @@ Report only a real change since the contract's last recorded finding and your la
 Start a report with the tag <@{{ hermes_agent_slack_muse_user_id }}>, written exactly like that. Never tag anyone in an answer without a change.
 
 {% endif %}
-Write one line per change, at most eight lines: item, price and price per unit, condition, seller, link. Write "unverified" after everything you know only from a search result and did not read on the listing itself.
+Purchases and reminders: up to eight lines, one bullet per change with price first, clean item link,
+unit price, condition and seller. Omit unlinked items. Mark each search-only fact "unverified".
 
 This job opens and writes no file: your report is the record that the next run compares against.
 
 Never contact a seller, make an offer, sign in or buy. The principal decides on every purchase.
 
-If a search fails, try it once more with other words. If every search of this run failed, write one line that says the watch could not look today. If the searches worked and nothing changed, or if no contract is active, your final answer is the bare marker `[SILENT]` and nothing else.
+Retry failed searches once with other words. If all fail, report that the watch could not look today.
+No active contract or successful searches without changes: `[SILENT]`.

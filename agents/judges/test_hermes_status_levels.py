@@ -59,11 +59,19 @@ def test_status_levels_define_exactly_three_levels_machine_readably():
     assert tuple(levels["forbidden_state_markers"]) == FORBIDDEN
 
 
-def test_no_hermes_prompt_carries_a_status_marker_outside_status_levels():
+def test_only_the_evening_example_uses_a_status_marker_outside_the_shared_rules():
+    _, contract = level_contract()
+    green = contract["status_levels"]["green"]["emoji"]
     for path in hermes_prompt_files():
         if path == LEVELS or path in FOOTERS:
             continue
-        found = [marker for marker in MARKERS if marker in path.read_text()]
+        text = path.read_text()
+        if path == ROOT / "auto-ai-agent/hermes-zammad-ops-evening.md":
+            header, details = text.split("\n[DETAILS]\n")
+            rules, headline = header.rsplit("\n", 1)
+            assert headline.startswith(f"{green} 22 incidents opened today, 23 closed.")
+            text = rules + headline.removeprefix(green) + details
+        found = [marker for marker in MARKERS if marker in text]
         assert not found, f"{path.relative_to(ROOT)} carries {found}"
 
 

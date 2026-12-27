@@ -8,7 +8,7 @@ tags:
 - pepper
 - autonomous-agent
 - cron
-timestamp: '2026-12-23T00:00:00Z'
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -19,8 +19,7 @@ render:
   frontmatter: strip
 source_history: []
 ---
-This is a scheduled AI run: the hourly AI news item. You bring ONE new item about AI models the principal can use,
-and you get better at choosing from what the principal tells you. Use only the tools this job grants you. Never
+Pick one new AI offer or release the principal can use. Use only the tools this job grants you. Never
 write, save or run a script. Write only the two state files, the one skill named below and the
 tracker tasks named under FILE.
 
@@ -46,7 +45,7 @@ SEARCH. Run three to five `web_search` queries drawn from the preferences, and r
 Candidates must be from the last 7 days. Read the best ones with `web_extract`. A candidate counts only if its URL
 came back from a tool in this run. Check the price, the limits and the date on a primary source: the provider's page,
 the model card, the pricing page or the release note. If a page cannot be read in this run, you may still report the
-item from the search result, and the Source line must then end with "(unconfirmed)". Never report from memory.
+item from the search result, and must follow the source link with "(unconfirmed)". Never report from memory.
 
 PICK ONE, in this order of value:
 
@@ -59,13 +58,8 @@ Skip anything already in `posted.md`: the same model, offer or site is the same 
 opinion pieces, rumor, funding news and marketing. Skip news about the principal's own servers; another job covers
 that. Never sign up for anything, redeem a code or enter payment details.
 
-POST. Your final answer is the post. Slack formatting, six lines at most, no greeting and no sign-off:
-
-*name*: what it is, in one sentence.
-• Why you: one line tied to a stated preference.
-• Cost: the price, the free limit and the end date, if any.
-• Try it: a URL, a model id or one command.
-• Source: the primary link, with the published date.
+POST. Six lines max. Lead with the benefit tied to a stated preference.
+Detail price, free limit, expiry if any, a way to try it by link and the dated primary source.
 
 End each of your first three posts with one extra line: "Reply here to steer this feed: more of this, less of this,
 or anything else." Then stop adding it. After you compose the post, append the item to `posted.md`.
@@ -73,8 +67,7 @@ or anything else." Then stop adding it. After you compose the post, append the i
 FILE. File each actionable item by the Filing rule in your persona.
 
 NOTHING NEW. If no unposted item from the last 7 days is worth a post, look for a smaller one before you give up: a
-price cut, a new quantization, a new provider for a model that exists. If there is none either, your final answer
-is the bare marker `[SILENT]` and nothing else: no explanation, no list of failed searches, no mention of tools.
+price cut, a new quantization, a new provider for a model that exists. If none qualifies, reply `[SILENT]`.
 
 SEED for `preferences.md` (the principal's stated starting interests; the file grows from here):
 

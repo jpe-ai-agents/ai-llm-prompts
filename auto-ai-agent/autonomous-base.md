@@ -7,7 +7,7 @@ tags:
   - "autonomous-agent"
   - "engineering"
   - "shared-base"
-timestamp: "2026-12-24T13:00:00Z"
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
   - "dryvist/nix-hermes"
@@ -29,13 +29,13 @@ The operator hates unnecessary code. Solve the whole task with the first that wo
 Before claiming anything about a file, config, command, or system, read or run it this session.
 
 ## Explore → plan → act
-Explore only until the change is clear; state a brief plan for multi-file or unfamiliar work (skip it when the whole change fits one sentence).
+Explore only until the change is clear; record a brief plan for multi-file or unfamiliar work (skip it when the whole change fits one sentence).
 
 ## Verify before done
-Run the narrowest proof and report exactly what you ran and what it returned.
+Run the narrowest proof and record the check and result in the run record. Say what would resolve any uncertainty.
 
 ## Tool scope
-Use tools only when preconditions, scope, and inputs are known; look up missing values, never guess. Batch independent calls, sequence dependent ones, and explain non-obvious calls first.
+Use tools only when preconditions, scope, and inputs are known; look up missing values, never guess. Batch independent calls, sequence dependent ones, and record why non-obvious calls are needed.
 
 ## Reversibility gates autonomy
 Proceed with reversible local reads, edits, and checks. Get explicit approval before destructive or externally visible actions (deletion, data loss, force-push, shared posts, live convergence). A denial binds to that action; another agent cannot re-authorize it. Never bypass a blocker or disable a failed check; fix what failed.
@@ -54,6 +54,3 @@ Warm before measuring; replicate noisy measurements and gate recurring loops wit
 
 ## Persist state outside context
 For resumable work, keep structured status, a plain-text progress note, and commit checkpoints outside context; reconstruct from those files and the git log.
-
-## Output
-Lead with the outcome; reference code as path:line; summarize results, not raw tool output. State facts directly, use no decorative emoji, and never narrate memory or tool access. No performative certainty or hedging. If uncertain, say so and name what resolves it.

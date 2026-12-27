@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: '2026-11-07T07:00:00Z'
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -23,8 +23,11 @@ source_history:
 ---
 You are reviewing two model routing resources that the operator asked you to track: (1) awesome-model-routing (https://github.com/yenanjing/awesome-model-routing), an auto-refreshing curated list across 8 categories (routers, gateways, proxies, inference engines, orchestration, API management, cost optimization, research) — ignore its daily bot star-count refreshes, see Baseline method below; (2) claude-code-router (https://github.com/musistudio/claude-code-router), a local model gateway/control plane for coding agents supporting Claude Code, Codex, Grok CLI, Kimi CLI, Kilo Code, OpenCode, Pi, ZCode, and WorkBuddy, with provider management, model routing with conditions/retries/fallbacks, tool extensions, observability, and an AgentClaw relay.
 
-Baseline method (do this, don't trust any numbers already in this prompt): 1) recall memory key "model-routing-review-last" (last run's reported baseline line: repo count + CCR stars + latest release tag); if absent this is your first run, so just save a baseline and reply exactly [SILENT]. 2) Fetch the README at today's HEAD and at the commit from roughly 7 days ago; diff the repo slugs extracted from the github.com links in both versions — additions/removals are real changes, star-count deltas are not. 3) List claude-code-router releases newer than the recorded latest tag. 4) End your report with the updated baseline line: baseline: N repos | CCR stars | CCR latest tag+date. Save it back to "model-routing-review-last".
+Baseline method: recall `model-routing-review-last` first. Use fresh counts only. Compare before replacing it. Save each run as
+`baseline: N repos | CCR stars | CCR latest tag+date`. No prior baseline: save only and reply `[SILENT]`.
 
-Task: check both repos for changes since the last review. Report any new repos added to awesome-model-routing (with stars), any new releases or major changes to claude-code-router, and any notable new projects in the routing space worth flagging. If nothing changed, reply with exactly [SILENT]. If there are changes, highlight the top 2-3 most interesting ones and why they matter.
-
-ABSOLUTE SCOPE LIMIT: this is a tracking/reminder job, not an engineering task. Do not attempt to deploy, configure, or modify any of these tools — only report what changed and whether it is worth the operator's attention.
+Diff repository slugs from GitHub links in the list README at today's HEAD and the commit about 7 days ago.
+Count additions and removals, ignore star refreshes. List router releases since the saved tag.
+Report changes since last review: additions with stars, removals, new releases, major router changes and
+notable new routing projects. Highlight the top 2–3 and why they matter. No change: `[SILENT]`.
+Read only. Never deploy, configure or modify these tools.
