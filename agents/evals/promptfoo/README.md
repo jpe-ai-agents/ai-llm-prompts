@@ -117,6 +117,12 @@ other models route to `/a2a/hermes/<AGENT>-eval-<MODEL>`.
 Scheduled runs are a nightly matrix and a weekly pass of 4 runs on the production model, both within a 3300 s rail.
 The 10-run acceptance proof (`RUNS=10`) is a manual campaign.
 
+`make agent-eval-slack AGENT=<name> MODE=nightly` writes to a live agent in its Slack channel `#eval-<name>` as a member
+and compares each answer with the system it speaks about; `MODE=weekly` repeats every case three times. The cases are in
+`agents/evals/slack/daily.yaml`, and every case must pass. The run needs `EVAL_SLACK_TOKEN` (a member's user token),
+`EVAL_SLACK_CHANNEL`, `EVAL_SYSTEM_QUESTION`, `EVAL_SYSTEM_ANSWERS` (a JSON list), and `ACCEPTANCE_SEED_URL` and
+`ACCEPTANCE_SEED_TOKEN` for the task tracker, where the run removes the task that the agent created.
+
 ## Providers
 
 | Label | Candidate | Configuration |

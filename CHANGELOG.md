@@ -1,5 +1,117 @@
 # Changelog
 
+## [1.239.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.238.0...v1.239.0) (2026-12-26)
+
+
+### Features
+
+* **instructions:** every cache keeps itself current ([#1076](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1076)) ([4edb9db](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4edb9db882774c7e41af79ba60b7d2f9197a3cdd))
+
+## [1.238.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.237.0...v1.238.0) (2026-12-26)
+
+
+### Features
+
+* **instructions:** say how to write text for agents ([#1073](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1073)) ([e2b0f86](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e2b0f86b9188653faca91ba578d20d3447200268))
+
+## [1.237.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.4...v1.237.0) (2026-12-26)
+
+
+### Features
+
+* **instructions:** add the text that shapes a compaction summary ([#1071](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1071)) ([440cb04](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/440cb04fe6f58b98fddf605a3849c3378f8337a1))
+
+## [1.236.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.3...v1.236.4) (2026-12-26)
+
+
+### Bug Fixes
+
+* **hermes:** return tracker links in clerk items ([#1069](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1069)) ([eb61451](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eb614510ae638f0def09f351616530cbbc21912f))
+
+## [1.236.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.2...v1.236.3) (2026-12-26)
+
+
+### Bug Fixes
+
+* **hermes:** give the shared Slack rules the right form of Vikunja links ([#1067](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1067)) ([7f75c1f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7f75c1f019e21fc311a3a1cb563a272f3843a9fb))
+
+## [1.236.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.1...v1.236.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **delegation:** state the current executor order ([#1065](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1065)) ([1405655](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1405655090b9e5d21557fd491e489b552a032fa4))
+
+## [1.236.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.236.0...v1.236.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** keep the other fields when an assignee does not resolve ([#1063](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1063)) ([b9c997d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b9c997d2c711d68445ac58e00d25fc13a2f78f4a))
+
+## [1.236.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.235.1...v1.236.0) (2026-12-25)
+
+
+### Features
+
+* **instructions:** put every new thing into one of the 16 groups ([#1061](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1061)) ([1423222](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/142322212bec135a5cc9b161cce450455f0bc0a3))
+
+## [1.235.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.235.0...v1.235.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **instructions:** keep the core below its size limit ([#1045](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1045)) ([4917c0f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4917c0feb7e2ab92bc3a45e441eb36f9c24c4283))
+
+## [1.235.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.3...v1.235.0) (2026-12-25)
+
+
+### Features
+
+* **instructions:** hand work over with a plain Agent call ([#1058](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1058)) ([fa27673](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/fa27673772769b8195ef6ad95e00e5f9ffd4ab38))
+
+## [1.234.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.2...v1.234.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **evals:** ask for the test task on the board of the checks ([#1056](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1056)) ([e2bfee2](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e2bfee2e8574cecd4ba746a3884cc73fe66b251b))
+
+## [1.234.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.1...v1.234.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **automation:** keep tests, checks and error messages out of the line count ([#1054](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1054)) ([17a6b31](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/17a6b31f3f286d4c5336a97b916a78e7c366bd96))
+
+## [1.234.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.234.0...v1.234.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **youtrack-clerk:** set the fields of a new issue with one update ([#1048](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1048)) ([d734257](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d7342579a10bb0946475f77099a4e2957f5d6511))
+
+## [1.234.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.233.0...v1.234.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** make the fewest lines a condition for the coder and its reviewer ([#1051](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1051)) ([3b4af80](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3b4af809fd5f8de625cd8b0ae1bdc5ef988bf81b))
+
+## [1.233.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.232.0...v1.233.0) (2026-12-25)
+
+
+### Features
+
+* **evals:** test a live agent in its Slack channel ([#1049](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1049)) ([7efc7c9](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7efc7c92efe6383d173ad3395ce8d8e0542c6483))
+
+## [1.232.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.231.0...v1.232.0) (2026-12-25)
+
+
+### Features
+
+* **automation:** take the length of a coding run from its last line ([#1046](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1046)) ([455f846](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/455f846be0ff030aa79efeff4d0066992447de0d))
+
 ## [1.231.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.230.0...v1.231.0) (2026-12-25)
 
 

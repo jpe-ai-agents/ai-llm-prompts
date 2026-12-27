@@ -1,11 +1,40 @@
 # Change Log
 
+## 2026-12-26
+
+* **Feature (instructions)**: `infrastructure-conventions.md` says that every cache keeps itself current by its native
+  means.
+* **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
+  sections, each fact once, and who gave each order.
+* **Feature (instructions)**: The core says how to write text for agents: only what the reader needs, each fact once, a
+  path instead of a copy, plain words. `tool-use.md` points to `brief-delegates.md` for what a delegate returns.
+* **Fix (hermes)**: Clerk items carry finished URLs from their tools or configured tracker base addresses, the daily
+  digest asks the Vikunja and Zammad clerks over agent-to-agent, and Slack output no longer builds Vikunja links.
+
 ## 2026-12-25
 
 * **Feature (tracker)**: A task for a code change names its repository on a `repo:` line, a Done-check on that repository's
   files and a Live-check on the real system, or says `not proven live`. The ticket clerk writes the same brief as one
   internal note when an incident needs a code change, without any text of the ticket. The triage agent keeps a priority a
   task already has.
+* **Fix (agents)**: `youtrack-clerk` sets an assignee only from a login that the request or a tool result gives. When a
+  user does not resolve, it still sets the other fields and names Assignee as not set.
+* **Feature (instructions)**: `groups.md` names the 16 groups that everything belongs to, and says how to pick, name and
+  place. The rule index points to it.
+* **Feature (instructions)**: `brief-delegates.md` lists the lines that every coding brief carries, and the core says that
+  the most valuable work comes first.
+* **Fix (instructions)**: The core that every tool loads is 13,988 bytes, and the build fails above 14,000. Rules for one
+  activity stand only in their on-demand file: start times in `loop-cadence.md`, the order of a prompt in
+  `local-llm-cache.md`, and which repository holds rules, permissions and plugins in `cost-aware-authoring.md`.
+* **Feature (instructions)**: a session hands work over with a plain `Agent` call. Only work that must push carries a tag
+  line. `delegation-routing.md` is read for that work or after a refusal, not before every first delegation.
+* **Fix (agents)**: `youtrack-clerk` creates an issue with its summary and description, then sets the other requested
+  fields with one update per new issue. It confirms an empty Engagement value with a search.
+* **Fix (evals)**: the Slack test asks for its task on the board of the checks, where the test may remove it.
+* **Feature (evals)**: `make agent-eval-slack` tests a live agent in its Slack channel: reply, web search and page reading,
+  a label photo, a task created and closed, and its own systems. The weekly pass bar follows the number of runs.
+* **Feature (automation)**: `openhands-vikunja-ticket-to-pr` takes the length of its run from its last line. The early
+  first change holds only in a run of 60 minutes, and the size limit counts for one tool call, not for the thinking.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` names the length one answer may have and says how to write a
   larger file.
 * **Feature (automation)**: `openhands-vikunja-ticket-to-pr` says how to use the hour, runs what it changed the way it runs

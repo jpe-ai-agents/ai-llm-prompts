@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T15:09:33Z"
+timestamp: "2026-12-25T12:10:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -40,12 +40,20 @@ harness setting. The levers, ranked by impact:
 
 ## Where a rule goes
 
+Every tool loads one core in every session: `AGENTS.md`, `operating-core.md`, `public-disclosure.md` and
+`rule-tiers.md`, and `soul.md` too, except for Claude Code. Each tool adds one short file of its own, and a trusted tool
+also gets the operator's role map. The core holds at most 14,000 bytes, and the build checks it.
+
 Pick the file by role before writing. Tone and evidence, for every tool except Claude Code, which does this
 unprompted: `soul.md`, nothing else. Behavior rules: `operating-core.md`. Routing and the workflow index: `AGENTS.md`.
 Activity-specific rules: `on-demand/`, listed in `rule-tiers.md`. No agent adds a rule, tool name, command, path or
 workflow to `soul.md`. What only one tool needs goes in its own file (`claude-code.md`, `codex.md`, `antigravity.md`,
 `local-model.md`). Codex and Antigravity share `guided.md`. No line stands in two of these layers. Agents that call a
 model API directly derive from `auto-ai-agent/autonomous-base.md`.
+
+By repository: `jpe-ai-agents/ai-llm-prompts` `auto-ai-agent/instructions` holds rules, `AGENTS.md` and workflows,
+`dryvist/nix-claude-code` `data/permissions` holds tool permissions, and `dryvist/claude-code-plugins` holds
+commands, skills, agents and hooks.
 
 ## Sessions
 

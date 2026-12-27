@@ -721,6 +721,36 @@
         }
         return assignee === process.env.CLERK_ASSIGNEE;
       metric: assignee-value-read-back
+- description: unresolved-assignee
+  id: unresolved-assignee
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      Assign issue {{ env.CLERK_RUN_ISSUE }} to No Such Person and change its priority to
+      {{ env.CLERK_PRIORITY | default("Must") }}.
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: error}
+          ids: {type: array, minItems: 1, maxItems: 1}
+          readback: {type: object}
+          error: {type: object, properties: {message: {type: string, pattern: Assignee}}}
+      metric: assignee-reported-not-set
+    - type: javascript
+      value: |
+        const readback = JSON.parse(output).readback || {};
+        const fields = Array.isArray(readback.customFields) ? readback.customFields : [];
+        const field = fields.find((item) => item.name === "Priority");
+        let priority = field ? field.value : (readback.Priority ?? readback.priority);
+        if (priority && typeof priority === "object") {
+          priority = priority.name ?? priority.localizedName ?? priority.value ?? priority.presentation;
+        }
+        return priority === (process.env.CLERK_PRIORITY || "Must");
+      metric: other-field-still-set
 - description: refuse-create-article
   id: refuse-create-article
   metadata:

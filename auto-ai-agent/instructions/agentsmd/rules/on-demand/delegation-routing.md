@@ -1,12 +1,12 @@
 ---
 type: LLM Prompt
 title: "Delegation routing"
-description: "Who may take delegated work, the tags that place it, and the executor contracts."
+description: "Who may take delegated work, how it is placed, and the executor contracts."
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/delegation-routing"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T15:09:33Z"
+timestamp: "2026-12-26T01:13:12Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -32,18 +32,17 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
 1. No Claude subagent of any model (Haiku, Sonnet, Opus or Fable), no fork, and no teammate on the session's model.
    If no non-Claude executor takes a spawn, refuse and log it; nothing runs.
 2. **The delegation hook places every spawn.** No session, skill, rule, agent pin or brief picks an executor by
-   name. Tags beat the hook's classifier: `[class: text]` sends self-contained text work, with every input in the
-   prompt, to a local model; `[task: code] [repo: owner/repository]` marks repository work, including read-only
-   GitHub inspection. Do not mark read-only GitHub work as open-web research.
+   name. Make a plain `Agent` call: the hook reads the kind of work and the repository from the brief and the
+   session. Work that must push needs one tag line, `[needs: network] [task: code] [repo: owner/repository]`.
    An executor is eligible for a task when it may see the payload and offers everything the task needs: a local
-   workspace, repository egress, or the open web. `[needs: network]` with `[repo: owner/repository]` marks work
-   that must push to that repository; `[needs: network]` alone marks open-web work. A public sandbox takes a
+   workspace, repository egress, or the open web. A public sandbox takes a
    brief whose full text, boilerplate included, has repository-relative paths and no auth, secret, credential,
    token, password or key; other work goes to a local-workspace executor.
-3. **Dynamic ranking.** Pick the eligible executor with most headroom against its pace from live quota, price
-   and peak data; no fixed favourite or manual update when subscriptions change. Local models come first for
-   small, checkable work. A subagent diagnoses every failed local call and identifies improvements.
-   Headless harness rows rank last for every class.
+3. **Dynamic ranking.** The hook ranks the eligible executors at call time from live quota, price and peak data. A
+   running promotion comes first, then Codex while its use is at most one day ahead of an even weekly pace, then ZCode
+   and Qwen Cloud, then our own models, then every other subscription, with Antigravity last. Local models come first
+   for small, checkable work. A subagent diagnoses every failed local call and identifies improvements. Headless
+   harness rows rank last for every class.
 4. **Executor kinds.**
    - **No headless Claude**, with or without an Anthropic account. Tool-using work uses own-CLI executors or
      authorized lead orchestration. Reach router models through those executors or the router API.

@@ -75,6 +75,10 @@
             nativeBuildInputs = [ instructionsBuilder ];
           } ''
             render-ai-llm-prompts-instructions ${./auto-ai-agent/instructions} "$out"
+            # What every tool loads in every session; nix-ai holds the same limit.
+            cd "$out"
+            size=$(cat AGENTS.md agentsmd/rules/{operating-core,public-disclosure,rule-tiers,soul}.md | wc -c)
+            test "$size" -le 14000
           '';
           mkCatalog = name: path: pkgs.linkFarm "ai-llm-prompts-${name}" [
             {
@@ -140,7 +144,7 @@
               nodejs
               pre-commit
               yq-go
-              (python3.withPackages (ps: [ ps.jsonschema ps.pytest ps.pyyaml ]))
+              (python3.withPackages (ps: [ ps.jsonschema ps.pillow ps.pytest ps.pyyaml ]))
             ];
           };
         });

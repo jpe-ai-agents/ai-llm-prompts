@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-11-29T12:50:00Z"
+timestamp: "2026-12-25T12:10:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -19,7 +19,7 @@ source_history: []
 # Local model prompt cache
 
 Read this before designing or changing an agent, a prompt, a scheduled job or a routing rule that calls a
-locally served model. The order rule below is law (`operating-core.md`, "Cache prefix"). Prompt CI gates and local
+locally served model. The order rule below is law. Prompt CI gates and local
 engine asserts enforce it, and a change that breaks it fails its checks.
 
 ## Two figures, read together

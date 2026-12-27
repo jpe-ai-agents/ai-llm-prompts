@@ -450,5 +450,17 @@ agent-eval-dropin:
 		printf 'dropin %s: PASS\n' "$(AGENT)"; \
 	fi
 
+# The Slack checks of one agent, in its channel: MODE=nightly runs them once, MODE=weekly three times.
+# The runner sets EVAL_SLACK_TOKEN, EVAL_SLACK_CHANNEL, EVAL_SYSTEM_QUESTION, EVAL_SYSTEM_ANSWERS and ACCEPTANCE_SEED_URL/_TOKEN.
+.PHONY: agent-eval-slack
+agent-eval-slack:
+	$(if $(strip $(AGENT)),,$(error AGENT is required; use make agent-eval-slack AGENT=<name> MODE=nightly))
+	@$(MAKE) --no-print-directory acceptance-sets MODE="$(MODE)" \
+		ACCEPTANCE_SETS=agents/evals/slack/daily.yaml \
+		ACCEPTANCE_RUNS="$(if $(filter weekly,$(MODE)),3,1)" ACCEPTANCE_PUBLIC=1 ACCEPTANCE_MATRIX=1 CLERK_TRANSPORT=a2a \
+		ACCEPTANCE_SEEDER=agents/evals/slack/label.py ACCEPTANCE_A2A_CONFIG=agents/evals/slack/promptfooconfig.yaml \
+		AGENT_EVAL_SINGLE_SUITE="$(AGENT)" ACCEPTANCE_OUTPUT="agents/evals/results/$(AGENT_EVAL_STAMP)-$(AGENT)" \
+		AGENT_EVAL_JSONL="agents/evals/results/$(AGENT_EVAL_STAMP)-$(AGENT)/case-results.jsonl"
+
 test: check-dify check-sim check-langflow check-index check-hermes
 	$(PYTEST) -q agents/judges

@@ -4,7 +4,7 @@ title: Shared Slack Output Rules
 description: Slack-specific message rules for Slack-posting agents; surface-wide formatting lives in output-format.
 resource: prompt://dryvist/agents/prompts/shared/slack-output
 tags: [agent, shared-prefix, slack, output]
-timestamp: "2026-12-19T23:22:07Z"
+timestamp: "2026-12-26T12:09:10Z"
 status: active
 consumers: [Dify, Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}

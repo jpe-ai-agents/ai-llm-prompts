@@ -10,6 +10,7 @@ layout.
 * [AI Agents Configuration](CLAUDE.md) - Shared agent instruction file.
 * [Antigravity only](agentsmd/antigravity.md) - Instructions that only Antigravity loads.
 * [Claude Code only](agentsmd/claude-code.md) - Shared agent instruction file.
+* [Compaction instructions](agentsmd/compaction.md) - Text that a Claude Code hook prints before a compaction.
 * [Codex only](agentsmd/codex.md) - Instructions that only Codex loads.
 * [Container sessions only](agentsmd/container.md) - Instructions for a Claude Code session in its own container.
 * [Guided tools](agentsmd/guided.md) - Work order for Codex and Antigravity.
@@ -33,10 +34,11 @@ layout.
 * [Cost-aware authoring](agentsmd/rules/on-demand/cost-aware-authoring.md) - Shared agent instruction file.
 * [Data pipeline](agentsmd/rules/on-demand/data-pipeline.md) - Shared agent instruction file.
 * [Delegation Trust](agentsmd/rules/on-demand/delegation-trust.md) - Shared agent instruction file.
-* [Delegation routing](agentsmd/rules/on-demand/delegation-routing.md) - Who may take delegated work, and the tags that place it.
+* [Delegation routing](agentsmd/rules/on-demand/delegation-routing.md) - Who may take delegated work, and how it is placed.
 * [Dependency automation](agentsmd/rules/on-demand/dependency-automation.md) - Shared agent instruction file.
 * [Fleet utilization](agentsmd/rules/on-demand/fleet-utilization.md) - Shared agent instruction file.
 * [Git flow](agentsmd/rules/on-demand/git-flow.md) - Shared agent instruction file.
+* [Groups](agentsmd/rules/on-demand/groups.md) - The 16 groups that everything belongs to, and how to name and place it.
 * [Incident management](agentsmd/rules/on-demand/incident-management.md) - Shared agent instruction file.
 * [Infrastructure conventions](agentsmd/rules/on-demand/infrastructure-conventions.md) - Shared agent instruction file.
 * [Local model prompt cache](agentsmd/rules/on-demand/local-llm-cache.md) - Shared agent instruction file.

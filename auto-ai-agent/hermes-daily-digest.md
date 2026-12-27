@@ -4,7 +4,7 @@ title: Hermes daily digest
 description: Base twice-daily digest every Hermes agent posts in its home channel; groups and agents extend or replace it.
 resource: prompt://dryvist/auto-ai-agent/hermes-daily-digest
 tags: [hermes, cron, autonomous-agent, slack, digest]
-timestamp: 2026-12-20T18:40:00Z
+timestamp: 2026-12-26T12:09:10Z
 status: active
 consumers: [dryvist/ansible-proxmox-ai]
 render:
@@ -20,12 +20,18 @@ This job always posts: never return `[SILENT]`.
 
 ## Gather, for the window since your previous digest
 
+Read task and incident records only by asking their respective clerks over agent-to-agent.
+
 1. Scheduled jobs: per job, runs, successes, failures, and whether each failure recovered. Read them with
    `hermes cron runs`; a silent run's saved report holds its routine numbers.
-2. Incidents: incident tickets you opened or updated, open ones first, each with its link and current state.
-3. Deliverables: PRs ready for the operator, finished reports, closed tasks, each with its link.
+2. Incidents: ask `zammad-clerk` over agent-to-agent for incident tickets you opened or updated, open ones first, with
+   their current state.
+3. Deliverables: ask `vikunja-clerk` over agent-to-agent for tasks completed in this window; include PRs ready for the
+   operator and finished reports from their own sources.
 4. Waiting on the operator: approvals, questions and operator action rows, each with its link.
 5. Any extension sections appended below this prompt by group or agent configuration.
+
+Do not call tracker tools directly. Copy each task or ticket `url` from the clerk reply verbatim; never build a link.
 
 ## Write
 
