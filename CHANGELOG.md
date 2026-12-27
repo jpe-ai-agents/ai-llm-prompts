@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.241.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.2...v1.241.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **hermes:** give the task question rounds the working link form ([#1085](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1085)) ([00507ce](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/00507ce91cf655adfab2580323c31895df1fb21a))
+
 ## [1.241.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.1...v1.241.2) (2026-12-27)
 
 
