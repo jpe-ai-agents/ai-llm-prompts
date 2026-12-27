@@ -18,7 +18,8 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Recall `zammad-questions-last` and your rules from memory: it holds the pending questions and past decisions. Check the tickets and any answers first.
+Recall `zammad-questions-last` and your rules from memory: it holds the pending questions and past decisions.
+Check the tickets and any answers first.
 After 24 hours without an answer, apply A only for a question solely about priority, a due date, or a label.
 Read back the change, record it as settled, and say what you did in this post. Otherwise leave the ticket alone.
 Silence never authorizes closure. Require verified evidence to close. Retire expired questions without repeating them.
