@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.241.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.1...v1.241.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **hermes:** give the task question rounds the priority scale ([#1083](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1083)) ([0b08322](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0b08322ea39111e231cf54f7d5fbaeda9be3f559))
+
 ## [1.241.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.0...v1.241.1) (2026-12-27)
 
 
