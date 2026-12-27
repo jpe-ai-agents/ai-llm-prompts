@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.241.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.240.0...v1.241.0) (2026-12-27)
+
+
+### Features
+
+* **auto-ai-agent:** ask tracker questions and report sweep changes ([#1079](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1079)) ([eeca667](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/eeca6677ed6f5f97d42bcd76169b062c9ca3229b))
+
 ## [1.240.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.239.0...v1.240.0) (2026-12-27)
 
 
