@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.241.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.4...v1.241.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* **prompts:** shorten what every agent posts ([#1089](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1089)) ([f305443](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f305443dd6b3c2ba3f201cea431e55b452098970))
+
 ## [1.241.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.3...v1.241.4) (2026-12-27)
 
 
