@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.242.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.242.0...v1.242.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **hermes:** ask only for facts the priority is computed from ([#1095](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1095)) ([4a56838](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4a56838cd25bc2704917cda583e5017219103ee7))
+
 ## [1.242.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.6...v1.242.0) (2026-12-28)
 
 
