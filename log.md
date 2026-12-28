@@ -10,6 +10,8 @@
   about the number, and a due date or scoring label changes only on an answer. Both question rounds post only the
   questions, without the agent's working notes.
 * **Fix (tracker)**: A question round with three open questions settles answers first and then ends without a search.
+* **Fix (tracker)**: The Vikunja and Zammad rounds ask one question per message, in plain words, with numbered choices on
+  their own lines. The operator answers with a number or in their own words.
 
 ## 2026-12-27
 

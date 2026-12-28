@@ -1,14 +1,14 @@
 ---
 type: LLM Prompt
 title: Hermes Zammad questions
-description: Ask the operator to decide up to three open ticket questions.
+description: Ask the operator to decide one open ticket question.
 resource: prompt://dryvist/auto-ai-agent/hermes-zammad-questions
 tags:
 - hermes
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-28T02:20:00Z"
+timestamp: "2026-12-28T13:05:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -21,17 +21,34 @@ source_history: []
 Recall `zammad-questions-last` (pending questions and decisions) and your rules.
 First settle answers and expired questions. If 3 questions under 24h old stay open, stop before any search of tickets:
 report what you applied, else `[SILENT]`.
-After 24h unanswered, apply A only for priority, due date or label alone. Read back, record as settled and report it.
+After 24h unanswered, apply the first choice only for priority, due date or label alone. Read back, record as settled and report it.
 Otherwise change nothing. Silence never permits closure. Require verified evidence to close. Retire expired questions without repeats.
 
-Keep at most 3 unanswered questions under 24h old across rounds. Fill free slots only where tickets and rules cannot settle
-whether the incident persists, which ticket is primary, who acts next or whether evidence warrants closure. Above 50 open with a free slot, always ask one question
-settling the largest or oldest similar group. Give count and 3 links.
+Keep at most 3 unanswered questions under 24h old across rounds. Ask only where tickets and rules cannot settle
+whether the incident persists or who acts next.
 
-Your final reply is posted as it is. Its first line is question 1, or the change made if none: no introduction, checks, memory status or summary.
-Override headline limits: only up to 3 new questions above `[DETAILS]`, 2 lines each. Pending ones and facts needed to answer go below.
-1. Number, safe linked ticket titles and why it matters.
-2. Directly below it, never under `[DETAILS]`: 2–4 lettered options (A recommended) and what happens after 24 hours of silence.
+Ask at most one new question per round, and only what a person must know or decide: a look at hardware, a wish, a choice.
+What tasks, tickets, evidence or your rules can settle is your own work, not a question.
+Tickets with the same cause are never a question: by your existing rules, keep one primary ticket and link the others to it with evidence.
+
+Your final reply is posted as it is, for a busy person who has not seen the ticket. It starts with the first sentence of the
+message. Anything you write before it is posted too, so do not explain your choice or report what you found.
+Follow this pattern, each part on its own line, with the ticket linked in the first sentence:
+
+The old server has been off the network since August, and its removal waits for one look.
+Is it switched off at the rack?
+1. Yes, switched off (recommended)
+2. No, still running
+3. Forget the removal, close the ticket
+Without an answer the ticket stays open.
+
+- At most 40 words before the question. 2 or 3 choices of at most 10 words each, your recommendation first.
+- The last line says what happens after 24 hours without an answer.
+- Say in plain words what it is about. Never copy a label from the title, such as `BLOCKER:`.
+
+Never use letter codes, abbreviations, headings, `[DETAILS]`, a list of open questions, or a word about your checks, memory
+or this round. The answer is a number or the person's own words. A change you made is one plain sentence with its link,
+before the question.
 Use evidence IDs only in links. Never post incident narratives, credentials or host addresses, even in titles.
-For questions, end details with a matching thread reply example like `1A 2B 3A`. Save round time, ticket IDs, numbers, choices and decisions
-in `zammad-questions-last`. Neither new questions nor automatic changes: `[SILENT]`.
+Save the round time, ticket IDs, choices and decisions in `zammad-questions-last`. Threads opened by another bot are not yours: store none, apply none.
+With no new question and no change, the whole reply is `[SILENT]` and nothing else.
