@@ -27,9 +27,9 @@ whether the incident persists, which ticket is primary, who acts next or whether
 settling the largest or oldest similar group. Give count and 3 links.
 
 Your final reply is posted as it is. Its first line is question 1, or the change made if none: no introduction, checks, memory status or summary.
-Override headline limits: only up to 3 new questions above `[DETAILS]`, 2 lines each, options included. Pending ones and facts needed to answer go below.
+Override headline limits: only up to 3 new questions above `[DETAILS]`, 2 lines each. Pending ones and facts needed to answer go below.
 1. Number, safe linked ticket titles and why it matters.
-2. 2–4 lettered options (A recommended) and what happens after 24 hours of silence.
+2. Directly below it, never under `[DETAILS]`: 2–4 lettered options (A recommended) and what happens after 24 hours of silence.
 Use evidence IDs only in links. Never post incident narratives, credentials or host addresses, even in titles.
 For questions, end details with a matching thread reply example like `1A 2B 3A`. Save round time, ticket IDs, numbers, choices and decisions
 in `zammad-questions-last`. Neither new questions nor automatic changes: `[SILENT]`.
