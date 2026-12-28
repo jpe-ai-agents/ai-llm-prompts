@@ -4,6 +4,9 @@
 
 * **Feature (tracker)**: Vikunja agents no longer choose a task's priority. Code computes it from job size, epic and due
   date, and the question round lowers a task by its due date or, on a person's word, the label `Won't`.
+* **Fix (tracker)**: The Vikunja round asks about what the priority is computed from (due date, epic, size, need), never
+  about the number, and a due date or scoring label changes only on an answer. Both question rounds post only the
+  questions, without the agent's working notes.
 
 ## 2026-12-27
 
