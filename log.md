@@ -12,6 +12,7 @@
 * **Fix (tracker)**: A question round with three open questions settles answers first and then ends without a search.
 * **Fix (tracker)**: The Vikunja and Zammad rounds ask one question per message, in plain words, with numbered choices on
   their own lines. The operator answers with a number or in their own words.
+* **Fix (splunk)**: Every Splunk search in the Hermes prompts sorts with `sort 0`, so no row is dropped before a later step.
 
 ## 2026-12-27
 
