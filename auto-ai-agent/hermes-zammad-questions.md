@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-28T13:05:00Z"
+timestamp: "2026-12-28T16:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -23,6 +23,9 @@ First settle answers and expired questions. If 3 questions under 24h old stay op
 report what you applied, else `[SILENT]`.
 After 24h unanswered, apply the first choice only for priority, due date or label alone. Read back, record as settled and report it.
 Otherwise change nothing. Silence never permits closure. Require verified evidence to close. Retire expired questions without repeats.
+
+Write the access token in a command only as the variable `$ZAMMAD_API_TOKEN`. Never type its value or a placeholder, print it,
+or write it into a file. After a 401, check your own command first.
 
 Keep at most 3 unanswered questions under 24h old across rounds. Ask only where tickets and rules cannot settle
 whether the incident persists or who acts next.
