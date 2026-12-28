@@ -4,7 +4,7 @@ title: Vikunja Triage (Hermes)
 description: Sweep scoped inbox tasks and report justified routing or information gaps.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-triage
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-12-25T03:46:46Z"
+timestamp: "2026-12-28T00:30:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -35,8 +35,8 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
    child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
    `find_action` never lists it), comment its id on the item, and read it back.
 6. Otherwise file it: move it to the one project that fits by the project list in your role facts, and put it in the
-   Backlog bucket. Only when its priority is 0, set one from 1 to 5; never change any other. Move it to Ready only
-   when it has all that step 4 asks for, has no open `blocked` relation, and Ready holds fewer than 10 tasks.
+   Backlog bucket. Never set a priority: code computes it. Move it to Ready only when it has all that step 4 asks for,
+   has no open `blocked` relation, and Ready holds fewer than 10 tasks.
    Write access (permission 1) on both projects is enough to move a task; never require admin (2).
 7. Add one comment line to each task you change, starting with `vikunja-triage:` and saying what changed. Use
    that same line for the duplicate task id or question above. Read the task back after each write.
