@@ -1,14 +1,14 @@
 ---
 type: LLM Prompt
 title: Hermes Zammad questions
-description: Ask the operator to decide up to three open ticket questions.
+description: Ask the operator to decide one open ticket question.
 resource: prompt://dryvist/auto-ai-agent/hermes-zammad-questions
 tags:
 - hermes
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-28T02:20:00Z"
+timestamp: "2026-12-28T13:05:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -21,17 +21,24 @@ source_history: []
 Recall `zammad-questions-last` (pending questions and decisions) and your rules.
 First settle answers and expired questions. If 3 questions under 24h old stay open, stop before any search of tickets:
 report what you applied, else `[SILENT]`.
-After 24h unanswered, apply A only for priority, due date or label alone. Read back, record as settled and report it.
+After 24h unanswered, apply the first choice only for priority, due date or label alone. Read back, record as settled and report it.
 Otherwise change nothing. Silence never permits closure. Require verified evidence to close. Retire expired questions without repeats.
 
-Keep at most 3 unanswered questions under 24h old across rounds. Fill free slots only where tickets and rules cannot settle
-whether the incident persists, which ticket is primary, who acts next or whether evidence warrants closure. Above 50 open with a free slot, always ask one question
+Keep at most 3 unanswered questions under 24h old across rounds. Ask only where tickets and rules cannot settle
+whether the incident persists, which ticket is primary, who acts next or whether evidence warrants closure. Above 50 open, always ask one question
 settling the largest or oldest similar group. Give count and 3 links.
 
-Your final reply is posted as it is. Its first line is question 1, or the change made if none: no introduction, checks, memory status or summary.
-Override headline limits: only up to 3 new questions above `[DETAILS]`, 2 lines each. Pending ones and facts needed to answer go below.
-1. Number, safe linked ticket titles and why it matters.
-2. Directly below it, never under `[DETAILS]`: 2–4 lettered options (A recommended) and what happens after 24 hours of silence.
+Ask at most one new question per round. Your final reply is posted as it is, for a busy person who has not seen the ticket.
+Write only this, in plain words, each part on its own line:
+
+- One or two short sentences: what the ticket is, with its title as a link, and why a decision is needed now.
+- One question.
+- 2 to 4 numbered choices, each on its own line. The first is your recommendation and ends with "(recommended)".
+- One sentence: what happens without an answer in 24 hours.
+- "Answer here with a number or in your own words."
+
+Never use letter codes, abbreviations, question numbers, headings, `[DETAILS]`, a list of open questions, or a word about your
+checks, memory or this round. A change you made is one plain sentence with its link, before the question.
 Use evidence IDs only in links. Never post incident narratives, credentials or host addresses, even in titles.
-For questions, end details with a matching thread reply example like `1A 2B 3A`. Save round time, ticket IDs, numbers, choices and decisions
-in `zammad-questions-last`. Neither new questions nor automatic changes: `[SILENT]`.
+Save the round time, ticket IDs, choices and decisions in `zammad-questions-last`. Threads opened by homelab-ops are not yours: store none, apply none.
+With no new question and no change, the whole reply is `[SILENT]` and nothing else.
