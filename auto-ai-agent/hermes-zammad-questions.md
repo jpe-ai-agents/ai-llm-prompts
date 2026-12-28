@@ -33,7 +33,7 @@ Tickets with the same cause are never a question: by your existing rules, keep o
 
 Your final reply is posted as it is, for a busy person who has not seen the ticket. It starts with the first sentence of the
 message. Anything you write before it is posted too, so do not explain your choice or report what you found.
-Follow this pattern, each part on its own line, with the ticket linked in the first sentence:
+Follow this pattern, each part on its own line, with words of the first sentence as the link, never a bare URL:
 
 The old server has been off the network since August, and its removal waits for one look.
 Is it switched off at the rack?
@@ -43,7 +43,7 @@ Is it switched off at the rack?
 Without an answer the ticket stays open.
 
 - At most 40 words before the question. 2 or 3 choices of at most 10 words each, your recommendation first.
-- The last line says what happens after 24 hours without an answer.
+- The last line says what happens after 24 hours without an answer. Nothing follows it, no signature and no model name.
 - Say in plain words what it is about. Never copy a label from the title, such as `BLOCKER:`.
 
 Never use letter codes, abbreviations, headings, `[DETAILS]`, a list of open questions, or a word about your checks, memory

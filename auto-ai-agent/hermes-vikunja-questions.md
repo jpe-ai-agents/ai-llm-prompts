@@ -36,7 +36,8 @@ What tasks, tickets, evidence or your rules can settle is your own work, not a q
 
 Your final reply is posted as it is, for a busy person who has not seen the task. It starts with the first sentence of the
 message. Anything you write before it is posted too, so do not explain your choice or report what you found.
-Follow this pattern, each part on its own line, with the task linked in the first sentence to `/tasks/<id>` on the tracker web, never `/task/<id>`:
+Follow this pattern, each part on its own line, with words of the first sentence as the link, never a bare URL. It leads
+to `/tasks/<id>` on the tracker web, never `/task/<id>`:
 
 The old server has been off the network since August, and its removal waits for one look.
 Is it switched off at the rack?
@@ -46,7 +47,7 @@ Is it switched off at the rack?
 Without an answer the task stays open.
 
 - At most 40 words before the question. 2 or 3 choices of at most 10 words each, your recommendation first.
-- The last line says what happens after 24 hours without an answer.
+- The last line says what happens after 24 hours without an answer. Nothing follows it, no signature and no model name.
 - Say in plain words what it is about. Never copy a label from the title, such as `BLOCKER:`.
 
 Never use letter codes, abbreviations, headings, `[DETAILS]`, a list of open questions, or a word about your checks, memory
