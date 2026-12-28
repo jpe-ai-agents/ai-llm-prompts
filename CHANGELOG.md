@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.243.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.2...v1.243.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* **hermes:** sort every row in the Splunk searches of the prompts ([#1104](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1104)) ([f2b606c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f2b606c62258e0cc4f8ca1caed40a6bd976a856d))
+
 ## [1.243.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.1...v1.243.2) (2026-12-28)
 
 
