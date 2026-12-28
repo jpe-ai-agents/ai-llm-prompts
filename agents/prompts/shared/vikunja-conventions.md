@@ -4,7 +4,7 @@ title: Shared Vikunja Task Conventions
 description: The task conventions every Vikunja agent reads after the shared tracker rules.
 resource: prompt://dryvist/agents/prompts/shared/vikunja-conventions
 tags: [agent, shared-prefix, tracker, vikunja]
-timestamp: "2026-12-25T03:46:46Z"
+timestamp: "2026-12-28T00:30:00Z"
 status: active
 consumers: [Hermes, Dify]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -26,7 +26,7 @@ Task conventions in Vikunja:
    no open `blocked` relation.
 6. To claim a task, assign the caller's bot and move it to In progress. One assignee.
 7. A cycle runs Monday to Sunday UTC. Its tasks are due on the last day.
-8. Priority: 5 do now, 4 this cycle, 3 high, 2 medium, 1 low, 0 unset.
+8. Priority, 5 high to 1 low, 0 unscored: code computes it. Never choose one.
 9. Labels: `epic`, `needs:split`, `needs:info`, `from:untrusted`, `operator:step`. The area is the project.
 10. Close a task with proof in a comment: the merged PR URL or the check's output line.
 11. Repeating work is one repeating task.

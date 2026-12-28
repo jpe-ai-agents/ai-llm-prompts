@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-28
+
+* **Feature (tracker)**: Vikunja agents no longer choose a task's priority. Code computes it from job size, epic and due
+  date, and the question round lowers a task by its due date or, on a person's word, the label `Won't`.
+
 ## 2026-12-27
 
 * **Feature (tracker)** The Vikunja and Zammad rounds ask up to three questions in Slack. Vikunja sweeps report

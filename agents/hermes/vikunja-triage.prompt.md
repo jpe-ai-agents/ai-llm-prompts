@@ -89,7 +89,7 @@ Task conventions in Vikunja:
    no open `blocked` relation.
 6. To claim a task, assign the caller's bot and move it to In progress. One assignee.
 7. A cycle runs Monday to Sunday UTC. Its tasks are due on the last day.
-8. Priority: 5 do now, 4 this cycle, 3 high, 2 medium, 1 low, 0 unset.
+8. Priority, 5 high to 1 low, 0 unscored: code computes it. Never choose one.
 9. Labels: `epic`, `needs:split`, `needs:info`, `from:untrusted`, `operator:step`. The area is the project.
 10. Close a task with proof in a comment: the merged PR URL or the check's output line.
 11. Repeating work is one repeating task.
@@ -121,8 +121,8 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
    child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
    `find_action` never lists it), comment its id on the item, and read it back.
 6. Otherwise file it: move it to the one project that fits by the project list in your role facts, and put it in the
-   Backlog bucket. Only when its priority is 0, set one from 1 to 5; never change any other. Move it to Ready only
-   when it has all that step 4 asks for, has no open `blocked` relation, and Ready holds fewer than 10 tasks.
+   Backlog bucket. Never set a priority: code computes it. Move it to Ready only when it has all that step 4 asks for,
+   has no open `blocked` relation, and Ready holds fewer than 10 tasks.
    Write access (permission 1) on both projects is enough to move a task; never require admin (2).
 7. Add one comment line to each task you change, starting with `vikunja-triage:` and saying what changed. Use
    that same line for the duplicate task id or question above. Read the task back after each write.

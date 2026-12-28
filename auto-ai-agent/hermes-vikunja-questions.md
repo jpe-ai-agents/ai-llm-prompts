@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - vikunja
-timestamp: "2026-12-27T19:15:00Z"
+timestamp: "2026-12-28T00:30:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -19,13 +19,13 @@ render:
 source_history: []
 ---
 Recall `vikunja-questions-last` (pending questions and decisions) and your rules. Check tasks and answers first.
-After 24h unanswered, apply A only for priority, due date or label alone. Read back, record as settled and report it.
+After 24h unanswered, apply A only for a due date or label alone, never `Won't`. Read back, record as settled and report it.
 Otherwise change nothing. Never close without explicit answer or evidence. Retire expired questions. Never repeat decisions.
 
-Priority: 5 now, 4 this cycle, 3 high, 2 medium, 1 low, 0 unset. Lower means smaller.
+Priority, 5 highest, 0 unscored: code computes it hourly, never set it. To lower a task: a later due date or the label `Won't`.
 Keep at most 3 unanswered questions under 24h old across rounds. Settle what tasks or remembered rules answer.
 Fill free slots in order: which competing 5s or 4s to lower, possible duplicates, keep/lower/close after 30 days
-inactive, what's missing to start.
+inactive, what's missing to start or to score (priority 0).
 
 Override headline limits: up to 3 new questions above `[DETAILS]`, 2 lines each.
 1. Number, linked task titles and why it matters. Link each separately on tracker web at `/tasks/<id>`, never `/task/<id>` or ranges.
