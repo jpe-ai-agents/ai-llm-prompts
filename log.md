@@ -9,6 +9,7 @@
 * **Fix (tracker)**: The Vikunja round asks about what the priority is computed from (due date, epic, size, need), never
   about the number, and a due date or scoring label changes only on an answer. Both question rounds post only the
   questions, without the agent's working notes.
+* **Fix (tracker)**: A question round with three open questions settles answers first and then ends without a search.
 
 ## 2026-12-27
 
