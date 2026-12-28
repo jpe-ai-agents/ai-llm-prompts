@@ -19,7 +19,8 @@ render:
 source_history: []
 ---
 Recall `vikunja-questions-last` (pending questions and decisions) and your rules. Check tasks and answers first.
-After 24h unanswered, apply A only for a label alone, never `Won't`. A due date moves only on an answer. Read back, record as settled and report it.
+After 24h unanswered, apply A only for a label that does not feed the score, never `size:`, `value:`, `risk:`, `epic:` or `Won't`.
+Those labels and due dates change only on an answer. Read back, record as settled and report it.
 Otherwise change nothing. Never close without explicit answer or evidence. Retire expired questions. Never repeat decisions.
 
 Priority, 5 highest, 0 unscored: code computes it hourly from value, risk, due date and size. Never set it or ask about the number;
