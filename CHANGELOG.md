@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.243.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.242.1...v1.243.0) (2026-12-28)
+
+
+### Features
+
+* **instructions:** keep growing data on its own disk, never enlarge a system disk ([#1097](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1097)) ([33dc66d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/33dc66dd4d3f4ac4cc531c48feb76d689177f543))
+
 ## [1.242.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.242.0...v1.242.1) (2026-12-28)
 
 
