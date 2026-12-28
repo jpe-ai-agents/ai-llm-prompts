@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-26T18:00:00Z"
+timestamp: "2026-12-28T02:08:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -35,6 +35,14 @@ Use OpenTofu with the `tofu` command for infrastructure-as-code operations.
   reconstructs everything else.
 - Prefer rebuild-from-source over snapshot restore. A snapshot restores the
   drift along with the service.
+
+## The app on one disk, growing data on its own
+
+- **Every guest and host keeps the system and the app on one disk, and all data that can grow on a separate, dedicated
+  disk or dataset** mounted at the data path: databases, indexes, traces, logs, caches, images, media, models.
+- **Never enlarge a system disk.** A filling system disk means data lies in the wrong place: move that data to its own
+  disk.
+- Declare the data disk in the shared guest module when the guest is created, with a size limit and a usage alert.
 
 ## Domains and atomic units
 
