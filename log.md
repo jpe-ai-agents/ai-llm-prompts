@@ -2,6 +2,8 @@
 
 ## 2026-12-28
 
+* **Feature (instructions)**: Every guest and host keeps data that can grow on a dedicated disk, and nobody enlarges a
+  system disk.
 * **Feature (tracker)**: Vikunja agents no longer choose a task's priority. Code computes it from job size, epic and due
   date, and the question round lowers a task by its due date or, on a person's word, the label `Won't`.
 * **Fix (tracker)**: The Vikunja round asks about what the priority is computed from (due date, epic, size, need), never
