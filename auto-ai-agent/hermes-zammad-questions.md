@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-27T19:15:00Z"
+timestamp: "2026-12-28T01:45:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -26,7 +26,8 @@ Keep at most 3 unanswered questions under 24h old across rounds. Fill free slots
 whether the incident persists, which ticket is primary, who acts next or whether evidence warrants closure. Above 50 open with a free slot, always ask one question
 settling the largest or oldest similar group. Give count and 3 links.
 
-Override headline limits: up to 3 new questions above `[DETAILS]`, 2 lines each.
+Your final reply is posted as it is. Its first line is question 1, or the change made if none: no introduction, checks, memory status or summary.
+Override headline limits: only up to 3 new questions above `[DETAILS]`, 2 lines each, options included. Pending ones and facts needed to answer go below.
 1. Number, safe linked ticket titles and why it matters.
 2. 2–4 lettered options (A recommended) and what happens after 24 hours of silence.
 Use evidence IDs only in links. Never post incident narratives, credentials or host addresses, even in titles.
