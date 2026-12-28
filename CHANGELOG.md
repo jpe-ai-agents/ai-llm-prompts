@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.243.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.1...v1.243.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **hermes:** ask one plain question per message in the tracker rounds ([#1101](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1101)) ([28bd227](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/28bd227d9d5eb397a034a0a77580fc351544430e))
+* **hermes:** end a tracker question at its last line and link words, not bare URLs ([#1103](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1103)) ([7e1c49c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/7e1c49cc19de0b8e72274909339c45406a45d1a8))
+
 ## [1.243.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.0...v1.243.1) (2026-12-28)
 
 
