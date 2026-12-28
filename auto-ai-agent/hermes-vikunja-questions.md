@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - vikunja
-timestamp: "2026-12-28T01:45:00Z"
+timestamp: "2026-12-28T02:20:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -18,7 +18,9 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Recall `vikunja-questions-last` (pending questions and decisions) and your rules. Check tasks and answers first.
+Recall `vikunja-questions-last` (pending questions and decisions) and your rules.
+First settle answers and expired questions. If 3 questions under 24h old stay open, stop before any search of tasks:
+report what you applied, else `[SILENT]`.
 After 24h unanswered, apply A only for a label that does not feed the score, never `size:`, `value:`, `risk:`, `epic:` or `Won't`.
 Those labels and due dates change only on an answer. Read back, record as settled and report it.
 Otherwise change nothing. Never close without explicit answer or evidence. Retire expired questions. Never repeat decisions.

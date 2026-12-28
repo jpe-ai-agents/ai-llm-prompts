@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-28T01:45:00Z"
+timestamp: "2026-12-28T02:20:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -18,7 +18,9 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Recall `zammad-questions-last` (pending questions and decisions) and your rules. Check tickets and answers first.
+Recall `zammad-questions-last` (pending questions and decisions) and your rules.
+First settle answers and expired questions. If 3 questions under 24h old stay open, stop before any search of tickets:
+report what you applied, else `[SILENT]`.
 After 24h unanswered, apply A only for priority, due date or label alone. Read back, record as settled and report it.
 Otherwise change nothing. Silence never permits closure. Require verified evidence to close. Retire expired questions without repeats.
 
