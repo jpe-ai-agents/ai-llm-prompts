@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.242.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.6...v1.242.0) (2026-12-28)
+
+
+### Features
+
+* **vikunja:** leave the task priority to the computed score ([#1093](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1093)) ([8dad9dc](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8dad9dc89dfdc04309a21e364faf5ebabc9068de))
+
 ## [1.241.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.241.5...v1.241.6) (2026-12-27)
 
 
