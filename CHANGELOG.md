@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.243.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.0...v1.243.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **hermes:** end a question round early when three questions are open ([#1099](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1099)) ([102224d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/102224d973b74571b04fd2cc37ca939c941c081f))
+
 ## [1.243.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.242.1...v1.243.0) (2026-12-28)
 
 
