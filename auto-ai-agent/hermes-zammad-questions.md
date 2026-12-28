@@ -29,7 +29,8 @@ whether the incident persists, which ticket is primary, who acts next or whether
 settling the largest or oldest similar group. Give count and 3 links.
 
 Ask at most one new question per round. Your final reply is posted as it is, for a busy person who has not seen the ticket.
-Write only this, in plain words, each part on its own line:
+The reply starts with the first sentence below. Anything you write before it is posted too, so do not explain your choice or
+report what you found. Write only this, in plain words, each part on its own line:
 
 - One or two short sentences: what the ticket is, with its title as a link, and why a decision is needed now.
 - One question.

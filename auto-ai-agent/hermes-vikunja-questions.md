@@ -32,7 +32,8 @@ Pick the question in this order, 5s and 4s first: is the due date real, which ep
 then possible duplicates, keep or close after 30 days inactive, what's missing to start or to score (priority 0).
 
 Ask at most one new question per round. Your final reply is posted as it is, for a busy person who has not seen the task.
-Write only this, in plain words, each part on its own line:
+The reply starts with the first sentence below. Anything you write before it is posted too, so do not explain your choice or
+report what you found. Write only this, in plain words, each part on its own line:
 
 - One or two short sentences: what the task is, with its title as a link to `/tasks/<id>` on the tracker web (never `/task/<id>`), and why a decision is needed now.
 - One question.
