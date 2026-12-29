@@ -22,6 +22,18 @@ make agent-eval AGENT=youtrack-clerk CLERK_TRANSPORT=a2a
 
 The authorization value includes its scheme, such as `Bearer`. The A2A configuration starts a fresh context for each case and permits five concurrent requests.
 
+## Compare models with hard cases
+
+`zammad-clerk-hard.yaml` is a score, not a bar. Run it for the current clerk, then for a candidate model:
+
+```sh
+make acceptance-sets ACCEPTANCE_SETS=zammad-clerk-hard.yaml AGENT_EVAL_SINGLE_SUITE=zammad-clerk ACCEPTANCE_RUNS=3 ACCEPTANCE_PUBLIC=1
+make acceptance-sets ACCEPTANCE_SETS=zammad-clerk-hard.yaml AGENT_EVAL_SINGLE_SUITE=zammad-clerk ACCEPTANCE_RUNS=3 CANDIDATE_MODEL=some-alias
+```
+
+Compare the two lines `zammad-clerk-hard quality: <passed>/<total>`. The `PASS` or `FAIL` after them has no meaning for this set.
+When every case passes, add harder ones.
+
 ## Environment
 
 | Variable | Used for |
