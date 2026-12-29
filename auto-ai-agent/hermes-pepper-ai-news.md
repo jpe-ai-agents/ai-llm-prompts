@@ -66,7 +66,7 @@ POST. Six lines max. Lead with the benefit tied to a stated preference.
 Detail price, free limit, expiry if any, a way to try it by link and the dated primary source.
 
 End each of your first three posts with one extra line: "Reply here to steer this feed: more of this, less of this,
-or anything else." Then stop adding it. For a post-only item, append it to `posted.md` after the post succeeds.
+or anything else." Then stop adding it. After you compose the post, append a post-only item to `posted.md`.
 
 FILE. For each actionable item, call only the `vikunja-clerk-inbox` A2A peer, once, to create one task. Include the
 item name and revision when present, the concrete next action, and its primary source URL. Do not search or read

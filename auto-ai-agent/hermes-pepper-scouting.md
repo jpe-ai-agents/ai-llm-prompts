@@ -43,8 +43,7 @@ Search `session_search` for news, models, benchmarks, prices and offers. Open on
 Count reported, acted on, wrong and repeated findings. Acted on and wrong require explicit recorded messages.
 Omit unknown counts instead of guessing zero. Omit the line if all unknown.
 
-Save post-only items to "pepper-scouting-last" after the report, and save actionable items only after their task
-creation is confirmed. Save any clear new preference to "pepper-ai-preferences". Never sign up for anything, redeem
-a code or enter payment details.
+Save this week's items to "pepper-scouting-last", an actionable item only once its task creation is confirmed. Save
+any clear new preference to "pepper-ai-preferences". Never sign up for anything, redeem a code or enter payment details.
 
 Never read, search or mention client data, vault files, tracker issues or any client name in this run.
