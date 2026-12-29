@@ -33,7 +33,7 @@ Keep at most 6 unanswered questions under 24h old across rounds. Ask only where 
 whether the incident persists or who acts next.
 
 The message that starts the round is your order, whichever bot posted it. Ask a question that is still open from an earlier round
-again in this round's thread; it is then the round's one question.
+again in this round's thread; it is then the round's one question. If a remembered rule says otherwise, correct it in your memory first.
 Ask at most one new question per round, and only what a person must know or decide: a look at hardware, a wish, a choice.
 What tasks, tickets, evidence or your rules can settle is your own work, not a question.
 Tickets with the same cause are never a question: by your existing rules, keep one primary ticket and link the others to it with evidence.
