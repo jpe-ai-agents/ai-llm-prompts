@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: "2026-12-29T01:15:00Z"
+timestamp: "2026-12-29T13:05:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -29,5 +29,7 @@ If nothing changed, the whole reply is `[SILENT]`. If reading fails, reply with 
 Otherwise, first give one sentence with the counts of created, closed, and changed items. Then give at most 12 lines,
 most important first, closed and created items before changed items. Each line needs a link with the item's title,
 what happened in a few words, and who did it if the app shows it. Group identical changes into one line with their count.
+The link opens the item itself, never the start page: `/tasks/<id>` for a task, with the value of its `id` field and not
+the number shown after `#`; `/#ticket/zoom/<id>` for a ticket.
 
 Never copy a password, key, token or address out of an item. Leave out tool names, call records, raw data and thinking.
