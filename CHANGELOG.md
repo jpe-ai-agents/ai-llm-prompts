@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.248.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.247.1...v1.248.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** turn a rule from a question round into a task ([#1130](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1130)) ([cb981cf](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cb981cf98a6e7a33ea42c34206bf78fc4b9d510e))
+
 ## [1.247.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.247.0...v1.247.1) (2026-12-29)
 
 
