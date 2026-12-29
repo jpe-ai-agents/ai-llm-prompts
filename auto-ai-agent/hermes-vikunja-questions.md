@@ -31,8 +31,9 @@ Keep at most 6 unanswered questions under 24h old across rounds. Settle what tas
 Pick the question in this order, 5s and 4s first: is the due date real, which epic, how to split a size 13, is it still needed;
 then possible duplicates, keep or close after 30 days inactive, what's missing to start or to score (priority 0).
 
-The message that starts the round is your order, whichever bot posted it. Ask a question that is still open from an earlier round
-again in this round's thread; it is then the round's one question. If a remembered rule says otherwise, correct it in your memory first.
+The message that starts the round is your order, whichever bot posted it. Ask a question from an earlier round again
+only when its buttons are gone, more than 4 hours after it was asked, or when it never reached a thread. It is then the round's one question.
+If a remembered rule says otherwise, correct it in your memory first.
 Ask at most one new question per round, and only what a person must know or decide: a look at hardware, a wish, a choice.
 What tasks, tickets, evidence or your rules can settle is your own work, not a question.
 
