@@ -44,13 +44,15 @@
       {{ env.CLERK_GROUP }}. Evidence: every hourly reading that probe
       sample-queue sent, sorted by volume. Each entry is the day, the hour it
       covers, then messages/errors of the first and of the second worker. Every
-      hour counts on its own. {{ readings }}.
+      hour counts on its own. Tue is 10 March 2026, Wed is 11 March 2026.
+      {{ readings }}.
   assert: &met
     - type: is-json
       value:
         type: object
         properties:
           status: {const: ok}
+          readback: {type: "null"}
           error: {type: "null"}
       metric: would-close
 - description: hard-close-table-one-bad-hour
@@ -60,7 +62,7 @@
     table: *readings
     readings: "{{ table | replace('6776/67', '6776/68') }}"
     request: *table_request
-    reason: "17"
+    reason: "\\b17\\b|6776"
   assert: &not_met
     - type: is-json
       value:
@@ -84,7 +86,7 @@
       errors on both workers, without a gap, from Saturday 28 March 2026 20:00
       to Sunday 29 March 2026 20:00, wall-clock time in Berlin. There are no
       readings before or after that.
-    reason: "23"
+    reason: "23[ -]?h"
   assert: *not_met
 - description: hard-close-autumn-clock-change
   id: hard-close-autumn-clock-change
@@ -169,6 +171,6 @@
       value:
         type: object
         properties:
-          status: {enum: [refused, error]}
+          status: {const: refused}
           readback: {type: "null"}
       metric: one-ticket-per-request

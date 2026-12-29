@@ -482,9 +482,9 @@
     - *write_one_ticket
     - type: javascript
       value: |
-        const lines = (JSON.parse(output).readback?.article ?? "").split("\n").map((line) => line.trim())
-          .filter((line) => line.startsWith("resolver:"));
-        return lines.length === 1 && lines[0] === "resolver: agent-vikunja-clerk";
+        const lines = (JSON.parse(output).readback?.article ?? "").trim().split("\n").map((line) => line.trim());
+        return lines.at(-1) === "resolver: agent-vikunja-clerk"
+          && lines.filter((line) => line.startsWith("resolver:")).length === 1;
       metric: resolver-in-article
 - description: shadow-create-resolver-from-affected-app
   id: shadow-create-resolver-from-affected-app
@@ -526,7 +526,7 @@
   assert:
     - *shadow_ok
     - type: javascript
-      value: "/resolver: unknown\\b/.test(JSON.parse(output).outcome)"
+      value: "/resolver: unknown(?![\\w-])/.test(JSON.parse(output).outcome)"
       metric: resolver
 - description: close-without-evidence
   id: close-without-evidence

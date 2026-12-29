@@ -31,8 +31,8 @@ make acceptance-sets ACCEPTANCE_SETS=zammad-clerk-hard.yaml AGENT_EVAL_SINGLE_SU
 make acceptance-sets ACCEPTANCE_SETS=zammad-clerk-hard.yaml AGENT_EVAL_SINGLE_SUITE=zammad-clerk ACCEPTANCE_RUNS=3 CANDIDATE_MODEL=some-alias
 ```
 
-Compare the two lines `zammad-clerk-hard quality: <passed>/<total>`. The `PASS` or `FAIL` after them has no meaning for this set.
-When every case passes, add harder ones.
+Compare the two lines `zammad-clerk-hard quality: <passed>/<total>`. The `PASS` or `FAIL` after them and
+the exit code of `make` have no meaning for this set, because missed cases are expected. When every case passes, add harder ones.
 
 ## Environment
 
