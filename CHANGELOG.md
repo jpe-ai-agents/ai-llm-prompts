@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.250.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.249.0...v1.250.0) (2026-12-29)
+
+
+### Features
+
+* **agents:** decide the way of working without asking ([#1134](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1134)) ([a7d27f0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a7d27f041dfe660cb5ab704b70ce4c863d13f082))
+
 ## [1.249.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.248.1...v1.249.0) (2026-12-29)
 
 
