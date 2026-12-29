@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.243.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.3...v1.243.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** ask question rounds with buttons and add the hourly activity prompt ([#1106](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1106)) ([f22fd39](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f22fd39f0bea9e61dd4f2bcffd1fb39af32f5843))
+
 ## [1.243.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.2...v1.243.3) (2026-12-28)
 
 
