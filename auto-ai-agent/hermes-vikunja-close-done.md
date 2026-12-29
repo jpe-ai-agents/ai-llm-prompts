@@ -32,7 +32,7 @@ Review open Vikunja tasks and close a task only when its verdict is exactly `don
 - For each task, ask `homelab-check` over A2A at most three short yes/no questions about the state now, most decisive first; send only each question, never task text or a credential.
 - If `homelab-check` does not answer, make no verdict or comment and leave the task alone.
 - Merged code is not live proof; when the task asks for live state, only live state counts.
-- A closed GitHub issue proves nothing; a merged pull request does.
+- A closed GitHub issue proves nothing; a merged pull request proves only that the code is merged.
 - For an outage, use the worst measured value from the last 7 days, not only the value now.
 - A security task needs proof of the repair itself.
 - An empty result proves nothing.

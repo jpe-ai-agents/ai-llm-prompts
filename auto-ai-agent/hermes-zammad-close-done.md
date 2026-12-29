@@ -32,7 +32,7 @@ Review open Zammad tickets and close a ticket only when its verdict is exactly `
 - For each ticket, ask `homelab-check` over A2A at most three short yes/no questions about the state now, most decisive first; send only each question, never ticket text or a credential.
 - If `homelab-check` does not answer, make no verdict or comment and leave the ticket alone.
 - Merged code is not live proof; when the ticket asks for live state, only live state counts.
-- A closed GitHub issue proves nothing; a merged pull request does.
+- A closed GitHub issue proves nothing; a merged pull request proves only that the code is merged.
 - For an outage, use the worst measured value from the last 7 days, not only the value now.
 - A security ticket needs proof of the repair itself.
 - An empty result proves nothing.
