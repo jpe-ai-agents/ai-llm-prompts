@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+* **Feature (tracker)**: The Vikunja round asks the question whose answer settles the most tasks, and applies it to all of them.
 * **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
   access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
 
