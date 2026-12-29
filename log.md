@@ -6,9 +6,6 @@
   A ticket with a `resolved_when` line closes when the request holds the evidence for it,
   or proves that its system is retired or that it duplicates an open ticket.
 * **Feature (evals)**: `zammad-clerk-hard.yaml` scores a model on hard clerk cases, so two models can be compared.
-
-## 2026-12-29
-
 * **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
   access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
 
