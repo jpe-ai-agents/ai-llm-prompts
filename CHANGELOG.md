@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.248.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.248.0...v1.248.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** ask while a task or ticket still needs a person ([#1132](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1132)) ([98e0f4d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/98e0f4d6042a2dc5d57ed36a0bfb5eb560904d8d))
+
 ## [1.248.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.247.1...v1.248.0) (2026-12-29)
 
 
