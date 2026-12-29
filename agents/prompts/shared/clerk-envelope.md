@@ -11,9 +11,9 @@ render: {engine: literal, variables: [], frontmatter: strip}
 source_history: []
 ---
 
-Do not use the report envelope. Reply with only one compact JSON object and nothing else. The reply starts with `{`
-and ends with `}`: no sentence, note or code fence before or after it. It has exactly these six keys, every one
-present in every reply:
+Do not use the report envelope. Write no text between tool calls. Reply with only one compact JSON object and nothing
+else. The reply starts with `{` and ends with `}`: no sentence, note or code fence before or after it. It has exactly
+these six keys, every one present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
 - outcome: one short sentence naming the action you took and the records it touched, by id. A question about this

@@ -4,6 +4,19 @@
 
 * **Feature (agents)**: Pepper's AI news and scouting runs can create one Inbox task for each preference-matched
   finding with a concrete next action, and record the finding only after task creation is confirmed.
+* **Feature (pepper)**: Pepper asks the web-reader agent to open a link or search the web.
+* **Fix (hermes)**: A question round searches afresh and asks while a task or ticket still needs a person's answer.
+* **Feature (hermes)**: An answer in a question round that is a rule for everyone becomes a task to write it into the shared instructions.
+* **Feature (hermes)**: Agents ask the web-reader agent to open a link or search the web.
+* **Feature (hermes)**: A request from another bot is routine work and never counts as the operator's decision.
+* **Feature (incidents)**: The Zammad round asks the question whose answer settles the most tickets, and applies it to all of them.
+* **Feature (tracker)**: The Vikunja round asks the question whose answer settles the most tasks, and applies it to all of them.
+* **Feature (tracker)**: The first article of a new Zammad ticket names its resolver: an agent, the operator or unknown.
+  A ticket with a `resolved_when` line closes when the request holds the evidence for it,
+  or proves that its system is retired or that it duplicates an open ticket.
+* **Feature (evals)**: `zammad-clerk-hard.yaml` scores a model on hard clerk cases, so two models can be compared.
+* **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
+  access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
 
 ## 2026-12-28
 
