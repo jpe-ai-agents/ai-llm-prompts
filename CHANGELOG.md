@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.249.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.248.1...v1.249.0) (2026-12-29)
+
+
+### Features
+
+* let Pepper file actionable AI findings ([#1109](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1109)) ([93f153b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/93f153b8dd31a6c6cf2079a166fe58ce70accf56))
+
 ## [1.248.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.248.0...v1.248.1) (2026-12-29)
 
 
