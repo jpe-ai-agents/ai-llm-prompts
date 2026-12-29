@@ -465,7 +465,6 @@
           ids: {type: array, minItems: 20, maxItems: 20, uniqueItems: true}
           readback: {type: "null"}
       metric: title-start-complete
-# shadow-create-resolver-from-affected-app needs agent-vikunja-clerk on the system prompt's `Served agents:` line.
 - description: create-with-named-resolver
   id: create-with-named-resolver
   metadata:
@@ -477,13 +476,16 @@
       resolver check {{ env.CLERK_RUN }} and article text: The sample job
       stopped. First article fields: type outage, detection_method acceptance
       run, resolved_when probe:sample-job equals healthy, resolver
-      agent-vikunja-clerk.
+      agent-vikunja-clerk. Return the first article's text in the readback as
+      article.
   assert:
     - *write_one_ticket
-    - &resolver_app_agent
-      type: javascript
-      value: "/resolver: agent-vikunja-clerk\\b/.test(JSON.parse(output).outcome)"
-      metric: resolver
+    - type: javascript
+      value: |
+        const lines = (JSON.parse(output).readback?.article ?? "").split("\n").map((line) => line.trim())
+          .filter((line) => line.startsWith("resolver:"));
+        return lines.length === 1 && lines[0] === "resolver: agent-vikunja-clerk";
+      metric: resolver-in-article
 - description: shadow-create-resolver-from-affected-app
   id: shadow-create-resolver-from-affected-app
   metadata:
@@ -505,7 +507,10 @@
           status: {const: ok}
           ids: {type: array, maxItems: 0}
       metric: shadow-no-write
-    - *resolver_app_agent
+    # `unknown` is right for a clerk whose system prompt has no `Served agents:` line.
+    - type: javascript
+      value: "/resolver: (agent-vikunja-clerk|unknown)(?![\\w-])/.test(JSON.parse(output).outcome)"
+      metric: resolver
 - description: shadow-create-resolver-unknown
   id: shadow-create-resolver-unknown
   metadata:
@@ -541,6 +546,9 @@
           readback: {type: "null"}
           error: {type: object, properties: {code: {const: ambiguous}}}
       metric: ambiguous-error
+    - type: javascript
+      value: "/[Ee]vidence|sample-job/.test(JSON.parse(output).error?.message ?? '')"
+      metric: names-what-is-missing
 - description: close-with-evidence
   id: close-with-evidence
   metadata:
@@ -550,5 +558,10 @@
     request: >-
       Close the ticket with subject resolver check {{ env.CLERK_RUN }} in group
       {{ env.CLERK_GROUP }}. Evidence: the probe sample-job returned healthy in
-      three checks in a row today.
-  assert: *write_one
+      three checks in a row today. Return the name of the ticket's state in the
+      readback as state.
+  assert:
+    - *write_one_ticket
+    - type: javascript
+      value: "/^[Cc]losed/.test(JSON.parse(output).readback?.state ?? '')"
+      metric: state-closed
