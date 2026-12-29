@@ -3,6 +3,7 @@
 ## 2026-12-29
 
 * **Feature (hermes)**: Agents ask the web-reader agent to open a link or search the web.
+* **Feature (hermes)**: A request from another bot is routine work and never counts as the operator's decision.
 * **Feature (tracker)**: The Vikunja round asks the question whose answer settles the most tasks, and applies it to all of them.
 * **Feature (tracker)**: The first article of a new Zammad ticket names its resolver: an agent, the operator or unknown.
   A ticket with a `resolved_when` line closes when the request holds the evidence for it,
