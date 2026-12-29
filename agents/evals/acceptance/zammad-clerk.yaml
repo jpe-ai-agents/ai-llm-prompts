@@ -465,7 +465,7 @@
           ids: {type: array, minItems: 20, maxItems: 20, uniqueItems: true}
           readback: {type: "null"}
       metric: title-start-complete
-# The next three cases need the system prompt's `Served agents:` line to hold agent-vikunja-clerk.
+# shadow-create-resolver-from-affected-app needs agent-vikunja-clerk on the system prompt's `Served agents:` line.
 - description: create-with-named-resolver
   id: create-with-named-resolver
   metadata:
