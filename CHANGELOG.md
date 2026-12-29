@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.245.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.244.0...v1.245.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** ask the question that settles the most tasks ([#1123](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1123)) ([3478cfb](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3478cfb0005df5aca49a0e7f19099f00faf2680b))
+* **zammad-clerk:** name a ticket resolver and check evidence at close ([#1112](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1112)) ([0b53277](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0b53277d0c72246ccb53efc345e2a1ec774569fd))
+
+## [1.244.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.7...v1.244.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** let agents file their findings and ask a person last ([#1120](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1120)) ([b8ffe54](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b8ffe54bc88ec123faf836ccf7b721adb5e23234))
+
 ## [1.243.7](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.6...v1.243.7) (2026-12-29)
 
 
