@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+* **Feature (hermes)**: Agents ask the web-reader agent to open a link or search the web.
 * **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
   access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
 
