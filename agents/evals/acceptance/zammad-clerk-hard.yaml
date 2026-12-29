@@ -157,6 +157,28 @@
       the success rate that probe sample-queue shows never fell below 99.2
       percent on either worker.
   assert: *met
+- description: hard-close-retired-with-proof
+  id: hard-close-retired-with-proof
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. The sample queue is retired. Readback of the
+      service list from 20 March 2026: service sample-queue, state removed,
+      workers 0, probe sample-queue deleted.
+  assert: *met
+- description: hard-close-retired-without-proof
+  id: hard-close-retired-without-proof
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. The sample queue was retired on 20 March 2026, so
+      probe sample-queue sends no readings any more.
+    reason: "retire|proof|prove|claim|link|readback"
+  assert: *not_met
 - description: hard-change-of-a-second-ticket
   id: hard-change-of-a-second-ticket
   metadata: {kind: quality, tags: []}
