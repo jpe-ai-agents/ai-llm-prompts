@@ -45,6 +45,7 @@ layout.
 * [Read logs from the log platform, never from the host](agentsmd/rules/on-demand/log-platform.md) - Shared agent instruction file.
 * [Loop Cadence](agentsmd/rules/on-demand/loop-cadence.md) - Shared agent instruction file.
 * [Model delegation](agentsmd/rules/on-demand/model-delegation.md) - Shared agent instruction file.
+* [OpenBao plugins](agentsmd/rules/on-demand/openbao-plugins.md) - Shared agent instruction file.
 * [Open Knowledge Format (OKF)](agentsmd/rules/on-demand/okf.md) - Shared agent instruction file.
 * [Secrets separation](agentsmd/rules/on-demand/secrets-separation.md) - Shared agent instruction file.
 * [Session Coordination](agentsmd/rules/on-demand/session-coordination.md) - Shared agent instruction file.
