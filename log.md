@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+* **Feature (hermes)**: An answer in a question round that is a rule for everyone becomes a task to write it into the shared instructions.
 * **Feature (hermes)**: Agents ask the web-reader agent to open a link or search the web.
 * **Feature (hermes)**: A request from another bot is routine work and never counts as the operator's decision.
 * **Feature (incidents)**: The Zammad round asks the question whose answer settles the most tickets, and applies it to all of them.
