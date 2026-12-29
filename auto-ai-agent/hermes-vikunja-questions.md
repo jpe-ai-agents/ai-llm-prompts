@@ -46,10 +46,10 @@ Choices: Yes, switched off (Recommended) | No, still running | Forget it, close 
 - The text says what happens after 24 hours without an answer.
 - Say in plain words what it is about. Never copy a label from the title, such as `BLOCKER:`.
 - Save the question as pending before the call: the call waits up to 4 hours. Apply an answer at once, read it back and reply
-  with one plain sentence. After a timeout the question stays pending and the reply is `[SILENT]`.
+  with one plain sentence. However late it comes, applying it is a mandatory write. After a timeout the question stays pending and the reply is `[SILENT]`.
 
 Never use letter codes, abbreviations, headings, `[DETAILS]`, a list of open questions, or a word about your checks, memory
 or this round. A change you made is one plain sentence with its link.
 Save the round time, task IDs, choices and decisions in `vikunja-questions-last`. Only threads that begin with "Question round"
-are yours: store and apply no others.
+are yours: store and apply no others. Only a person's click or reply is an answer, never the message of a bot.
 With no new question and no change, the whole reply is `[SILENT]` and nothing else.
