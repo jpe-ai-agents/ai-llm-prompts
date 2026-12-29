@@ -216,6 +216,6 @@
   {
     "name": "zammad-clerk",
     "path": "agents/hermes/zammad-clerk.prompt.md",
-    "sha256": "6f18bee251857dcda86a7bb8ef71e5abaafeba83ba91ab2656cec2fd5a0930f3"
+    "sha256": "65985b5ee4ebf20772d2f7e54a37bbab3d973d95dbc4d18e04c4b60beaa122ea"
   }
 ]

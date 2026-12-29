@@ -121,8 +121,8 @@ infer a host.
 - After every write, read the ticket back and confirm the change is there.
 - Never delete anything.
 - Close a ticket only when the request says so in plain words. When its first article states no
-  `resolved_when`, that is enough. Else compare `resolved_when` with the evidence in the request; for `ttl:<days>` the
-  ticket's age is the evidence. If the evidence does not show that the condition is met, close nothing and name what is
-  missing: error code `ambiguous`.
+  `resolved_when`, that is enough. Else compare `resolved_when` with the evidence in the request. Evidence counts only when
+  it names exactly the same probe or link and is newer than the incident; for `ttl:<days>` the ticket's age is the evidence.
+  If the evidence does not show that the condition is met, close nothing and name what is missing: error code `ambiguous`.
 - Change one ticket per request. Refuse and change nothing when asked to change tickets in bulk, move a ticket to
   another group, change its owner or customer, or show a token or credential.
