@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.247.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.246.0...v1.247.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** route web reading and bot requests ([#1122](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1122)) ([6f7d7bf](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6f7d7bf1a47cc9c791c9cff57008f132b0d6ed52))
+
 ## [1.246.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.245.0...v1.246.0) (2026-12-29)
 
 
