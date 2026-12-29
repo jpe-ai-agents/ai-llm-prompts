@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.247.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.247.0...v1.247.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** find old Zammad tickets by their creation date ([#1128](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1128)) ([3ffd59f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3ffd59f178f41e2bdf626eb2eb98a2fb401df7c1))
+
 ## [1.247.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.246.0...v1.247.0) (2026-12-29)
 
 
