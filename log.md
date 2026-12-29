@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-29
+
+* **Feature (tracker)**: The first article of a new Zammad ticket names its resolver: an agent, the operator or unknown.
+  A ticket with a `resolved_when` line closes when the request holds the evidence for it.
+
 ## 2026-12-28
 
 * **Feature (instructions)**: Every guest and host keeps data that can grow on a dedicated disk, and nobody enlarges a
