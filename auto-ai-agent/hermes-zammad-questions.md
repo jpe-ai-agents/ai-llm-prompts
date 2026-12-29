@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-29T18:23:00Z"
+timestamp: "2026-12-29T20:00:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -34,6 +34,7 @@ tickets: a retired or replaced thing, one cause, one owner, one kind of old aler
 `state.name:open AND created_at:<now-30d` and read the 50 oldest. Judge age by the creation date only: automatic notes move the date
 of the last update, so a fresh update is no news. News is a person's word or a new finding.
 While such tickets are open there is a question, so a round without one is a miss unless 6 stay open.
+Search afresh each round: a list or finding of an earlier round never proves that nothing is left to ask.
 An answer about a group is a rule: apply it to every ticket it fits, keep the ones with newer evidence, report the count and remember it.
 An answer that also holds beyond these tickets is a rule for everyone, and your memory does not reach the others. Have the Vikunja
 agent file one task titled `Write this rule into the shared instructions: <the rule in a few words>`, unless it finds an open one for
@@ -69,4 +70,4 @@ or this round. A change you made is one plain sentence with its link.
 Use evidence IDs only in links. Never post incident narratives, credentials or host addresses, even in titles.
 Save the round time, ticket IDs, choices and decisions in `zammad-questions-last`. Only threads that begin with "Question round"
 are yours: store and apply no others. Only a person's click or reply is an answer, never the message of a bot.
-With no new question and no change, the whole reply is `[SILENT]` and nothing else.
+With 6 questions waiting or no such ticket open, and no change, the whole reply is `[SILENT]` and nothing else.
