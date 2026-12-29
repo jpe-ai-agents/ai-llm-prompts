@@ -1,5 +1,10 @@
 # Change Log
 
+## 2026-12-29
+
+* **Feature (agents)**: Pepper's AI news and scouting runs can create one Inbox task for each preference-matched
+  finding with a concrete next action, and record the finding only after task creation is confirmed.
+
 ## 2026-12-28
 
 * **Feature (instructions)**: Every guest and host keeps data that can grow on a dedicated disk, and nobody enlarges a
