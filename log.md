@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+* **Feature (tracker)**: The Vikunja round asks the question whose answer settles the most tasks, and applies it to all of them.
 * **Feature (tracker)**: The first article of a new Zammad ticket names its resolver: an agent, the operator or unknown.
   A ticket with a `resolved_when` line closes when the request holds the evidence for it,
   or proves that its system is retired or that it duplicates an open ticket.
