@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.246.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.245.0...v1.246.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** settle many tickets with one Zammad question ([#1125](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1125)) ([560bda5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/560bda59f8df5536bb4f2586bcb50a78eb6d1e37))
+
 ## [1.245.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.244.0...v1.245.0) (2026-12-29)
 
 
