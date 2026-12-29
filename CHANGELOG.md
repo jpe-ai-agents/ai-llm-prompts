@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.244.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.7...v1.244.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** let agents file their findings and ask a person last ([#1120](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1120)) ([b8ffe54](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b8ffe54bc88ec123faf836ccf7b721adb5e23234))
+
 ## [1.243.7](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.6...v1.243.7) (2026-12-29)
 
 
