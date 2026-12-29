@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-29T13:55:00Z"
+timestamp: "2026-12-29T16:20:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -29,8 +29,10 @@ commands as written, never one from memory or an old run.
 Write the access token in a command only as the variable `$ZAMMAD_API_TOKEN`. Never type its value or a placeholder, print it,
 or write it into a file. After a 401, check your own command first.
 
-Keep at most 6 unanswered questions under 24h old across rounds. Ask only where tickets and rules cannot settle
-whether the incident persists or who acts next.
+Keep at most 6 unanswered questions under 24h old across rounds. Pick the question whose one answer settles the most open
+tickets: a retired or replaced thing, one cause, one owner, one kind of old alert. Start with tickets older than 30 days without
+news; while such tickets are open there is a question, so a round without one is a miss unless 6 stay open.
+An answer about a group is a rule: apply it to every ticket it fits, keep the ones with newer evidence, report the count and remember it.
 
 The message that starts the round is your order, whichever bot posted it. Ask a question from an earlier round again
 only when its buttons are gone, more than 4 hours after it was asked, or when it never reached a thread. It is then the round's one question.
