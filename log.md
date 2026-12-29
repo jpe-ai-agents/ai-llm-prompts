@@ -3,6 +3,8 @@
 ## 2026-12-29
 
 * **Feature (agents)**: An agent takes its own recommended way of working instead of asking a person about it.
+* **Feature (agents)**: Pepper's AI news and scouting runs can create one Inbox task for each preference-matched
+  finding with a concrete next action, and record the finding only after task creation is confirmed.
 * **Feature (pepper)**: Pepper asks the web-reader agent to open a link or search the web.
 * **Fix (hermes)**: A question round searches afresh and asks while a task or ticket still needs a person's answer.
 * **Feature (hermes)**: An answer in a question round that is a rule for everyone becomes a task to write it into the shared instructions.
