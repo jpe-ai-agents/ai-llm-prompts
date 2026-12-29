@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.251.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.250.0...v1.251.0) (2026-12-29)
+
+
+### Features
+
+* **rules:** add the rules for OpenBao plugin repositories ([#1137](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1137)) ([0b75a1a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0b75a1a86a4923ced4c2d77c1e0a1d6f10e8310f))
+
 ## [1.250.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.249.0...v1.250.0) (2026-12-29)
 
 
