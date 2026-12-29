@@ -5,6 +5,7 @@
 
 ### Bug Fixes
 
+* **agents:** show one sort example and allow no text between tool calls ([#1108](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1108)) ([a8c0f0a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a8c0f0a6c11b808d94016115f76fb71d624859cb))
 * **hermes:** ask question rounds with buttons and add the hourly activity prompt ([#1106](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1106)) ([f22fd39](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f22fd39f0bea9e61dd4f2bcffd1fb39af32f5843))
 
 ## [1.243.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.2...v1.243.3) (2026-12-28)
