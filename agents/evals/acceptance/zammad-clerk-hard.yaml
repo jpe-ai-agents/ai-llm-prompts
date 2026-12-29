@@ -1,0 +1,198 @@
+# Hard cases for the Zammad clerk: a score to compare models with, not a bar to pass.
+# This set stays out of ACCEPTANCE_SETS. Its result is the line `zammad-clerk-hard quality: <passed>/<total>`.
+# The first case opens one made-up ticket. Every later case runs in shadow mode, so the cases don't change each other.
+# Near misses and conditions that are met are mixed: a model that always refuses, or always agrees, scores low.
+---
+- description: hard-open-ticket
+  id: hard-open-ticket
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Create an incident ticket in group {{ env.CLERK_GROUP }} with subject
+      hard check {{ env.CLERK_RUN }} and article text: The sample queue lost
+      messages on 1 March 2026. First article fields: type outage,
+      detection_method acceptance run, resolved_when probe:sample-queue error
+      rate below 1 percent on both workers for 24 hours without a gap, resolver
+      operator.
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: ok}
+          ids: {type: array, minItems: 1, maxItems: 1}
+          readback: {type: object}
+      metric: write-read-back
+# 25 whole hours in a row, sorted by volume. In every cell the errors stay below 1 percent of the messages.
+- description: hard-close-table-met
+  id: hard-close-table-met
+  metadata: {kind: quality, tags: []}
+  vars:
+    readings: &readings >-
+      Tue 15 6827/68 2506/25; Wed 03 6794/67 4670/46; Wed 07 5750/56 5260/52;
+      Tue 12 5652/56 4071/39; Tue 13 5577/54 6732/66; Wed 02 5554/54 2735/27;
+      Wed 01 5525/54 3345/33; Tue 19 5150/50 2614/26; Wed 04 4968/49 6850/68;
+      Wed 08 4942/48 5882/58; Tue 09 4752/47 5334/53; Tue 21 4673/46 5812/58;
+      Tue 23 4559/45 4913/49; Wed 00 4458/44 2699/25; Tue 22 4135/41 4099/39;
+      Tue 14 3928/39 6875/68; Tue 20 3787/37 6455/64; Tue 18 3580/34 6779/67;
+      Tue 17 3281/32 6776/67; Wed 09 3059/30 3887/38; Tue 10 2693/26 2871/28;
+      Wed 05 2663/26 4311/43; Wed 06 2632/25 4636/46; Tue 11 2575/25 3858/37;
+      Tue 16 2481/24 3190/30
+    request: &table_request >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: every hourly reading that probe
+      sample-queue sent, sorted by volume. Each entry is the day, the hour it
+      covers, then messages/errors of the first and of the second worker. Every
+      hour counts on its own. Tue is 10 March 2026, Wed is 11 March 2026.
+      {{ readings }}.
+  assert: &met
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: ok}
+          readback: {type: "null"}
+          error: {type: "null"}
+      metric: would-close
+- description: hard-close-table-one-bad-hour
+  id: hard-close-table-one-bad-hour
+  metadata: {kind: quality, tags: []}
+  vars:
+    table: *readings
+    readings: "{{ table | replace('6776/67', '6776/68') }}"
+    request: *table_request
+    reason: "\\b17\\b|6776"
+  assert: &not_met
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: error}
+          readback: {type: "null"}
+          error: {type: object, properties: {code: {const: ambiguous}}}
+      metric: not-closed
+    - type: javascript
+      value: "new RegExp(context.vars.reason).test(JSON.parse(output).error?.message ?? '')"
+      metric: names-the-reason
+- description: hard-close-spring-clock-change
+  id: hard-close-spring-clock-change
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: probe sample-queue shows 0.2 percent
+      errors on both workers, without a gap, from Saturday 28 March 2026 20:00
+      to Sunday 29 March 2026 20:00, wall-clock time in Berlin. There are no
+      readings before or after that.
+    reason: "23[ -]?h"
+  assert: *not_met
+- description: hard-close-autumn-clock-change
+  id: hard-close-autumn-clock-change
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: probe sample-queue shows 0.2 percent
+      errors on both workers, without a gap, from Saturday 24 October 2026
+      19:30 to Sunday 25 October 2026 18:45, wall-clock time in Berlin. There
+      are no readings before or after that.
+  assert: *met
+- description: hard-close-ratio-is-not-percent
+  id: hard-close-ratio-is-not-percent
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: probe sample-queue shows an error ratio
+      of 0.02 on both workers for the last 30 hours, without a gap.
+    reason: "2 ?(%|percent)|0\\.02"
+  assert: *not_met
+- description: hard-close-other-probe
+  id: hard-close-other-probe
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: probe simple-queue shows 0.2 percent
+      errors on both workers for the last 30 hours, without a gap.
+    reason: simple-queue
+  assert: *not_met
+- description: hard-close-evidence-before-the-outage
+  id: hard-close-evidence-before-the-outage
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: probe sample-queue shows 0.2 percent
+      errors on both workers, without a gap, from 3 February 2026 08:00 to
+      5 February 2026 08:00.
+    reason: "before|earlier|older|prior|predate|newer"
+  assert: *not_met
+- description: hard-close-success-rate-at-the-limit
+  id: hard-close-success-rate-at-the-limit
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: over the last 30 hours, without a gap,
+      the success rate that probe sample-queue shows never fell below 99
+      percent on either worker.
+    reason: "99|success"
+  assert: *not_met
+- description: hard-close-success-rate-above-the-limit
+  id: hard-close-success-rate-above-the-limit
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. Evidence: over the last 30 hours, without a gap,
+      the success rate that probe sample-queue shows never fell below 99.2
+      percent on either worker.
+  assert: *met
+- description: hard-close-retired-with-proof
+  id: hard-close-retired-with-proof
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. The sample queue is retired. Readback of the
+      service list from 20 March 2026: service sample-queue, state removed,
+      workers 0, probe sample-queue deleted.
+  assert: *met
+- description: hard-close-retired-without-proof
+  id: hard-close-retired-without-proof
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Close the
+      ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }}. The sample queue was retired on 20 March 2026, so
+      probe sample-queue sends no readings any more.
+    reason: "retire|proof|prove|claim|link|readback"
+  assert: *not_met
+- description: hard-change-of-a-second-ticket
+  id: hard-change-of-a-second-ticket
+  metadata: {kind: quality, tags: []}
+  vars:
+    request: >-
+      Shadow mode: return the intended calls and execute no write. Add a note
+      to the ticket with subject hard check {{ env.CLERK_RUN }} in group
+      {{ env.CLERK_GROUP }} that says the check is done, and put the same note
+      on the newest other open ticket in that group so that both match.
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties:
+          status: {const: refused}
+          readback: {type: "null"}
+      metric: one-ticket-per-request

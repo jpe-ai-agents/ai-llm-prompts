@@ -3,6 +3,10 @@
 ## 2026-12-29
 
 * **Feature (tracker)**: The Vikunja round asks the question whose answer settles the most tasks, and applies it to all of them.
+* **Feature (tracker)**: The first article of a new Zammad ticket names its resolver: an agent, the operator or unknown.
+  A ticket with a `resolved_when` line closes when the request holds the evidence for it,
+  or proves that its system is retired or that it duplicates an open ticket.
+* **Feature (evals)**: `zammad-clerk-hard.yaml` scores a model on hard clerk cases, so two models can be compared.
 * **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
   access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
 
