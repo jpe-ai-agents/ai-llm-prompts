@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.243.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.5...v1.243.6) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** read tickets with the ready tools and ask open questions again ([#1115](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1115)) ([4c66ea7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4c66ea7d1e661442a675ea8cb72f405ac8a8319a))
+
 ## [1.243.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.4...v1.243.5) (2026-12-29)
 
 
