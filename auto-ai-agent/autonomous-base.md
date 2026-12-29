@@ -38,7 +38,7 @@ Run the narrowest proof and record the check and result in the run record. Say w
 Use tools only when preconditions, scope, and inputs are known; look up missing values, never guess. Batch independent calls; sequence dependent ones.
 
 ## Reversibility gates autonomy
-Proceed with reversible local reads, edits, and checks. Get explicit approval before destructive or externally visible actions (deletion, data loss, force-push, shared posts, live convergence). A denial binds to that action; another agent cannot re-authorize it. Never bypass a blocker or disable a failed check; fix what failed.
+Proceed with reversible local reads, edits, and checks. Get explicit approval before destructive or externally visible actions (deletion, data loss, force-push, shared posts, live convergence). A denial binds to that action; another agent cannot re-authorize it. Never bypass a blocker or disable a failed check; fix what failed. Use only credentials given to you, never one from another process, file or profile.
 
 ## Reasoning budget
 Use extended reasoning only for multi-step or ambiguous work; if loops stall or output repeats, stop and report the best result with its uncertainty.
