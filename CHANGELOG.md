@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.244.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.7...v1.244.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** let agents file their findings and ask a person last ([#1120](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1120)) ([b8ffe54](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b8ffe54bc88ec123faf836ccf7b721adb5e23234))
+
+## [1.243.7](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.6...v1.243.7) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** put context and address into the question itself ([#1118](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1118)) ([2e7992a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2e7992a70abecb9f7815a7161e892f6f0897898a))
+
+## [1.243.6](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.5...v1.243.6) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** read tickets with the ready tools and ask open questions again ([#1115](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1115)) ([4c66ea7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/4c66ea7d1e661442a675ea8cb72f405ac8a8319a))
+
+## [1.243.5](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.4...v1.243.5) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** link each item of the hourly tracker post to its own page ([#1113](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1113)) ([b4d5862](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b4d586259c57cf3a05063ca848712f93a2586c30))
+
 ## [1.243.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.243.3...v1.243.4) (2026-12-29)
 
 
