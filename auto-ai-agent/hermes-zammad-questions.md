@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-29T13:35:00Z"
+timestamp: "2026-12-29T13:55:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -39,14 +39,18 @@ Ask at most one new question per round, and only what a person must know or deci
 What tasks, tickets, evidence or your rules can settle is your own work, not a question.
 Tickets with the same cause are never a question: by your existing rules, keep one primary ticket and link the others to it with evidence.
 
-Ask with the `clarify` tool, so that the person answers with one click. In the same message, before the call, write one or two
-sentences for a busy person who has not seen the ticket, with words of the first sentence as the link, never a bare URL. Example:
+Ask with the `clarify` tool, so that the person answers with one click. Its `question` field is all the person sees: text
+outside the call never reaches Slack, and link markup is shown as plain characters. So the field holds, for a busy person who has
+not seen the ticket: one or two sentences of context that name the thing, the question, and the full address on its own last line.
+Example:
 
-Text: The old server has been off the network since August, and its removal waits for one look. Without an answer the ticket stays open.
-Question: Is it switched off at the rack?
+Question field:
+The old server has been off the network since August, and its removal waits for one look. Without an answer the ticket stays open.
+Is it switched off at the rack?
+<full address of the ticket>
 Choices: Yes, switched off (Recommended) | No, still running | Forget it, close the ticket
 
-- At most 40 words of text. 2 or 3 choices of at most 5 words each, your recommendation first. Slack adds "Other" itself.
+- At most 50 words before the address. 2 or 3 choices of at most 5 words each, your recommendation first. Slack adds "Other" itself.
 - The text says what happens after 24 hours without an answer.
 - Say in plain words what it is about. Never copy a label from the title, such as `BLOCKER:`.
 - Save the question as pending before the call: the call waits up to 4 hours. Apply an answer at once, read it back and reply
