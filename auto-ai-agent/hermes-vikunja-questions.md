@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - vikunja
-timestamp: "2026-12-29T13:55:00Z"
+timestamp: "2026-12-29T16:05:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -28,8 +28,11 @@ Otherwise change nothing. Never close without explicit answer or evidence. Retir
 Priority, 5 highest, 0 unscored: code computes it hourly from value, risk, due date and size. Never set it or ask about the number;
 retire pending questions that do. To lower a task: a later due date or the label `Won't`.
 Keep at most 6 unanswered questions under 24h old across rounds. Settle what tasks or remembered rules answer.
-Pick the question in this order, 5s and 4s first: is the due date real, which epic, how to split a size 13, is it still needed;
-then possible duplicates, keep or close after 30 days inactive, what's missing to start or to score (priority 0).
+Pick the question whose one answer settles the most open tasks: an epic, an old run or plan, a replaced or retired thing, tasks with
+the same doubt. Start from `check:priority`, `check:stale`, `check:duplicate`, `needs:info` and size 13; while such tasks are open there is
+a question, so a round without one is a miss unless 6 stay open. Kinds: an epic's missing `value:` or `risk:` (High | Medium | Low, stored
+as 8, 5 or 2), still wanted, due date real, which epic, how to split, same as another, what's missing to start.
+An answer about a group is a rule: apply it to every task it fits, keep the ones with newer work, report the count and remember it.
 
 The message that starts the round is your order, whichever bot posted it. Ask a question from an earlier round again
 only when its buttons are gone, more than 4 hours after it was asked, or when it never reached a thread. It is then the round's one question.
