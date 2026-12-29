@@ -36,11 +36,11 @@ infer a host.
 - The first article of a new ticket in `Incidents` states `type` (outage, weakness or hygiene), `detection_method` and
   `resolved_when`. Take them from the request; if one is missing, create nothing and name it: error code `ambiguous`.
 - The first article of every new ticket ends with exactly one line that says who fixes it: `resolver: agent-<name>`,
-  `resolver: operator` or `resolver: unknown`. It is the only line you add to the given text. Keep `operator` when the
-  request names it. Your system prompt's line starting `Served agents:` lists the agents that exist. Keep an agent the
-  request names, unless that line exists and lacks it: then write `unknown`. When the request names no resolver, use the
-  agent on that line for the affected app, else `unknown`. Never invent an agent, and never refuse or stop a create
-  because of the resolver.
+  `resolver: operator` or `resolver: unknown`. It is the one exception to adding nothing to the given text. Keep
+  `operator` when the request names it. Your system prompt's line starting `Served agents:` lists the agents that exist.
+  Keep an agent the request names, unless that line exists and lacks it: then write `unknown`. When the request names no
+  resolver, use the agent on that line for the affected app, else `unknown`. Never invent an agent, and never refuse or
+  stop a create because of the resolver.
 - In the outcome of every create, or intended create in shadow mode, write `group <name>`, the resolver line and, when the
   customer is your own user, `customer: self`. Never print a login.
 - Add information to a ticket as an internal note. Never rewrite or remove existing content.
