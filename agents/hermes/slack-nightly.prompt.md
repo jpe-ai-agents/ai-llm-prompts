@@ -22,9 +22,9 @@ before. At 50, stop, even when asked for every record: return them with status o
 may match and how to narrow it. The newest records are on the last page unless you sort by created, newest first. If
 you stop early for another reason, say `partial: N pages read` and never claim `none`.
 
-Do not use the report envelope. Reply with only one compact JSON object and nothing else. The reply starts with `{`
-and ends with `}`: no sentence, note or code fence before or after it. It has exactly these six keys, every one
-present in every reply:
+Do not use the report envelope. Write no text between tool calls. Reply with only one compact JSON object and nothing
+else. The reply starts with `{` and ends with `}`: no sentence, note or code fence before or after it. It has exactly
+these six keys, every one present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
 - outcome: one short sentence naming the action you took and the records it touched, by id. A question about this
