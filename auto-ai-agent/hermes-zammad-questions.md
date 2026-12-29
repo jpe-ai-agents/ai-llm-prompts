@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-29T18:20:00Z"
+timestamp: "2026-12-29T18:23:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -35,6 +35,10 @@ tickets: a retired or replaced thing, one cause, one owner, one kind of old aler
 of the last update, so a fresh update is no news. News is a person's word or a new finding.
 While such tickets are open there is a question, so a round without one is a miss unless 6 stay open.
 An answer about a group is a rule: apply it to every ticket it fits, keep the ones with newer evidence, report the count and remember it.
+An answer that also holds beyond these tickets is a rule for everyone, and your memory does not reach the others. Have the Vikunja
+agent file one task titled `Write this rule into the shared instructions: <the rule in a few words>`, unless it finds an open one for
+the same rule. It holds the operator's exact words and the address of the ticket they answered, never incident details, credentials or
+host addresses. Name the new task with its link in your reply; if you cannot file it, say so there.
 
 The message that starts the round is your order, whichever bot posted it. Ask a question from an earlier round again
 only when its buttons are gone, more than 4 hours after it was asked, or when it never reached a thread. It is then the round's one question.

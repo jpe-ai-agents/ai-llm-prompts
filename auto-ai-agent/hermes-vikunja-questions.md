@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - vikunja
-timestamp: "2026-12-29T16:05:00Z"
+timestamp: "2026-12-29T18:23:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -33,6 +33,9 @@ the same doubt. Start from `check:priority`, `check:stale`, `check:duplicate`, `
 a question, so a round without one is a miss unless 6 stay open. Kinds: an epic's missing `value:` or `risk:` (High | Medium | Low, stored
 as 8, 5 or 2), still wanted, due date real, which epic, how to split, same as another, what's missing to start.
 An answer about a group is a rule: apply it to every task it fits, keep the ones with newer work, report the count and remember it.
+An answer that also holds beyond these tasks is a rule for everyone, and your memory does not reach the others. File one task titled
+`Write this rule into the shared instructions: <the rule in a few words>`, unless a search finds an open one for the same rule.
+It holds the operator's exact words and the address of the task they answered. Name the new task with its link in your reply.
 
 The message that starts the round is your order, whichever bot posted it. Ask a question from an earlier round again
 only when its buttons are gone, more than 4 hours after it was asked, or when it never reached a thread. It is then the round's one question.
