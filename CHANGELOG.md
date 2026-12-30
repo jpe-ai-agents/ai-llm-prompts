@@ -1,5 +1,68 @@
 # Changelog
 
+## [1.252.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.252.0...v1.252.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **rules:** describe the credential filter for public sandboxes ([#1139](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1139)) ([008ce18](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/008ce184fdd5bd58884f946a564fb80cb534c999))
+
+## [1.252.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.251.0...v1.252.0) (2026-12-30)
+
+
+### Features
+
+* **rules:** watch the shared board and bound delegated briefs ([#1140](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1140)) ([067006c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/067006cb19f63b19e9cdf538fc63e45506ac77e7))
+
+## [1.251.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.250.0...v1.251.0) (2026-12-29)
+
+
+### Features
+
+* **rules:** add the rules for OpenBao plugin repositories ([#1137](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1137)) ([0b75a1a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0b75a1a86a4923ced4c2d77c1e0a1d6f10e8310f))
+
+## [1.250.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.249.0...v1.250.0) (2026-12-29)
+
+
+### Features
+
+* **agents:** decide the way of working without asking ([#1134](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1134)) ([a7d27f0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a7d27f041dfe660cb5ab704b70ce4c863d13f082))
+
+## [1.249.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.248.1...v1.249.0) (2026-12-29)
+
+
+### Features
+
+* let Pepper file actionable AI findings ([#1109](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1109)) ([93f153b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/93f153b8dd31a6c6cf2079a166fe58ce70accf56))
+
+## [1.248.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.248.0...v1.248.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** ask while a task or ticket still needs a person ([#1132](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1132)) ([98e0f4d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/98e0f4d6042a2dc5d57ed36a0bfb5eb560904d8d))
+
+## [1.248.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.247.1...v1.248.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** turn a rule from a question round into a task ([#1130](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1130)) ([cb981cf](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/cb981cf98a6e7a33ea42c34206bf78fc4b9d510e))
+
+## [1.247.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.247.0...v1.247.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **hermes:** find old Zammad tickets by their creation date ([#1128](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1128)) ([3ffd59f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3ffd59f178f41e2bdf626eb2eb98a2fb401df7c1))
+
+## [1.247.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.246.0...v1.247.0) (2026-12-29)
+
+
+### Features
+
+* **hermes:** route web reading and bot requests ([#1122](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1122)) ([6f7d7bf](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6f7d7bf1a47cc9c791c9cff57008f132b0d6ed52))
+
 ## [1.246.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.245.0...v1.246.0) (2026-12-29)
 
 

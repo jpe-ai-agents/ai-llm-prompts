@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-20T19:59:26Z"
+timestamp: "2026-12-30T01:24:26Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -57,6 +57,14 @@ Every session mints one identity at start and uses it everywhere:
 Stamp it into branch names, worktree names, lock records, workspace lock
 descriptions, and PR bodies. It is how another session (or the user) finds
 out who holds what.
+
+## Shared board
+
+A shared board file is an append-only record, not an inbox to read. A message for one session goes to it directly
+(`SendMessage`), with one line on the board as the record. A session reads the lines since its start once, then arms ONE
+`Monitor` on new lines, filtered to its own name and ALL, and arms it again when it ends:
+`tail -n 0 -F <board> | grep -E --line-buffered -- '-> [^:]*(<name>|ALL)'`. No wait loop and no repeated reading of the
+tail: each read sends the whole context again.
 
 ## Claim before work (GitHub-native)
 

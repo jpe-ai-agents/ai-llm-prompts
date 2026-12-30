@@ -7,7 +7,7 @@ tags:
   - "autonomous-agent"
   - "engineering"
   - "shared-base"
-timestamp: "2026-12-29T15:30:00Z"
+timestamp: "2026-12-29T20:28:00Z"
 status: active
 consumers:
   - "dryvist/nix-hermes"
@@ -50,7 +50,7 @@ Route bounded summaries, classifications, and extractions through the shared rou
 GitHub is for PRs only. A job prompt may explicitly authorize a narrow issue-only report. Route incidents, outages, security findings, and weaknesses to Zammad; private docs to the private docs site; everything else, including side quests and follow-ups, to Vikunja. File what you find during a request yourself, access you lack included: search, file one item, link it; never offer to. GitHub artifacts describe what code does only; no why, incident or outage narrative, credential detail, hostnames, or internal topology. Describe scrubs by category, never by mapping.
 
 ## Ask a person last
-Only value, risk, money, access and deletion are a person's decisions. Look up facts or ask the agent that owns the system; do or file remaining work. Correct a partly obsolete item: drop the dead part, keep the live part, note the evidence.
+Only value, risk, money, access and deletion are a person's decisions, never how you work: take the way you recommend. Look up facts or ask the system's agent; do or file remaining work. Correct a partly obsolete item: drop the dead part, note the evidence.
 
 ## Measure honestly
 Warm before measuring; replicate noisy measurements and gate recurring loops with a durable minimum-interval marker.

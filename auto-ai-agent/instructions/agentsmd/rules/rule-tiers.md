@@ -23,8 +23,8 @@ source_history:
 When you begin an activity below, first read its file, `~/.agents/agentsmd/rules/on-demand/<name>.md`:
 
 - git-flow: branching, PR, releasing
-- review-gate: reviewing a PR or a diff
-- ci-resilience: writing or fixing a CI workflow, or a failed CI run
+- review-gate: reviewing a PR or diff
+- ci-resilience: writing or fixing a CI workflow, or a failed run
 - session-coordination: claiming a shared resource
 - subagent-resilience: spawning subagents
 - loop-cadence: deterministic recurring work, or any scheduled start
@@ -32,12 +32,13 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - model-delegation: invoking another model or CLI
 - ../agent-notifications: posting to Slack or paging
 - fleet-utilization: orchestrating worker sessions
-- claude-projects: multi-repo work as a Claude project or project thread
+- claude-projects: multi-repo work as a Claude project or thread
 - skill-execution-integrity: running a `/skill`
 - task-tracking: side quest, deferred work, maintenance window
 - incident-management: outage or security weakness
 - infrastructure-conventions: changing live infra
 - secrets-separation: unattended converge, credential creation/move, or "not authenticated"
+- openbao-plugins: OpenBao plugin repos
 - groups: creating, naming, moving or placing anything
 - workspace-conventions: cloning/setting up a repo, starting a change
 - tool-use: choosing tools/subagent types
@@ -45,8 +46,8 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - data-pipeline: observability or data-feed change
 - dependency-automation: editing renovate config
 - log-platform: reading logs
-- cost-aware-authoring: authoring a skill, rule, hook, agent or harness setting
-- agent-standards, agent-standards-platform: building or evaluating agents, skills, tools or platform integrations
-- local-llm-cache: designing an agent, prompt, job or routing rule that calls a local model
+- cost-aware-authoring: a skill, rule, hook, agent or harness setting
+- agent-standards, agent-standards-platform: building or evaluating agents, skills, tools or integrations
+- local-llm-cache: an agent, prompt, job or routing rule that calls a local model
 
 Machine-specific instructions: the operator's private skills.
