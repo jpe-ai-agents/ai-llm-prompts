@@ -43,6 +43,8 @@
 
 ## 2026-12-26
 
+* **Feature (instructions)**: The core says that every setting that keeps history keeps it forever, and what does not
+  count as history.
 * **Feature (instructions)**: `infrastructure-conventions.md` says that every cache keeps itself current by its native
   means.
 * **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six

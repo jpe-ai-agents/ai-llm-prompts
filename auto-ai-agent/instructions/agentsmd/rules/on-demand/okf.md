@@ -31,6 +31,7 @@ Canonical spec: [GoogleCloudPlatform/knowledge-catalog — okf/SPEC.md](https://
 
 - Central docs hold durable, cross-repo knowledge: architecture, conventions, and how systems fit together.
 - Keep specific incidents out of docs. Route them to the incident tracker.
+- Search before you edit, and capture new knowledge after a change.
 - Keep existing tasks, follow-ups, one-off fixes, and session records out of docs. Route them to the task tracker.
 - Keep repo-specific details in that repo's docs. Central pages link there instead of copying those details.
 - Give each fact one canonical home. Link to it; never restate it.
