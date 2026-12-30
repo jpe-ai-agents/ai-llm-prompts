@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T14:30:00Z"
+timestamp: "2026-12-30T12:50:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -82,7 +82,7 @@ caller and every template repository. Never patch one repo and leave the class a
   every converge that loads that secret domain, not only the role that wanted the path.
 - **No static short-lived credential.** An agent renews it, or it is non-expiring and bound to a network range.
   Spend budgets alert at 50%.
-- **Timeouts and rails come from measurement:** the slowest good run plus 25 percent, 15 minutes at most, recorded with
+- **Timeouts and rails come from measurement:** the slowest good run plus 25 percent, 10 minutes at most, recorded with
   its evidence. A run that hits its limit gets its slow step fixed, never a higher limit.
 - **Contract tests load the inventory with no roles,** so group variables never depend on role defaults.
 - **Every source-of-truth question has a metric.** A decommissioned thing emits a positive signal; silence is not

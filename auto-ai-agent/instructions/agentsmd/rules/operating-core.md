@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/operating-
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-26T18:00:00Z"
+timestamp: "2026-12-30T12:50:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -52,8 +52,9 @@ source_history:
 - **Guards** are always on. Fix a wrong check at its source, never disable it; meanwhile use the form it allows. A
   model-judged guard has a timeout and a rule for when its judge is down.
 - **Time limits.** A run that hits its limit has a slow or hung step: find and fix it. Never raise, remove or get around
-  a limit, or edit the test that enforces it, to get a run through. No run may take more than 15 minutes; split longer
-  work. Only the operator grants an exception, by name, in the code.
+  a limit, or edit the test that enforces it, to get a run through. No single run may take more than 10 minutes, and the
+  goal is 5: split it by function and give every part a tag, so that anyone can rebuild just what changed in 5 minutes.
+  Only a group of runs may take longer. Only the operator grants an exception, by name, in the code.
 
 ## Finishing work
 
