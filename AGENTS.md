@@ -21,7 +21,6 @@ All prompt changes MUST comply with Open Knowledge Format (OKF) 0.1.
 - Use `type: LLM Prompt` or `type: LLM Prompt Fragment` and a stable `prompt://dryvist/...` resource identifier.
 - Preserve unknown frontmatter fields. Update `timestamp` after meaningful content changes.
 - Update the affected directory `index.md` whenever a prompt is added, removed, or renamed.
-- Update root `log.md` newest-first for every meaningful catalog change.
 - Consumers must tolerate unknown OKF fields and must follow the prompt's declared rendering and frontmatter policy.
 
 ## Prompt contracts
