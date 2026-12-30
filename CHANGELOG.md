@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.255.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.254.0...v1.255.0) (2026-12-30)
+
+
+### Features
+
+* **rules:** brief delegates to reuse checks and to update requests in place ([#1147](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1147)) ([d957ea5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d957ea53e0911e9415397d0887df50120b3e1eb9))
+
 ## [1.254.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.253.0...v1.254.0) (2026-12-30)
 
 
