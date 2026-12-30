@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-29T01:00:00Z"
+timestamp: "2026-12-30T23:20:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -31,7 +31,13 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
    described in prose costs a full job.
 5. the output contract: final message one line or schema, with the evidence states below; report file only for write-capable delegates;
 6. where to stop and report instead of guessing: missing authority, an unmet prerequisite, a gate, a refusal,
-   ambiguous scope, or the named failure threshold (a second failure by default);
+   ambiguous scope, or the named failure threshold (a second failure by default). A refusal or a missing prerequisite
+   counts toward the threshold; the worker's own command mistake does not, it is corrected. Partial results are delivered.
+   A brief for a publishing job names no local path, gives the exact commands for anything unusual, and covers at most
+   about eight repositories. Whoever holds a signing key commits and pushes with `git`; only a worker without one commits
+   through `gh api`. An existing request is brought up to date with `gh pr update-branch`, a conflict with a merge commit
+   on its own branch, never by force. A sandbox coding job, always started through the delegation hook, ends with a
+   checked patch that the caller publishes;
 7. difficulty and risk in plain words, never a model name. Routing picks the cheapest tier the brief justifies, so
    a thin brief buys the weakest executor.
 
@@ -39,6 +45,8 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
 
 Small models break these without being told, so paste them, and check each one in the diff before you keep a result:
 
+- Look first for a check, helper or job that already does it, use it, and name what you found.
+- Before you call code a defect, find out why it is so: its comment, its request, its measurement.
 - Search and write only inside the given folder; start no background job and no second test run beside the first.
 - Delete no file, entry or test outside the task, and never let a check compare less than before.
 - A value that had to be set stays required: a missing one still fails and never becomes an empty text.

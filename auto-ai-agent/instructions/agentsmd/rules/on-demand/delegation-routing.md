@@ -35,9 +35,11 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
    name. Make a plain `Agent` call: the hook reads the kind of work and the repository from the brief and the
    session. Work that must push needs one tag line, `[needs: network] [task: code] [repo: owner/repository]`.
    An executor is eligible for a task when it may see the payload and offers everything the task needs: a local
-   workspace, repository egress, or the open web. A public sandbox takes a
-   brief whose full text, boilerplate included, has repository-relative paths and no auth, secret, credential,
-   token, password or key; other work goes to a local-workspace executor.
+   workspace, repository egress, or the open web. A public sandbox takes a brief whose full text, boilerplate
+   included, has repository-relative paths, holds no credential and is not about one: an API, access, private,
+   signing or deploy key, a bearer or access token, a client secret, a password, or work such as rotating or
+   minting one. A bare word such as key, token or secret does not count. Other work goes to a local-workspace
+   executor.
 3. **Dynamic ranking.** The hook ranks the eligible executors at call time from live quota, price and peak data. A
    running promotion comes first, then Codex while its use is at most one day ahead of an even weekly pace, then ZCode
    and Qwen Cloud, then our own models, then every other subscription, with Antigravity last. Local models come first

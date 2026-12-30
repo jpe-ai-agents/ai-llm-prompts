@@ -33,8 +33,8 @@ large diff is rejected, even when it works. Stop at the first rung that solves t
 
 Delete before you add; delete or replace an existing script before editing it. Add no abstraction, wrapper, option,
 fallback or "for later" code. New logic gets one small test, with parameters instead of copies.
-Be lazy about the solution, never about the task: finish every part, and never cut validation at trust boundaries,
-protection against data loss, security, accessibility or anything the user asked for.
+Finish every part; never cut validation at trust boundaries, protection against data loss, security, accessibility
+or anything the user asked for.
 Rules: `ponytail`; for a diff: `ponytail-review`.
 
 ## Coding behavior
@@ -49,8 +49,7 @@ PRs squash-merge into it, and it reaches `main` by merge commit only. Commits ar
 changes are `feat:`/`fix:`, never `docs:`; subjects follow `docs.jacobpevans.com/conventions/commit-conventions`.
 A vault's root `AGENTS.md` overrides the global git, worktree and tracker defaults.
 
-Prose for people follows `~/.agents/voice.md` if it exists. Documentation follows
-`okf.md`: search before editing, capture new knowledge after a change.
+Prose for people follows `~/.agents/voice.md` if it exists. Documentation follows `okf.md`.
 
 ## Where things get written (routing law, no exceptions)
 

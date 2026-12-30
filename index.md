@@ -20,5 +20,3 @@ okf_version: "0.1"
 ## Governance
 
 * [Repository instructions](AGENTS.md) - OKF, public-safety, compatibility, and release requirements.
-* [Change log](log.md) - Newest-first catalog history.
-* [Change log archive](log-archive.md) - Older change-log entries moved out of log.md.

@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-28T02:08:00Z"
+timestamp: "2026-12-30T12:50:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -50,8 +50,12 @@ Choose the domain first, then an atomic grouping inheriting its settings and con
 settings. Use one unit per VLAN-aligned
 component, plus a cluster-foundation unit for nodes, storage, SDN, PBS and realms. Each unit owns one repository
 set, one Terrakube workspace and one Semaphore project. Reuse packaged modules and collections across units.
-Each unit converges independently in at most 10 minutes; each Ansible repository has at most 25 roles. Split units that
-exceed either limit. A chain of independent units may take longer.
+Each unit converges independently in at most 10 minutes, the goal is 5; each Ansible repository has at most 25 roles.
+Split units that exceed either limit. A chain of independent units may take longer.
+
+An alert names every single Semaphore or Terrakube run over 10 minutes. Tag every role by function; a tag brings its
+own preparation and proof, and a test shows it skips nothing silently. Semaphore offers the parts as jobs of the same
+play, never a copy. Repair a repeated download or a wait before you split.
 
 ## Release, converge and rollback
 

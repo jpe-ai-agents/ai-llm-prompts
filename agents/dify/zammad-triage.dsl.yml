@@ -550,7 +550,7 @@ workflow:
                 10. Close a task with proof in a comment: the merged PR URL or the check's output line.
                 11. Repeating work is one repeating task.
                 12. Sort and filter only by id, title, description, done, done_at, priority, due_date, created, updated, project_id;
-                    filter also by labels, assignees. Never created_at. `order_by`: `asc` or `desc` per field.
+                    filter also by labels, assignees. Join by `&&`. Never created_at. Sort `sort_by=["id"], order_by=["asc"]`.
                 13. To move a task, set its `project_id`.
 
                 Review the supplied ticket records and propose only justified triage actions.

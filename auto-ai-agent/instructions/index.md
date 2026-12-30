@@ -28,7 +28,7 @@ layout.
 * [Agent authoring standards sources](agentsmd/rules/on-demand/agent-standards-sources.md) - Dated authoring source table.
 * [Platform integration building standards](agentsmd/rules/on-demand/agent-standards-platform.md) - Dify and LiteLLM rules f–g.
 * [Platform integration standards sources](agentsmd/rules/on-demand/agent-standards-platform-sources.md) - Dated platform source table.
-* [Brief delegates completely](agentsmd/rules/on-demand/brief-delegates.md) - What every delegate brief states.
+* [Brief delegates completely](agentsmd/rules/on-demand/brief-delegates.md) - What every delegate brief states, including stop thresholds and publishing scope.
 * [CI Resilience](agentsmd/rules/on-demand/ci-resilience.md) - Shared agent instruction file.
 * [Claude Projects](agentsmd/rules/on-demand/claude-projects.md) - Shared agent instruction file.
 * [Cost-aware authoring](agentsmd/rules/on-demand/cost-aware-authoring.md) - Shared agent instruction file.
@@ -45,9 +45,10 @@ layout.
 * [Read logs from the log platform, never from the host](agentsmd/rules/on-demand/log-platform.md) - Shared agent instruction file.
 * [Loop Cadence](agentsmd/rules/on-demand/loop-cadence.md) - Shared agent instruction file.
 * [Model delegation](agentsmd/rules/on-demand/model-delegation.md) - Shared agent instruction file.
+* [OpenBao plugins](agentsmd/rules/on-demand/openbao-plugins.md) - Shared agent instruction file.
 * [Open Knowledge Format (OKF)](agentsmd/rules/on-demand/okf.md) - Shared agent instruction file.
 * [Secrets separation](agentsmd/rules/on-demand/secrets-separation.md) - Shared agent instruction file.
-* [Session Coordination](agentsmd/rules/on-demand/session-coordination.md) - Shared agent instruction file.
+* [Session Coordination](agentsmd/rules/on-demand/session-coordination.md) - Append-only shared-board monitoring and concurrent session coordination.
 * [Skill Execution Integrity](agentsmd/rules/on-demand/skill-execution-integrity.md) - Shared agent instruction file.
 * [Subagent Resilience](agentsmd/rules/on-demand/subagent-resilience.md) - Shared agent instruction file.
 * [Task tracking](agentsmd/rules/on-demand/task-tracking.md) - Shared agent instruction file.
