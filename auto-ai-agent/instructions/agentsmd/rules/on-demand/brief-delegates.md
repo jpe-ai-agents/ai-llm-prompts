@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-30T04:00:00Z"
+timestamp: "2026-12-30T23:20:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -60,6 +60,9 @@ Small models break these without being told, so paste them, and check each one i
 State explicitly whether the delegate may edit, create files, access the network, contact internal services, install
 dependencies, commit, push, or publish. Name permitted destinations and write paths. Enforce those boundaries through
 the runtime's permissions, sandbox, and approval configuration; prose does not grant authority.
+
+A folder that a delegate can reach counts as sent to it. Look at its content first. From a private repository give a
+sparse checkout or a `git archive` export without inventory, host and group variables, or deployment documents.
 
 For Codex, select `sandbox_mode` independently from `approval_policy`. Use `read-only` for research; use
 `workspace-write` only for authorized write paths. Select `on-request` approvals for interactive work or `never`
