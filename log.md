@@ -20,6 +20,8 @@
 * **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
   access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
 
+* **Feature (hermes)**: Add scheduled Vikunja and Zammad prompts that close only proven finished items, with bounded reads, evidence comments, and reports.
+
 ## 2026-12-28
 
 * **Feature (instructions)**: Every guest and host keeps data that can grow on a dedicated disk, and nobody enlarges a
