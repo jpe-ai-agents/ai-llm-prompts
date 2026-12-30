@@ -18,6 +18,8 @@ Prompts for continuously running local agents, shared autonomous behavior, monit
 * [Hermes Surface](hermes.md) - Canonical Hermes identity, scheduled report contract,
   tools, investigation discipline, escalation routing, homelab constraints, and model
   fabric.
+* [Hermes Vikunja close done](hermes-vikunja-close-done.md) - Evidence-backed completion checks and closure of finished Vikunja tasks.
+* [Hermes Zammad close done](hermes-zammad-close-done.md) - Evidence-backed completion checks and closure of finished Zammad tickets.
 * [Hermes operator waits](hermes-operator-waits.md) - Daily list of the operator's pending approvals, answers and actions.
 * [Hermes nightly simplify](hermes-nightly-simplify.md) - Overnight cleanup of each agent's own skills, memory, notes and todos.
 * [Large-Tier Surface](large-tier.md) - Deep-reasoning and synthesis delta for a staged large-model serving tier.
