@@ -2,7 +2,13 @@
 
 ## 2026-12-29
 
-* **Feature (hermes)**: Add scheduled Vikunja and Zammad prompts that close only proven finished items, with bounded reads, evidence comments, and reports.
+* **Feature (instructions)**: OpenBao plugin repositories share rules for SDK use, plugin layout, sensitive values, state, provider calls, and release proof.
+* **Feature (agents)**: An agent takes its own recommended way of working instead of asking a person about it.
+* **Feature (agents)**: Pepper's AI news and scouting runs can create one Inbox task for each preference-matched
+  finding with a concrete next action, and record the finding only after task creation is confirmed.
+* **Feature (pepper)**: Pepper asks the web-reader agent to open a link or search the web.
+* **Fix (hermes)**: A question round searches afresh and asks while a task or ticket still needs a person's answer.
+* **Feature (hermes)**: An answer in a question round that is a rule for everyone becomes a task to write it into the shared instructions.
 * **Feature (hermes)**: Agents ask the web-reader agent to open a link or search the web.
 * **Feature (hermes)**: A request from another bot is routine work and never counts as the operator's decision.
 * **Feature (incidents)**: The Zammad round asks the question whose answer settles the most tickets, and applies it to all of them.
@@ -13,6 +19,8 @@
 * **Feature (evals)**: `zammad-clerk-hard.yaml` scores a model on hard clerk cases, so two models can be compared.
 * **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
   access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
+
+* **Feature (hermes)**: Add scheduled Vikunja and Zammad prompts that close only proven finished items, with bounded reads, evidence comments, and reports.
 
 ## 2026-12-28
 
