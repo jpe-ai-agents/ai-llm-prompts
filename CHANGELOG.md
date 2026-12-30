@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.253.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.252.1...v1.253.0) (2026-12-30)
+
+
+### Features
+
+* **hermes:** add the close-done prompts for both trackers ([#1116](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1116)) ([8ccec09](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/8ccec09a53629f363501548d92963869d3198072))
+
+
+### Bug Fixes
+
+* **pre-commit:** leave the generated changelog out of the size check ([#1143](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1143)) ([1d2052f](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1d2052fd7a0ff230002b738bf190b09ae23366d5))
+
 ## [1.252.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.252.0...v1.252.1) (2026-12-30)
 
 
