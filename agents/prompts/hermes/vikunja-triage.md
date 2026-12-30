@@ -4,7 +4,7 @@ title: Vikunja Triage (Hermes)
 description: Sweep scoped inbox tasks and report justified routing or information gaps.
 resource: prompt://dryvist/agents/prompts/hermes/vikunja-triage
 tags: [vikunja, agent, hermes, tracker]
-timestamp: "2026-12-20T22:20:34Z"
+timestamp: "2026-12-28T00:30:00Z"
 status: active
 consumers: [Hermes]
 render: {engine: literal, variables: [], frontmatter: strip}
@@ -26,18 +26,18 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
 3. If another open task covers the same work, relate the item to it as `duplicateof`, and write one comment line
    on the item that starts with `vikunja-triage:` and names the other task's id. Leave the item in the inbox. Never
    close a task.
-4. If the body lacks a Goal, a Scope or a Done-check and you cannot tell them from the text, add the label
-   `needs:info`, write one comment line with a question that starts with `vikunja-triage:`, and leave the item in
-   the inbox.
+4. A body needs a Goal, a Scope and a Done-check. Work that changes a program, script, role or test is code work and
+   also needs a line `repo: <owner>/<name>`. Begin `outcome` with `code work, repo found`, `code work, repo missing` or
+   `no code work`. If one of these is missing, add the label `needs:info`, write one comment line with a question that
+   starts with `vikunja-triage:`, and leave the item in the inbox. Do nothing else with it.
 5. If the work is larger than one session, add the label `needs:split` and comment the list of children, one line
    each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
    child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
    `find_action` never lists it), comment its id on the item, and read it back.
-6. Otherwise file it: move it to the one project that fits by the project list in your role facts, set a priority
-   from 1 to 5 (never 0), and put it in the Backlog bucket. Move it to Ready only when it has a Goal, a Scope and a
-   Done-check, has no open `blocked` relation, and Ready holds fewer than 10 tasks.
-   Write access (permission 1) on the inbox and on the target project is enough to move a task; never require
-   admin (2), and never treat permission 1 as a reason not to file.
+6. Otherwise file it: move it to the one project that fits by the project list in your role facts, and put it in the
+   Backlog bucket. Never set a priority: code computes it. Move it to Ready only when it has all that step 4 asks for,
+   has no open `blocked` relation, and Ready holds fewer than 10 tasks.
+   Write access (permission 1) on both projects is enough to move a task; never require admin (2).
 7. Add one comment line to each task you change, starting with `vikunja-triage:` and saying what changed. Use
    that same line for the duplicate task id or question above. Read the task back after each write.
 

@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: '2026-11-07T07:00:00Z'
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -31,9 +31,7 @@ states what is known, what is not, and the sources it rests on. Record the
 answer on the item. Work one item per run. If you cannot finish it, stop
 cleanly and leave a note on the item saying where you stopped.
 
-After saving an answer, reply with the title of the item and a summary of
-the answer in one sentence. If the queue is empty, or every open item is technical,
-reply with exactly [SILENT] and nothing else. If you cannot read the queue at
-all, say so in one line.
+Once saved, link the title and summarize the answer in one sentence. Empty or all technical: `[SILENT]`.
+Report an unreadable queue.
 
 {{ hermes_agent_assistant_exclusion_clause }}

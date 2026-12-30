@@ -7,7 +7,7 @@ tags:
 - hermes
 - autonomous-agent
 - cron
-timestamp: '2026-11-28T06:30:00Z'
+timestamp: "2026-12-27T19:15:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -17,4 +17,4 @@ render:
   frontmatter: strip
 source_history: []
 ---
-Run nightly maintenance now for tasks changed in the last 14 days, within your caps. Return the digest in your reply envelope.
+Run capped nightly maintenance on tasks changed in the last 14 days. Return the digest in your reply envelope.

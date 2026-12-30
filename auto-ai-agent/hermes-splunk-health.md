@@ -4,7 +4,7 @@ title: Hermes Splunk platform health
 description: Daily review of Splunk platform health and license state, retaining compact baselines and known noise between runs.
 resource: prompt://dryvist/auto-ai-agent/hermes-splunk-health
 tags: [hermes, cron, autonomous-agent, splunk]
-timestamp: 2026-12-24T17:00:00Z
+timestamp: 2026-12-28T13:58:00Z
 status: active
 consumers: [dryvist/ansible-proxmox-ai]
 render:
@@ -24,7 +24,7 @@ LOOK with two Splunk tools only: `splunk_run_saved_search` for the names under S
 
 - Admin messages: `| rest /services/messages`.
 - Health report: `| rest /services/server/health/splunkd/details`. Every feature that is not green, with its reason.
-- splunkd errors: `index=_internal sourcetype=splunkd (log_level=ERROR OR log_level=WARN) earliest=-2h | stats count by component, log_level | sort -count | head 30`. Drill into anything new, rising against its baseline, or loud.
+- splunkd errors: `index=_internal sourcetype=splunkd (log_level=ERROR OR log_level=WARN) earliest=-2h | stats count by component, log_level | sort 0 - count | head 30`. Drill into anything new, rising against its baseline, or loud.
 - Scheduler: skipped, deferred and failing searches (`index=_internal sourcetype=scheduler status!=success`).
 - Ingest: blocked queues (`index=_internal source=*metrics.log group=queue blocked=true`), parsing warnings. Indexes that went quiet or tripled come from the saved searches: name each index with both numbers, and say which source feeds it.
 - Storage and services: disk, bucket and index errors, KV store, crashes and restarts.

@@ -1,9 +1,50 @@
 # Change Log
 
+## 2026-12-29
+
+* **Feature (instructions)**: OpenBao plugin repositories share rules for SDK use, plugin layout, sensitive values, state, provider calls, and release proof.
+* **Feature (agents)**: An agent takes its own recommended way of working instead of asking a person about it.
+* **Feature (agents)**: Pepper's AI news and scouting runs can create one Inbox task for each preference-matched
+  finding with a concrete next action, and record the finding only after task creation is confirmed.
+* **Feature (pepper)**: Pepper asks the web-reader agent to open a link or search the web.
+* **Fix (hermes)**: A question round searches afresh and asks while a task or ticket still needs a person's answer.
+* **Feature (hermes)**: An answer in a question round that is a rule for everyone becomes a task to write it into the shared instructions.
+* **Feature (hermes)**: Agents ask the web-reader agent to open a link or search the web.
+* **Feature (hermes)**: A request from another bot is routine work and never counts as the operator's decision.
+* **Feature (incidents)**: The Zammad round asks the question whose answer settles the most tickets, and applies it to all of them.
+* **Feature (tracker)**: The Vikunja round asks the question whose answer settles the most tasks, and applies it to all of them.
+* **Feature (tracker)**: The first article of a new Zammad ticket names its resolver: an agent, the operator or unknown.
+  A ticket with a `resolved_when` line closes when the request holds the evidence for it,
+  or proves that its system is retired or that it duplicates an open ticket.
+* **Feature (evals)**: `zammad-clerk-hard.yaml` scores a model on hard clerk cases, so two models can be compared.
+* **Feature (hermes)**: Agents file what they find during a request themselves, ask a person only about value, risk, money,
+  access and deletion, correct a partly obsolete item instead of leaving it, and use only credentials given to them.
+
+## 2026-12-28
+
+* **Feature (instructions)**: Every guest and host keeps data that can grow on a dedicated disk, and nobody enlarges a
+  system disk.
+* **Feature (tracker)**: Vikunja agents no longer choose a task's priority. Code computes it from job size, epic and due
+  date, and the question round lowers a task by its due date or, on a person's word, the label `Won't`.
+* **Fix (tracker)**: The Vikunja round asks about what the priority is computed from (due date, epic, size, need), never
+  about the number, and a due date or scoring label changes only on an answer. Both question rounds post only the
+  questions, without the agent's working notes.
+* **Fix (tracker)**: A question round with three open questions settles answers first and then ends without a search.
+* **Fix (tracker)**: The Vikunja and Zammad rounds ask one question per message, in plain words, with numbered choices on
+  their own lines. The operator answers with a number or in their own words.
+* **Fix (splunk)**: Every Splunk search in the Hermes prompts sorts with `sort 0`, so no row is dropped before a later step.
+
+## 2026-12-27
+
+* **Feature (tracker)** The Vikunja and Zammad rounds ask up to three questions in Slack. Vikunja sweeps report
+  verified changes and stay silent when nothing changed.
+
 ## 2026-12-26
 
 * **Feature (instructions)**: The core says that every setting that keeps history keeps it forever, and what does not
   count as history.
+* **Feature (instructions)**: `infrastructure-conventions.md` says that every cache keeps itself current by its native
+  means.
 * **Feature (instructions)**: `compaction.md` tells Claude Code how to write the summary that replaces a long session: six
   sections, each fact once, and who gave each order.
 * **Feature (instructions)**: The core says how to write text for agents: only what the reader needs, each fact once, a
@@ -13,6 +54,10 @@
 
 ## 2026-12-25
 
+* **Feature (tracker)**: A task for a code change names its repository on a `repo:` line, a Done-check on that repository's
+  files and a Live-check on the real system, or says `not proven live`. The ticket clerk writes the same brief as one
+  internal note when an incident needs a code change, without any text of the ticket. The triage agent keeps a priority a
+  task already has.
 * **Fix (agents)**: `youtrack-clerk` sets an assignee only from a login that the request or a tool result gives. When a
   user does not resolve, it still sets the other fields and names Assignee as not set.
 * **Feature (instructions)**: `groups.md` names the 16 groups that everything belongs to, and says how to pick, name and

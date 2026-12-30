@@ -13,6 +13,7 @@
   subsystem health, correction cards.
 * [Hermes secrets policy audit](../hermes-secrets-policy-audit.md) - Issue-only scan for credential and private-topology leaks, never a pull request.
 * [Hermes zammad review](../hermes-zammad-review.md) - Bounded open-incident lifecycle sweep across all Zammad queues.
+* [Hermes Zammad questions](../hermes-zammad-questions.md) - Ask for ticket decisions in a Slack thread.
 * [Hermes Zammad ops hourly](../hermes-zammad-ops-hourly.md) - Hourly dedupe of new incidents; links or merges only with stated evidence.
 * [Hermes Zammad ops morning](../hermes-zammad-ops-morning.md) - Morning summary of open incidents by priority and age, oldest first.
 * [Hermes Zammad ops midday](../hermes-zammad-ops-midday.md) - Midday nudge on incidents open with no update for 48 hours.
@@ -34,6 +35,8 @@
 * [Hermes model routing review](../hermes-model-routing-review.md) - Read-only review of tracked public model routing resources.
 * [Hermes github route](../hermes-github-route.md) - Pull request review request populated from a webhook event.
 * [Hermes repo crawl](../hermes-repo-crawl.md) - Triage of new repository crawl findings with scoped pull request updates.
+* [Hermes Vikunja questions](../hermes-vikunja-questions.md) - Ask for task decisions in a Slack thread.
+* [Hermes tracker activity](../hermes-tracker-activity.md) - Hourly read-only post of what changed in the task or ticket app.
 * [Hermes Vikunja triage sweep](../hermes-vikunja-triage-sweep.md) - Fixed prompt for the scheduled inbox sweep.
 * [Hermes Vikunja nightly maintenance](../hermes-vikunja-nightly-maintenance.md) - Fixed prompt for the scheduled nightly maintenance run.
 * [Hermes Vikunja windows sweep](../hermes-vikunja-windows-sweep.md) - Fixed prompt for the scheduled maintenance-window sweep.
