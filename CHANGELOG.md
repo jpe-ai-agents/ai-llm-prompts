@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.252.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.252.0...v1.252.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **rules:** describe the credential filter for public sandboxes ([#1139](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1139)) ([008ce18](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/008ce184fdd5bd58884f946a564fb80cb534c999))
+
 ## [1.252.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.251.0...v1.252.0) (2026-12-30)
 
 
