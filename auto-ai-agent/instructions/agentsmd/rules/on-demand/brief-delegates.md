@@ -36,7 +36,8 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
    A brief for a publishing job names no local path, gives the exact commands for anything unusual, and covers at most
    about eight repositories. Whoever holds a signing key commits and pushes with `git`; only a worker without one commits
    through `gh api`. An existing request is brought up to date with `gh pr update-branch`, a conflict with a merge commit
-   on its own branch, never by force;
+   on its own branch, never by force. A sandbox coding job, always started through the delegation hook, ends with a
+   checked patch that the caller publishes;
 7. difficulty and risk in plain words, never a model name. Routing picks the cheapest tier the brief justifies, so
    a thin brief buys the weakest executor.
 
