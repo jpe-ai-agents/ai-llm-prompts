@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.254.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.253.0...v1.254.0) (2026-12-30)
+
+
+### Features
+
+* **instructions:** keep history forever by default ([#1075](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1075)) ([b0bd687](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b0bd687fa55d663f0b3914076aa78c1b347d7e7d))
+
 ## [1.253.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.252.1...v1.253.0) (2026-12-30)
 
 
