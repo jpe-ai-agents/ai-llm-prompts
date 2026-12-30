@@ -34,7 +34,8 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
    ambiguous scope, or the named failure threshold (a second failure by default). A refusal or a missing prerequisite
    counts toward the threshold; the worker's own command mistake does not, it is corrected. Partial results are delivered.
    A brief for a publishing job names no local path, gives the exact commands for anything unusual, and covers at most
-   about eight repositories;
+   about eight repositories. Whoever holds a signing key commits and pushes with `git`; only a worker without one commits
+   through `gh api`;
 7. difficulty and risk in plain words, never a model name. Routing picks the cheapest tier the brief justifies, so
    a thin brief buys the weakest executor.
 
