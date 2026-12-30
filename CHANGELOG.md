@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.257.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.256.0...v1.257.0) (2026-12-30)
+
+
+### Features
+
+* **delegation:** count a reachable folder as sent to the delegate ([#1107](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1107)) ([b003204](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/b0032048a1fc6ad7973bdd9f03a61ea3103f4286))
+* **hermes:** turn the tracker questions into working rounds ([#1151](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1151)) ([dc93f01](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/dc93f01e1cd1debfc01dfd4478551407bd36c646))
+
 ## [1.256.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.255.0...v1.256.0) (2026-12-30)
 
 
