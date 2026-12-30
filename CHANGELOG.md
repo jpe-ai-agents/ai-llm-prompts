@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.256.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.255.0...v1.256.0) (2026-12-30)
+
+
+### Features
+
+* **rules:** a single run takes 10 minutes at most, the goal is 5 ([#1149](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1149)) ([ddd2407](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ddd24076ceef514ddd242eb01311ae32dc4ab3c0))
+
 ## [1.255.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.254.0...v1.255.0) (2026-12-30)
 
 
