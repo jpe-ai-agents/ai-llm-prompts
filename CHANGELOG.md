@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.252.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.251.0...v1.252.0) (2026-12-30)
+
+
+### Features
+
+* **rules:** watch the shared board and bound delegated briefs ([#1140](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1140)) ([067006c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/067006cb19f63b19e9cdf538fc63e45506ac77e7))
+
 ## [1.251.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.250.0...v1.251.0) (2026-12-29)
 
 
