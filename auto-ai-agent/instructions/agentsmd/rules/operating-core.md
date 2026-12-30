@@ -51,10 +51,9 @@ source_history:
   can't be made compatible, stop and ask the operator.
 - **Guards** are always on. Fix a wrong check at its source, never disable it; meanwhile use the form it allows. A
   model-judged guard has a timeout and a rule for when its judge is down.
-- **Time limits.** A run that hits its limit has a slow or hung step: find and fix it. Never raise, remove or get around
-  a limit, or edit the test that enforces it, to get a run through. No single run may take more than 10 minutes, and the
-  goal is 5: split it by function and give every part a tag, so that anyone can rebuild just what changed in 5 minutes.
-  Only a group of runs may take longer. Only the operator grants an exception, by name, in the code.
+- **Time limits.** A run at its limit has a slow or hung step: find and fix it. Never raise, remove or dodge a limit, or
+  edit the test that enforces it, to pass a run. No single run may exceed 10 minutes, goal 5: split by function,
+  tag each part. Only the operator grants an exception, by name, in the code.
 
 ## Finishing work
 
