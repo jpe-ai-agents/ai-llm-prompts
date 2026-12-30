@@ -31,10 +31,10 @@ parent owns that outcome. A vague brief is the parent's failure, never the deleg
    described in prose costs a full job.
 5. the output contract: final message one line or schema, with the evidence states below; report file only for write-capable delegates;
 6. where to stop and report instead of guessing: missing authority, an unmet prerequisite, a gate, a refusal,
-   ambiguous scope, or the named failure threshold (a second failure by default); A refusal or a missing prerequisite
+   ambiguous scope, or the named failure threshold (a second failure by default). A refusal or a missing prerequisite
    counts toward the threshold; the worker's own command mistake does not, it is corrected. Partial results are delivered.
    A brief for a publishing job names no local path, gives the exact commands for anything unusual, and covers at most
-   about eight repositories.
+   about eight repositories;
 7. difficulty and risk in plain words, never a model name. Routing picks the cheapest tier the brief justifies, so
    a thin brief buys the weakest executor.
 
