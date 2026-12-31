@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.260.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.260.0...v1.260.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **hermes:** give the midday ticket job a small fixed batch ([#1161](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1161)) ([07ec1e6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/07ec1e61c4c364775b0c276a66e70ab69093d89d))
+
 ## [1.260.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.259.0...v1.260.0) (2026-12-31)
 
 
