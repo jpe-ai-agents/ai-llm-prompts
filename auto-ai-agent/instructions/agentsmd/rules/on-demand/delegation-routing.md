@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:06:31Z"
+timestamp: "2026-12-31T14:18:47Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -55,9 +55,10 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
      major.0.0). **Codex workers: latest Luna at `xhigh`, resolved the same way**, using suffix `-luna`.
      Pass model/effort explicitly; no `config.toml`, hardcoded slug or family fallback. Stop on failed discovery
      or no match. The delegation ladder selects executors; these contracts bind Codex roles.
-   - **Antigravity runs the Helium tier or, as the second choice, Sonnet; the model IDs come from the model registry, never from a brief.**
-     `agy` never uses Hydrogen; routing is automatic. When its Gemini pool is used up, it runs the Sonnet model
-     from the registry, never another Claude model and never for a review of work by a Claude session.
+   - **Antigravity runs the Helium tier, with the model ID from the model registry, or, as the second choice, the
+     latest Sonnet, which the launcher finds itself. A brief names neither.** `agy` never uses Hydrogen; routing is
+     automatic. When its Gemini pool is used up, it runs that Sonnet, never another Claude model and never for a
+     review of work by a Claude session.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;
      Codex; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
      repositories; their output is a ready PR that is leak-scanned before merge and never auto-merged.

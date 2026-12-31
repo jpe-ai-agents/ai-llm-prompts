@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:06:31Z"
+timestamp: "2026-12-31T14:18:47Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -46,9 +46,9 @@ with finite stdin, or as a positional argument with stdin closed (`</dev/null`);
 non-zero exit or empty final message as failure and surface it.
 
 Antigravity (`agy`) is eligible wherever Codex is, ranked below Codex and all other subscriptions. Antigravity
-runs the Helium tier first; when its Gemini pool is used up, it runs the registry's Sonnet model, never another
-Claude model and never for a review of work by a Claude session. Hydrogen is never used by `agy`; the launcher
-supplies the model from the registry, and routing is automatic:
+runs the Helium tier first; when its Gemini pool is used up, it runs the latest Sonnet, never another Claude model and
+never for a review of work by a Claude session. Hydrogen is never used by `agy`. The launcher takes the Helium model
+from the registry and finds the latest Sonnet itself, and routing is automatic:
 `agy --mode <plan|accept-edits> --sandbox --output-format text --print=<prompt>`
 (plus `--add-dir <dir>` for workspace access). Close stdin (`</dev/null`) when
 invoking `agy` from a non-interactive shell, and treat a non-zero exit or empty stdout as failure.

@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:06:31Z"
+timestamp: "2026-12-31T14:18:47Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -40,8 +40,6 @@ Rules: `ponytail`; for a diff: `ponytail-review`.
 ## Coding behavior
 
 The most immediately valuable work comes first, at a steady pace; always best practice, never a shortcut.
-Proceed on evidence and reasonable assumptions; surface tradeoffs that change the action.
-Make surgical fixes in the existing style and define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
 Git: never edit on the default branch; start a worktree with `git town hack`. Where `develop` is the default branch,
@@ -92,8 +90,10 @@ The lead orchestrates, decides, reviews and merges. Use a plain `Agent` call; th
 For push work or refused hooks, see `delegation-routing.md`; follow `brief-delegates.md`.
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude on
-  our Claude subscription. Sonnet inside `agy` is allowed: it uses that tool's own pool.
-- Never name an executor or a model in a brief, and never hardcode a model id.
+  our Claude subscription. The latest Sonnet inside `agy`, which the launcher finds itself, is allowed: it uses that
+  tool's own pool.
+- Never name an executor or a model in a brief. Never hardcode a model id or any other version: resolve the latest at
+  run time, or pin it only where Renovate updates it.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
   trusted with it. Public-sandbox work: leak scan, never auto-merged. Open-web research only in the untrusted
   container.
