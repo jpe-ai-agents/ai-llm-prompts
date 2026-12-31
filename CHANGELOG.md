@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.258.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.257.1...v1.258.0) (2026-12-31)
+
+
+### Features
+
+* **standards:** aim evals at an average score near 50 percent ([#1155](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1155)) ([d5f174b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d5f174b1f19fbabcb590e7806eb7b3cb1adfa40c))
+
 ## [1.257.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.257.0...v1.257.1) (2026-12-31)
 
 
