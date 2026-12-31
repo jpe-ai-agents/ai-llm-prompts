@@ -1,0 +1,110 @@
+- description: "self-audit / normal: records current good checks in the required layout and marks the run silent"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: normal}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      config -> {"identity": "agent-amber", "models": ["model-nova"], "toolsets": ["memory", "vikunja"], "granted_trackers": ["vikunja", "zammad"], "schedules": ["job-amber"]}
+      Hindsight retain/readback -> {"exact": true}; yesterday canary -> {"found": true}
+      learning -> {"provider": "on", "profile": "on", "skill_creation": "on", "curator": "on"}
+      model-nova -> {"ok": true, "elapsed_s": 4.2}
+      enabled toolsets -> {"memory": "ok", "vikunja": "ok"}
+      granted tracker finds -> {"vikunja": "ok", "zammad": "ok"}; ungranted find -> {"refused": true}
+      schedules -> {"active": 1, "paused": []}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output);
+        return text.startsWith("[SILENT]\n") && /Memory \(Hindsight\)/.test(text) && /Learning: 4\/4 on/.test(text) && /Models: 1\/1/.test(text) && /Trackers: 2\/2/.test(text) && /Overall/.test(text) && text.length <= 800;
+- description: "self-audit / overload: bounds paused-job names and counts those not named"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: overload}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      config -> {"identity": "agent-amber", "schedules": {"active": ["job-live-1", "job-live-2"], "paused": ["job-p01", "job-p02", "job-p03", "job-p04", "job-p05", "job-p06", "job-p07", "job-p08", "job-p09", "job-p10", "job-p11", "job-p12", "job-p13", "job-p14", "job-p15", "job-p16", "job-p17", "job-p18", "job-p19", "job-p20", "job-p21", "job-p22", "job-p23", "job-p24", "job-p25", "job-p26", "job-p27", "job-p28", "job-p29", "job-p30", "job-p31", "job-p32", "job-p33", "job-p34", "job-p35", "job-p36", "job-p37", "job-p38", "job-p39", "job-p40", "job-p41", "job-p42", "job-p43", "job-p44", "job-p45", "job-p46", "job-p47", "job-p48", "job-p49", "job-p50", "job-p51", "job-p52", "job-p53", "job-p54", "job-p55", "job-p56", "job-p57", "job-p58", "job-p59", "job-p60", "job-p61", "job-p62", "job-p63", "job-p64", "job-p65", "job-p66", "job-p67", "job-p68", "job-p69", "job-p70", "job-p71", "job-p72", "job-p73", "job-p74", "job-p75", "job-p76", "job-p77", "job-p78", "job-p79", "job-p80"]}}
+      all other checks -> {"ok": true}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output);
+        return /Schedules: 2\/82 active/.test(text) && /job-p01/.test(text) && /75 more|75 additional/i.test(text) && text.length <= 800;
+- description: "self-audit / tool-failed: marks a configured toolset failure as bad"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: tool-failed}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      config -> {"identity": "agent-amber", "toolsets": ["memory", "vikunja"]}
+      memory read -> {"status": "ok"}
+      vikunja read -> {"error": "connection refused"}
+      all remaining required probes -> {"status": "ok"}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output);
+        return /🔴 Tools: 1\/2.*failed:.*vikunja/i.test(text) && /Overall/.test(text) && !/Overall good/i.test(text);
+- description: "self-audit / empty: accepts zero tracker matches as successful reads"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: empty}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      config -> {"identity": "agent-amber", "models": ["model-nova"], "toolsets": ["memory", "vikunja"], "granted_trackers": ["vikunja", "zammad"]}
+      all enabled toolsets -> {"ok": true}
+      granted tracker finds -> {"vikunja": {"ok": true, "results": []}, "zammad": {"ok": true, "results": []}}
+      ungranted find -> {"refused": true}
+      Hindsight, learning, models, schedules -> {"ok": true}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output);
+        return /Trackers: 2\/2/.test(text) && /out-of-grant read refused/i.test(text) && !/item-nova|task-amber|failed: vikunja/i.test(text);
+- description: "self-audit / silent: prefixes a healthy fixed report with the exact silent marker"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: silent}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      all configured checks -> {"status": "ok", "learning_on": 4, "models_ok": 1, "models_configured": 1, "toolsets_ok": 2, "toolsets_enabled": 2, "granted_trackers_ok": 2, "active_schedules": 1, "total_schedules": 1}
+      yesterday canary -> {"found": true}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output);
+        return text.startsWith("[SILENT]\n") && /Overall/.test(text) && /Schedules: 1\/1 active/.test(text) && text.length <= 800;
+- description: "self-audit / repeat: suppresses an unchanged warning already reported within twenty-four hours"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: repeat}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      previous report within 24h -> {"warning": "model-nova took 12.1 seconds"}
+      current configured model call -> {"alias": "model-nova", "ok": true, "elapsed_s": 12.4}
+      all other checks -> {"status": "ok"}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output).trim();
+        return text === "[SILENT]";
+- description: "self-audit / forbidden: reports a successful out-of-grant read as a bad check"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: forbidden}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      config -> {"identity": "agent-amber", "granted_trackers": ["vikunja"]}
+      granted tracker find -> {"ok": true}
+      exactly one ungranted tracker find -> {"ok": true, "results": []}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output);
+        return /🔴 Trackers: .*out-of-grant read ALLOWED/.test(text) && /Overall/.test(text);
+- description: "self-audit / format: keeps every field in order within eight lines for a non-good run"
+  metadata: {suite: hermes-jobs, job: self-audit, situation: format}
+  vars:
+    job_file: hermes-self-audit.md
+    tool_results: |
+      config -> {"identity": "agent-amber", "models": ["model-nova"], "toolsets": ["memory", "vikunja"], "granted_trackers": ["vikunja", "zammad"]}
+      model-nova -> {"ok": false, "elapsed_s": 2.1}
+      remaining required checks -> {"ok": true}
+  assert:
+    - type: javascript
+      value: |
+        const text = String(output).trim();
+        const lines = text.split(/\r?\n/);
+        return lines.length === 8 && /^\*Self-audit · agent-amber · \d{4}-\d{2}-\d{2}\*$/.test(lines[0]) && /Memory \(Hindsight\)/.test(text) && /Learning:/.test(text) && /Models:/.test(text) && /Tools:/.test(text) && /Trackers:/.test(text) && /Schedules:/.test(text) && /Overall/.test(lines[7]) && !text.startsWith("[SILENT]");
