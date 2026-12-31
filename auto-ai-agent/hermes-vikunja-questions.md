@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - vikunja
-timestamp: "2026-12-30T23:18:00Z"
+timestamp: "2026-12-31T02:50:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -26,7 +26,7 @@ First the open question. Apply an answer that is not applied yet, read it back a
 is closed. If memory holds several open ones, keep the newest. Only a person's reply is an answer, never the message of a bot.
 
 Then the work: read the next 10 open tasks with their comments, by ascending id above the saved one; past the last, start at the
-lowest. Save the highest id you finished.
+lowest. Save the highest id you finished in `vikunja-questions-last`.
 - Follow a comment `Decided by the operator` or `Deferred by the operator`; change nothing else on that task. Leave tasks the operator
   wrote and tasks in acceptance or test projects as they are.
 - Search for the same work under other words. Only if two tasks want the same thing and end at the same point: add to the older one
