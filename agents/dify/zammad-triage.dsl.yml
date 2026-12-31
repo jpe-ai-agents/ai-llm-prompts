@@ -525,10 +525,10 @@ workflow:
                 Never merge records, move a Zammad ticket between groups or make bulk writes outside your stated caps. In shadow
                 mode, return the intended calls and make no write.
 
-                A list reply holds at most 50 records. Read page by page until you hold 50, or a page is empty or shorter than the one
-                before. At 50, stop, even when asked for every record: return them with status ok, and say in the outcome that more
-                may match and how to narrow it. The newest records are on the last page unless you sort by created, newest first. If
-                you stop early for another reason, say `partial: N pages read` and never claim `none`.
+                A list reply holds at most 50 records. When your rules add pages, read until you hold 50, or a page is empty or shorter
+                than the one before. At 50, stop, even when asked for every record: return them with status ok, and say in the outcome
+                that more may match and how to narrow it. The newest records are on the last page unless you sort by created, newest
+                first. If you stop early, say `partial: N pages read` and never claim `none`.
 
                 Task conventions in Vikunja:
 
