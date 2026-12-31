@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.262.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.261.0...v1.262.0) (2026-12-31)
+
+
+### Features
+
+* **evals:** name the situations every agent suite must cover ([#1166](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1166)) ([94f7d0a](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/94f7d0af5165ce7fd5b95b17bef7597b07eaf932))
+* **evals:** prove parallel State changes through the YouTrack clerk ([#1168](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1168)) ([d343304](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/d34330410a1c023a8a1706fa9efc884896d5b085))
+
 ## [1.261.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.260.1...v1.261.0) (2026-12-31)
 
 
