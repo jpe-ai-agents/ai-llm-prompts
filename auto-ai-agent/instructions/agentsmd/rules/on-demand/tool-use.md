@@ -41,7 +41,7 @@ source_history:
 | JSON manipulation | `jq` via Bash | Python script |
 | API calls | `curl` / `gh api` | Python/curl script |
 | Multi-file git ops | Parallel Bash tool calls | Loop script |
-| Workspace sweep / abandoned branches | `/refresh-repo --sweep` | Free-form sweep scripts |
+| Workspace sweep / abandoned branches | `/prune-branches` | Free-form sweep scripts |
 | Close PR + cleanup local state | `/wrap-up purge-pr <PR_NUMBER>` | `gh pr close` alone |
 | Infrastructure config | Ansible modules, OpenTofu resources | Configuration script |
 | Infrastructure validation | `tofu validate`, `ansible-lint`, saved plans and native previews | Validation script |

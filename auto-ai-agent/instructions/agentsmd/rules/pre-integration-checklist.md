@@ -41,11 +41,8 @@ Complete every item before merging a new inference backend (MLX (vllm-mlx), vLLM
 
 ## Port Allocation
 
-- [ ] Check the existing port table in CLAUDE.md before choosing a port
 - [ ] Verify the chosen port is not used by another service (`lsof -i :<port>`)
-- [ ] Document the new port in the CLAUDE.md port table and Model Routing Rules
 - [ ] If the backend exposes multiple endpoints (health, metrics, API), document all of them
-- [ ] Update PAL MCP configuration to reference the correct port
 
 ## CLI Flag Stability
 

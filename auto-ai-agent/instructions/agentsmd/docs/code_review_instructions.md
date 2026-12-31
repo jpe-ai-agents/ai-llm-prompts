@@ -23,69 +23,16 @@ Standardized code review guidelines for AI-assisted development across Gemini Co
 
 ## Review Framework
 
-First, read and apply the review-gate rule (`auto-ai-agent/instructions/agentsmd/rules/on-demand/review-gate.md` from the repository root); then evaluate the change across five core dimensions using this framework.
-
-### 1. Correctness
-
-**Focus**: Logic, API usage, edge cases, and runtime behavior.
-
-- Verify logic correctness and absence of off-by-one errors
-- Check API method signatures and parameter types match documentation
-- Identify unhandled edge cases and boundary conditions
-- Validate type safety and null/undefined handling
-- Confirm error propagation and exception handling
-
-**Examples**: Missing null checks, incorrect loop conditions, type mismatches, unhandled error cases.
-
-### 2. Security
-
-**Focus**: Vulnerabilities, secrets management, and access control.
-
-- **Secrets**: No hardcoded credentials, API keys, or sensitive data in code
-- **Input Validation**: All external input sanitized and validated
-- **Output Encoding**: Prevent injection attacks (SQL, XSS, command injection)
-- **Access Control**: Proper authentication and authorization checks
-- **Dependencies**: Vulnerable packages and outdated library versions
-
-**Examples**: Hardcoded API keys, unsanitized SQL queries, missing authentication checks, vulnerable dependencies.
-
-### 3. Performance & Efficiency
-
-**Focus**: Algorithmic complexity, memory usage, and resource optimization.
-
-- Evaluate algorithmic complexity (O(n²) loops, N+1 queries)
-- Identify memory leaks and unnecessary object allocations
-- Check for redundant operations and caching opportunities
-- Verify lazy loading and pagination for large datasets
-- Assess database query efficiency (joins, indexes, query optimization)
-
-**Examples**: Unoptimized loops, repeated database calls, unnecessary object creation, missing pagination.
-
-### 4. Maintainability
-
-**Focus**: Code clarity, documentation, and future readability.
-
-- **Naming**: Clear, descriptive names for variables, functions, and classes
-- **Complexity**: Functions should be focused with single responsibility
-- **Documentation**: Comments explain *why*, not *what*; docstrings for public APIs
-- **DRY Principle**: No code duplication; reusable logic extracted
-- **Test Coverage**: Adequate tests covering normal cases and edge cases
-
-**Examples**: Poor naming, overly complex functions, missing documentation, duplicated logic, inadequate test coverage.
-
-### 5. Consistency & Style
-
-**Focus**: Adherence to project standards and conventions.
-
-- Follow language-specific style guides (PEP 8 for Python, etc.)
-- Match existing code patterns and architectural conventions
-- Use consistent formatting and naming conventions
-- Adhere to project linting rules (eslint, black, flake8, etc.)
-- Maintain consistency with existing error handling patterns
-
-**Examples**: Inconsistent indentation, mismatched naming conventions, violated linting rules, style deviations.
+Apply the review-gate rule (`auto-ai-agent/instructions/agentsmd/rules/on-demand/review-gate.md`) and review
+correctness, security, performance and efficiency, maintainability, and consistency and style.
 
 ## Review Scope & Severity
+
+- Skip lockfiles, generated files, and checks already enforced by CI.
+- Cite the file and line for every finding about behavior, or the command that shows it.
+- When a finding identifies a pattern, check the rest of the change for the same case.
+- Compare the description, comments and neighboring rules with the code, and confirm that every named test exists.
+- For a guard or a parser, try incomplete output, unread arguments and other forms of the same flag.
 
 ### Required Changes (Block Merge)
 
@@ -123,15 +70,6 @@ Configure to prioritize:
 
 Set `minimumSeverity` to catch all issues, then filter in reviews.
 
-### Claude Code (`.claude/` configuration)
-
-Use the Code Reviewer sub-agent for:
-
-- Complex security analysis requiring context
-- Infrastructure and configuration reviews
-- Multi-file impact assessment
-- Architectural pattern validation
-
 ### GitHub Copilot
 
 Use inline suggestions for:
@@ -145,13 +83,11 @@ Use inline suggestions for:
 
 These rules are unique to this codebase and must be enforced during reviews:
 
-- **Frontmatter required**: All skills, agents, and rules files must have valid YAML frontmatter with `name` and `description` fields
-- **Token limits**: Files should target 500 tokens (1,000 max). Flag files that exceed this
-- **Cross-references**: Within agentsmd files, reference by name only (e.g., "the github-cli-patterns skill"). Never use markdown file links
+- **Skill frontmatter**: Skills, agents, and rules use valid YAML frontmatter with a `name` field.
 - **Portable paths**: No absolute user paths (`/Users/*`, `/home/*`, `$HOME/*`, `~/*`). Use relative paths, env vars, or PATH lookup
 - **No bash `for` loops**: They break permission matching. Use parallel commands or tool-native batch operations
 - **Naming conventions**: Skills use `noun-pattern`, agents use `noun-doer`
-- **Log format**: Use `YYYY-MM-DD HH:mm:ss [LEVEL] {message}` (see code-standards.md)
+- **Log format**: Use `YYYY-MM-DD HH:mm:ss [LEVEL] {message}`
 
 ## Review Checklist
 
@@ -172,5 +108,3 @@ Before merging any change:
 
 - `/code-quality-standards` skill (in the `code-standards` plugin) — Universal coding standards
 - `/review-standards` skill (in the `code-standards` plugin) — Coding style and conventions
-- `code-reviewer` sub-agent — shipped via plugins in
-  [JacobPEvans/claude-code-plugins](https://github.com/JacobPEvans/claude-code-plugins)

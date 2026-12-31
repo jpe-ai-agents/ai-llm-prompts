@@ -27,12 +27,12 @@ Before an activity below, read its file, `~/.agents/agentsmd/rules/on-demand/<na
 - ci-resilience: a CI workflow or a failed run
 - session-coordination: claiming a shared resource
 - subagent-resilience: spawning subagents
-- loop-cadence: recurring work, or any scheduled start
-- delegation-trust: acting after a denial, or trusting a delegate's result
+- loop-cadence: recurring or scheduled work
+- delegation-trust: after a denial, or trusting a delegate's result
 - model-delegation: invoking another model or CLI
 - ../agent-notifications: posting to Slack or paging
 - fleet-utilization: orchestrating worker sessions
-- claude-projects: multi-repo work as a Claude project or thread
+- claude-projects: multi-repo work as a Claude project
 - skill-execution-integrity: running a `/skill`
 - task-tracking: side quest, deferred work, maintenance window
 - incident-management: outage or security weakness
@@ -47,7 +47,8 @@ Before an activity below, read its file, `~/.agents/agentsmd/rules/on-demand/<na
 - dependency-automation: editing renovate config
 - log-platform: reading logs
 - cost-aware-authoring: a skill, rule, hook, agent or harness setting
-- agent-standards, agent-standards-platform: building or evaluating an agent, skill, tool or integration
+- agent-standards, agent-standards-platform: building or evaluating an agent, skill or tool
+- visual-theme: a page or picture
 - local-llm-cache: anything that calls a local model
 
 Machine-specific instructions: the operator's private skills.
