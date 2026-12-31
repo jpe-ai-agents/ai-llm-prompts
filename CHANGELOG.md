@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.257.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.257.0...v1.257.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **hermes:** name the memory key where the tracker rounds save ([#1153](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1153)) ([04bbd63](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/04bbd63fab379160f260d43deb50d7ac07ff8f69))
+
 ## [1.257.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.256.0...v1.257.0) (2026-12-30)
 
 
