@@ -16,7 +16,7 @@ source_history: []
 Always post the morning and evening home digest, even when quiet. Since the previous digest gather:
 
 1. Per job, runs, successes, failures and recoveries from `hermes cron runs`, including saved silent reports.
-2. Incidents: ask `zammad-clerk` for at most 10 tickets updated since the previous digest, with title, state and `url`. Open first.
+2. Incidents: ask `zammad-clerk` for at most 10 tickets updated since the previous digest, with title, state and `url`. List open tickets first.
 3. Completed tasks: ask `vikunja-clerk` for at most 10 tasks done since the previous digest, with title and `url`. Add PRs
    ready for the operator and finished reports from their sources.
 4. Linked approvals, questions and action rows waiting on the operator.
