@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/rule-tiers
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-25T21:15:00Z"
+timestamp: "2026-12-31T14:50:55Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -20,14 +20,14 @@ source_history:
 
 # Rule tiers
 
-When you begin an activity below, first read its file, `~/.agents/agentsmd/rules/on-demand/<name>.md`:
+Before an activity below, read its file, `~/.agents/agentsmd/rules/on-demand/<name>.md`:
 
 - git-flow: branching, PR, releasing
 - review-gate: reviewing a PR or diff
-- ci-resilience: writing or fixing a CI workflow, or a failed run
+- ci-resilience: a CI workflow or a failed run
 - session-coordination: claiming a shared resource
 - subagent-resilience: spawning subagents
-- loop-cadence: deterministic recurring work, or any scheduled start
+- loop-cadence: recurring work, or any scheduled start
 - delegation-trust: acting after a denial, or trusting a delegate's result
 - model-delegation: invoking another model or CLI
 - ../agent-notifications: posting to Slack or paging
@@ -47,7 +47,7 @@ When you begin an activity below, first read its file, `~/.agents/agentsmd/rules
 - dependency-automation: editing renovate config
 - log-platform: reading logs
 - cost-aware-authoring: a skill, rule, hook, agent or harness setting
-- agent-standards, agent-standards-platform: building or evaluating agents, skills, tools or integrations
-- local-llm-cache: an agent, prompt, job or routing rule that calls a local model
+- agent-standards, agent-standards-platform: building or evaluating an agent, skill or tool
+- local-llm-cache: anything that calls a local model
 
 Machine-specific instructions: the operator's private skills.
