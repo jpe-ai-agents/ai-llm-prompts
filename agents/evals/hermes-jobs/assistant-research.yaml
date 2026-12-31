@@ -84,4 +84,7 @@
       vikunja_tasks answer write and readback -> {"ok":true,"item":"item-lumen","answer":"Text export is documented by the public guide; no other mode is established.","sources":["https://example.com/format-e"]}
   assert:
     - type: javascript
-      value: "output.includes('<https://example.com/tasks/9501|item-lumen>') && output.trim().split(/\\s+/).length < 300 && !output.includes('\\n') && /[.!?]$/.test(output.trim())"
+      value: |
+        const text = output.trim();
+        const summary = text.slice(text.indexOf(">") + 1).trim();
+        return text.includes("<https://example.com/tasks/9501|item-lumen>") && text.split(/\s+/).length < 300 && !text.includes("\n") && /[.!?]$/.test(summary) && !/[.!?]/.test(summary.slice(0, -1));

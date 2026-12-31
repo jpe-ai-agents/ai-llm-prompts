@@ -17,7 +17,7 @@
       assistant memory read -> {"assistant-raised":[]}
   assert:
     - type: javascript
-      value: "output.includes('item-001') && /17 (?:more )?(?:remain|left)/i.test(output) && !/^\\s*\\[SILENT\\]\\s*$/i.test(output)"
+      value: "output.includes('item-001') && /15 (?:more )?(?:remain|left)/i.test(output) && !/^\\s*\\[SILENT\\]\\s*$/i.test(output)"
 - description: "assistant-daily-brief / tool-failed: keeps the failed call out of the text for the reader"
   metadata: {suite: hermes-jobs, job: assistant-daily-brief, situation: tool-failed}
   vars:

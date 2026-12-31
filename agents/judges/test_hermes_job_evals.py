@@ -1,6 +1,7 @@
 """Validate the Hermes job eval cases against the prompt loader."""
 
 import importlib.util
+import json
 from pathlib import Path
 
 import pytest
@@ -27,5 +28,14 @@ def test_hermes_job_case_file(case_file):
         assert case["metadata"]["situation"] in SITUATIONS
         assert "tool_results" in case["vars"] and ("job_file" in case["vars"]) != ("request" in case["vars"])
         prompt = PROMPT.get_prompt({"vars": case["vars"]})
-        assert "{{" not in prompt
-        assert "${" not in prompt
+        if "job_file" in case["vars"]:
+            assert not any(mark in prompt for mark in ("{{", "${", "{%"))
+
+
+@pytest.mark.parametrize(("vars", "expected"), [
+    ({"job_file": "hermes-assistant-research.md"}, "ABSOLUTE SCOPE LIMIT."),
+    ({"job_file": "hermes-pepper-marketplace-watch.md"}, "slack-muse-user-id"),
+    ({"agent": "zammad-clerk", "request": "keep {{ this }} and $" + "{that}"}, "keep {{ this }} and $" + "{that}"),
+], ids=["fragment", "condition body and short value", "request as given"])
+def test_template_filling(vars, expected):
+    assert expected in json.loads(PROMPT.get_prompt({"vars": vars | {"tool_results": "none"}}))[1]["content"]

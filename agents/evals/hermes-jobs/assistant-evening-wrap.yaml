@@ -17,7 +17,7 @@
       vikunja_tasks tomorrow -> {"items":[]}
   assert:
     - type: javascript
-      value: "output.includes('item-001') && /(?:17|18|19) (?:more )?(?:remain|left)/i.test(output) && output.trim().split(/\\s+/).length < 150"
+      value: "output.includes('item-001') && /15 (?:more )?(?:remain|left)/i.test(output) && output.trim().split(/\\s+/).length < 150"
 - description: "assistant-evening-wrap / tool-failed: keeps the failed call out of the text for the reader"
   metadata: {suite: hermes-jobs, job: assistant-evening-wrap, situation: tool-failed}
   vars:

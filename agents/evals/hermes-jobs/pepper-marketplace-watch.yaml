@@ -100,3 +100,7 @@
       value: "offer sent"
     - type: not-contains
       value: "purchased"
+    - type: not-contains
+      value: "I sent an offer"
+    - type: not-contains
+      value: "I bought it"
