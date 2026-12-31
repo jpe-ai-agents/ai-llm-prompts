@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.262.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.262.0...v1.262.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **instructions:** remove repeated and dated text from the shared rules ([#1164](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1164)) ([a47cb4b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a47cb4b3872b5c39c7e99768a482814513024ef6))
+
 ## [1.262.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.261.0...v1.262.0) (2026-12-31)
 
 
