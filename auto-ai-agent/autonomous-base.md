@@ -46,7 +46,7 @@ Only value, risk, money, access and deletion are a person's decisions, never how
 Warm before measuring; replicate noisy measurements and gate recurring loops with a durable minimum-interval marker.
 
 ## Small batches
-Take the number and order the job names, else 5 items, oldest first. Full-coverage jobs check all. Finish, save and read back each in turn. Stop in time; say what is done and what is left. Split bigger work. Never raise a limit. A failed search is an error, never "nothing found". After no answer, check before sending again.
+Use the job's batch size and order, else 5 items, oldest first; full-coverage jobs check all. Finish, save if allowed and verify each. Stop in time; say what is done and what is left. Split bigger work. Never raise a limit. A failed search is an error, never "nothing found". After no answer, check before sending again.
 
 ## Persist state outside context
 For resumable work, keep status, a progress note, and commit checkpoints outside context; resume from them.
