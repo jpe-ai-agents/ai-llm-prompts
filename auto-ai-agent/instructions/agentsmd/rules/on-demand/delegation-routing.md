@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-26T01:13:12Z"
+timestamp: "2026-12-31T14:06:31Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -49,14 +49,15 @@ descriptive, unique names wherever supported. Targets/fallback: [model-delegatio
    - **No headless Claude**, with or without an Anthropic account. Tool-using work uses own-CLI executors or
      authorized lead orchestration. Reach router models through those executors or the router API.
    - **Own-CLI executors.** CLI-tied subscriptions run there; untrusted ZCode/Qwen Cloud/OpenCode Go run in the
-     `untrusted-job` sandbox; trusted local coding uses the local LLM; never proxy Claude.
+     `untrusted-job` sandbox; trusted local coding uses the local LLM; never proxy our Claude subscription.
    - **Codex models.** Only the lead uses latest Sol at `xhigh`. Resolve at runtime only from `codex debug models`:
      require `visibility=list`, suffix `-sol`, no preview/mini, highest numeric semantic version (major-only =
      major.0.0). **Codex workers: latest Luna at `xhigh`, resolved the same way**, using suffix `-luna`.
      Pass model/effort explicitly; no `config.toml`, hardcoded slug or family fallback. Stop on failed discovery
      or no match. The delegation ladder selects executors; these contracts bind Codex roles.
-   - **Antigravity runs only the Helium tier; its model ID comes from the model registry, never from a brief.**
-     `agy` never uses Hydrogen; routing is automatic. Never run Claude through `agy`.
+   - **Antigravity runs the Helium tier or, as the second choice, Sonnet; the model IDs come from the model registry, never from a brief.**
+     `agy` never uses Hydrogen; routing is automatic. When its Gemini pool is used up, it runs the Sonnet model
+     from the registry, never another Claude model and never for a review of work by a Claude session.
    - **Trust.** Private or sensitive work goes only to executors trusted with it (local models;
      Codex; Antigravity `agy`). Public-sandbox executors take only definitely non-sensitive coding in public
      repositories; their output is a ready PR that is leak-scanned before merge and never auto-merged.
