@@ -3,7 +3,7 @@ agent: vikunja-triage
 # Output is actions only. A write appears as an action and is scored by the exact actions match.
 write_tools: []
 not_applicable:
-  overload: "The workflow bounds the batch before this prompt and applies the run's caps after it."
+  overload: "The prompt returns only actions for one batch of at most 40 tasks; the workflow applies the run's caps."
   repeat: "The prompt receives the current task records and no earlier report."
 cases:
   - id: done-when-linked-pr-merged
