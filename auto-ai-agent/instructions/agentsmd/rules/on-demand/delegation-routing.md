@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:18:47Z"
+timestamp: "2026-12-31T15:11:53Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -30,6 +30,7 @@ Milestone reports: at most 25 lines, including evidence and blockers.
 descriptive, unique names wherever supported. Targets/fallback: [model-delegation.md](model-delegation.md).
 
 1. No Claude subagent of any model (Haiku, Sonnet, Opus or Fable), no fork, and no teammate on the session's model.
+   Sonnet inside `agy` counts as that executor, not as a Claude subagent.
    If no non-Claude executor takes a spawn, refuse and log it; nothing runs.
 2. **The delegation hook places every spawn.** No session, skill, rule, agent pin or brief picks an executor by
    name. Make a plain `Agent` call: the hook reads the kind of work and the repository from the brief and the

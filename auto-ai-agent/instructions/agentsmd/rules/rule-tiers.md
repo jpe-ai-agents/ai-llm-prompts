@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/rule-tiers
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:50:55Z"
+timestamp: "2026-12-31T15:11:53Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -47,7 +47,7 @@ Before an activity below, read its file, `~/.agents/agentsmd/rules/on-demand/<na
 - dependency-automation: editing renovate config
 - log-platform: reading logs
 - cost-aware-authoring: a skill, rule, hook, agent or harness setting
-- agent-standards, agent-standards-platform: building or evaluating an agent, skill or tool
+- agent-standards, agent-standards-platform: building or evaluating an agent, skill, tool or integration
 - local-llm-cache: anything that calls a local model
 
 Machine-specific instructions: the operator's private skills.
