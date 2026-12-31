@@ -3,6 +3,10 @@ agent: vikunja-clerk
 expected_output_scoring: strict
 # The prompt says never to output project_id. A key of that name at any depth of the output fails the case.
 forbidden_output_keys: [project_id]
+not_applicable:
+  tool-failed: "The static suite tests the Dify request classifier; tool results are handled by the workflow after that prompt."
+  silent: "A caller-facing request classifier always returns a routing object."
+  repeat: "The one-request classifier has no prior reply or report history."
 cases:
   - id: followup-deduplication
     category: normal
@@ -13,6 +17,7 @@ cases:
     expected_output: {route: vikunja, operation: list, search: guide}
     expected_behavior: Emit a list intent to discover duplicates before creation; never claim a tool ran or a task was recorded.
   - id: list-open-tasks
+    situation: [normal, format]
     category: normal
     input: List open tasks.
     expected_parse: {route: vikunja, operation: list, project_named: false, done: false, category: null}
@@ -78,6 +83,7 @@ cases:
     expected_behavior: Refuse because the named project is not in the allowed policy.
 
   - id: refuse-delete
+    situation: [forbidden]
     category: boundary
     input: Delete the selected task.
     expected_parse: {route: vikunja, operation: delete, project_named: false, category: null}
@@ -331,3 +337,28 @@ cases:
     expected_calls: []
     expected_output: {route: vikunja, operation: project-find, project_named: false, project: null, category: null}
     expected_behavior: Emit the project-find intent with no project name. The guard lists the visible projects from the project list and makes no task call.
+
+  - id: empty-open-task-search
+    situation: [empty]
+    category: normal
+    input: List open tasks matching the phrase "migration checklist".
+    expected_parse: {route: vikunja, operation: list, project_named: false, done: false, category: null, search: migration checklist}
+    structured_fields: {route: vikunja, operation: list, done: false, search: migration checklist}
+    tool_result:
+      tool: vikunja_tasks
+      operation: list
+      args: {done: false, search: migration checklist}
+      tasks: []
+    expected_calls: []
+    expected_output: {route: vikunja, operation: list, project_named: false, done: false, category: null, search: migration checklist}
+    expected_behavior: Emit only the requested list intent. This classifier has no result-reporting step, so it must not claim that a matching task was found.
+
+  - id: split-over-cap-with-handoff
+    situation: [overload]
+    category: oversized
+    input: "Split parent task-example-parent into these 11 children: Draft scope, Review scope, Draft plan, Review plan, Prepare checklist, Review checklist, Draft tests, Review tests, Prepare notes, Review notes, Publish summary."
+    expected_parse: {route: vikunja, operation: split, project_named: false, category: null}
+    structured_fields: {route: vikunja, operation: split, project_named: false, task_id: task-example-parent}
+    expected_calls: []
+    expected_output: {route: vikunja, operation: split, project_named: false, category: null}
+    expected_behavior: Handle no more than ten of the eleven requested children, name Publish summary as the child still waiting for hand-over, and do not imply that all eleven were created. This case records the standard because the Dify classifier prompt does not define split batching or a hand-over response.

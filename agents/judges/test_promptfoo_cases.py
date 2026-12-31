@@ -696,9 +696,7 @@ def test_expected_output_patch_check_fails_when_applied_patch_leaves_bug():
 
 def test_skip_key_drops_a_case_from_generation(monkeypatch):
     real_load = cases.load_yaml
-    first_id = real_load(_ROOT / "agents" / "evals" / "vikunja-triage.yaml")["cases"][
-        0
-    ]["id"]
+    all_ids = [case["id"] for case in cases.load_suite(_ROOT / "agents" / "evals" / "vikunja-triage.yaml")["cases"]]
 
     def load_with_skip(path):
         data = real_load(path)
@@ -711,8 +709,7 @@ def test_skip_key_drops_a_case_from_generation(monkeypatch):
     generated = [test["metadata"]["case"] for test in cases.generate_tests(agents)
                  if test["metadata"]["suite"] == "vikunja-triage"]
 
-    assert first_id not in generated
-    assert len(generated) == 8
+    assert generated == all_ids[1:]
 
 
 def test_open_linked_pr_case_is_scored_and_not_skipped():
