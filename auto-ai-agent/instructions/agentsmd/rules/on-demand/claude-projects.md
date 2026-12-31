@@ -90,7 +90,7 @@ Cloud threads cannot reach the task tracker or the incident system. They end eac
 
 Threads are full sessions, not subagents. The delegation CLIs and `fast-subagent.sh` are local-only; a cloud
 thread reports `local-only, skipped` and continues. Set the thread model below the top tier by default.
-Set coordinator effort to high; this is a deliberate exception to the low-effort default.
+Set coordinator effort to high.
 
 Usage credits are never enabled. Launch all independent, ready threads in parallel; sequence only for real
 dependencies or same-file conflicts. Confirm thread creation works before the first fan-out; if it fails, work

@@ -31,7 +31,9 @@ source_history:
 
 ## Tasks
 
-1. Implement the smallest viable change.
-2. Run the selected verification.
-3. If verification fails, diagnose and fix when the fix is in scope.
-4. If blocked, report the concrete blocker, evidence, and next required input.
+1. For a user-visible change, write the acceptance test first from the user's side; the implementer does not edit it.
+2. Implement the smallest viable change.
+3. If a runnable app exists, run it and try the changed path before opening a pull request (`/verify` in Claude Code).
+4. Run the selected verification.
+5. If verification fails, diagnose and fix when the fix is in scope.
+6. If blocked, report the concrete blocker, evidence, and next required input.

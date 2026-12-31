@@ -24,12 +24,8 @@ source_history:
 A session waits on events, not timers, and no model runs a heartbeat or an idle sweep of other sessions: see
 `fleet-utilization.md`. The rules below are for the recurring loops that remain.
 
-Any recurring/heartbeat loop an agent builds (cron prompts, watchdog timers,
-`/loop`-style self-wakeups, retry pollers) MUST rate-limit itself with a
-minimum interval enforced by a durable marker — not by trusting the scheduler.
-During the 2026-07-10 overnight run a heartbeat re-fired rapidly and only an
-improvised marker file stopped a probe storm. The gate is now the pattern,
-not the improvisation.
+Every recurring loop, including watchdogs, self-wakeups and retry pollers, uses a durable
+marker to enforce a minimum interval. Do not trust the scheduler to enforce it.
 
 ## Rules
 
@@ -43,6 +39,11 @@ not the improvisation.
   retry; a *storming* scheduler is gated, a *failed* run is not.
 - **Pick the interval from the probed system,** not from zero: a poller may
   never fire faster than the watched state can change.
+
+## Small batches
+
+A job that calls a model takes few items per run. The wording that holds for every agent is the section "Small batches"
+of [autonomous-base.md](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/main/auto-ai-agent/autonomous-base.md).
 
 ## Start times
 

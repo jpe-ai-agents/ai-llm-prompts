@@ -16,12 +16,8 @@ layout.
 * [Guided tools](agentsmd/guided.md) - Work order for Codex and Antigravity.
 * [OpenCode and Qwen only](agentsmd/local-model.md) - Instructions for the tools that run on a local model.
 * [Code Review Instructions](agentsmd/docs/code_review_instructions.md) - Shared agent instruction file.
-* [Issue Resolver](agentsmd/docs/issue-resolver.md) - Shared agent instruction file.
 * [Permission System](agentsmd/docs/permission-system.md) - Shared agent instruction file.
-* [Remote Commit Workflow (DECOMMISSIONED)](agentsmd/docs/remote-commit-workflow.md) - Shared agent instruction file.
-* [Sandbox Environments for AI CLI Auto-Approval Workflows](agentsmd/docs/sandbox-evaluation.md) - Shared agent instruction file.
 * [Tool role map example](agentsmd/docs/tool-role-map.example.md) - Public example of products that can fill shared agent roles.
-* [Permissions moved to nix-claude-code](agentsmd/permissions/MOVED.md) - Shared agent instruction file.
 * [Claude Projects brief](agentsmd/projects-brief.md) - Shared agent instruction file.
 * [Agent Notifications](agentsmd/rules/agent-notifications.md) - Shared agent instruction file.
 * [Agent and skill building standards](agentsmd/rules/on-demand/agent-standards.md) - Source-cited rules for agents, skills, and platform integrations.
@@ -53,6 +49,7 @@ layout.
 * [Subagent Resilience](agentsmd/rules/on-demand/subagent-resilience.md) - Shared agent instruction file.
 * [Task tracking](agentsmd/rules/on-demand/task-tracking.md) - Shared agent instruction file.
 * [Tool Use](agentsmd/rules/on-demand/tool-use.md) - Shared agent instruction file.
+* [Visual theme](agentsmd/rules/on-demand/visual-theme.md) - Where the theme of personal and public pages is defined.
 * [Workspace conventions](agentsmd/rules/on-demand/workspace-conventions.md) - Shared agent instruction file.
 * [Operating core](agentsmd/rules/operating-core.md) - Shared agent instruction file.
 * [Pre-Integration Checklist for New Inference Backends](agentsmd/rules/pre-integration-checklist.md) - Shared agent instruction file.

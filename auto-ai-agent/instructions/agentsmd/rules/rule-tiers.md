@@ -24,11 +24,11 @@ Before an activity below, read its file, `~/.agents/agentsmd/rules/on-demand/<na
 
 - git-flow: branching, PR, releasing
 - review-gate: reviewing a PR or diff
-- ci-resilience: a CI workflow or a failed run
+- ci-resilience: a CI workflow or failed run
 - session-coordination: claiming a shared resource
 - subagent-resilience: spawning subagents
-- loop-cadence: recurring work, or any scheduled start
-- delegation-trust: acting after a denial, or trusting a delegate's result
+- loop-cadence: recurring or scheduled work
+- delegation-trust: after a denial, or trusting a delegate's result
 - model-delegation: invoking another model or CLI
 - ../agent-notifications: posting to Slack or paging
 - fleet-utilization: orchestrating worker sessions
@@ -43,11 +43,12 @@ Before an activity below, read its file, `~/.agents/agentsmd/rules/on-demand/<na
 - workspace-conventions: cloning/setting up a repo, starting a change
 - tool-use: choosing tools/subagent types
 - okf: OKF bundle
-- data-pipeline: observability or data-feed change
-- dependency-automation: editing renovate config
+- data-pipeline: observability or data feeds
+- dependency-automation: renovate config
 - log-platform: reading logs
 - cost-aware-authoring: a skill, rule, hook, agent or harness setting
 - agent-standards, agent-standards-platform: building or evaluating an agent, skill, tool or integration
+- visual-theme: a page or picture
 - local-llm-cache: anything that calls a local model
 
 Machine-specific instructions: the operator's private skills.

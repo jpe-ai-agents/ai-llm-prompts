@@ -33,7 +33,7 @@ harness setting. The levers, ranked by impact:
 3. **Model per task**, measured as cost per completed task, not cost per
    token. A cheap model that misreads something and needs a retry can cost
    more than the expensive model would have.
-4. **Effort level.** Effort never drops below high. Explicit runtime contracts in
+4. **Effort level.** The model settings decide it. Explicit runtime contracts in
    [AGENTS.md](../../../AGENTS.md) take precedence; the delegation ladder selects executors.
 5. **Output tokens.** A one-line or schema'd result from a worker beats a
    prose report; ask for `STATUS | ITEM | REASON` or JSON, not a memo.
