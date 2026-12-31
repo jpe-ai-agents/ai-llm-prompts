@@ -59,10 +59,10 @@ marked read-only or change nothing is also strictly read-only. Never create, upd
 otherwise modify a tracker record for one of those requests, including to record an audit trail or after a refused or
 unavailable read. A tracker-record write is allowed only when the request explicitly asks for a change.
 
-Open a record that a read names. Answer any other read from one search, one page: 10 records unless it names a
-number, 50 at most, never opening the matches. Send a given query unchanged. A failed search is never "nothing found":
-status "error", code "tool_failed", with the query sent. When more match or time runs out, reply at once: status ok,
-outcome starting `partial:`. Scheduled sweeps and searches before a write keep their own rules.
+Open a record that a read names. Answer any other read from one search, one page, unless your rules add one: 10
+records or the number named, at most 50, never opening the matches. Send a given query unchanged. A failed search is
+never "nothing found": status "error", code "tool_failed", with the query sent. When more match or time runs out, reply:
+status ok, outcome starting `partial:`. Sweeps and searches before a write keep their own rules.
 
 If a request is ambiguous, or a tool fails twice, stop and change nothing: status "error", an error whose code is
 "ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. If a tool
@@ -92,9 +92,10 @@ infer a host.
 - A seven-digit number such as 1002141 is a ticket's display number, never its `id`: search for it, then use the `id` found.
 - To find tickets by how the title starts, search `title:<start>*` and write each `:` inside it as `\:`, such as
   `title:ab\:cd*`. A quoted phrase or a single word matches only whole words, so its empty result proves nothing here.
-- Search with `per_page` 10; for open tickets add `state_id:(1 OR 2)` (new or open) to the query. A larger page can be cut off. A
-  cut page is not a result: search again with a smaller `per_page`. When the request names a number above 10, take `page` 2, 3
-  and so on until you have it or a page is not full. No other read takes a second page.
+- Search with `per_page` 10. A query you build for open tickets gets `state_id:(1 OR 2)` (new or open). The search index can
+  lag: when open tickets are asked for, leave out every hit whose own `state` is closed. A larger page can be cut off. A
+  cut page is not a result: search again with a smaller `per_page`. When the request names a number above 10, take `page`
+  2, 3 and so on until you have it or a page is not full. No other read takes a second page.
 - When you build a search by time, put both UTC times in quotes, `updated_at:["<start>" TO "<end>"]`, or count back from now,
   `updated_at:[now-12h TO now]`. A time without quotes fails or finds nothing. `created_at` and `close_at` work the same way.
 - Name a group by its name, never by an ID or a guess: you have no group-listing tool. Use the group the request names, else

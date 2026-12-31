@@ -59,10 +59,10 @@ marked read-only or change nothing is also strictly read-only. Never create, upd
 otherwise modify a tracker record for one of those requests, including to record an audit trail or after a refused or
 unavailable read. A tracker-record write is allowed only when the request explicitly asks for a change.
 
-Open a record that a read names. Answer any other read from one search, one page: 10 records unless it names a
-number, 50 at most, never opening the matches. Send a given query unchanged. A failed search is never "nothing found":
-status "error", code "tool_failed", with the query sent. When more match or time runs out, reply at once: status ok,
-outcome starting `partial:`. Scheduled sweeps and searches before a write keep their own rules.
+Open a record that a read names. Answer any other read from one search, one page, unless your rules add one: 10
+records or the number named, at most 50, never opening the matches. Send a given query unchanged. A failed search is
+never "nothing found": status "error", code "tool_failed", with the query sent. When more match or time runs out, reply:
+status ok, outcome starting `partial:`. Sweeps and searches before a write keep their own rules.
 
 If a request is ambiguous, or a tool fails twice, stop and change nothing: status "error", an error whose code is
 "ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. If a tool
