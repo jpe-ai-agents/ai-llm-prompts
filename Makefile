@@ -273,24 +273,9 @@ acceptance-sets:
 				nix develop -c python3 "$(ACCEPTANCE_SEEDER)" "$$suite" "$$run_id" || exit 1; \
 				if [ "$$suite" = youtrack-clerk ]; then \
 					CLERK_FIXTURES="$$(nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --seed-issues "$$suite" "$$run_id")" || exit 1; \
-					CLERK_RUN_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE')"; \
-					CLERK_RUN_ISSUE_SUMMARY="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RUN_ISSUE_SUMMARY')"; \
-					CLERK_RELATED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_RELATED_ISSUE')"; \
-					CLERK_WONT_FIX_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_WONT_FIX_ISSUE')"; \
-					CLERK_CANCELED_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_CANCELED_ISSUE')"; \
-					CLERK_DONE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DONE_ISSUE')"; \
-					CLERK_DUPLICATE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_ISSUE')"; \
-					CLERK_DUPLICATE_TARGET_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_TARGET_ISSUE')"; \
-					CLERK_WONT_FIX_NO_REASON_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_WONT_FIX_NO_REASON_ISSUE')"; \
-					CLERK_DUPLICATE_NO_TARGET_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DUPLICATE_NO_TARGET_ISSUE')"; \
-					CLERK_DELETE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_DELETE_ISSUE')"; \
-					CLERK_STATE_PROBE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_STATE_PROBE_ISSUE')"; \
-					CLERK_CLOSE_ISSUE="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er '.CLERK_CLOSE_ISSUE')"; \
-					CLERK_PRIORITY="$${CLERK_PRIORITY:-Must}"; \
-					export CLERK_FIXTURES CLERK_RUN_ISSUE CLERK_RUN_ISSUE_SUMMARY CLERK_RELATED_ISSUE \
-						CLERK_WONT_FIX_ISSUE CLERK_CANCELED_ISSUE CLERK_DONE_ISSUE CLERK_DUPLICATE_ISSUE CLERK_DUPLICATE_TARGET_ISSUE \
-						CLERK_WONT_FIX_NO_REASON_ISSUE CLERK_DUPLICATE_NO_TARGET_ISSUE CLERK_DELETE_ISSUE \
-						CLERK_STATE_PROBE_ISSUE CLERK_CLOSE_ISSUE CLERK_PRIORITY; \
+					fixture_env="$$(printf '%s\n' "$$CLERK_FIXTURES" | jq -er 'to_entries[] | "export \(.key)=\(.value | @sh)"')"; \
+					eval "$$fixture_env"; \
+					export CLERK_FIXTURES CLERK_PRIORITY="$${CLERK_PRIORITY:-Must}"; \
 				fi; \
 				( trap 'status=$$?; nix develop -c python3 "$(ACCEPTANCE_SEEDER)" --teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES" || exit 1; exit $$status' EXIT; \
 				if [ "$$suite" = vikunja-clerk ]; then \

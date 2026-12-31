@@ -562,18 +562,18 @@ def parallel_contexts(output, context):
 
 
 def parallel_state_changes(output, context):
-    """Pass when each requested issue got a reply within three minutes and YouTrack itself holds the new State."""
+    """Pass when each requested issue got status ok within three minutes and YouTrack itself holds the new State."""
     request = json.loads(_expand_env(_fixtures(context)["request"]))
     result = _a2a_case_output(output, "parallel-state-changes") or {}
-    replied = {row["id"] for row in result.get("issues", []) if isinstance(row.get("reply"), str)}
+    confirmed = {row["id"] for row in result.get("issues", []) if (_payload(row.get("reply")) or {}).get("status") == "ok"}
     total = result.get("total_seconds", float("inf"))
 
     def problem(issue):
         path = f"/api/issues/{quote(issue, safe='')}?{urlencode({'fields': 'customFields(name,value(name))'})}"
         fields = {field["name"]: field.get("value") for field in _issue(path)["customFields"]}
         state = (fields.get("State") or {}).get("name")
-        if issue not in replied:
-            return f"{issue}: no reply, State {state}"
+        if issue not in confirmed:
+            return f"{issue}: no ok reply, State {state}"
         return None if state == request["state"] else f"{issue}: State {state}"
 
     with ThreadPoolExecutor() as pool:
