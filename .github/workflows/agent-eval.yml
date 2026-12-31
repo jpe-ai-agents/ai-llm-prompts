@@ -45,7 +45,7 @@ jobs:
             output="$RUNNER_TEMP/base-case.json"; status=0
             run_eval base "$output" --filter-metadata "suite=$suite" --filter-metadata "case=$case" || status=$?
             [ "$status" -eq 0 ] || [ "$status" -eq 100 ] || exit "$status"
-            passed=$(jq -er --arg suite "$suite" --arg case "$case" '[.results.results[] | select(.testCase.metadata.suite == $suite and .testCase.metadata.case == $case) | .success] | if length == 1 and (.[0] | type) == "boolean" then .[0] else error("missing or duplicate base case") end' "$output")
+            passed=$(jq -r --arg suite "$suite" --arg case "$case" '[.results.results[] | select(.testCase.metadata.suite == $suite and .testCase.metadata.case == $case) | .success] | if length == 1 and (.[0] | type) == "boolean" then .[0] else error("missing or duplicate base case") end' "$output")
             if [ "$passed" = true ]; then printf '%s\t%s\n' "$suite" "$case" >> "$RUNNER_TEMP/regressions.tsv"; else echo "Shared failure: $suite / $case" >> "$GITHUB_STEP_SUMMARY"; fi
           done < "$RUNNER_TEMP/failed.tsv"
           if [ -s "$RUNNER_TEMP/regressions.tsv" ]; then
@@ -53,7 +53,7 @@ jobs:
             [ "$status" -eq 0 ] || [ "$status" -eq 100 ] || exit "$status"
             failed=0
             while IFS=$'\t' read -r suite case; do
-              passed=$(jq -er --arg suite "$suite" --arg case "$case" '[.results.results[] | select(.testCase.metadata.suite == $suite and .testCase.metadata.case == $case) | .success] | if length == 1 and (.[0] | type) == "boolean" then .[0] else error("missing or duplicate retry case") end' "$RUNNER_TEMP/retry.json")
+              passed=$(jq -r --arg suite "$suite" --arg case "$case" '[.results.results[] | select(.testCase.metadata.suite == $suite and .testCase.metadata.case == $case) | .success] | if length == 1 and (.[0] | type) == "boolean" then .[0] else error("missing or duplicate retry case") end' "$RUNNER_TEMP/retry.json")
               if [ "$passed" = false ]; then echo "Regression: $suite / $case" >> "$GITHUB_STEP_SUMMARY"; failed=1; fi
             done < "$RUNNER_TEMP/regressions.tsv"
             [ "$failed" -eq 0 ] || exit 1
