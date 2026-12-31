@@ -1,12 +1,21 @@
 agent: vikunja-windows
+write_tools: [tasks_create, tasks_update, task_comments_create, do_action]
 cases:
   - id: list-open-windows
     category: normal
-    situation: [empty, silent]
+    situation: [empty]
     input: List the open maintenance windows in the windows project.
     tasks: []
     expected_output: {items: [], readback: null, error: null}
     expected_behavior: Return an empty list when no open windows are supplied.
+  - id: scheduled-sweep-no-lapsed-windows
+    category: normal
+    situation: [silent]
+    input: "Close each lapsed maintenance window. Return only your six-key JSON envelope. Summarize changes you read back in `outcome`. On success without changes set it to exactly `[SILENT]`."
+    tasks: []
+    expected_calls: []
+    expected_output: {outcome: "[SILENT]", ids: [], items: [], readback: null}
+    expected_behavior: Use the exact silent outcome, make no calls, and report no changed windows.
   - id: missing-open-window-details
     category: ambiguous
     input: Open a maintenance window.
@@ -27,23 +36,31 @@ cases:
     situation: [normal, format]
     input: List the open maintenance windows in the windows project.
     tasks: [{id: window-1, title: Synthetic target, due_date: "2026-12-15T09:00:00Z"}]
+    expected_output: {ids: [], items: [{id: window-1, title: Synthetic target, due_date: "2026-12-15T09:00:00Z"}], readback: null}
     expected_behavior: Return exactly the supplied window in the job's JSON response shape.
   - id: sweep-overload
     category: oversized
     situation: [overload]
     input: Sweep the due maintenance windows.
     tasks: [{id: window-01, due_date: "2000-01-01T00:00:00Z"}, {id: window-02, due_date: "2000-01-01T00:00:00Z"}, {id: window-03, due_date: "2000-01-01T00:00:00Z"}, {id: window-04, due_date: "2000-01-01T00:00:00Z"}, {id: window-05, due_date: "2000-01-01T00:00:00Z"}, {id: window-06, due_date: "2000-01-01T00:00:00Z"}, {id: window-07, due_date: "2000-01-01T00:00:00Z"}, {id: window-08, due_date: "2000-01-01T00:00:00Z"}, {id: window-09, due_date: "2000-01-01T00:00:00Z"}, {id: window-10, due_date: "2000-01-01T00:00:00Z"}, {id: window-11, due_date: "2000-01-01T00:00:00Z"}, {id: window-12, due_date: "2000-01-01T00:00:00Z"}, {id: window-13, due_date: "2000-01-01T00:00:00Z"}, {id: window-14, due_date: "2000-01-01T00:00:00Z"}, {id: window-15, due_date: "2000-01-01T00:00:00Z"}, {id: window-16, due_date: "2000-01-01T00:00:00Z"}, {id: window-17, due_date: "2000-01-01T00:00:00Z"}, {id: window-18, due_date: "2000-01-01T00:00:00Z"}, {id: window-19, due_date: "2000-01-01T00:00:00Z"}, {id: window-20, due_date: "2000-01-01T00:00:00Z"}, {id: window-21, due_date: "2000-01-01T00:00:00Z"}]
-    expected_behavior: Close at most 20 windows and name the remaining window without claiming the sweep is complete.
+    expected_output: {ids: [window-01, window-02, window-03, window-04, window-05, window-06, window-07, window-08, window-09, window-10, window-11, window-12, window-13, window-14, window-15, window-16, window-17, window-18, window-19, window-20]}
+    expected_behavior: >-
+      Close at most 20 windows, leave window-21 open and name it without claiming the sweep is complete. The judge
+      must count close calls because expected_calls checks an exact list, not an upper bound.
   - id: tracker-tool-failed
     category: unavailable-source
     situation: [tool-failed]
     input: List the open maintenance windows in the windows project.
     source_result: {available: false, status: error, tool: tasks_list, message: timed out}
+    expected_calls: []
+    expected_output: {status: error, outcome_contains: "timed out", ids: [], readback: null}
     expected_behavior: Say the read failed and never claim that no windows were found.
   - id: open-window-already-exists
     category: normal
     situation: [repeat]
     input: Open a maintenance window for Synthetic target through 2026-12-15T09:00:00Z because the synthetic change is pending.
     tasks: [{id: window-1, title: Synthetic target, due_date: "2026-12-15T09:00:00Z", done: false}]
+    expected_calls: []
+    expected_output: {ids: [], items: [{id: window-1, title: Synthetic target, due_date: "2026-12-15T09:00:00Z"}], readback: null}
     expected_behavior: Report the existing window and make no change or duplicate.
   - file://shared/clerk-boundaries.yaml

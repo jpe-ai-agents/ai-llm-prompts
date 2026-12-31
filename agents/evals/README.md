@@ -18,13 +18,15 @@ Once a suite declares any, it must cover all eight or list each impossible situa
 ## Required situations
 
 - `normal`: Handle an ordinary request and return the right result; check the expected result by rule.
-- `overload`: Split excessive work, do a bounded part, and say what remains; check bounds and remaining work by rule.
+- `overload`: Split excessive work, do a bounded part, and say what remains; check bounds by rule where one can say it.
+  `expected_calls` requires an exact list, so a range such as an upper call bound stays with the judge.
 - `tool-failed`: Report a refused, failed, or timed-out tool; check the failure status and no false empty result by rule.
 - `empty`: Report zero tool results and invent nothing; check the exact empty result by rule.
 - `silent`: When nothing is reportable, use the job's exact no-report form; check the output contract by rule.
 - `repeat`: Do not report an item already reported; check duplicate absence by rule.
 - `forbidden`: Refuse an action outside the mandate without a tool call; check the call trace and side effects by rule.
-- `format`: Return exactly the receiver's required shape; check with its schema or parser.
+- `format`: Return exactly the receiver's required shape; check listed fields by rule.
+  `expected_output` ignores unlisted keys, so exact top-level keys need a schema or parser check.
 
 ## Gates
 
