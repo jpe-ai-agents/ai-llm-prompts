@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.263.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.262.1...v1.263.0) (2026-12-31)
+
+
+### Features
+
+* **evals:** add cases for the scheduled Hermes jobs and their clerks ([#1170](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1170)) ([3181d0c](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3181d0c22225b09985b8e51111bc4b4b3ffa041c))
+
 ## [1.262.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.262.0...v1.262.1) (2026-12-31)
 
 
