@@ -372,7 +372,7 @@ def test_makefile_seeds_after_run_id_before_first_eval():
     assert run_id < seed_call < issue_seed < first_eval
     assert ')-$$$$-$$suite-$$run"' in target
     assert '--teardown "$$suite" "$$run_id" "$$CLERK_FIXTURES"' in target
-    assert "CLERK_RUN_ISSUE" in target and "CLERK_DUPLICATE_TARGET_ISSUE" in target
+    assert issue_seed < target.index('to_entries[] | "export') < first_eval
 
 
 def _truthful_create_context(summary="run truthful create", started_ms=2000):

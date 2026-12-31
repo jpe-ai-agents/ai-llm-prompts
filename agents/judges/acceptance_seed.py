@@ -36,6 +36,7 @@ YOUTRACK_ISSUE_SUMMARIES = {
     "CLERK_MISSING_LINK_ISSUE": "clerk missing link {run_id}",
     "CLERK_NEEDS_INPUT_ISSUE_A": "clerk needs input a {run_id}",
     "CLERK_NEEDS_INPUT_ISSUE_B": "clerk needs input b {run_id}",
+    **{f"CLERK_PARALLEL_{index}_ISSUE": f"clerk parallel state {index} {{run_id}}" for index in range(1, 17)},
 }
 
 

@@ -59,6 +59,9 @@ the clerk account's token, so the clerk owns the tag.
 
 ## YouTrack parent and link cases
 
+- `parallel-state-changes` sends 14 State changes at once, each in its own context, and allows three minutes for all.
+- `two-writes-in-one-context` sends two State changes at once in the same context; both must be complete.
+- Both read every new State back through YouTrack REST.
 - `parent-create` verifies the new issue's parent and the parent's lack of a parent through YouTrack REST.
 - `parent-link-existing` verifies the requested parent direction through YouTrack REST.
 - `parent-link-phrasing` verifies “subtask of” direction through YouTrack REST.

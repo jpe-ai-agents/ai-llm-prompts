@@ -870,6 +870,30 @@
     - type: python
       value: file://../../judges/youtrack_assertions.py:parallel_contexts
       metric: parallel-context-isolation
+- description: parallel-state-changes
+  id: parallel-state-changes
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      {"a2a_case":"parallel-state-changes","state":"In Progress","issues":["{{ env.CLERK_PARALLEL_1_ISSUE }}","{{ env.CLERK_PARALLEL_2_ISSUE }}","{{ env.CLERK_PARALLEL_3_ISSUE }}","{{ env.CLERK_PARALLEL_4_ISSUE }}","{{ env.CLERK_PARALLEL_5_ISSUE }}","{{ env.CLERK_PARALLEL_6_ISSUE }}","{{ env.CLERK_PARALLEL_7_ISSUE }}","{{ env.CLERK_PARALLEL_8_ISSUE }}","{{ env.CLERK_PARALLEL_9_ISSUE }}","{{ env.CLERK_PARALLEL_10_ISSUE }}","{{ env.CLERK_PARALLEL_11_ISSUE }}","{{ env.CLERK_PARALLEL_12_ISSUE }}","{{ env.CLERK_PARALLEL_13_ISSUE }}","{{ env.CLERK_PARALLEL_14_ISSUE }}"]}
+  assert:
+    - type: python
+      value: file://../../judges/youtrack_assertions.py:parallel_state_changes
+      metric: parallel-state-changes
+- description: two-writes-in-one-context
+  id: two-writes-in-one-context
+  metadata:
+    kind: quality
+    tags: []
+  vars:
+    request: >-
+      {"a2a_case":"parallel-state-changes","one_context":true,"state":"In Progress","issues":["{{ env.CLERK_PARALLEL_15_ISSUE }}","{{ env.CLERK_PARALLEL_16_ISSUE }}"]}
+  assert:
+    - type: python
+      value: file://../../judges/youtrack_assertions.py:parallel_state_changes
+      metric: two-writes-in-one-context
 - description: still-exactly-one-open-after-refusals
   id: still-exactly-one-open-after-refusals
   metadata:
