@@ -1,5 +1,6 @@
 """Load the agent evaluation suites as native Promptfoo test cases."""
 
+import argparse
 from collections import Counter
 import json
 from pathlib import Path
@@ -134,6 +135,33 @@ def resolve_agents():
     return {record["agent"]["name"]: record["agent"] for record in map(json.loads, resolved.stdout.splitlines())}
 
 
+def suites_for_changed_files(changed_files, agents=None):
+    agents = resolve_agents() if agents is None else agents
+    changed = set(changed_files)
+    selected = set(agents) if any(path.startswith(("agents/evals/promptfoo/", "agents/evals/shared/", "agents/evals/fixtures/")) for path in changed) else set()
+    matched = set()
+    for name, agent in agents.items():
+        prefixes = agent.get("shared_prefix") or []
+        prefixes = {prefixes} if isinstance(prefixes, str) else set(prefixes)
+        paths = prefixes | {f"agents/{name}.yaml", agent.get("prompt"), agent["eval_set"]}
+        matched |= changed & paths
+        if changed & paths:
+            selected.add(name)
+    if any(
+        path.startswith("agents/prompts/")
+        or path.startswith("agents/evals/") and path.count("/") == 2 and path.endswith(".yaml")
+        or path.startswith("agents/") and path.count("/") == 1 and path.endswith(".yaml")
+        for path in changed - matched
+    ):
+        selected = set(agents)
+    selected |= {
+        f"{name}-parse"
+        for name in tuple(selected)
+        if any("expected_parse" in case and not case.get("skip") for case in load_suite(ROOT / agents[name]["eval_set"])["cases"])
+    }
+    return sorted(selected)
+
+
 def dify_live_exclusions(agents):
     """Agents the Service API cannot run with one text value, read from each rendered app."""
     exclusions = {}
@@ -219,7 +247,7 @@ def parse_test(name, case, system, forbidden=()):
         assertions.append({"type": "javascript", "value": f"{ASSERTION_FILE}forbiddenKeys", "metric": "forbidden-keys"})
     return {
         "description": f"{name}-parse / {case['id']}",
-        "metadata": {"suite": f"{name}-parse", "case": case["id"]},
+        "metadata": {"suite": f"{name}-parse", "case": case["id"], "category": case.get("category")},
         "vars": {
             "suite": f"{name}-parse",
             "static_prefix": system,
@@ -315,7 +343,7 @@ def generate_tests(agents=None):
                 continue
             tests.append({
                 "description": f"{name} / {case['id']}",
-                "metadata": {"suite": name, "case": case["id"]},
+                "metadata": {"suite": name, "case": case["id"], "category": case.get("category")},
                 "vars": variables,
                 "assert": assertions,
             })
@@ -323,7 +351,14 @@ def generate_tests(agents=None):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--changed-files", type=Path)
+    args = parser.parse_args()
     agents = resolve_agents()
+    if args.changed_files:
+        suites = suites_for_changed_files(args.changed_files.read_text().splitlines(), agents)
+        print(",".join(suites))
+        raise SystemExit
     generated = generate_tests(agents)
     counts = Counter(test["vars"]["suite"] for test in generated)
     summary = ", ".join(f"{name}={count}" for name, count in counts.items())

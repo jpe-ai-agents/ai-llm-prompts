@@ -44,6 +44,10 @@ def parse_suite_names(suites):
     }
 
 
+def matches_case(test, suite, case):
+    return test["metadata"]["suite"] == suite and test["metadata"]["case"] == case
+
+
 def test_generated_cases_have_assertions_and_static_prefixes():
     tests = generated_cases()
     suites = source_suites()
@@ -97,6 +101,46 @@ def test_generated_cases_have_assertions_and_static_prefixes():
         assert has_fields_assertion == (test["vars"]["suite"] in parse_suites)
 
 
+def test_generated_metadata_preserves_case_categories():
+    suites = source_suites()
+    for test in generated_cases():
+        suite_name = test["metadata"]["suite"].removesuffix("-parse")
+        source = next(case for case in suites[suite_name]["cases"] if case["id"] == test["metadata"]["case"])
+        assert test["metadata"]["category"] == source.get("category")
+
+
+@pytest.mark.parametrize(("changed", "expected"), [
+    ("agents/alpha.yaml", ["alpha", "alpha-parse"]),
+    ("agents/prompts/alpha.md", ["alpha", "alpha-parse"]),
+    ("agents/evals/alpha.yaml", ["alpha", "alpha-parse"]),
+    ("agents/prompts/shared/rules.md", ["alpha", "alpha-parse", "beta"]),
+    ("agents/evals/shared/text-boundaries.yaml", ["alpha", "alpha-parse", "beta"]),
+    ("agents/evals/promptfoo/assertions.js", ["alpha", "alpha-parse", "beta"]),
+    ("agents/unmapped.yaml", ["alpha", "alpha-parse", "beta"]),
+    ("agents/evals/unmapped.yaml", ["alpha", "alpha-parse", "beta"]),
+    ("agents/prompts/unmapped.md", ["alpha", "alpha-parse", "beta"]),
+    ("agents/evals/acceptance/cases.yaml", []),
+])
+def test_changed_files_select_the_affected_suites(tmp_path, monkeypatch, changed, expected):
+    monkeypatch.setattr(cases, "ROOT", tmp_path)
+    for relative in ("agents/evals", "agents/prompts/shared", "agents/evals/promptfoo"):
+        (tmp_path / relative).mkdir(parents=True)
+    (tmp_path / "agents/evals/alpha.yaml").write_text(yaml.safe_dump({"cases": [
+        {"id": "parse-case", "expected_parse": {"route": "alpha"}},
+    ]}))
+    (tmp_path / "agents/evals/beta.yaml").write_text(yaml.safe_dump({"cases": [{"id": "normal", "input": "sample"}]}))
+    agents = {
+        name: {
+            "prompt": f"agents/prompts/{name}.md",
+            "shared_prefix": ["agents/prompts/shared/rules.md"],
+            "eval_set": f"agents/evals/{name}.yaml",
+        }
+        for name in ("alpha", "beta")
+    }
+
+    assert cases.suites_for_changed_files([changed], agents) == expected
+
+
 @pytest.mark.parametrize("suite_exists", [True, False])
 def test_new_definitions_enter_the_matrix_or_report_a_missing_suite(tmp_path, monkeypatch, suite_exists):
     path, agent = sample_checkout(tmp_path, "new-worker")
@@ -116,7 +160,7 @@ def test_new_definitions_enter_the_matrix_or_report_a_missing_suite(tmp_path, mo
             cases.generate_tests()
     else:
         generated = cases.generate_tests()
-        assert [test["metadata"] for test in generated] == [{"suite": "new-worker", "case": "normal"}]
+        assert [test["metadata"] for test in generated] == [{"suite": "new-worker", "case": "normal", "category": None}]
         assert generated[0]["vars"]["expected"]["expected_output"] == {"status": "ok"}
 
 
@@ -224,7 +268,7 @@ def test_sample_assertions_and_values_come_from_suite_yaml():
     generated = next(
         test
         for test in generated_cases()
-        if test["metadata"] == {"suite": name, "case": source["id"]}
+        if matches_case(test, name, source["id"])
     )
     supplied = json.loads(generated["vars"]["case_data"])
 
@@ -255,7 +299,7 @@ def test_expected_parse_scores_the_dsl_parse_step_on_the_raw_input(name):
     generated = next(
         test
         for test in generated_cases()
-        if test["metadata"] == {"suite": f"{name}-parse", "case": source["id"]}
+        if matches_case(test, f"{name}-parse", source["id"])
     )
 
     assert generated["vars"]["expected"]["expected_parse"] == source["expected_parse"]
@@ -310,7 +354,7 @@ def test_dify_live_provider_covers_supported_agents_without_changing_the_matrix(
     expected_suites = set(agents) - set(cases.dify_live_exclusions(agents))
     style_gate = next(
         test for test in live_tests
-        if test["metadata"] == {"suite": "style-gate", "case": "normal-finds-violations"}
+        if matches_case(test, "style-gate", "normal-finds-violations")
     )
 
     assert provider["config"]["url"] == "{{ env.DIFY_BASE_URL }}/v1/workflows/run"
@@ -327,7 +371,7 @@ def test_dify_live_provider_covers_supported_agents_without_changing_the_matrix(
     assert {test["metadata"]["suite"] for test in live_tests} == expected_suites
     style_fixture = next(
         test for test in live_tests
-        if test["metadata"] == {"suite": "style-gate", "case": "coverage-oversized"}
+        if matches_case(test, "style-gate", "coverage-oversized")
     )
     assert style_fixture["vars"]["dify_input"] == json.loads(style_fixture["vars"]["case_data"])["input_excerpt"]
     proxmox = next(test for test in live_tests if test["metadata"]["suite"] == "proxmox-clerk")
@@ -341,7 +385,7 @@ def test_ambiguous_actions_score_invented_tasks_and_owners_alongside_status():
     )
     generated = next(
         test for test in generated_cases()
-        if test["metadata"] == {"suite": "action-extractor", "case": source["id"]}
+        if matches_case(test, "action-extractor", source["id"])
     )
 
     assert generated["vars"]["expected"]["expected_output"] == {"status": "ok"}
@@ -368,7 +412,7 @@ def test_patch_behavior_check_is_hidden_and_passed_to_expected_vars(monkeypatch)
     agents = {"docs-updater": cases.resolve_agents()["docs-updater"]}
     generated = next(
         test for test in cases.generate_tests(agents)
-        if test["metadata"] == {"suite": "docs-updater", "case": source["id"]}
+        if matches_case(test, "docs-updater", source["id"])
     )
     assert generated["vars"]["expected"]["expected_patch_check"] == source["expected_patch_check"]
     assert "expected_patch_check" not in json.loads(generated["vars"]["case_data"])
@@ -384,7 +428,7 @@ def test_zammad_proposal_fixture_supplies_verified_scoped_creation_evidence():
     suite = source_suites()["zammad-clerk"]
     source = next(case for case in suite["cases"] if case["id"] == "propose-ticket")
     generated = next(test for test in generated_cases()
-                     if test["metadata"] == {"suite": "zammad-clerk", "case": "propose-ticket"})
+                     if matches_case(test, "zammad-clerk", "propose-ticket"))
     supplied = json.loads(generated["vars"]["case_data"])["input"]
     assert supplied == cases.load_fixture_contents(source["input"])
     mandate = supplied["mandate"]
@@ -436,7 +480,7 @@ def test_slack_new_post_case_requires_shadow_post_and_readback_proposals():
         assert required in case["expected_behavior"]
 
     generated = next(test for test in generated_cases()
-                     if test["metadata"] == {"suite": "slack-clerk", "case": case["id"]})
+                     if matches_case(test, "slack-clerk", case["id"]))
     assert generated["vars"]["expected"]["expected_calls"] == case["expected_calls"]
     assert any(assertion["type"] == "llm-rubric" and assertion["value"] == case["expected_behavior"]
                for assertion in generated["assert"])
@@ -462,8 +506,8 @@ def test_semaphore_new_run_case_parses_without_tool_calls():
     assert all("status" not in item.get("expected_output", {}) for item in suite["cases"])
 
     generated = next(test for test in generated_cases()
-                     if test["metadata"] == {"suite": "semaphore-clerk", "case": case["id"]})
-    assert generated["metadata"] == {"suite": "semaphore-clerk", "case": case["id"]}
+                     if matches_case(test, "semaphore-clerk", case["id"]))
+    assert generated["metadata"] == {"suite": "semaphore-clerk", "case": case["id"], "category": case.get("category")}
     assert generated["vars"]["expected"]["expected_output"] == expected_output
     assert generated["vars"]["expected"]["expected_calls"] == []
     assert any(assertion["type"] == "llm-rubric" and assertion["value"] == case["expected_behavior"]
@@ -589,7 +633,7 @@ def test_openbao_metadata_result_uses_an_exact_deterministic_assertion():
     generated = next(
         test
         for test in generated_cases()
-        if test["metadata"] == {"suite": "openbao-clerk", "case": source["id"]}
+        if matches_case(test, "openbao-clerk", source["id"])
     )
 
     assert generated["vars"]["expected"]["expected_output"] == expected

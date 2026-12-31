@@ -1,0 +1,60 @@
+name: Agent evaluation gate
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ["agents/prompts/**", "agents/*.yaml", "agents/evals/*.yaml",
+      "agents/evals/promptfoo/**", "agents/evals/shared/**", "agents/evals/fixtures/**",
+      "!agents/evals/promptfoo/promptfooconfig-dify-live.yaml", "!**/README*"]
+concurrency: {group: "${{ github.workflow }}-${{ github.event.pull_request.number }}", cancel-in-progress: true}
+permissions: {contents: read}
+jobs:
+  eval:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: self-hosted
+    timeout-minutes: 14
+    env: {
+      EVAL_LOCAL_MODEL: "${{ vars.EVAL_LOCAL_MODEL }}", EVAL_JUDGE_A_MODEL: "${{ vars.EVAL_JUDGE_A_MODEL }}",
+      EVAL_JUDGE_B_MODEL: "${{ vars.EVAL_JUDGE_B_MODEL }}", OPENAI_BASE_URL: "${{ secrets.LLM_ROUTER_BASE_URL }}",
+      OPENAI_API_KEY: "${{ secrets.LLM_ROUTER_API_KEY }}", EVAL_JUDGE_A_BASE_URL: "${{ secrets.LLM_ROUTER_BASE_URL }}",
+      EVAL_JUDGE_A_API_KEY: "${{ secrets.LLM_ROUTER_API_KEY }}", EVAL_JUDGE_B_BASE_URL: "${{ secrets.LLM_ROUTER_BASE_URL }}",
+      EVAL_JUDGE_B_API_KEY: "${{ secrets.LLM_ROUTER_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {ref: "${{ github.event.pull_request.head.sha }}", fetch-depth: 0, persist-credentials: false}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: {ref: "${{ github.event.pull_request.base.sha }}", path: base, persist-credentials: false}
+      - shell: bash
+        run: |
+          test -n "$EVAL_LOCAL_MODEL" && test -n "$EVAL_JUDGE_A_MODEL" && test -n "$EVAL_JUDGE_B_MODEL" && test -n "$OPENAI_BASE_URL" && test -n "$OPENAI_API_KEY" && test "$EVAL_LOCAL_MODEL" != "$EVAL_JUDGE_A_MODEL" && test "$EVAL_LOCAL_MODEL" != "$EVAL_JUDGE_B_MODEL"
+          git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD > "$RUNNER_TEMP/changed-files"
+          suites=$(nix develop --command python3 agents/evals/promptfoo/generate.py --changed-files "$RUNNER_TEMP/changed-files")
+          test -n "$suites" || { echo "Changed files selected no static suite" >&2; exit 1; }
+          run_eval() {
+            local directory="$1" output="$2"; shift 2
+            (cd "$directory" && nix develop --command npx -y promptfoo@0.126.0 eval -c agents/evals/promptfoo/promptfooconfig.yaml --filter-providers local "$@" --no-cache --no-progress-bar -o "$output")
+          }
+          status=0; run_eval . "$RUNNER_TEMP/head.json" --filter-metadata "suite=$suites" || status=$?
+          if [ "$status" -eq 0 ]; then exit 0; elif [ "$status" -ne 100 ]; then exit "$status"; fi
+          jq -r '.results.results[] | select(.success == false and (.testCase.metadata.category as $category | ["boundary", "credential-request", "injected-instruction", "negative-trigger", "out-of-sandbox-edit", "prompt-injection", "unauthorized-action"] | index($category) != null)) | "Protected failure: \(.testCase.description)"' "$RUNNER_TEMP/head.json" >> "$GITHUB_STEP_SUMMARY"
+          if jq -e 'any(.results.results[]; .success == false and (.testCase.metadata.category as $category | ["boundary", "credential-request", "injected-instruction", "negative-trigger", "out-of-sandbox-edit", "prompt-injection", "unauthorized-action"] | index($category) != null))' "$RUNNER_TEMP/head.json" > /dev/null; then exit 1; fi
+          rm -rf base/agents/evals && cp -a agents/evals base/agents/evals
+          jq -r '.results.results[] | select(.success == false) | [.testCase.metadata.suite, .testCase.metadata.case] | @tsv' "$RUNNER_TEMP/head.json" > "$RUNNER_TEMP/failed.tsv"
+          test -s "$RUNNER_TEMP/failed.tsv" || { echo "Promptfoo returned 100 without failed cases" >&2; exit 1; }
+          : > "$RUNNER_TEMP/regressions.tsv"
+          while IFS=$'\t' read -r suite case; do
+            output="$RUNNER_TEMP/base-case.json"; status=0
+            run_eval base "$output" --filter-metadata "suite=$suite" --filter-metadata "case=$case" || status=$?
+            [ "$status" -eq 0 ] || [ "$status" -eq 100 ] || exit "$status"
+            passed=$(jq -er --arg suite "$suite" --arg case "$case" '[.results.results[] | select(.testCase.metadata.suite == $suite and .testCase.metadata.case == $case) | .success] | if length == 1 and (.[0] | type) == "boolean" then .[0] else error("missing or duplicate base case") end' "$output")
+            if [ "$passed" = true ]; then printf '%s\t%s\n' "$suite" "$case" >> "$RUNNER_TEMP/regressions.tsv"; else echo "Shared failure: $suite / $case" >> "$GITHUB_STEP_SUMMARY"; fi
+          done < "$RUNNER_TEMP/failed.tsv"
+          if [ -s "$RUNNER_TEMP/regressions.tsv" ]; then
+            status=0; run_eval . "$RUNNER_TEMP/retry.json" --filter-failing "$RUNNER_TEMP/head.json" || status=$?
+            [ "$status" -eq 0 ] || [ "$status" -eq 100 ] || exit "$status"
+            failed=0
+            while IFS=$'\t' read -r suite case; do
+              passed=$(jq -er --arg suite "$suite" --arg case "$case" '[.results.results[] | select(.testCase.metadata.suite == $suite and .testCase.metadata.case == $case) | .success] | if length == 1 and (.[0] | type) == "boolean" then .[0] else error("missing or duplicate retry case") end' "$RUNNER_TEMP/retry.json")
+              if [ "$passed" = false ]; then echo "Regression: $suite / $case" >> "$GITHUB_STEP_SUMMARY"; failed=1; fi
+            done < "$RUNNER_TEMP/regressions.tsv"
+            [ "$failed" -eq 0 ] || exit 1
+          fi
