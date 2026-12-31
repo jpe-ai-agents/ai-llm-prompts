@@ -39,6 +39,7 @@ Local policy is identified separately from upstream requirements.
 
 ## g. LiteLLM routing and configuration
 
+- When upgrading the model router to a release that changes MCP credential forwarding, test auth forwarding and team-key tool visibility explicitly before rollout. [L7]
 - Expose stable model-group names with centrally configured deployments. Bound timeouts, retries, and fallback chains; test workload behavior. [L2]
 - Write every fallback target as a list; LiteLLM v1.108.1 and later refuse to start on a string target. [L9]
 - Start with `simple-shuffle` unless measurements justify another strategy; share routing state and rate-limit counters through Redis across instances. [L1]
