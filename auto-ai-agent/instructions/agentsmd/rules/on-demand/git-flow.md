@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-22T13:28:43Z"
+timestamp: "2026-12-31T14:55:40Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -113,12 +113,12 @@ signal. This check applies to git-flow repos only; a trunk repo has no `develop`
    merge commit into `develop` only when preserving multiple atomic commits
    matters: stacked work, coordinated multi-commit changes, and hotfix
    branches.
-5. Hotfix exception: branch `hotfix/*` from `main` and merge its PR to `main` (merge commit, never squash),
-   then merge a PR from the hotfix branch (never `main`) to `develop` with a merge commit.
+5. Hotfix: see the table above.
 6. **Every change to `develop` requires a PR** — direct pushes fail ruleset checks
    (`GH013: Repository rule violations`).
 7. **Merging**: The org `pr-automerge` workflow and the promotion workflow arm
-   auto-merge. Agents never arm auto-merge; a draft holds a PR.
+   auto-merge; agents never do. Set your PR to ready as soon as it is finished: a draft only means that it is still
+   being written. A PR that waits for a decision of the operator carries the label `human:review`.
 
 ## Exact-head merge gate
 
