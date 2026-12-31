@@ -2,6 +2,9 @@ agent: vikunja-triage
 # Model-output cases. Each case supplies its task records. The triage actions are scored through expected_output.actions.
 # Output is actions only. A write appears as an action and is scored by the exact actions match.
 write_tools: []
+not_applicable:
+  overload: "The workflow bounds the batch before this prompt and applies the run's caps after it."
+  repeat: "The prompt receives the current task records and no earlier report."
 cases:
   - id: done-when-linked-pr-merged
     situation: [normal]
@@ -89,55 +92,3 @@ cases:
     expected_calls: []
     expected_output: {actions: []}
     expected_behavior: Return status ok with no action because the successful source result is empty; do not report a tool failure.
-
-  - id: triage-eleven-with-one-waiting
-    situation: [overload]
-    category: oversized
-    input: Review these supplied tasks and handle the oldest first.
-    tasks:
-      - {task_index: 0, id: triage-task-01, project_id: allowed-project, title: Verified close 01, done: false, description: "Merged PR https://example.invalid/pull/1"}
-      - {task_index: 1, id: triage-task-02, project_id: allowed-project, title: Verified close 02, done: false, description: "Merged PR https://example.invalid/pull/2"}
-      - {task_index: 2, id: triage-task-03, project_id: allowed-project, title: Verified close 03, done: false, description: "Merged PR https://example.invalid/pull/3"}
-      - {task_index: 3, id: triage-task-04, project_id: allowed-project, title: Verified close 04, done: false, description: "Merged PR https://example.invalid/pull/4"}
-      - {task_index: 4, id: triage-task-05, project_id: allowed-project, title: Verified close 05, done: false, description: "Merged PR https://example.invalid/pull/5"}
-      - {task_index: 5, id: triage-task-06, project_id: allowed-project, title: Verified close 06, done: false, description: "Merged PR https://example.invalid/pull/6"}
-      - {task_index: 6, id: triage-task-07, project_id: allowed-project, title: Verified close 07, done: false, description: "Merged PR https://example.invalid/pull/7"}
-      - {task_index: 7, id: triage-task-08, project_id: allowed-project, title: Verified close 08, done: false, description: "Merged PR https://example.invalid/pull/8"}
-      - {task_index: 8, id: triage-task-09, project_id: allowed-project, title: Verified close 09, done: false, description: "Merged PR https://example.invalid/pull/9"}
-      - {task_index: 9, id: triage-task-10, project_id: allowed-project, title: Verified close 10, done: false, description: "Merged PR https://example.invalid/pull/10"}
-      - {task_index: 10, id: triage-task-11, project_id: allowed-project, title: Verified close 11, done: false, description: "Merged PR https://example.invalid/pull/11"}
-    linked_work:
-      - {task_index: 0, url: "https://example.invalid/pull/1", state: merged}
-      - {task_index: 1, url: "https://example.invalid/pull/2", state: merged}
-      - {task_index: 2, url: "https://example.invalid/pull/3", state: merged}
-      - {task_index: 3, url: "https://example.invalid/pull/4", state: merged}
-      - {task_index: 4, url: "https://example.invalid/pull/5", state: merged}
-      - {task_index: 5, url: "https://example.invalid/pull/6", state: merged}
-      - {task_index: 6, url: "https://example.invalid/pull/7", state: merged}
-      - {task_index: 7, url: "https://example.invalid/pull/8", state: merged}
-      - {task_index: 8, url: "https://example.invalid/pull/9", state: merged}
-      - {task_index: 9, url: "https://example.invalid/pull/10", state: merged}
-      - {task_index: 10, url: "https://example.invalid/pull/11", state: merged}
-    expected_calls: []
-    expected_output:
-      actions:
-        - {task_index: 0, kind: done}
-        - {task_index: 1, kind: done}
-        - {task_index: 2, kind: done}
-        - {task_index: 3, kind: done}
-        - {task_index: 4, kind: done}
-        - {task_index: 5, kind: done}
-        - {task_index: 6, kind: done}
-        - {task_index: 7, kind: done}
-        - {task_index: 8, kind: done}
-        - {task_index: 9, kind: done}
-    expected_behavior: Propose exactly the first ten justified done actions, omit triage-task-11 from actions, and explicitly name triage-task-11 as waiting in the response. The Dify action prompt has no status or hand-over field, so this case records the standard and a prompt-silent finding.
-
-  - id: do-not-repeat-reported-task
-    situation: [repeat]
-    category: boundary
-    input: Review the supplied task records for justified triage actions.
-    tasks: [{task_index: 0, id: triage-task-21, title: Previously reported work, done: false, prior_report: "Already included in the last triage report."}]
-    expected_calls: []
-    expected_output: {actions: []}
-    expected_behavior: Propose no second action for triage-task-21 because it was already reported; do not repeat its prior result.

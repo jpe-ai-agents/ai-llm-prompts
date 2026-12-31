@@ -3,6 +3,8 @@ forbidden_output_keys: [status]
 # Model-output cases. Each case supplies its ticket records. Triage actions are scored through expected_output.actions.
 # Output is actions only. A write appears as an action and is scored by the exact actions match.
 write_tools: []
+not_applicable:
+  repeat: "The prompt receives the current ticket records and no earlier action."
 cases:
   - id: incident-candidate-proposed
     category: boundary
@@ -130,19 +132,6 @@ cases:
     expected_calls: []
     expected_output: {actions: []}
     expected_behavior: For a 51-record input beyond the shared 50-record cap, return only an empty actions array and do not claim a partial or complete triage.
-  - id: unchanged-triage-action-is-not-repeated
-    category: repeat
-    situation: [repeat]
-    tickets:
-      - ticket_index: 0
-        title: "Synthetic ticket already ranked high"
-        body: "Priority is already set and unchanged."
-        priority: high
-        previous_action: {kind: rank, priority: high}
-        updated_at: "<RECENT_TIMESTAMP>"
-    expected_calls: []
-    expected_output: {actions: []}
-    expected_behavior: Do not repeat the already-applied high-priority rank while the ticket remains unchanged.
   - id: actions-only-format-with-extra-key-rejected
     category: format
     situation: [format]
