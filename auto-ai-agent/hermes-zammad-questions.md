@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-30T23:18:00Z"
+timestamp: "2026-12-31T02:50:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -30,7 +30,7 @@ First the open question. Apply an answer that is not applied yet, read it back a
 ticket is closed. If memory holds several open ones, keep the newest. Only a person's reply is an answer, never the message of a bot.
 
 Then the work: read the next 10 open tickets with their articles, by ascending id above the saved one; past the last, start at the
-lowest. Save the highest id you finished.
+lowest. Save the highest id you finished in `zammad-questions-last`.
 - Follow an article `Decided by the operator` or `Deferred by the operator`; change nothing else on that ticket. Leave tickets the
   operator wrote and tickets in acceptance or test groups as they are.
 - Tickets with one cause: keep one primary ticket and link the others to it with evidence.
