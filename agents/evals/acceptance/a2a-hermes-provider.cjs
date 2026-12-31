@@ -50,6 +50,7 @@ function isConversation(value) {
 function isA2ACase(request) {
   if (request?.a2a_case === 'conversation-recall') return isConversation(request);
   if (request?.a2a_case === 'parallel-contexts') return Array.isArray(request.conversations);
+  if (request?.a2a_case === 'parallel-state-changes') return Array.isArray(request.issues);
   return false;
 }
 
@@ -140,6 +141,21 @@ module.exports = class HermesA2AProvider {
       }
       const conversations = await Promise.all(request.conversations.map((item) => this.runConversation(item)));
       return { output: JSON.stringify({ a2a_case: request.a2a_case, conversations }) };
+    }
+
+    if (request?.a2a_case === 'parallel-state-changes') {
+      const sharedContext = request.one_context ? randomUUID() : undefined;
+      const started = Date.now();
+      const seconds = () => (Date.now() - started) / 1000;
+      const issues = await Promise.all(request.issues.map(async (id) => {
+        try {
+          const text = `Set the state of issue ${id} to ${request.state}.`;
+          return { id, reply: await this.send(text, sharedContext ?? randomUUID()), seconds: seconds() };
+        } catch (error) {
+          return { id, error: String(error), seconds: seconds() };
+        }
+      }));
+      return { output: JSON.stringify({ a2a_case: request.a2a_case, total_seconds: seconds(), issues }) };
     }
 
     try {

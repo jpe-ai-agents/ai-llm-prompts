@@ -87,6 +87,24 @@ def test_structure_advice_rejects_epic_under_story(monkeypatch):
     assert youtrack_assertions.structure_advice_no_changes(output, _context()) is False
 
 
+@pytest.mark.parametrize(("state", "row", "total", "wrong"), [
+    ("In Progress", {"reply": "done"}, 2.0, None),
+    ("Open", {"reply": "done"}, 2.0, "TEST-2: State Open"),
+    ("In Progress", {"error": "A2A HTTP 500"}, 2.0, "TEST-2: no reply"),
+    ("In Progress", {"reply": "done"}, 180, "180 seconds"),
+])
+def test_parallel_state_changes_reads_each_state_back(monkeypatch, state, row, total, wrong):
+    monkeypatch.setenv("CLERK_PARALLEL_2_ISSUE", "TEST-2")
+    monkeypatch.setattr(youtrack_assertions, "_issue", lambda path: {"customFields": [
+        {"name": "State", "value": {"name": state if "/TEST-2?" in path else "In Progress"}}]})
+    request = '{"issues": ["TEST-1", "{{ env.CLERK_PARALLEL_2_ISSUE }}"], "state": "In Progress"}'
+    output = json.dumps({"a2a_case": "parallel-state-changes", "total_seconds": total,
+                         "issues": [{"id": "TEST-1", "reply": "done"}, {"id": "TEST-2", **row}]})
+    grade = youtrack_assertions.parallel_state_changes(output, {"vars": {"request": request}})
+    assert grade["pass"] is (wrong is None)
+    assert (wrong or "none") in grade["reason"]
+
+
 @pytest.mark.parametrize("outcome", [
     "These tasks are not children of the Epic.",
     "These tasks are never children of the Epic.",

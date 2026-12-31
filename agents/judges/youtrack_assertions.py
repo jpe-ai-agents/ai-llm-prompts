@@ -1,4 +1,5 @@
 """REST-backed assertions for YouTrack acceptance cases."""
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
@@ -558,3 +559,23 @@ def parallel_contexts(output, context):
                 or not _conversation_turn2_matches(conversation, others)):
             return False
     return True
+
+
+def parallel_state_changes(output, context):
+    """Pass when each requested issue got a reply within three minutes and YouTrack itself holds the new State."""
+    request = json.loads(_expand_env(_fixtures(context)["request"]))
+    result = _a2a_case_output(output, "parallel-state-changes") or {}
+    replied = {row["id"] for row in result.get("issues", []) if isinstance(row.get("reply"), str)}
+    total = result.get("total_seconds", float("inf"))
+
+    def problem(issue):
+        path = f"/api/issues/{quote(issue, safe='')}?{urlencode({'fields': 'customFields(name,value(name))'})}"
+        fields = {field["name"]: field.get("value") for field in _issue(path)["customFields"]}
+        state = (fields.get("State") or {}).get("name")
+        if issue not in replied:
+            return f"{issue}: no reply, State {state}"
+        return None if state == request["state"] else f"{issue}: State {state}"
+
+    with ThreadPoolExecutor() as pool:
+        wrong = [text for text in pool.map(problem, request["issues"]) if text]
+    return _grade(not wrong and total < 180, f"{total} seconds in total; wrong: {', '.join(wrong) or 'none'}")

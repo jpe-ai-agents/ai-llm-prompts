@@ -168,3 +168,27 @@ test('a single-turn case with only an a2a_case var still sends one turn', async 
     assert.equal(result.output, 'stub response 1');
   });
 });
+
+for (const oneContext of [false, true]) {
+  test(`parallel-state-changes sends every request before the first answer, one context: ${oneContext}`, async () => {
+    const originalFetch = globalThis.fetch;
+    const contexts = [];
+    let release;
+    const allSent = new Promise((resolve) => { release = resolve; });
+    globalThis.fetch = async (_url, options) => {
+      contexts.push(JSON.parse(options.body).params.message.contextId);
+      if (contexts.length === 3) release();
+      await allSent;
+      return { ok: true, json: async () => ({ result: { task: { status: { message: { parts: [{ text: 'done' }] } } } } }) };
+    };
+    try {
+      const provider = new HermesA2AProvider({ id: 'a2a', config: { url: 'http://example.invalid/a2a' } });
+      const request = { a2a_case: 'parallel-state-changes', issues: ['T-1', 'T-2', 'T-3'], state: 'Open', one_context: oneContext };
+      const result = JSON.parse((await provider.callApi(JSON.stringify(request), { vars: {} })).output);
+      assert.deepEqual(result.issues.map(({ id, reply }) => [id, reply]), [['T-1', 'done'], ['T-2', 'done'], ['T-3', 'done']]);
+      assert.equal(new Set(contexts).size, oneContext ? 1 : 3);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+}
