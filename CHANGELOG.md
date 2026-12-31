@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.261.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.260.1...v1.261.0) (2026-12-31)
+
+
+### Features
+
+* **hermes:** work in small batches as a rule for every agent ([#1162](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1162)) ([64583d7](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/64583d739d4bd475088a667a9307718a3f289927))
+
+
+### Bug Fixes
+
+* **hermes:** keep clerk reads small and ask each clerk once per digest ([#1157](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1157)) ([1bab0f4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/1bab0f44285a6c1f9bc2e7406a515b0e4116dd22))
+
 ## [1.260.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.260.0...v1.260.1) (2026-12-31)
 
 
