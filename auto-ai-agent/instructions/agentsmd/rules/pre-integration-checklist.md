@@ -41,7 +41,9 @@ Complete every item before merging a new inference backend (MLX (vllm-mlx), vLLM
 
 ## Port Allocation
 
+- [ ] Look up the port in the configuration that declares the backend ports, choose a free one and record it there
 - [ ] Verify the chosen port is not used by another service (`lsof -i :<port>`)
+- [ ] Point the model router at the new port
 - [ ] If the backend exposes multiple endpoints (health, metrics, API), document all of them
 
 ## CLI Flag Stability

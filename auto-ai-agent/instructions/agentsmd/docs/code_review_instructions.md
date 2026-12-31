@@ -28,7 +28,8 @@ correctness, security, performance and efficiency, maintainability, and consiste
 
 ## Review Scope & Severity
 
-- Skip lockfiles, generated files, and checks already enforced by CI.
+- Skip lockfiles, generated files, and what a CI check already enforces.
+- Read every change to a check itself, and block one that weakens it.
 - Cite the file and line for every finding about behavior, or the command that shows it.
 - When a finding identifies a pattern, check the rest of the change for the same case.
 - Compare the description, comments and neighboring rules with the code, and confirm that every named test exists.
@@ -36,7 +37,7 @@ correctness, security, performance and efficiency, maintainability, and consiste
 
 ### Required Changes (Block Merge)
 
-- Security vulnerabilities or hardcoded secrets
+- Security vulnerabilities (injection, missing access control, vulnerable dependencies) or hardcoded secrets
 - Logic errors or missing edge case handling
 - Type safety violations or API misuse
 - Test failures or missing critical tests
@@ -83,7 +84,7 @@ Use inline suggestions for:
 
 These rules are unique to this codebase and must be enforced during reviews:
 
-- **Skill frontmatter**: Skills, agents, and rules use valid YAML frontmatter with a `name` field.
+- **Skill frontmatter**: Skills, agents, and rules use valid YAML frontmatter with `name` and `description`.
 - **Portable paths**: No absolute user paths (`/Users/*`, `/home/*`, `$HOME/*`, `~/*`). Use relative paths, env vars, or PATH lookup
 - **No bash `for` loops**: They break permission matching. Use parallel commands or tool-native batch operations
 - **Naming conventions**: Skills use `noun-pattern`, agents use `noun-doer`

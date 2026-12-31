@@ -24,7 +24,7 @@ source_history:
 A session waits on events, not timers, and no model runs a heartbeat or an idle sweep of other sessions: see
 `fleet-utilization.md`. The rules below are for the recurring loops that remain.
 
-Every recurring loop, including watchdogs and retry pollers, uses a durable
+Every recurring loop, including watchdogs, self-wakeups and retry pollers, uses a durable
 marker to enforce a minimum interval. Do not trust the scheduler to enforce it.
 
 ## Rules

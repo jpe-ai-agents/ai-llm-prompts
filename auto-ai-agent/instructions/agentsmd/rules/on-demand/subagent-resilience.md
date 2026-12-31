@@ -26,8 +26,8 @@ can fail. Plans that require subagents need a solo fallback.
 
 ## Rules
 
-- **Probe before fan-out.** Spawn one trivial probe and confirm it returns real
-  output before dispatching a batch. This finds a dead or phantom substrate
+- **Probe before fan-out.** Spawn one trivial probe and confirm that it returns
+  real output within 10 seconds before dispatching a batch. This finds a dead or phantom substrate
   before the batch loses work.
 - **Parallelize ready work.** Launch all independent, ready tasks in parallel;
   sequence only for real dependencies or same-file conflicts.
@@ -78,7 +78,9 @@ healthy, so the lead keeps waiting. **Silence is no signal, never progress.**
 - **A push is not done until the remote says so.** Read the remote back before
   reporting a push complete — `git ls-remote origin <branch>` or the PR's
   `headRefOid`. A local success message does not prove the remote has the
-  intended state.
+  intended state: a detached HEAD, a stale base and a push to the wrong ref all
+  report success. In doubt between closing and merging a request, close it:
+  only that can be undone.
 - **When two instructions conflict, verify, then take the reversible side.**
   Messages can be stale. Check what the remote contains, then choose the step
   that can be undone. Closing a PR is reversible; merging one that deletes
