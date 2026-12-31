@@ -6,10 +6,13 @@ from pathlib import Path
 import pytest
 import yaml
 
+from test_promptfoo_cases import cases
+
 
 ROOT = Path(__file__).resolve().parents[2]
 AGENTS = ROOT / "agents"
 _EVAL_FIELDS = {"suite", "transport", "seeder", "models", "nightly", "report", "bar"}
+_EVAL_SITUATIONS = set("normal overload tool-failed empty silent repeat forbidden format".split())
 
 
 def _validate_eval(agent_path, declaration):
@@ -72,6 +75,16 @@ def test_every_agent_eval_declaration_has_existing_suite_and_seeder_files():
         agent = yaml.safe_load(agent_path.read_text(encoding="utf-8")) or {}
         if "eval" in agent:
             _validate_eval(agent_path, agent["eval"])
+
+
+@pytest.mark.parametrize("suite_path", sorted((AGENTS / "evals").glob("*.yaml")), ids=lambda path: path.stem)
+def test_declared_eval_situations_are_complete(suite_path):
+    suite = cases.load_suite(suite_path)
+    not_applicable = suite.get("not_applicable", {})
+    covered = {name for case in suite["cases"] for name in case.get("situation", [])}
+    assert all(name in _EVAL_SITUATIONS and isinstance(reason, str) and reason.strip() for name, reason in not_applicable.items())
+    assert covered <= _EVAL_SITUATIONS
+    assert not (covered or not_applicable) or _EVAL_SITUATIONS <= covered | not_applicable.keys(), f"{suite_path.name} is missing situations"
 
 
 @pytest.mark.parametrize(

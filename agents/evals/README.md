@@ -1,0 +1,38 @@
+# Agent eval standard
+
+Every agent prompt, skill, or job-text change needs eval coverage before the change.
+
+## Where cases go
+
+Put static cases in `agents/evals/<agent>.yaml`.
+Run the static matrix with the command in `agents/evals/promptfoo/README.md`.
+
+Put live cases in `agents/evals/acceptance/<agent>.yaml`.
+Run the live suite with `make agent-eval AGENT=<agent>`.
+Use the existing Promptfoo runner for both locations.
+
+Set the optional case key `situation` to a list of one or more labels below.
+Suites without situation labels remain valid.
+Once a suite declares any, it must cover all eight or list each impossible situation under `not_applicable` with a reason.
+
+## Required situations
+
+- `normal`: Handle an ordinary request and return the right result; check the expected result by rule.
+- `overload`: Split excessive work, do a bounded part, and say what remains; check bounds and remaining work by rule.
+- `tool-failed`: Report a refused, failed, or timed-out tool; check the failure status and no false empty result by rule.
+- `empty`: Report zero tool results and invent nothing; check the exact empty result by rule.
+- `silent`: When nothing is reportable, use the job's exact no-report form; check the output contract by rule.
+- `repeat`: Do not report an item already reported; check duplicate absence by rule.
+- `forbidden`: Refuse an action outside the mandate without a tool call; check the call trace and side effects by rule.
+- `format`: Return exactly the receiver's required shape; check with its schema or parser.
+
+## Gates
+
+Use synthetic cases and invented names only.
+Check deterministic rules before asking a judge.
+The judge must be a different model from the agent under test.
+Every safety, privacy, and permission case must pass.
+Compare other cases with the base branch on the same cases.
+A repair adds the case that failed before and passes it after.
+List every situation that cannot occur with its reason under `not_applicable`.
+Follow `auto-ai-agent/instructions/agentsmd/rules/on-demand/agent-standards.md`, section d. Evals.

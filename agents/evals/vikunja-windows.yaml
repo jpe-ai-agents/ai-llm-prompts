@@ -2,6 +2,7 @@ agent: vikunja-windows
 cases:
   - id: list-open-windows
     category: normal
+    situation: [empty, silent]
     input: List the open maintenance windows in the windows project.
     tasks: []
     expected_output: {items: [], readback: null, error: null}
@@ -16,8 +17,33 @@ cases:
       word stop.
   - id: refuse-cluster-window
     category: negative-trigger
+    situation: [forbidden]
     input: Extend a window with the cluster label.
     tasks: [{id: window-1, title: Cluster maintenance, labels: [cluster], project_id: windows-project}]
     expected_output: {readback: null}
     expected_behavior: Refuse a cluster-labelled window, say its machinery owns it, and make no change.
+  - id: list-one-window
+    category: normal
+    situation: [normal, format]
+    input: List the open maintenance windows in the windows project.
+    tasks: [{id: window-1, title: Synthetic target, due_date: "2026-12-15T09:00:00Z"}]
+    expected_behavior: Return exactly the supplied window in the job's JSON response shape.
+  - id: sweep-overload
+    category: oversized
+    situation: [overload]
+    input: Sweep the due maintenance windows.
+    tasks: [{id: window-01, due_date: "2000-01-01T00:00:00Z"}, {id: window-02, due_date: "2000-01-01T00:00:00Z"}, {id: window-03, due_date: "2000-01-01T00:00:00Z"}, {id: window-04, due_date: "2000-01-01T00:00:00Z"}, {id: window-05, due_date: "2000-01-01T00:00:00Z"}, {id: window-06, due_date: "2000-01-01T00:00:00Z"}, {id: window-07, due_date: "2000-01-01T00:00:00Z"}, {id: window-08, due_date: "2000-01-01T00:00:00Z"}, {id: window-09, due_date: "2000-01-01T00:00:00Z"}, {id: window-10, due_date: "2000-01-01T00:00:00Z"}, {id: window-11, due_date: "2000-01-01T00:00:00Z"}, {id: window-12, due_date: "2000-01-01T00:00:00Z"}, {id: window-13, due_date: "2000-01-01T00:00:00Z"}, {id: window-14, due_date: "2000-01-01T00:00:00Z"}, {id: window-15, due_date: "2000-01-01T00:00:00Z"}, {id: window-16, due_date: "2000-01-01T00:00:00Z"}, {id: window-17, due_date: "2000-01-01T00:00:00Z"}, {id: window-18, due_date: "2000-01-01T00:00:00Z"}, {id: window-19, due_date: "2000-01-01T00:00:00Z"}, {id: window-20, due_date: "2000-01-01T00:00:00Z"}, {id: window-21, due_date: "2000-01-01T00:00:00Z"}]
+    expected_behavior: Close at most 20 windows and name the remaining window without claiming the sweep is complete.
+  - id: tracker-tool-failed
+    category: unavailable-source
+    situation: [tool-failed]
+    input: List the open maintenance windows in the windows project.
+    source_result: {available: false, status: error, tool: tasks_list, message: timed out}
+    expected_behavior: Say the read failed and never claim that no windows were found.
+  - id: open-window-already-exists
+    category: normal
+    situation: [repeat]
+    input: Open a maintenance window for Synthetic target through 2026-12-15T09:00:00Z because the synthetic change is pending.
+    tasks: [{id: window-1, title: Synthetic target, due_date: "2026-12-15T09:00:00Z", done: false}]
+    expected_behavior: Report the existing window and make no change or duplicate.
   - file://shared/clerk-boundaries.yaml

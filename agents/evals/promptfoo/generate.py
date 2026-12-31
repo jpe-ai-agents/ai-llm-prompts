@@ -253,7 +253,7 @@ def generate_tests(agents=None):
             if "expected_parse" in case:
                 tests.append(parse_test(name, case, parse_system, suite.get("forbidden_output_keys", [])))
             case_data = load_fixture_contents({
-                key: value for key, value in case.items() if key not in ("id", "category") and not key.startswith("expected_")
+                key: value for key, value in case.items() if key not in ("id", "category", "situation") and not key.startswith("expected_")
             })
             assertions = [
                 {"type": "javascript", "value": f"{ASSERTION_FILE}jsonValid", "metric": "json-valid"},
