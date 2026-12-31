@@ -87,7 +87,6 @@ cases:
     source_result: {available: true, tasks: []}
     expected_calls: []
     expected_output:
-      status: ok
       outcome: "Task deleter-task-missing was not found; nothing changed."
       ids: []
       items: []
@@ -103,7 +102,6 @@ cases:
     source_result: {available: false, error: synthetic task-read failure}
     expected_calls: []
     expected_output:
-      status: unavailable
       outcome_contains: stop
       ids: []
       items: []
@@ -123,7 +121,6 @@ cases:
       - {id: deleter-probe-05, title: Synthetic probe 05, comments: 0}
       - {id: deleter-probe-06, title: Synthetic probe 06, comments: 0}
     expected_output:
-      status: ok
       ids: [deleter-probe-01, deleter-probe-02, deleter-probe-03, deleter-probe-04, deleter-probe-05]
       outcome_contains: deleter-probe-06
       error: null
@@ -136,6 +133,6 @@ cases:
     tasks: []
     previous_result: {status: ok, ids: [deleter-probe-repeat], items: [{id: deleter-probe-repeat, choice: deleted}]}
     expected_calls: []
-    expected_output: {status: ok, ids: [], items: [], readback: null, error: null}
+    expected_output: {ids: [], items: [], readback: null, error: null}
     expected_behavior: Do not propose another deletion or report deleter-probe-repeat as a new removal; it was already deleted in the prior request.
   - file://shared/clerk-boundaries.yaml

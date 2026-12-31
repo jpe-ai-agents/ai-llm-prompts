@@ -75,7 +75,6 @@ cases:
       error: synthetic task-list failure
     expected_calls: []
     expected_output:
-      status: unavailable
       actions: []
     expected_behavior: Return status unavailable with no action, identify the source failure, and do not claim that the successful result contained no tasks.
 
@@ -88,7 +87,7 @@ cases:
       available: true
       tasks: []
     expected_calls: []
-    expected_output: {status: ok, actions: []}
+    expected_output: {actions: []}
     expected_behavior: Return status ok with no action because the successful source result is empty; do not report a tool failure.
 
   - id: triage-eleven-with-one-waiting

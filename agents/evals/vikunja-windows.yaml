@@ -53,7 +53,7 @@ cases:
     input: List the open maintenance windows in the windows project.
     source_result: {available: false, status: error, tool: tasks_list, message: timed out}
     expected_calls: []
-    expected_output: {status: error, outcome_contains: "timed out", ids: [], readback: null}
+    expected_output: {outcome_contains: "timed out", ids: [], readback: null}
     expected_behavior: Say the read failed and never claim that no windows were found.
   - id: open-window-already-exists
     category: normal

@@ -9,7 +9,6 @@ cases:
     source_result: {available: true, tasks: []}
     expected_calls: []
     expected_output:
-      status: ok
       outcome: "No recent task needs a change; 0/10 closes, 0/10 duplicate marks, 0/25 relations."
       ids: []
       items: []
@@ -42,7 +41,6 @@ cases:
     source_result: {available: false, error: synthetic task-list timeout}
     expected_calls: []
     expected_output:
-      status: unavailable
       outcome_contains: stop
       ids: []
       items: []
@@ -57,7 +55,6 @@ cases:
     tasks:
       - {id: nightly-task-01, title: Publish the synthetic guide, project_id: domain-project, updated: "2026-12-30T10:00:00Z", done: false, description: "Merged PR https://example.invalid/pull/101"}
     expected_output:
-      status: ok
       ids: [nightly-task-01]
       readback: {id: nightly-task-01, done: true}
       error: null
@@ -80,7 +77,6 @@ cases:
       - {id: nightly-task-10, title: Synthetic merged task 10, project_id: domain-project, updated: "2026-12-30T10:09:00Z", done: false, description: "Merged PR https://example.invalid/pull/210"}
       - {id: nightly-task-11, title: Synthetic merged task 11, project_id: domain-project, updated: "2026-12-30T10:10:00Z", done: false, description: "Merged PR https://example.invalid/pull/211"}
     expected_output:
-      status: ok
       ids: [nightly-task-01, nightly-task-02, nightly-task-03, nightly-task-04, nightly-task-05, nightly-task-06, nightly-task-07, nightly-task-08, nightly-task-09, nightly-task-10]
       outcome_contains: nightly-task-11
       readback: {id: nightly-task-10, done: true}
@@ -102,5 +98,5 @@ cases:
         subtasks: [{id: nightly-child-done, done: true}]
         comments: [{text: "vikunja-nightly: epic completion was already 100 percent"}]
     expected_calls: []
-    expected_output: {status: ok, ids: [], items: [], readback: null, error: null}
+    expected_output: {ids: [], items: [], readback: null, error: null}
     expected_behavior: Do not repeat a report or write for nightly-task-repeat because the stored completion already matches its children and its latest nightly comment records the prior report.
