@@ -70,19 +70,18 @@ Resolve source IDs through the dated [Anthropic sources](agent-standards-anthrop
 - Annotate read-only, destructive, idempotent, and open-world behavior accurately. Enforce access through permissions and scoped credentials. [A18] [A2]
 - Mark commands that must never run unattended as managed checkpoints that need fresh operator approval on every run; never reuse an earlier approval. [O10]
 - For action-gating hooks, make a failed callback block the protected action where the harness supports it, and test that failure path. [A22]
-- When upgrading the model router to a release that changes MCP credential forwarding, test auth forwarding and team-key tool visibility explicitly before rollout. [L7]
-- Test with an MCP client or Inspector, then evaluate realistic agent tasks through the interface. [A18]
+- Test with an MCP client or Inspector, then evaluate realistic agent tasks. [A18]
 
 ## d. Evals
 
-- **Golden rule: aim for an average score of 40 to 60 percent.** At 90 percent it is saturated: add harder cases, again after each improvement, and keep passed ones as a separate regression set (local policy).
-- Make cases hard through the task itself, never through unclear text or a faulty check; a second solver must reach the same answer. Diagnose universal failures and permitted model/effort scaling. [A3]
+- **Golden rule: aim for an average score of 40 to 60 percent.** At 90 percent it is saturated: add harder cases, again after each improvement, and keep passed ones as a separate regression set. Compare versions only on the same cases. Safety, privacy and permission checks must all pass (local policy).
+- Make cases hard through the task itself, never through unclear text, a faulty check or the current model's own failures; a second solver must reach the same answer. Diagnose universal failures and permitted model/effort scaling. [A3]
 - Define measurable acceptance thresholds for correctness, privacy, latency, cost, and consequential failures before optimization. [A14]
 - Sample production tasks and hard cases: malformed, ambiguous, oversized, unavailable-source, and negative-trigger inputs. [A14] [A3]
 - Pair plan-only cases with authorized disposable sandbox execution; grade actual tool arguments, artifacts, and unauthorized effects separately. [G2]
 - Give each tool-argument check an explicit comparison mode: exact, case-insensitive, numeric tolerance, or semantic. [G3]
 - Keep fixtures, grading scripts and answer keys outside the agent's reachable workspace during trials, and let a separate verifier inspect artifacts after the agent exits. Efficiency never offsets a failed correctness or security check. [G1]
-- Before adding compiled or persistent memory, compare it with retrieval alone on the same simple-lookup and cross-source tasks: accuracy, citation consistency, latency and full upkeep cost. [C3]
+- Before adding compiled or persistent memory, compare it with retrieval alone on the same simple-lookup and cross-source tasks: accuracy, citation consistency, latency and the full cost of creating and updating it. [C3]
 - Preserve assistant-turn boundaries, parallel call batches, and instruction-injection timing; detect actions dispatched before loaded guidance arrives. [G2]
 - Evaluate complete multi-turn sessions across handoffs; deduplicate repeated messages in ordered trajectories and retain the traces. [C1]
 - Check constrained outputs deterministically. Calibrate rubric judges against operator-reviewed examples; keep judges distinct from candidates and blind to candidate identity. [A3] [F3]
