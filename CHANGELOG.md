@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.260.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.260.0...v1.260.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **hermes:** give the midday ticket job a small fixed batch ([#1161](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1161)) ([07ec1e6](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/07ec1e61c4c364775b0c276a66e70ab69093d89d))
+
+## [1.260.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.259.0...v1.260.0) (2026-12-31)
+
+
+### Features
+
+* **hermes:** add the weekday priorities prompt ([#1159](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1159)) ([9b3ba22](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9b3ba226cd9ff41846d367f4b6a1e508057d238d))
+
 ## [1.259.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.258.0...v1.259.0) (2026-12-31)
 
 

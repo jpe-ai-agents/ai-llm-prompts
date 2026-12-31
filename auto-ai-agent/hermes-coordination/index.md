@@ -16,7 +16,7 @@
 * [Hermes Zammad working round](../hermes-zammad-questions.md) - Tidy open tickets and ask one question in a Slack thread.
 * [Hermes Zammad ops hourly](../hermes-zammad-ops-hourly.md) - Hourly dedupe of new incidents; links or merges only with stated evidence.
 * [Hermes Zammad ops morning](../hermes-zammad-ops-morning.md) - Morning summary of open incidents by priority and age, oldest first.
-* [Hermes Zammad ops midday](../hermes-zammad-ops-midday.md) - Midday nudge on incidents open with no update for 48 hours.
+* [Hermes Zammad ops midday](../hermes-zammad-ops-midday.md) - Midday nudge on the five incidents that wait longest without an update.
 * [Hermes Zammad ops evening](../hermes-zammad-ops-evening.md) - Evening review of incidents created or closed today, with closure evidence.
 * [Hermes Zammad ops nightly](../hermes-zammad-ops-nightly.md) - Nightly clean-up: merges confirmed duplicates, closes only with evidence, never deletes.
 * [Hermes github maint review](../hermes-github-maint-review.md) - Read-only repository maintenance review and delta digest.
