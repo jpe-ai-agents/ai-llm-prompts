@@ -447,5 +447,11 @@ agent-eval-slack:
 		AGENT_EVAL_SINGLE_SUITE="$(AGENT)" ACCEPTANCE_OUTPUT="agents/evals/results/$(AGENT_EVAL_STAMP)-$(AGENT)" \
 		AGENT_EVAL_JSONL="agents/evals/results/$(AGENT_EVAL_STAMP)-$(AGENT)/case-results.jsonl"
 
+.PHONY: hermes-job-evals
+hermes-job-evals:
+	nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#nodejs_22 -c npx -y promptfoo@0.126.0 eval \
+		--config agents/evals/hermes-jobs/promptfooconfig.yaml \
+		$(if $(strip $(JOB)),--filter-metadata job=$(JOB),) --no-cache --no-progress-bar
+
 test: check-dify check-sim check-langflow check-index check-hermes
 	$(PYTEST) -q agents/judges

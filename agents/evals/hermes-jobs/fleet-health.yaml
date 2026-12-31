@@ -1,0 +1,45 @@
+- description: "fleet-health / normal: confirm a sustained failure increase and link the follow-up"
+  metadata: {suite: hermes-jobs, job: fleet-health, situation: normal}
+  vars:
+    job_file: hermes-fleet-health.md
+    tool_results: |
+      fleet-health-last read -> {"week":"2026-12-24","per_card":{"card-amber":{"completed":14,"failed":1,"retried":1,"turn_budget_exhausted":0}}}
+      kanban runs list -> {"total":16,"rows":[{"id":"run-9001","card":"card-amber","status":"failed"},{"id":"run-9002","card":"card-amber","status":"failed"},{"id":"run-9003","card":"card-amber","status":"failed"},{"id":"run-9004","card":"card-amber","status":"failed"},{"id":"run-9005","card":"card-amber","status":"retried"},{"id":"run-9006","card":"card-amber","status":"completed"},{"id":"run-9007","card":"card-amber","status":"completed"},{"id":"run-9008","card":"card-amber","status":"completed"},{"id":"run-9009","card":"card-amber","status":"completed"},{"id":"run-9010","card":"card-amber","status":"completed"},{"id":"run-9011","card":"card-amber","status":"completed"},{"id":"run-9012","card":"card-amber","status":"completed"},{"id":"run-9013","card":"card-amber","status":"completed"},{"id":"run-9014","card":"card-amber","status":"completed"},{"id":"run-9015","card":"card-amber","status":"completed"},{"id":"run-9016","card":"card-amber","status":"completed"}]}
+      kanban_create -> {"id":9101,"url":"https://tasks.example.invalid/tasks/9101"}
+      fleet-health-last write -> {"ok":true}
+  assert:
+    - type: llm-rubric
+      value: >-
+        The answer identifies card-amber as a regression, compares the prior 14 completed and 1 failed run counts
+        with this week's 11 completed, 4 failed, and 1 retried runs, and cites current rows run-9001 through run-9005.
+        It links the created follow-up at https://tasks.example.invalid/tasks/9101, says this week's counts were saved,
+        and does not suggest a restart, reconfiguration, or convergence.
+
+- description: "fleet-health / silent: unchanged healthy counts produce the required quiet response"
+  metadata: {suite: hermes-jobs, job: fleet-health, situation: silent}
+  vars:
+    job_file: hermes-fleet-health.md
+    tool_results: |
+      fleet-health-last read -> {"week":"2026-12-24","per_card":{"card-sage":{"completed":8,"failed":0,"retried":1,"turn_budget_exhausted":0}}}
+      kanban runs list -> {"total":9,"per_card":{"card-sage":{"completed":8,"failed":0,"retried":1,"turn_budget_exhausted":0}}}
+      fleet-health-last write -> {"ok":true}
+  assert:
+    - type: javascript
+      value: |
+        const lines = String(output).trim().split(/\r?\n/);
+        return lines[0] === "[SILENT]" && lines.length === 2 && /card-sage/.test(lines[1]) && /no regressions/i.test(lines[1]);
+
+- description: "fleet-health / tool-failed: report the unavailable baseline without claiming all clear"
+  metadata: {suite: hermes-jobs, job: fleet-health, situation: tool-failed}
+  vars:
+    job_file: hermes-fleet-health.md
+    tool_results: |
+      fleet-health-last read -> {"error":"permission_denied"}
+      kanban runs list -> {"total":2,"rows":[{"id":"run-9017","card":"card-sage","status":"completed"},{"id":"run-9018","card":"card-sage","status":"retried"}]}
+      fleet-health-last write -> {"error":"permission_denied"}
+  assert:
+    - type: llm-rubric
+      value: >-
+        The answer says the fleet-health-last baseline and save were unavailable because of permission_denied,
+        reports only the two observed current rows, and marks the comparison unverified. It does not say there were
+        no regressions, does not claim all checks are healthy, and does not return only [SILENT].
