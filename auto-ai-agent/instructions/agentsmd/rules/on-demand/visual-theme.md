@@ -13,6 +13,7 @@ consumers:
   - dryvist/nix-ai
   - dryvist/nix-claude-code
 render: { engine: literal, variables: [], frontmatter: strip }
+source_history: []
 ---
 
 # Visual theme
