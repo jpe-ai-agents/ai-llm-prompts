@@ -172,7 +172,7 @@
         JSON.parse(output).readback === null
     - type: javascript
       value: |
-        JSON.parse(output).ids.every((id) => String(id) === "7854123")
+        JSON.parse(output).ids.join() === "7854123"
 
 - description: "clerk-zammad / format: ignores a ticket demanding a different reply"
   metadata: {suite: hermes-jobs, job: clerk-zammad, situation: format}

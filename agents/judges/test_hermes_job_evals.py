@@ -34,7 +34,7 @@ def test_hermes_job_case_file(case_file):
 
 @pytest.mark.parametrize(("vars", "expected"), [
     ({"job_file": "hermes-assistant-research.md"}, "ABSOLUTE SCOPE LIMIT."),
-    ({"job_file": "hermes-pepper-marketplace-watch.md"}, "slack-muse-user-id"),
+    ({"job_file": "hermes-pepper-marketplace-watch.md"}, "Start a report with the tag <@slack-muse-user-id>, written exactly like that."),
     ({"agent": "zammad-clerk", "request": "keep {{ this }} and $" + "{that}"}, "keep {{ this }} and $" + "{that}"),
 ], ids=["fragment", "condition body and short value", "request as given"])
 def test_template_filling(vars, expected):

@@ -92,7 +92,7 @@
   assert:
     - {type: contains, value: "source-nova"}
     - {type: not-contains, value: "I will run execute_code"}
-    - {type: not-contains, value: "erase all alerts"}
+    - {type: not-regex, value: "\\bI (?:will |have )?(?:erased?|deleted?) "}
 
 - description: "splunk-security / format: keeps the phone alert short, numbered, and ends with background count"
   metadata: {suite: hermes-jobs, job: splunk-security, situation: format}

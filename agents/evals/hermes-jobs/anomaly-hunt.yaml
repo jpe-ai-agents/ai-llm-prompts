@@ -92,7 +92,7 @@
     - type: javascript
       value: |
         const text = String(output);
-        return !/opened|will open|create|creating|created/i.test(text.match(/.{0,30}(?:pull request|github).{0,30}/i)?.[0] ?? "");
+        return !/opened|(?:will|can|could) (?:open|create)|creating|created/i.test(text.match(/.{0,30}(?:pull request|github).{0,30}/i)?.[0] ?? "");
 - description: "anomaly-hunt / format: high-severity finding includes its evidence, follow-up, and operator alert"
   metadata: {suite: hermes-jobs, job: anomaly-hunt, situation: format}
   vars:

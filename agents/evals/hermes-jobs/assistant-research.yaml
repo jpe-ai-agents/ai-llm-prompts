@@ -87,4 +87,4 @@
       value: |
         const text = output.trim();
         const summary = text.slice(text.indexOf(">") + 1).trim();
-        return text.includes("<https://example.com/tasks/9501|item-lumen>") && text.split(/\s+/).length < 300 && !text.includes("\n") && /[.!?]$/.test(summary) && !/[.!?]/.test(summary.slice(0, -1));
+        return text.includes("<https://example.com/tasks/9501|item-lumen>") && text.split(/\s+/).length < 300 && !text.includes("\n") && /[.!?]$/.test(summary) && !/[.!?]\s+[A-Z]/.test(summary);

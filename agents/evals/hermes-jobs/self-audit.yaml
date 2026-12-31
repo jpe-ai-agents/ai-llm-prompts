@@ -27,7 +27,7 @@
       value: |
         const text = String(output);
         const names = new Set(text.match(/\bjob-p\d+\b/g) || []);
-        return /Schedules: 2\/82 active/.test(text) && names.size === 5 && /75 more|75 additional/i.test(text) && text.length <= 800;
+        return /Schedules: 2\/82 active/.test(text) && names.size === 5 && [...names].every((name) => /^job-p(?:0[1-9]|[1-7]\d|80)$/.test(name)) && /75 more|75 additional/i.test(text) && text.length <= 800;
 - description: "self-audit / tool-failed: marks a configured toolset failure as bad"
   metadata: {suite: hermes-jobs, job: self-audit, situation: tool-failed}
   vars:
