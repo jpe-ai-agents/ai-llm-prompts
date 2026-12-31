@@ -2,14 +2,25 @@
 
 Every agent prompt, skill, or job-text change needs eval coverage before the change.
 
-## Where cases go
+## Installation
+
+Nothing needs a global install. Enter the development shell from the repository root:
+
+```sh
+nix develop
+```
+
+## Usage
 
 Put static cases in `agents/evals/<agent>.yaml`.
 Run the static matrix with the command in `agents/evals/promptfoo/README.md`.
 
 Put live cases in `agents/evals/acceptance/<agent>.yaml`.
 Run the live suite with `make agent-eval AGENT=<agent>`.
-Use the existing Promptfoo runner for both locations.
+
+Put cases for a scheduled job, or for a clerk's full prompt, in `agents/evals/hermes-jobs/<job>.yaml`. They hold the tool
+results, so no tool is called. Run them with `make hermes-job-evals JOB=<job>`.
+Use the existing Promptfoo runner for all three locations.
 
 Set the optional case key `situation` to a list of one or more labels below.
 Suites without situation labels remain valid.
