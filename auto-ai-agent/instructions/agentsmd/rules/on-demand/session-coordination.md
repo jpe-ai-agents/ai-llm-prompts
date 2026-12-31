@@ -7,7 +7,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-30T01:24:26Z"
+timestamp: "2026-12-31T14:55:40Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -83,8 +83,8 @@ Before starting on an issue, bug, or feature:
    claim wins unless its session is dead).
 
 2. **Claim.** Self-assign the issue (when one exists) and open a PR **at first
-   commit**. Open it ready for review unless it must wait; use a draft
-   for a hold. The open PR is the presence signal every runtime
+   commit**. Keep it a draft while you write, and set it to ready as soon as it is
+   finished. The open PR is the presence signal every runtime
    can read. Put the session id in the PR body. The org workflow arms eligible
    PRs; agents never arm auto-merge. Only where the live ruleset requires the gate context,
    [review-gate.md](review-gate.md) replaces this existing merge behavior.

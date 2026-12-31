@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-26T16:00:00Z"
+timestamp: "2026-12-31T14:55:40Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -88,12 +88,13 @@ only for an approval, a tap or a big result.
 
 ## Delegation routing
 
-The lead orchestrates, decides, reviews and merges; it delegates executable work. Hand it over with a plain `Agent`
-call; the delegation hook places it. Read `delegation-routing.md` when the work must push or the hook refuses it.
-Every brief is complete: `brief-delegates.md`.
+The lead orchestrates, decides, reviews and merges; it delegates executable work. Use a plain `Agent` call; the hook
+places it. For push work or refused hooks, see `delegation-routing.md`; follow `brief-delegates.md`.
 
-- No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude.
-- Never name an executor or a model in a brief, and never hardcode a model id.
+- No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude,
+  except Sonnet inside `agy`, which has its own pool.
+- Never name an executor or a model in a brief. Never hardcode a model id or other version: resolve the latest at
+  run time, or pin where Renovate updates it.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
   trusted with it. Public-sandbox work: leak scan, never auto-merged. Open-web research only in the untrusted
   container.
