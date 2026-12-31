@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.259.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.258.0...v1.259.0) (2026-12-31)
+
+
+### Features
+
+* **delegation:** allow Sonnet inside Antigravity ([#1156](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1156)) ([5627249](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/56272497021f49cb749454130cc0970beb47a35e))
+
 ## [1.258.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.257.1...v1.258.0) (2026-12-31)
 
 
