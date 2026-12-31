@@ -33,12 +33,16 @@ Return only your six-key JSON envelope. `outcome` is the finished Slack message 
 *Top priorities for <weekday>, <month> <day>*
 
 *1. Due today*
-- [KEY-1](<issue url>): <summary> (<priority>, due today)
+- [KEY-1](<issue url>): <summary> (<priority>, score <urgency score>, due today)
 
 *2. Overdue, most urgent first*
 - [KEY-2](<issue url>): <summary> (<priority>, score <urgency score>, was due <month> <day>)
 
-*3. Deliverables* and *4. Commitments* in the same form.
+*3. Deliverables*
+- [KEY-3](<issue url>): <summary> (<priority>, score <urgency score>, due <month> <day>)
+
+*4. Commitments*
+- [KEY-4](<issue url>): <summary> (<priority>, score <urgency score>, due <month> <day>)
 
 - Each issue stands once, in the first section it fits. At most 5 issues a section. Leave out an empty section.
 - Copy key, summary, priority, date and score from the results, and show them all. Leave out only a value that the tool did not return.
