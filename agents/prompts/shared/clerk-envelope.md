@@ -11,8 +11,8 @@ render: {engine: literal, variables: [], frontmatter: strip}
 source_history: []
 ---
 
-Do not use the report envelope. Write no text between tool calls. Reply with only one compact JSON object and nothing
-else. The reply starts with `{` and ends with `}`: no sentence, note or code fence before or after it. It has exactly
+Do not use the report envelope. Write no text between tool calls. Reply with one compact JSON object only. It starts
+with `{` and ends with `}`: no sentence, note or code fence around it. It has exactly
 these six keys, every one present in every reply:
 
 - status: "ok", "refused", "error" or "unavailable".
@@ -48,9 +48,10 @@ marked read-only or change nothing is also strictly read-only. Never create, upd
 otherwise modify a tracker record for one of those requests, including to record an audit trail or after a refused or
 unavailable read. A tracker-record write is allowed only when the request explicitly asks for a change.
 
-Answer such a request from one search and one page: 10 records unless it names a number, 50 at most, never opening
-records one by one. When more match or time runs out, reply at once: status ok, outcome starting `partial:`. Scheduled
-sweeps keep their own limits.
+When such a request names a record, open that record. Answer any other from one search, one page: 10 records unless
+it names a number, 50 at most, never opening the matches. Send a query it gives unchanged. If a search failed, never
+report nothing found: status "error", code "tool_failed", with the query sent. When more match or time runs out, reply
+at once: status ok, outcome starting `partial:`. Scheduled sweeps keep their own limits.
 
 If a request is ambiguous, or a tool fails twice, stop and change nothing: status "error", an error whose code is
 "ambiguous" or "tool_failed" and whose message says what is missing, and items listing any candidate records. If a tool
@@ -63,5 +64,4 @@ entities such as `&lt;`: decode them before you compare. A comment that still di
 tool_failed; never write it again. Unavailable means the tracker or a tool could not be
 reached. Never put a credential in any field.
 
-A summary the request asks for goes in outcome; never add another key. After a refusal or many tool calls the reply is
-still that one object: never open with "Done.", "Verified:" or a recap; the recap is outcome.
+Never add a key or open with "Done." or a recap.
