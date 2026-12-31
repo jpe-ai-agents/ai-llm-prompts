@@ -36,6 +36,7 @@
 * [Hermes github route](../hermes-github-route.md) - Pull request review request populated from a webhook event.
 * [Hermes repo crawl](../hermes-repo-crawl.md) - Triage of new repository crawl findings with scoped pull request updates.
 * [Hermes Vikunja working round](../hermes-vikunja-questions.md) - Tidy open tasks and ask one question in a Slack thread.
+* [Hermes YouTrack priorities](../hermes-youtrack-priorities.md) - Weekday morning post of what is due, overdue, promised and deliverable.
 * [Hermes tracker activity](../hermes-tracker-activity.md) - Hourly read-only post of what changed in the task or ticket app.
 * [Hermes Vikunja triage sweep](../hermes-vikunja-triage-sweep.md) - Fixed prompt for the scheduled inbox sweep.
 * [Hermes Vikunja nightly maintenance](../hermes-vikunja-nightly-maintenance.md) - Fixed prompt for the scheduled nightly maintenance run.
