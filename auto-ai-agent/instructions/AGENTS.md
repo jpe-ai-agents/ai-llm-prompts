@@ -51,7 +51,7 @@ PRs squash-merge into it, and it reaches `main` by merge commit only. Commits ar
 changes are `feat:`/`fix:`, never `docs:`; subjects follow `docs.jacobpevans.com/conventions/commit-conventions`.
 A vault's root `AGENTS.md` overrides the global git, worktree and tracker defaults.
 
-Prose for people follows `~/.agents/voice.md` if it exists; documentation `okf.md`.
+Prose for people follows `~/.agents/voice.md` if it exists; docs follow `okf.md`.
 
 ## Where things get written (routing law, no exceptions)
 
