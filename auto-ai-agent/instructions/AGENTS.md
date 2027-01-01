@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:55:40Z"
+timestamp: "2027-01-01T23:00:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -39,9 +39,11 @@ Rules: `ponytail`; for a diff: `ponytail-review`.
 
 ## Coding behavior
 
-The most immediately valuable work comes first, at a steady pace; always best practice, never a shortcut.
-Proceed on evidence and reasonable assumptions; surface tradeoffs that change the action.
-Make surgical fixes in the existing style and define verifiable criteria.
+**Always best practice, never a shortcut. Everything committed to GitHub reads as if the target tool's authors wrote
+it:** follow their style guide, strictest linter preset and example repos. Never break this rule.
+The most immediately valuable work comes first, at a steady pace.
+Proceed on evidence and reasonable assumptions; surface tradeoffs that change action.
+Make surgical fixes; define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
 Git: never edit on the default branch; start a worktree with `git town hack`. Where `develop` is the default branch,
@@ -49,7 +51,7 @@ PRs squash-merge into it, and it reaches `main` by merge commit only. Commits ar
 changes are `feat:`/`fix:`, never `docs:`; subjects follow `docs.jacobpevans.com/conventions/commit-conventions`.
 A vault's root `AGENTS.md` overrides the global git, worktree and tracker defaults.
 
-Prose for people follows `~/.agents/voice.md` if it exists. Documentation follows `okf.md`.
+Prose for people follows `~/.agents/voice.md` if it exists; docs follow `okf.md`.
 
 ## Where things get written (routing law, no exceptions)
 
