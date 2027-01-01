@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-27T19:15:00Z"
+timestamp: "2027-01-01T16:43:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -26,7 +26,7 @@ Save each posted finding and time there after posting. Example:
 🟢 22 incidents opened today, 23 closed. 10 of the new ones are still open; 1 needs you: <url|two owners claim the same backup job>.
 [DETAILS]
 *Still open from today*
-• <url|short title>: who acts, next step
+• <url|short title> · who acts · next step
 *Closed*
 • 21 failed health probes, all recovered by themselves
-• <url|short title>: fixed by <url|pull request title>
+• <url|short title> · fixed by <url|pull request title>

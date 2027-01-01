@@ -34,8 +34,10 @@ def get_prompt(context):
     # A clerk runs on its own rendered prompt alone, every other agent on the shared texts.
     system = [f"agents/hermes/{case['agent']}.prompt.md"] if "agent" in case else SYSTEM
     # A caller's request reaches a clerk as it is; a scheduled job carries the shared rules for unattended runs.
+    # A deployment can append a line to a job's text, such as the web address of the job's app.
     user = [case["request"]] if "request" in case else [
-        fill_templates(prompt_body(path)) for path in (f"auto-ai-agent/{case['job_file']}", *FOOTER)
+        *(fill_templates(prompt_body(path)) for path in (f"auto-ai-agent/{case['job_file']}", *FOOTER)),
+        *filter(None, [case.get("prompt_tail")]),
     ]
     return json.dumps([
         {"role": "system", "content": "\n\n".join(map(prompt_body, system))},

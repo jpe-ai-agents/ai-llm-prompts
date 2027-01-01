@@ -15,6 +15,14 @@ defaultTest:
       config:
         apiBaseUrl: "{{ env.EVAL_JUDGE_A_BASE_URL }}"
         apiKeyEnvar: EVAL_JUDGE_A_API_KEY
+  assert:
+    # Every post of every job: each link is whole, and a mark stands alone at the start of its line.
+    - type: javascript
+      metric: whole-links-and-one-mark-per-line
+      value: |
+        const started = (output.match(/<(?=[a-z#\/@!])/gi) || []).length;
+        const whole = (output.match(/<(?:https:\/\/[^\s|<>]+(?:\|[^<>|\n]+)?|#C[A-Z0-9]+(?:\|[^<>\n]*)?|@[UW][A-Z0-9]+|![a-z^A-Z0-9]+(?:\|[^<>\n]*)?)>/g) || []).length;
+        return started === whole && !/^\s*[-•*]\s*(?:\p{Extended_Pictographic}|:[\w+-]+:)/mu.test(output);
 tests: "file://!(*promptfooconfig).yaml"
 sharing: false
 writeLatestResults: false
