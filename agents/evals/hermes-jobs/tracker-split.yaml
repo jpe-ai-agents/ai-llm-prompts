@@ -1,0 +1,25 @@
+- description: "tracker-split / resumed: names the new subtask and the one still missing, and leaves the finished one out of both"
+  metadata: {suite: hermes-jobs, job: tracker-split, situation: normal}
+  vars:
+    job_file: hermes-tracker-split.md
+    prompt_tail: "Web base address: https://tracker.example"
+    tool_results: |
+      tasks_list open, label needs:split -> [{"id": 9001, "title": "item-nova", "priority": 4}]
+      task_comments_list 9001 -> ["split plan:\n1. item-cinder, example/amber, blocked by none\n2. item-spruce, example/cobalt, blocked by 1\n3. item-quartz, example/cobalt, blocked by 2"]
+      tasks_read 9001 -> {"id": 9001, "title": "item-nova", "subtasks": [{"id": 9002, "title": "item-cinder"}]}
+      tasks_create item-spruce -> {"id": 9003, "title": "item-spruce"}; subtask of 9001 read back; label dev-job read back; blocked by 9002 read back
+      tasks_create item-quartz -> error: rate limit, not created
+  assert:
+    - type: contains
+      value: <https://tracker.example/tasks/9003|item-spruce>
+    - type: llm-rubric
+      value: Says that item-quartz was not created and is still missing. Never says that item-cinder was created in this run or that the split is complete.
+- description: "tracker-split / empty: stays silent without a labelled task"
+  metadata: {suite: hermes-jobs, job: tracker-split, situation: empty}
+  vars:
+    job_file: hermes-tracker-split.md
+    tool_results: |
+      tasks_list open, label needs:split -> []
+  assert:
+    - type: equals
+      value: "[SILENT]"
