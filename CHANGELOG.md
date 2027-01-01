@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.264.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.263.1...v1.264.0) (2027-01-01)
+
+
+### Features
+
+* **hermes:** add the hourly job that splits one large task ([#1176](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1176)) ([f3413c5](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/f3413c5ad2035e9ba51cb6c4cfcfe81d819ede35))
+
 ## [1.263.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.263.0...v1.263.1) (2027-01-01)
 
 
