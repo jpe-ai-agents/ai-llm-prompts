@@ -20,9 +20,9 @@ defaultTest:
     - type: javascript
       metric: whole-links-and-one-mark-per-line
       value: |
-        const text = output.replace(/`[^`\n]*`/g, "");
+        const text = output.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
         const started = (text.match(/<(?=[a-z#\/@!])/gi) || []).length;
-        const whole = (text.match(/<(?:https:\/\/[^\s|<>\/]+[^\s|<>]*(?:\|[^<>|\n]+)?|#C[A-Z0-9]+(?:\|[^<>\n]*)?|@[UW][A-Z0-9]+|![a-z^A-Z0-9]+(?:\|[^<>\n]*)?)>/g) || []).length;
+        const whole = (text.match(/<(?:https:\/\/[A-Za-z0-9][^\s|<>]*(?:\|[^<>|\n]+)?|#C[A-Z0-9]+(?:\|[^<>\n]*)?|@[UW][A-Z0-9]+|![a-z^A-Z0-9]+(?:\|[^<>\n]*)?)>/g) || []).length;
         return started === whole && !/^\s*[-•*]\s*(?:\p{Extended_Pictographic}|:[\w+-]+:)/mu.test(text);
 tests: "file://!(*promptfooconfig).yaml"
 sharing: false
