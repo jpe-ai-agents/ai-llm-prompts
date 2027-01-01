@@ -4,7 +4,7 @@ title: Hermes release watch
 description: Daily digest of recent releases for tracked dependencies.
 resource: prompt://dryvist/auto-ai-agent/hermes-release-watch
 tags: [hermes, cron, releases, dependencies]
-timestamp: 2026-10-04T01:46:15Z
+timestamp: 2027-01-01T17:40:00Z
 status: active
 consumers: [dryvist/ansible-proxmox-ai]
 render:
@@ -26,10 +26,9 @@ for each candidate. Include tracked releases about local LLM serving (MLX, llama
 or Authelia. Include any security fix for a tracked project, regardless of category. Report only releases whose old and
 new versions can be verified. Use release notes as the source of truth; do not infer extra impact.
 
-Post at most 10 bullets, prioritizing security fixes and changes with clear operator impact. Use exactly this form for
-each bullet:
+Post at most 10 lines, prioritizing security fixes and changes with clear operator impact, in the form for several
+items of the reporting rules that follow this text: the linked title is `Tool old→new` with the direct release URL as
+its address, then why it matters.
 
-`Tool old→new: why it matters — <release URL>`
-
-Keep each reason concise and factual, and include the direct release URL. If no release qualifies, output only the bare
+Keep each reason concise and factual. If no release qualifies, output only the bare
 marker `[SILENT]`.

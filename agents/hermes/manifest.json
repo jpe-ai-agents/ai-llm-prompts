@@ -51,7 +51,7 @@
   {
     "name": "slack-output",
     "path": "agents/hermes/slack-output.md",
-    "sha256": "d2e9c1e295c5fb81bde92f94167ec068dba884276be47a54e3643bfa9f4ffaa7"
+    "sha256": "720b8e7920f532350a32101aaf2a794cec3932d470acc957fa1a77f92872d735"
   },
   {
     "name": "vikunja-clerk",
