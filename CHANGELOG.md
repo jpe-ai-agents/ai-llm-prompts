@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.263.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.263.0...v1.263.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **hermes:** give status lists one line form and whole links ([#1174](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1174)) ([13a4d2d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/13a4d2d23bd3a77fb9fa29805f821f5c7720d024))
+
 ## [1.263.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.262.1...v1.263.0) (2026-12-31)
 
 
