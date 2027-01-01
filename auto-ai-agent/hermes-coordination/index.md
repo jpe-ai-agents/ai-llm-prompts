@@ -39,6 +39,7 @@
 * [Hermes YouTrack priorities](../hermes-youtrack-priorities.md) - Weekday morning post of what is due, overdue, promised and deliverable.
 * [Hermes tracker activity](../hermes-tracker-activity.md) - Hourly read-only post of what changed in the task or ticket app.
 * [Hermes Vikunja triage sweep](../hermes-vikunja-triage-sweep.md) - Fixed prompt for the scheduled inbox sweep.
+* [Hermes tracker split](../hermes-tracker-split.md) - Hourly run that splits one large task into ordered subtasks.
 * [Hermes Vikunja nightly maintenance](../hermes-vikunja-nightly-maintenance.md) - Fixed prompt for the scheduled nightly maintenance run.
 * [Hermes Vikunja windows sweep](../hermes-vikunja-windows-sweep.md) - Fixed prompt for the scheduled maintenance-window sweep.
 * [Hermes memory bank clean-up](../hermes-memory-bank-cleanup.md) - Fixed prompt for the scheduled clean-up of an agent's own memory bank.
