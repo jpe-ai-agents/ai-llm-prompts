@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.265.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.264.0...v1.265.0) (2027-01-01)
+
+
+### Features
+
+* **instructions:** write every change as the tool's authors would ([#1178](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1178)) ([8659495](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/86594956fa89f1eae0f9807f9bfd5967796e5118))
+
+
+### Bug Fixes
+
+* **hermes:** define Zammad clerk incident actions ([#1173](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1173)) ([0920e26](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/0920e2655b57a47ed39a0222235a4fe177f897f7))
+
 ## [1.264.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.263.1...v1.264.0) (2027-01-01)
 
 
