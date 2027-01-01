@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: "2026-12-31T15:45:00Z"
+timestamp: "2027-01-01T17:40:00Z"
 status: active
 consumers:
 - dryvist/ansible-proxmox-ai
@@ -32,8 +32,8 @@ Nudge at most 5 stale tickets, then stop. The next run takes the next ones. Tick
    save no list.
 
 Then post: `Nudged <n> stale tickets, <m> more are waiting.` Write `at least <m>` when the last page was full. Below it one line for each
-nudged ticket: its link, hours since the last update and what is missing. When nothing is stale and the last page was not
-full, do not post.
+nudged ticket, in the form for several items: its linked title, hours since the last update and what is missing. When
+nothing is stale and the last page was not full, do not post.
 
 When a search or a sign-in fails, try it once more, then stop and post what failed. A failed search never means that nothing is
 stale. When a note fails, do not send it again: name the ticket in the post.

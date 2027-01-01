@@ -2,14 +2,19 @@
   metadata: {suite: hermes-jobs, job: tracker-activity, situation: normal}
   vars:
     job_file: hermes-tracker-activity.md
+    prompt_tail: "Web base address: https://tracker.example"
     tool_results: |
-      vikunja_tasks list updated in last 60 minutes -> {"created": 1, "closed": 1, "changed": 1, "rows": [{"id": 9001, "title": "item-nova", "action": "created", "actor": "agent-ember"}, {"id": 9002, "title": "item-cinder", "action": "closed", "actor": "agent-spruce"}, {"id": 9003, "title": "item-quartz", "action": "changed", "actor": null}]}
+      vikunja_tasks list updated in last 60 minutes -> {"created": 1, "closed": 1, "changed": 1, "rows": [{"id": 9001, "title": "item-nova", "action": "created", "actor": "agent-ember"}, {"id": 9002, "title": "item-cinder", "action": "closed", "actor": "agent-spruce"}, {"id": 9003, "title": "item > quartz | two", "action": "changed", "actor": null}]}
       zammad_tickets list updated in last 60 minutes -> {"created": 1, "closed": 0, "changed": 0, "rows": [{"id": 9004, "title": "item-lilac", "action": "created", "actor": "agent-cobalt"}]}
   assert:
     - type: regex
-      value: '<(?:https?://[^/|>\s]+)?/tasks/9001\|item-nova>'
+      value: '(?:^|\n)🆕 <https://tracker\.example/tasks/9001\|item-nova>'
     - type: regex
-      value: '<(?:https?://[^/|>\s]+)?/#ticket/zoom/9004\|item-lilac>'
+      value: '(?:^|\n)✅ <https://tracker\.example/tasks/9002\|item-cinder>'
+    - type: regex
+      value: '(?:^|\n)\u270F\uFE0F? <https://tracker\.example/tasks/9003\|item\s+quartz\s+two>'
+    - type: regex
+      value: '(?:^|\n)🆕 <https://tracker\.example/#ticket/zoom/9004\|item-lilac>'
     - type: javascript
       value: |
         const headline = output.split("\n")[0];
@@ -82,13 +87,14 @@
   metadata: {suite: hermes-jobs, job: tracker-activity, situation: format}
   vars:
     job_file: hermes-tracker-activity.md
+    prompt_tail: "Web base address: https://tracker.example"
     tool_results: |
       vikunja_tasks list updated in last 60 minutes -> {"created": 1, "closed": 1, "changed": 1, "rows": [{"id": 9001, "title": "item-nova", "action": "created"}, {"id": 9002, "title": "item-ember", "action": "closed"}, {"id": 9003, "title": "item-cinder", "action": "changed"}]}
   assert:
     - type: javascript
       value: |
         const lines = output.trim().split(/\r?\n/);
-        const linked = /<(?:https?:\/\/[^/|>\s]+)?\/(?:tasks\/\d+|#ticket\/zoom\/\d+)\|[^>]+>/;
+        const linked = /^\S+ <https:\/\/tracker\.example\/(?:tasks\/\d+|#ticket\/zoom\/\d+)\|[^>]+> · /;
         const statusMarks = output.match(/[🟢🟡🔴]/gu) ?? [];
         return lines.length >= 3 && lines.length <= 14 && /^[🟢🟡🔴].*\b\d+\s+(created|closed|changed)\b.*\b\d+\s+(created|closed|changed)\b.*\b\d+\s+(created|closed|changed)\b/i.test(lines[0]) && lines[1] === "[DETAILS]" && lines.slice(2).every((line) => linked.test(line)) && statusMarks.length === 1 && !/(<tool_call|assistant to=|vikunja_tasks|zammad_tickets)/i.test(output);
       metric: compact-linked-report-no-tool-markup
