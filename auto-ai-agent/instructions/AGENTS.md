@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2026-12-31T14:55:40Z"
+timestamp: "2027-01-01T21:21:34Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -39,7 +39,9 @@ Rules: `ponytail`; for a diff: `ponytail-review`.
 
 ## Coding behavior
 
-The most immediately valuable work comes first, at a steady pace; always best practice, never a shortcut.
+**Everything committed to GitHub follows best practice and reads as if the makers of the tool wrote it:** their current
+guide, their linters at the strictest public profile, their own repositories as the model. No exception.
+The most immediately valuable work comes first, at a steady pace.
 Proceed on evidence and reasonable assumptions; surface tradeoffs that change the action.
 Make surgical fixes in the existing style and define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
