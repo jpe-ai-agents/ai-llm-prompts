@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2027-01-01T21:21:34Z"
+timestamp: "2027-01-01T22:20:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -32,18 +32,18 @@ large diff is rejected, even when it works. Stop at the first rung that solves t
 6. Only then code: the minimum that works, naming why each rung failed. **No new custom scripts** without that list.
 
 Delete before you add; delete or replace an existing script before editing it. Add no abstraction, wrapper, option,
-fallback or "for later" code. New logic gets one small test, with parameters instead of copies.
+fallback or "for later" code. New logic gets one small test.
 Finish every part; never cut validation at trust boundaries, protection against data loss, security, accessibility
 or anything the user asked for.
 Rules: `ponytail`; for a diff: `ponytail-review`.
 
 ## Coding behavior
 
-**Everything committed to GitHub follows best practice and reads as if the makers of the tool wrote it:** their current
-guide, their linters at the strictest public profile, their own repositories as the model. No exception.
+**Always best practice, never a shortcut. Everything committed to GitHub reads as if the authors of its tool wrote it:**
+follow their style guide, strictest linter preset and example repos. Never break this rule.
 The most immediately valuable work comes first, at a steady pace.
-Proceed on evidence and reasonable assumptions; surface tradeoffs that change the action.
-Make surgical fixes in the existing style and define verifiable criteria.
+Proceed on reasonable assumptions; surface tradeoffs that change the action.
+Make surgical fixes; define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
 Git: never edit on the default branch; start a worktree with `git town hack`. Where `develop` is the default branch,
