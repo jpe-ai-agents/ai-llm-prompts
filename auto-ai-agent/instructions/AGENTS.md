@@ -39,10 +39,10 @@ Rules: `ponytail`; for a diff: `ponytail-review`.
 
 ## Coding behavior
 
-**Always best practice, never a shortcut. Everything committed to GitHub reads as if the authors of its tool wrote it:**
-follow their style guide, strictest linter preset and example repos. Never break this rule.
-The most valuable work comes first, at a steady pace.
-Proceed on reasonable assumptions; surface tradeoffs that change the action.
+**Always best practice, never a shortcut. Everything committed to GitHub reads as if the target tool's authors wrote
+it:** follow their style guide, strictest linter preset and example repos. Never break this rule.
+The most immediately valuable work comes first, at a steady pace.
+Proceed on evidence and reasonable assumptions; surface tradeoffs that change action.
 Make surgical fixes; define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
@@ -51,7 +51,7 @@ PRs squash-merge into it, and it reaches `main` by merge commit only. Commits ar
 changes are `feat:`/`fix:`, never `docs:`; subjects follow `docs.jacobpevans.com/conventions/commit-conventions`.
 A vault's root `AGENTS.md` overrides the global git, worktree and tracker defaults.
 
-Prose for people follows `~/.agents/voice.md` if it exists. Documentation follows `okf.md`.
+Prose for people follows `~/.agents/voice.md` if it exists; documentation `okf.md`.
 
 ## Where things get written (routing law, no exceptions)
 
