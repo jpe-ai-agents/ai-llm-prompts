@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.267.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.2...v1.267.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **instructions:** keep the Sonnet effort in the Claude Code file ([#1196](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1196)) ([1461820](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/14618206293506508ddfd11e519ccc3453ab9b7b))
+
 ## [1.267.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.1...v1.267.2) (2027-01-02)
 
 
