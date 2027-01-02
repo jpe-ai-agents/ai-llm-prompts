@@ -100,7 +100,7 @@ The lead orchestrates, decides, reviews and merges; it delegates executable work
 places it. For push work or refused hooks, see `delegation-routing.md`; follow `brief-delegates.md`.
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude,
-  except Sonnet inside `agy`, which has its own pool. Sonnet always runs at `xhigh`.
+  except Sonnet inside `agy`, which has its own pool.
 - Never name an executor or a model in a brief. Never hardcode a model id or other version: resolve the latest at
   run time, or pin where Renovate updates it.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors

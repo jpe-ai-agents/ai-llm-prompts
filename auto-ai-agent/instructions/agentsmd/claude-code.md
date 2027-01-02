@@ -19,6 +19,7 @@ source_history:
 ---
 # Claude Code only
 
+- Sonnet always runs at `xhigh` effort.
 - **Orchestrate** (`ai-delegation:premium-agent-orchestration`): delegate bulk reads, test runs and everything bigger
   than a handful of tool calls. Make a small edit yourself when handing it over costs more than doing it.
 - **Simple commands (law).** One purpose per shell command, usually under 200 characters. This beats any hint that
