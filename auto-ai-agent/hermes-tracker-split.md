@@ -35,7 +35,8 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
 3. Draft the tickets with the skill. Each one changes exactly one repository and shows one behavior. It names the
    check that proves the change, and its Live-check names the one reading of the live system that shows the behavior,
    with the expected value. Work that spans repositories is one ticket for each of them, even where the skill would cut
-   one slice across them. Take a repository only from the list above or from the task, never from a guess.
+   one slice across them. Together the tickets cover all work of the task, so the parent keeps none of its own. Take a
+   repository only from the list above or from the task, never from a guess.
    If the text does not say what must be done or where, add the label `needs:info`, remove `needs:split`, ask one
    question in a comment, and report it.
 4. These rules replace the skill's step "Quiz the user". Merge tickets of one repository that cannot be proven apart,
