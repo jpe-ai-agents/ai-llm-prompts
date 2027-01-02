@@ -44,8 +44,8 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
    the task that starts with `split plan:` and has one numbered line for each ticket: title, repository, and the numbers
    that block it.
 5. For each line of the plan, in order: if the task already has a subtask with that title, go to the next line.
-   Otherwise create the ticket in the task's own project with the body the conventions ask for, make it a subtask of
-   the task, and read it back.
+   If the task's own project already has a task with that title, make that one the subtask. Otherwise create the ticket
+   there with the body the conventions ask for, make it a subtask of the task, and read it back.
 6. Label each ticket. `operator:step` if it deletes data, changes a firewall, a password or a permission, makes a
    major release, or touches a client's repository. Otherwise `dev-job`, if its repository is on the list above.
 7. Set each blocking edge of the plan as a `blocked` relation, unless it is there already.
