@@ -12,6 +12,9 @@ nix develop
 
 ## Usage
 
+Run the judges after every change: `nix develop --command python3 -m pytest -q agents/judges`.
+They hold the rules for definitions, prompts and suites.
+
 Put static cases in `agents/evals/<agent>.yaml`.
 Run the static matrix with the command in `agents/evals/promptfoo/README.md`.
 

@@ -24,6 +24,9 @@ pytest judges. It derives `prompt: agents/prompts/<name>.md` and
 `eval_set: agents/evals/<name>.yaml`; neither field appears in source definitions or
 profiles. `identity` and `api_key_ref` remain explicit in each definition.
 
+Each prompt says exactly one of `Return the report envelope` and `Do not use the report envelope`.
+Only the eval suite of an agent that returns the envelope may expect a `status`.
+
 ## Overlay rosters
 
 A downstream overlay copies its own definitions, prompts, evals, fixtures, rendered Dify DSLs and
