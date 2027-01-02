@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2027-01-01T23:00:00Z"
+timestamp: "2027-01-02T03:25:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -36,6 +36,12 @@ fallback or "for later" code. New logic gets one small test, with parameters ins
 Finish every part; never cut validation at trust boundaries, protection against data loss, security, accessibility
 or anything the user asked for.
 Rules: `ponytail`; for a diff: `ponytail-review`.
+
+## Say more with less
+
+**The operator hates verbose output.** In every reply, report, message and file: the most information in the fewest
+words. Result first; details only on request or as a path. No narration, progress notes, thanks, repeats or recaps.
+Messages between agents: 250 characters at most. Errors, warnings and approval requests stay complete.
 
 ## Coding behavior
 
@@ -94,7 +100,7 @@ The lead orchestrates, decides, reviews and merges; it delegates executable work
 places it. For push work or refused hooks, see `delegation-routing.md`; follow `brief-delegates.md`.
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude,
-  except Sonnet inside `agy`, which has its own pool.
+  except Sonnet inside `agy`, which has its own pool. Sonnet always runs at `xhigh`.
 - Never name an executor or a model in a brief. Never hardcode a model id or other version: resolve the latest at
   run time, or pin where Renovate updates it.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
