@@ -25,8 +25,9 @@ The skill's `ready-for-agent` is the label `dev-job` here.
 
 Repositories the coding agents may change: {{ hermes_agent_coding_repositories }}
 
-1. List the open tasks labelled `needs:split`, highest priority first. Take the first one without the label
-   `operator:step`. If there is none, the whole reply is `[SILENT]`. Work on this one task only.
+1. Look up the id of the label `needs:split` and filter by it. List its open tasks of priority 5, then 4, and so on,
+   until a list is not empty. Leave out tasks labelled `operator:step`. Of the rest, take the one with the largest size
+   label, then the lowest id. If there is none, the whole reply is `[SILENT]`. Work on this one task only.
 2. Read the task, its comments and its subtasks. If a comment starts with `split plan:`, an earlier run made the
    breakdown: keep it word for word and go on with step 5.
 3. Draft the tickets with the skill. Each one changes one repository, shows one behavior and names the check that

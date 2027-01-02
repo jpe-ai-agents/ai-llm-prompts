@@ -56,7 +56,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.prompt.md",
-    "sha256": "1cdef5a604fc6c46e2bcc346d6a75e8f349fc63e12162a5a4e0a3adcb2a1c5ea",
+    "sha256": "8ab94e0cf57636cc44277b0d2eea4ad34246b186dd40c327e3c2bd25f027f9e3",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -156,7 +156,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.prompt.md",
-    "sha256": "9721b2c40782f95c43a4320a544cd2e814b5536e768642a79b4c41776bed3ea0",
+    "sha256": "893dc18def0d5493150da83bdf910ce7f5183f33f4cc3965bbcb795a705b485e",
     "tools": [
       "tasks_list",
       "tasks_read",

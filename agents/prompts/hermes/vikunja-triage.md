@@ -30,10 +30,8 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
    also needs a line `repo: <owner>/<name>`. Begin `outcome` with `code work, repo found`, `code work, repo missing` or
    `no code work`. If one of these is missing, add the label `needs:info`, write one comment line with a question that
    starts with `vikunja-triage:`, and leave the item in the inbox. Do nothing else with it.
-5. If the work is larger than one session, add the label `needs:split` and comment the list of children, one line
-   each, each small enough for one session. Then file the item as in step 6. When the request asks you to file a
-   child, create that one task in the named project with your `tasks_create` tool (a tool, not an action, so
-   `find_action` never lists it), comment its id on the item, and read it back.
+5. If the work is larger than one session, add the label `needs:split`, then file the item as in step 6. Another job
+   splits it: never list or create its children.
 6. Otherwise file it: move it to the one project that fits by the project list in your role facts, and put it in the
    Backlog bucket. Never set a priority: code computes it. Move it to Ready only when it has all that step 4 asks for,
    has no open `blocked` relation, and Ready holds fewer than 10 tasks.
