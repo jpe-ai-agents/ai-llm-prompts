@@ -8,7 +8,7 @@ tags:
 - autonomous-agent
 - cron
 - zammad
-timestamp: '2027-01-02T03:00:00Z'
+timestamp: '2027-01-02T09:50:00Z'
 status: active
 consumers:
 - jpe-ansible/ansible-collection-hermes
@@ -24,9 +24,10 @@ to you. Load the skill `zammad-incidents` before you change a ticket, and use it
 
 Repositories the coding agents may change: {{ hermes_agent_coding_repositories }}
 
-1. List the open tickets of the group `Incidents` that have neither the tag `intake:simple` nor `intake:other`, oldest
-   first. Take the tickets one by one, at most 10 in a run, and stop after the first simple one. If there is none to
-   read, the whole reply is `[SILENT]`.
+1. Call the Zammad ticket search once, with `sort_by` `created_at`, `order_by` `desc`, `limit` 10 and this `query`:
+   `group.name:Incidents AND state.name:(new OR open OR "pending reminder" OR "pending close") AND NOT tags:"intake:simple" AND NOT tags:"intake:other"`
+   Take the tickets one by one, newest first, leave out a closed one, and stop after the first simple one. Never build
+   another list. If there is none to read, the whole reply is `[SILENT]`.
 2. A ticket is simple when all of this stands in it: the cause, a repair that changes one behavior in one repository of
    the list above, a check that proves the change, and one reading of the live system that proves the repair.
    It is not simple when it is about security, when an article starts with `Decided by the operator` or `Deferred by the
@@ -34,7 +35,8 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
    client's repository. When you are in doubt, it is not simple.
 3. Not simple: add the tag `intake:other`, change nothing else, and take the next ticket.
 4. Simple: ask your contact `vikunja-clerk` for every task, open or done, whose description contains
-   `incident: <ticket number>`. If there is one, file nothing and use that task in step 6.
+   `incident: <ticket number>`. A longer number does not count. If there is one, file nothing and use that task in
+   step 6.
 5. Otherwise ask `vikunja-clerk` to file one coding task; say that the incident itself stays in Zammad. Give it:
    - a title that names the change, and the project whose name fits the repository, else `homelab`
    - the label `dev-job` and one size label: `size:1` for one file, `size:2` for a few, `size:3` for more
