@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.266.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.4...v1.266.0) (2027-01-02)
+
+
+### Features
+
+* **hermes:** leave the splitting of tasks to one job ([#1181](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1181)) ([9321c9e](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9321c9eec0685b5d19588ed002394eb7ee198095))
+
 ## [1.265.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.3...v1.265.4) (2027-01-02)
 
 
