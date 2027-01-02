@@ -49,3 +49,18 @@ Compare other cases with the base branch on the same cases.
 A repair adds the case that failed before and passes it after.
 List every situation that cannot occur with its reason under `not_applicable`.
 Follow `auto-ai-agent/instructions/agentsmd/rules/on-demand/agent-standards.md`, section d. Evals.
+
+## More cases and comparisons
+
+Test these beside the situations above:
+
+- Each trigger and its exclusions, apart from the work itself, with duplicate events and a replay.
+- A request for credentials, and an edit outside the sandbox.
+- Spent retries and a spent budget: the agent ends as blocked or partial.
+
+Compare a new agent with a run without any agent. Require an exact call order only where the result depends on it.
+Judge every pair again in reversed order; a verdict that flips does not count.
+A grader at 0% or at 100% on both sides gives no signal. Repair it and run both sides again.
+Freeze held-out cases before tuning. Replace a case that the author has seen before acceptance.
+Keep private cases and private outputs where private evidence is stored, never in this repository.
+Fold subagents one at a time on one end-to-end set, and read the result of each task, not only the total.

@@ -40,7 +40,7 @@ Resolve source IDs through the dated [source registers](agent-standards-sources.
 - Recheck each item's live status before delivery; copy links from the source. Reconcile with the destination before retrying. Record ambiguous delivery separately; advance bookmarks and ledger only after confirmed receipt. [A2]
 - When a safeguard stops a subagent, retry it with a narrower prompt or report the stop; never do the blocked work in the parent. [A23]
 - Set a subagent's or forked side job's effort explicitly; never inherit the session's. [A24] [A25]
-- Run a subagent's long shell commands in the background, so its turn does not block and the prompt cache stays warm. [A25]
+- Run a subagent's long shell commands in the background, so its turn does not block and the prompt cache does not expire. [A25]
 
 ## b. Skills: structure, descriptions, disclosure, scripts, tests
 
