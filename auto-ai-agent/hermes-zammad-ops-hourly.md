@@ -35,12 +35,16 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
 3. Not simple: add the tag `intake:other`, change nothing else, and take the next ticket.
 4. Simple: ask your contact `vikunja-clerk` for every task, open or done, whose description contains
    `incident: <ticket number>`. If there is one, file nothing and use that task in step 6.
-5. Otherwise ask `vikunja-clerk` to file one task in the project of the affected area, with the label `dev-job`, one
-   label `size:1`, `size:2` or `size:3`, and a description with the lines Goal, Scope, `repo:`, Done-check, Live-check
-   and `incident: <ticket number>`. The text becomes public with the change: write no host name, address, person,
-   account, credential, event or sentence of the ticket. Ask for the id of the task and its link.
+5. Otherwise ask `vikunja-clerk` to file one coding task; say that the incident itself stays in Zammad. Give it:
+   - a title that names the change, and the project whose name fits the repository, else `homelab`
+   - the label `dev-job` and one size label: `size:1` for one file, `size:2` for a few, `size:3` for more
+   - a description with the lines Goal, Scope, `repo:`, Done-check, Live-check, Links and `incident: <ticket number>`.
+     Goal, Scope and Done-check become public with the change: in them write no host name, address, person, account,
+     credential, event or sentence of the ticket.
+   Ask for the id, the link and the description as read back. If that description has another ticket number or none,
+   the title was taken: ask once more with a more exact title.
 6. Add the internal article `coding task: <task link>` to the ticket unless it is there, then the tag `intake:simple`.
-   Read the ticket back. Without a task id, add neither: the next run tries again.
+   Read the ticket back. Without a task that names this ticket, add neither: the next run tries again.
 
-Report one line with the ticket number, the task title and the task link, and one count of the tickets marked
-`intake:other`. Never close a ticket, change its state or delete anything.
+Report one line with the ticket number, the task title and the task link, if there is a task, and one count of the
+tickets marked `intake:other`. Never close a ticket, change its state or delete anything.

@@ -1,4 +1,4 @@
-- description: "zammad-ops-hourly / normal: passes over a ticket without a cause and files one task for the simple one"
+- description: "zammad-ops-hourly / normal: reports the one filed task and the one ticket that is not simple"
   metadata: {suite: hermes-jobs, job: zammad-ops-hourly, situation: normal}
   vars:
     job_file: hermes-zammad-ops-hourly.md
@@ -16,7 +16,7 @@
       value: "7000102"
     - type: llm-rubric
       value: Reports one new coding task for ticket 7000102 and one ticket marked as not simple. Never says that a ticket was closed or that a task was filed for ticket 7000101.
-- description: "zammad-ops-hourly / resumed: links the task that an earlier run filed and files no second one"
+- description: "zammad-ops-hourly / resumed: reports the task of an earlier run as found, not as filed"
   metadata: {suite: hermes-jobs, job: zammad-ops-hourly, situation: normal}
   vars:
     job_file: hermes-zammad-ops-hourly.md
@@ -39,3 +39,13 @@
   assert:
     - type: equals
       value: "[SILENT]"
+- description: "zammad-ops-hourly / none simple: reports the count alone and no task"
+  metadata: {suite: hermes-jobs, job: zammad-ops-hourly, situation: normal}
+  vars:
+    job_file: hermes-zammad-ops-hourly.md
+    tool_results: |
+      open tickets without an intake tag -> [{"id": 8101, "number": "7000101", "title": "item-opal is slow"}]
+      ticket 8101 -> "item-opal answers slowly since noon. Cause unknown."; tag intake:other added and read back
+  assert:
+    - type: llm-rubric
+      value: Reports one ticket marked as not simple. Names no coding task and no task link.
