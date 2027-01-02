@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.265.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.2...v1.265.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **instructions:** remove the workflow files that nothing loads ([794fe81](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/794fe81478d66cab088322f985edfe5581bc449f))
+* **instructions:** remove workflow files that nothing loads ([#1185](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1185)) ([794fe81](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/794fe81478d66cab088322f985edfe5581bc449f))
+
+## [1.265.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.1...v1.265.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **hermes:** name the shared router in the delegation heading ([#1183](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1183)) ([e648fe0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e648fe009c1fcc9723b098883212c4aaabe51259))
+
+## [1.265.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.0...v1.265.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **hermes:** remove prompts that no job loads ([#1180](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1180)) ([2c24581](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2c245815b222ed8d198b15b8c580dceb9aa45753))
+
 ## [1.265.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.264.0...v1.265.0) (2027-01-01)
 
 

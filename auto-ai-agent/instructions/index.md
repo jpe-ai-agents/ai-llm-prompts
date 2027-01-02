@@ -61,8 +61,3 @@ layout.
 * [Soul](agentsmd/rules/soul.md) - Shared agent instruction file.
 * [Technical writing](agentsmd/rules/technical-writing.md) - Shared agent instruction file.
 * [agentsmd/settings/skill-overrides.json](agentsmd/settings/skill-overrides.json) - Shared agent instruction file.
-* [Default: Research and Explore](agentsmd/workflows/1-research-and-explore.md) - Shared agent instruction file.
-* [Default: Plan](agentsmd/workflows/2-plan-and-document.md) - Shared agent instruction file.
-* [Default: Define Success](agentsmd/workflows/3-define-success-and-pr.md) - Shared agent instruction file.
-* [Default: Implement and Verify](agentsmd/workflows/4-implement-and-verify.md) - Shared agent instruction file.
-* [Default: Finalize](agentsmd/workflows/5-finalize-and-commit.md) - Shared agent instruction file.
