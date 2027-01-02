@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.267.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.3...v1.267.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* drop overrides for two removed skills ([#1202](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1202)) ([6fda7af](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/6fda7afb18afc9db5eda4013f145a1c70e802d7a))
+
 ## [1.267.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.2...v1.267.3) (2027-01-02)
 
 
