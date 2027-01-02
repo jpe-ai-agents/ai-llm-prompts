@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.268.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.268.1...v1.268.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **hermes:** split into one ticket per repository with a named live reading ([#1206](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1206)) ([92bcc62](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/92bcc62ad8f7d9d74a49c20f5e80be2c786235ad))
+
 ## [1.268.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.268.0...v1.268.1) (2027-01-02)
 
 
