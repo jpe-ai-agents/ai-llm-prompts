@@ -377,7 +377,7 @@ def test_event_and_rotation_share_a_native_webhook_entry(tmp_path):
     assert not any(data["type"] in ("start", "trigger-schedule") for data in nodes.values())
 
 
-@pytest.mark.parametrize("name", ["pr-keeper", "alert-triage", "release-promoter"])
+@pytest.mark.parametrize("name", ["pr-keeper"])
 def test_each_event_branch_stops_bad_input_before_the_model(name):
     dsl = yaml.safe_load((ROOT / "agents/dify" / f"{name}.dsl.yml").read_text())
     graph = dsl["workflow"]["graph"]
@@ -448,7 +448,7 @@ def test_each_event_branch_stops_bad_input_before_the_model(name):
     assert any(edge["source"] == "trigger_input" and edge["target"] == "model" for edge in graph["edges"])
 
 
-@pytest.mark.parametrize("name", ["pr-keeper", "alert-triage", "release-promoter", "repo-janitor"])
+@pytest.mark.parametrize("name", ["pr-keeper", "repo-janitor"])
 def test_webhook_input_redacts_nested_secret_values_before_serialization(name):
     dsl = yaml.safe_load((ROOT / "agents/dify" / f"{name}.dsl.yml").read_text())
     payload = {
@@ -497,7 +497,7 @@ def test_webhook_input_redacts_nested_secret_values_before_serialization(name):
         "output_tokens", "cache_read_input_tokens", "tokenizer", "tokens_used", "tokencount",
     )
 ])
-@pytest.mark.parametrize("name", ["pr-keeper", "alert-triage", "release-promoter", "repo-janitor"])
+@pytest.mark.parametrize("name", ["pr-keeper", "repo-janitor"])
 def test_webhook_secret_key_segments_preserve_usage_counters(name, key, masked):
     dsl = yaml.safe_load((ROOT / "agents/dify" / f"{name}.dsl.yml").read_text())
     payload = {"items": [{"nested": {key: 42}}]}

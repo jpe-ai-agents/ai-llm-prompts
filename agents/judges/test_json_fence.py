@@ -79,21 +79,12 @@ _NODES = list(_rendered_nodes())
 
 # Every node of this repo's own roster that parses model output must route through the helper.
 _PUBLIC_NODES = {
-    ("alert-triage.dsl.yml", "Bound and redact trigger input"),
     ("dep-review.dsl.yml", "Bound and redact trigger input"),
     ("docs-drift.dsl.yml", "Bound and redact trigger input"),
-    ("plan-reconciler.dsl.yml", "Bound and redact trigger input"),
     ("pr-keeper.dsl.yml", "Bound and redact trigger input"),
-    ("release-promoter.dsl.yml", "Bound and redact trigger input"),
     ("repo-janitor.dsl.yml", "Bound and redact trigger input"),
-    ("action-extractor.dsl.yml", "Validate reply"),
-    ("commit-grouper.dsl.yml", "Validate reply"),
-    ("code-simplifier.dsl.yml", "Validate and force comment review"),
-    ("doc-contradiction-finder.dsl.yml", "Validate contradiction findings"),
-    ("docs-updater.dsl.yml", "Validate safe page proposals"),
     ("plain-rewriter.dsl.yml", "Validate reply"),
     ("style-gate.dsl.yml", "Validate reply"),
-    ("tag-suggester.dsl.yml", "Validate reply"),
     ("vikunja-clerk.dsl.yml", "Code guard"),
     ("vikunja-clerk.dsl.yml", "Update project guard"),
     ("vikunja-triage.dsl.yml", "Guard proposed actions"),

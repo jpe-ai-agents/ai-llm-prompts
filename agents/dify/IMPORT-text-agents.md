@@ -1,9 +1,9 @@
 ---
 type: Dify workflow import guide
 title: Model-only text agents
-description: Import and call the style-gate, plain-rewriter, tag-suggester, commit-grouper, and action-extractor Workflows.
+description: Import and call the style-gate and plain-rewriter Workflows.
 tags: [dify, workflow, agent, import]
-timestamp: "2026-11-06T20:00:00Z"
+timestamp: "2027-01-02T03:00:00Z"
 ---
 
 ## Agents
@@ -14,9 +14,6 @@ Each agent is a Workflow app with one model call and no tools. It reads one `tex
 | --- | --- | --- |
 | `style-gate` | One Markdown draft, or a JSON object whose string values are checked | `{pass, findings}` |
 | `plain-rewriter` | One Markdown draft | `{text, changes}` |
-| `tag-suggester` | JSON with `allowed_tags`, `path`, and `excerpt` | `{tags}` |
-| `commit-grouper` | JSON with `allowed_prefixes` and `changes` (`git status --porcelain -u` output) | `{groups}` |
-| `action-extractor` | Notes or conversation text, with an optional `MY NOTES` section | `{summary, action_items}` |
 
 ## Generated DSL source and synchronization
 

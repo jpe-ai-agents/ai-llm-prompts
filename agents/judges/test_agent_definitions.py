@@ -255,7 +255,7 @@ def test_v2_rejects_missing_required_fields(agent_v2, field):
     {"privacy_class": "public-code"}, {"privacy_class": None},
     {"connectors": "example-clerk"}, {"connectors": [None]},
     {"connectors": ["example-clerk", "example-clerk"]},
-    {"connectors": ["action-extractor"]}, {"connectors": ["bad name"]},
+    {"connectors": ["agent-audit"]}, {"connectors": ["bad name"]},
     {"owns": "example"}, {"kind": "agent", "owns": "example"},
     {"kind": "connector", "owns": ""}, {"kind": "connector", "owns": []}, {"kind": "worker"},
     {"code_work": "direct"}, {"code_work": None},
@@ -320,7 +320,7 @@ def test_roster_passes_profile_and_authoring_standards():
 
 
 def test_code_editing_agents_use_sandbox_jobs():
-    for name in ("pr-keeper", "docs-updater"):
+    for name in ("pr-keeper", "repo-janitor"):
         agent = definition(name)
         assert agent["code_work"] == "sandbox"
 

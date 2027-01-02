@@ -13,33 +13,15 @@ from test_promptfoo_cases import cases
 
 _ROOT = Path(__file__).resolve().parents[2]
 _AGENTS = _ROOT / "agents"
-_TEXT_AGENTS = ("style-gate", "plain-rewriter", "tag-suggester", "commit-grouper", "action-extractor")
+_TEXT_AGENTS = ("style-gate", "plain-rewriter")
 
-_TAGS_INPUT = json.dumps({"allowed_tags": ["type/sync", "topic/parser"], "path": "x.md", "excerpt": "Parser sync."})
-_COMMIT_INPUT = json.dumps({"allowed_prefixes": ["docs: "], "changes": "M  docs/a.md\nR  docs/old.md -> docs/b.md"})
-_ACTION_INPUT = "Sam: I will send the plan by Thursday."
 _VALID = {
     "style-gate": ("A draft.", {"pass": True, "findings": []}),
     "plain-rewriter": ("Text. <!-- source: synthetic -->", {"text": "Text. <!-- source: synthetic -->", "changes": 0}),
-    "tag-suggester": (_TAGS_INPUT, {"tags": ["type/sync"]}),
-    "commit-grouper": (_COMMIT_INPUT, {"groups": [{"message": "docs: update two pages", "paths": ["docs/a.md", "docs/b.md"]}]}),
-    "action-extractor": (
-        _ACTION_INPUT,
-        {
-            "summary": ["Sam sends the plan."],
-            "action_items": [{"owner": "Sam", "item": "Send the plan", "due": "Thursday", "quote": "send the plan", "from_my_notes": False}],
-        },
-    ),
 }
 _BROKEN = {
     "style-gate": {"pass": True, "findings": [{"rule": "pronoun", "text": "We", "fix": "Moved"}]},
     "plain-rewriter": {"text": "Text.", "changes": 1},
-    "tag-suggester": {"tags": ["invented/tag"]},
-    "commit-grouper": {"groups": [{"message": "docs: update one page only", "paths": ["docs/a.md"]}]},
-    "action-extractor": {
-        "summary": ["Sam sends the plan."],
-        "action_items": [{"owner": "Sam", "item": "Send the plan", "due": "", "quote": "not in the input", "from_my_notes": False}],
-    },
 }
 
 
