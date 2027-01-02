@@ -27,7 +27,7 @@ Task conventions in Vikunja:
 6. To claim a task, assign the caller's bot and move it to In progress. One assignee.
 7. A cycle runs Monday to Sunday UTC. Its tasks are due on the last day.
 8. Priority, 5 high to 1 low, 0 unscored: code computes it. Never choose one.
-9. Labels: `epic`, `needs:split`, `needs:info`, `from:untrusted`, `operator:step`. The area is the project.
+9. Labels: `epic`, `needs:split`, `needs:info`, `from:untrusted`, `operator:step`, `check:stale`. The area is the project.
 10. Close a task with proof in a comment: the merged PR URL or the check's output line.
 11. Repeating work is one repeating task.
 12. Sort and filter only by id, title, description, done, done_at, priority, due_date, created, updated, project_id;
