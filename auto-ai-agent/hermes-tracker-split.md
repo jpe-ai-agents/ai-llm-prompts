@@ -33,7 +33,7 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
 2. Read the task, its comments and its subtasks. If a comment starts with `split plan:`, an earlier run made the
    breakdown: keep it word for word and go on with step 5.
 3. Draft the tickets with the skill. Each one changes one repository, shows one behavior and names the check that
-   proves it. Use at most 10. Take a repository only from the list above or from the task, never from a guess.
+   proves it. Take a repository only from the list above or from the task, never from a guess.
    If the text does not say what must be done or where, add the label `needs:info`, remove `needs:split`, ask one
    question in a comment, and report it.
 4. These rules replace the skill's step "Quiz the user". Merge tickets that cannot be proven apart, and keep only the
