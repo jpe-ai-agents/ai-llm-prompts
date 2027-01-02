@@ -6,7 +6,7 @@ resource: "prompt://dryvist/auto-ai-agent/instructions/AGENTS"
 tags:
   - shared-instructions
   - agent-instructions
-timestamp: "2027-01-01T23:00:00Z"
+timestamp: "2027-01-02T03:25:00Z"
 status: active
 consumers:
   - dryvist/nix-ai
@@ -37,12 +37,18 @@ Finish every part; never cut validation at trust boundaries, protection against 
 or anything the user asked for.
 Rules: `ponytail`; for a diff: `ponytail-review`.
 
+## Say more with less
+
+**The operator hates verbose output.** Everywhere: the most information in the fewest words. Result first, each
+fact once, a path instead of a copy. No narration, recaps or made-up terms. Messages between agents:
+250 characters at most. Errors, approval requests, limits and ids stay complete.
+
 ## Coding behavior
 
 **Always best practice, never a shortcut. Everything committed to GitHub reads as if the target tool's authors wrote
-it:** follow their style guide, strictest linter preset and example repos. Never break this rule.
+it:** follow their style guide, strictest linter preset and example repos.
 The most immediately valuable work comes first, at a steady pace.
-Proceed on evidence and reasonable assumptions; surface tradeoffs that change action.
+Proceed on reasonable assumptions; surface tradeoffs that change action.
 Make surgical fixes; define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 
@@ -94,7 +100,7 @@ The lead orchestrates, decides, reviews and merges; it delegates executable work
 places it. For push work or refused hooks, see `delegation-routing.md`; follow `brief-delegates.md`.
 
 - No Claude subagent of any model, no fork, no teammate on the session's model, no headless or proxied Claude,
-  except Sonnet inside `agy`, which has its own pool.
+  except Sonnet inside `agy`, which has its own pool. Sonnet always runs at `xhigh`.
 - Never name an executor or a model in a brief. Never hardcode a model id or other version: resolve the latest at
   run time, or pin where Renovate updates it.
 - Never send secrets, credentials, inventory or incident content to any executor. Private work goes only to executors
