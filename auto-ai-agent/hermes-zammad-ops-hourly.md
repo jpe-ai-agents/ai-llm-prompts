@@ -35,7 +35,8 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
    client's repository. When you are in doubt, it is not simple.
 3. Not simple: add the tag `intake:other`, change nothing else, and take the next ticket.
 4. Simple: ask your contact `vikunja-clerk` for every task, open or done, whose description contains
-   `incident: <ticket number>`. If there is one, file nothing and use that task in step 6.
+   `incident: <ticket number>`. A longer number does not count. If there is one, file nothing and use that task in
+   step 6.
 5. Otherwise ask `vikunja-clerk` to file one coding task; say that the incident itself stays in Zammad. Give it:
    - a title that names the change, and the project whose name fits the repository, else `homelab`
    - the label `dev-job` and one size label: `size:1` for one file, `size:2` for a few, `size:3` for more
