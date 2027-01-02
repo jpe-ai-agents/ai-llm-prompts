@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.267.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.266.1...v1.267.0) (2027-01-02)
+
+
+### Features
+
+* **hermes:** turn simple incidents into coding tasks ([#1191](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1191)) ([3c6e2bb](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/3c6e2bb9f0d4861153142d8ef72bf869e18399c7))
+* **instructions:** say more with less in every agent's output ([#1194](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1194)) ([77ab14b](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/77ab14bc23e20694d41c11cfbe2e9343427cc356))
+
 ## [1.266.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.266.0...v1.266.1) (2027-01-02)
 
 
