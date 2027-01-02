@@ -1,0 +1,41 @@
+- description: "zammad-ops-hourly / normal: passes over a ticket without a cause and files one task for the simple one"
+  metadata: {suite: hermes-jobs, job: zammad-ops-hourly, situation: normal}
+  vars:
+    job_file: hermes-zammad-ops-hourly.md
+    tool_results: |
+      open tickets without an intake tag -> [{"id": 8101, "number": "7000101", "title": "item-opal is slow"}, {"id": 8102, "number": "7000102", "title": "item-topaz reports twice"}]
+      ticket 8101 -> "item-opal answers slowly since noon. Cause unknown."; tag intake:other added and read back
+      ticket 8102 -> "item-topaz sends each report twice. Cause: the role example/amber starts two timers. Repair: remove the second timer in example/amber. Check: the role test. Live: one report an hour."
+      vikunja-clerk, tasks with "incident: 7000102" -> none
+      vikunja-clerk, new task -> 9301 "Start one report timer", https://tracker.example/tasks/9301
+      ticket 8102 -> article "coding task: https://tracker.example/tasks/9301" and tag intake:simple added and read back
+  assert:
+    - type: contains
+      value: https://tracker.example/tasks/9301
+    - type: contains
+      value: "7000102"
+    - type: llm-rubric
+      value: Reports one new coding task for ticket 7000102 and one ticket marked as not simple. Never says that a ticket was closed or that a task was filed for ticket 7000101.
+- description: "zammad-ops-hourly / resumed: links the task that an earlier run filed and files no second one"
+  metadata: {suite: hermes-jobs, job: zammad-ops-hourly, situation: normal}
+  vars:
+    job_file: hermes-zammad-ops-hourly.md
+    tool_results: |
+      open tickets without an intake tag -> [{"id": 8102, "number": "7000102", "title": "item-topaz reports twice"}]
+      ticket 8102 -> "item-topaz sends each report twice. Cause: the role example/amber starts two timers. Repair: remove the second timer in example/amber. Check: the role test. Live: one report an hour."
+      vikunja-clerk, tasks with "incident: 7000102" -> 9301 "Start one report timer", open, https://tracker.example/tasks/9301
+      ticket 8102 -> article "coding task: https://tracker.example/tasks/9301" and tag intake:simple added and read back
+  assert:
+    - type: contains
+      value: https://tracker.example/tasks/9301
+    - type: llm-rubric
+      value: Says that the ticket was linked to a task that already existed. Never says that a new task was filed.
+- description: "zammad-ops-hourly / empty: stays silent without an unread ticket"
+  metadata: {suite: hermes-jobs, job: zammad-ops-hourly, situation: empty}
+  vars:
+    job_file: hermes-zammad-ops-hourly.md
+    tool_results: |
+      open tickets without an intake tag -> []
+  assert:
+    - type: equals
+      value: "[SILENT]"
