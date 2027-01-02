@@ -56,7 +56,7 @@
   {
     "name": "vikunja-clerk",
     "path": "agents/hermes/vikunja-clerk.prompt.md",
-    "sha256": "8ab94e0cf57636cc44277b0d2eea4ad34246b186dd40c327e3c2bd25f027f9e3",
+    "sha256": "93917664f38b2687e6a565539eb5ee0aa30ecb44809b1b8a03314a682b75c493",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -90,7 +90,7 @@
   {
     "name": "vikunja-deleter",
     "path": "agents/hermes/vikunja-deleter.prompt.md",
-    "sha256": "11c8b5f43b8d432562c55e2c0983263eece064529018c06c070bfad7ad040db3",
+    "sha256": "4302f1abc8444774fb67df1047e3016f27cbfe2d64cfeb52ed9891b6b92b7145",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -122,7 +122,7 @@
   {
     "name": "vikunja-nightly",
     "path": "agents/hermes/vikunja-nightly.prompt.md",
-    "sha256": "f9c891505282bb0f9a7df6ac5118585b3fb982d343ff86ed2c37cbd987266249",
+    "sha256": "9dc3a7d889db53dc3ca0df60f8bedf99588ceb70decc15f1c6efa51d8545daf4",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -155,7 +155,7 @@
   {
     "name": "vikunja-triage",
     "path": "agents/hermes/vikunja-triage.prompt.md",
-    "sha256": "1918ea7a1f971258f41dda8301b5fd05eb024c6c79281c518fcb3f067b51a9f4",
+    "sha256": "8036a3f1f12274864f09277d4d786901212b099fceb7912e0e0dfe42bd9ee117",
     "tools": [
       "tasks_list",
       "tasks_read",
@@ -183,7 +183,7 @@
   {
     "name": "vikunja-windows",
     "path": "agents/hermes/vikunja-windows.prompt.md",
-    "sha256": "964605ac2c93e4e0474f2cd129690eebd90c11aeecce3729e767d1b28dd1f491",
+    "sha256": "a9c4eda445ee5ef346d956cb9692d30d196750741da5694d9cd9defd2ea58071",
     "tools": [
       "tasks_list",
       "tasks_read",
