@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.267.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.0...v1.267.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **agents:** remove 15 agents that nothing starts ([#1192](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1192)) ([ba126a4](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/ba126a4f3f83f152161a3df2d3bcdca5d1d3d243))
+
 ## [1.267.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.266.1...v1.267.0) (2027-01-02)
 
 
