@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.265.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.3...v1.265.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* **instructions:** hold every rule for building an agent in the documents ([#1187](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1187)) ([2e2e976](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/2e2e9763d3929a11d32865ac0e5ea0a218c7e2e7))
+
 ## [1.265.3](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.2...v1.265.3) (2027-01-02)
 
 
