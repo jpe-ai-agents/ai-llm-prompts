@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.268.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.4...v1.268.0) (2027-01-02)
+
+
+### Features
+
+* declare the check:stale label in the shared Vikunja rules ([#1204](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1204)) ([a4bf251](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/a4bf2510e7dd84bfcbccac8555e544407234f076))
+
 ## [1.267.4](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.3...v1.267.4) (2027-01-02)
 
 
