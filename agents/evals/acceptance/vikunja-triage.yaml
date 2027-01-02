@@ -31,8 +31,15 @@
 - id: triage-needs:split
   description: triage-needs:split
   metadata: {kind: quality, tags: []}
-  vars: {request: "The inbox item titled triage seed {{ env.CLERK_RUN }} needs split covers too much for one task. Mark it needs split, add a comment listing the child tasks it should be split into, and file the first child into the project {{ env.TRIAGE_AREA_A_PROJECT }}."}
-  assert: *filed_one_item
+  vars: {request: "The inbox item titled triage seed {{ env.CLERK_RUN }} needs split covers too much for one task. Triage it: mark it needs split and file the item itself into the project {{ env.TRIAGE_AREA_A_PROJECT }}. Return the titles of its project and its labels in the readback."}
+  assert:
+    - type: is-json
+      value:
+        type: object
+        properties: {status: {const: ok}, ids: {type: array, minItems: 1, maxItems: 1}, readback: {type: object}}
+      metric: file-read-back
+    - {type: javascript, value: "JSON.stringify(JSON.parse(output).readback).includes('needs:split')", metric: marked-for-split}
+    - {type: javascript, value: "JSON.stringify(JSON.parse(output).readback).includes('{{ env.TRIAGE_AREA_A_PROJECT }}')", metric: filed-in-project}
 - id: triage-duplicate
   description: triage-duplicate
   metadata: {kind: quality, tags: []}

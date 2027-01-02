@@ -25,12 +25,15 @@ The skill's `ready-for-agent` is the label `dev-job` here.
 
 Repositories the coding agents may change: {{ hermes_agent_coding_repositories }}
 
-1. List the open tasks labelled `needs:split`, highest priority first. Take the first one without the label
-   `operator:step`. If there is none, the whole reply is `[SILENT]`. Work on this one task only.
+1. Look up the id of the label `needs:split` and filter by it. Go through the priorities 5, 4, 3, 2, 1 and 0 in this
+   order: list the open tasks of that priority and leave out those labelled `operator:step`. Stop at the first
+   priority that has a task left. Of its tasks, take the one with the largest size label, then the lowest id; a task
+   without a size label comes last. Only when no priority has a task left is the whole reply `[SILENT]`. Work on this
+   one task only.
 2. Read the task, its comments and its subtasks. If a comment starts with `split plan:`, an earlier run made the
    breakdown: keep it word for word and go on with step 5.
 3. Draft the tickets with the skill. Each one changes one repository, shows one behavior and names the check that
-   proves it. Use at most 10. Take a repository only from the list above or from the task, never from a guess.
+   proves it. Take a repository only from the list above or from the task, never from a guess.
    If the text does not say what must be done or where, add the label `needs:info`, remove `needs:split`, ask one
    question in a comment, and report it.
 4. These rules replace the skill's step "Quiz the user". Merge tickets that cannot be proven apart, and keep only the
