@@ -5,7 +5,7 @@ type: LLM Prompt Fragment
 title: "Agent and skill building standards"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/agent-standards"
 tags: [shared-instructions, agent-standards, skill-authoring]
-timestamp: "2026-11-08T17:05:00Z"
+timestamp: "2027-01-02T01:20:00Z"
 status: active
 consumers: [dryvist/nix-ai, dryvist/nix-claude-code]
 render: { engine: literal, variables: [], frontmatter: strip }
@@ -23,26 +23,24 @@ Verify implementation and delivery separately.
 
 ## Sources
 
-Resolve source IDs through the dated [Anthropic sources](agent-standards-anthropic-sources.md),
-[OpenAI sources](agent-standards-openai-sources.md), [ecosystem sources](agent-standards-ecosystem-sources.md), and
-[platform source table](agent-standards-platform-sources.md). Local policy is identified separately from upstream requirements.
+Resolve source IDs through the dated [source registers](agent-standards-sources.md). Local policy is marked as such.
 
 ## a. Agent definitions and prompts
 
 - State the job, inputs, output schema, tools, completion criterion, and authority boundary. Separate project guidance from task instructions. [A4] [A5] [O7]
 - Name the native workflow enforcing the [scheduling, branching, approval, and recovery boundary](agent-standards-platform.md#f-dify-agent-and-workflow-construction). [D3]
 - Encode local conventions and costly gotchas; remove discoverable structure and default behavior. Re-evaluate instructions when changing models. [A1] [O1]
-- Define focused roles with explicit tools, Model Context Protocol (MCP) servers, and essential startup skills. [A5]
-- Prefer one agent with progressively disclosed skills and tools for related domain work. Keep an optional subagent only for measured context bloat, fresh-context parallelism, tool-selection or instruction conflicts, or modular permission boundaries. Connector-agent boundaries stay mandatory and are not optional subagents. [A21]
+- Define focused roles with explicit tools, Model Context Protocol (MCP) servers, and essential startup skills; reading roles get read-only tools. [A5]
+- Prefer one agent with progressively disclosed skills and tools for related domain work. Keep an optional subagent only for measured context bloat, fresh-context parallelism, tool-selection or instruction conflicts, or modular permission boundaries. Connector-agent boundaries stay mandatory. [A21]
 - Keep `CLAUDE.md` concise, scope specialized rules to files, and store learned context in memory. [A11]
 - Give each learned or stored rule an evidence reference and a confirmed or unconfirmed status. Define who may correct or retire a wrong rule and how they check it against its source. [A20]
 - Name one writer per source record in shared memory. Preserve numbers, names, dates, and links exactly. Concurrent writers append to their own records and never rewrite a shared summary (local write policy). [A20]
-- Treat retrieval and writable memory as instruction inputs. Enforce source, destination, and network limits at runtime; keep preferences read-only. [A2]
+- Treat retrieval and writable memory as instruction inputs. Enforce source, destination, and network limits at runtime. Read preferences fresh in each run, never write them, and stop if they are unreadable. [A2]
 - Retain per-source bookmarks and a delivery ledger. Preserve bookmarks after failed reads; report unavailable sources. [A2]
-- Reconcile with the destination before retrying delivery. Record ambiguous delivery separately; advance bookmarks and ledger only after confirmed receipt. [A2]
+- Recheck each item's live status before delivery; copy links from the source. Reconcile with the destination before retrying. Record ambiguous delivery separately; advance bookmarks and ledger only after confirmed receipt. [A2]
 - When a safeguard stops a subagent, retry it with a narrower prompt or report the stop; never do the blocked work in the parent. [A23]
-- Set a subagent's or forked side job's effort explicitly for its job instead of inheriting the session's level. [A24] [A25]
-- Run a subagent's long shell commands in the background, so its turn does not block and the prompt cache does not expire. [A25]
+- Set a subagent's or forked side job's effort explicitly; never inherit the session's. [A24] [A25]
+- Run a subagent's long shell commands in the background, so its turn does not block and the prompt cache stays warm. [A25]
 
 ## b. Skills: structure, descriptions, disclosure, scripts, tests
 
@@ -53,6 +51,7 @@ Resolve source IDs through the dated [Anthropic sources](agent-standards-anthrop
 - Keep the body below the recommended 500 lines. Link references directly from `SKILL.md`; add navigation to long references. [A12]
 - Keep prerequisites, authority limits, and stop conditions available when loaded alone; disclose optional detail progressively (local policy). [A12]
 - Prefer instructions and existing native tools. Include executables only for deterministic work; document dependencies and errors. [O3] [A12]
+- List only read-only tools in `allowed-tools`, unless the skill writes (local policy); it grants, `disallowed-tools` blocks. [A6]
 - Run skill scripts from validated paths with an argument list, never a shell string. [G3]
 - Set invocation policy per harness: Claude `disable-model-invocation` and Codex `agents/openai.yaml`. Verify both behaviors. [A6] [O3]
 - Test triggering and execution separately with positive and negative prompts. Compare outputs against no skill or the previous version. [O3] [A16]
