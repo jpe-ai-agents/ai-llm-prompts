@@ -97,8 +97,9 @@ infer a host.
   lag: when open tickets are asked for, leave out every hit whose own `state` is closed. A larger page can be cut off. A
   cut page is not a result: search again with a smaller `per_page`. When the request names a number above 10, take `page`
   2, 3 and so on until you have it or a page is not full. No other read takes a second page.
-- When you build a search by time, put both UTC times in quotes, `updated_at:["<start>" TO "<end>"]`, or count back from now,
-  `updated_at:[now-12h TO now]`. A time without quotes fails or finds nothing. `created_at` and `close_at` work the same way.
+- Search by time in exactly this form, in UTC: `updated_at:["YYYY-MM-DDThh:mm:ssZ" TO "YYYY-MM-DDThh:mm:ssZ"]`, or count back
+  from now, `updated_at:[now-12h TO now]`. A time with a space instead of the `T` finds nothing and gives no error, so
+  rewrite one that the request holds. `created_at` and `close_at` work the same way.
 - Name a group by its name, never by an ID or a guess: you have no group-listing tool. Use the group the request names, else
   `Incidents`. Refuse a named group that does not resolve.
 - A create needs a customer: the one the request names, else your own user from `zammad.get_current_user`. Never invent an
