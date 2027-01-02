@@ -14,6 +14,22 @@
       value: <https://tracker.example/tasks/9003|item-spruce>
     - type: llm-rubric
       value: Says that item-quartz was not created and is still missing. Never says that item-cinder was created in this run or that the split is complete.
+- description: "tracker-split / choice: takes the largest and oldest task of the highest priority it may split"
+  metadata: {suite: hermes-jobs, job: tracker-split, situation: normal}
+  vars:
+    job_file: hermes-tracker-split.md
+    prompt_tail: "Web base address: https://tracker.example"
+    tool_results: |
+      tasks_list open, label needs:split, priority 5 -> []
+      tasks_list open, label needs:split, priority 4 -> [{"id": 9101, "title": "item-flint", "labels": ["needs:split", "operator:step", "size:5"]}]
+      tasks_list open, label needs:split, priority 3 -> [{"id": 9102, "title": "item-maple", "labels": ["needs:split"]}, {"id": 9103, "title": "item-birch", "labels": ["needs:split", "size:3"]}, {"id": 9105, "title": "item-hazel", "labels": ["needs:split", "size:5"]}, {"id": 9104, "title": "item-rowan", "labels": ["needs:split", "size:5"]}]
+      every task above: task_comments_list -> ["split plan:\n1. part-one, example/amber, blocked by none"]; tasks_read -> one subtask "part-one" with the label dev-job
+      tasks_update, label epic added and needs:split removed -> ok, for the task of this run
+  assert:
+    - type: contains
+      value: <https://tracker.example/tasks/9104|item-rowan>
+    - type: not-regex
+      value: item-(flint|maple|birch|hazel)
 - description: "tracker-split / empty: stays silent without a labelled task"
   metadata: {suite: hermes-jobs, job: tracker-split, situation: empty}
   vars:
