@@ -15,7 +15,7 @@ keys and are delivered through the `instructions` package.
 
 All prompt changes MUST comply with Open Knowledge Format (OKF) 0.1.
 
-- Put prompts only under `auto-ai-agent/`, `automation/`, `applications/`, or `developer-tools/`. Never put a prompt in the repository root.
+- Put prompts only under `agents/prompts/`, `auto-ai-agent/`, `automation/`, `applications/`, or `developer-tools/`. Never put a prompt in the repository root.
 - Every prompt or fragment Markdown file, except reserved `index.md` and `log.md` files, must have parseable YAML frontmatter.
 - Required fields are `type`, `title`, `description`, `resource`, `tags`, `timestamp`, `status`, `consumers`, `render`, and `source_history`.
 - Use `type: LLM Prompt` or `type: LLM Prompt Fragment` and a stable `prompt://dryvist/...` resource identifier.

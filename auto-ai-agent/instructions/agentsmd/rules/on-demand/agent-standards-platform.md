@@ -5,7 +5,7 @@ type: LLM Prompt Fragment
 title: "Platform integration building standards"
 resource: "prompt://dryvist/auto-ai-agent/instructions/agentsmd/rules/on-demand/agent-standards-platform"
 tags: [shared-instructions, agent-standards, skill-authoring]
-timestamp: "2026-11-08T11:15:09Z"
+timestamp: "2027-01-02T01:55:00Z"
 status: active
 consumers: [dryvist/nix-ai, dryvist/nix-claude-code]
 render: { engine: literal, variables: [], frontmatter: strip }
@@ -29,6 +29,10 @@ Local policy is identified separately from upstream requirements.
 - Reuse `difyctl` and its official skill; discover commands supported by the installed client/server pair. [D1] [D2] [D7]
 - Pin application and sandbox contracts together. Preserve build snapshots and skill versions for reproducibility. [D5] [D7]
 - Render platform files from the canonical agent definitions and one standard template (local policy); test compatibility paths for newer formats. [D7]
+- Stop when the renderer fails or the server does not support the import, and report the versions; never write a runtime file, a renderer or an import client by hand (local policy).
+- Cap turns, time, retries, and spend of every agent; at a cap it returns blocked or partial. Keep prompt, tools, and earlier messages unchanged within a conversation, and reread live state after compaction (local policy).
+- Never force a tool call where the agent can answer without one (local policy).
+- Choose a model by its role from a dated live source; refuse one without a date or older than 12 months. Tier 2 stays local and may wait 12 hours; a key-only cloud request needs zero data retention (local policy).
 - Export the intended published version explicitly; account for workflow, Agent, and skill exports containing saved draft changes. [D9] [D11]
 - Exclude secret values from exported artifacts. Record dependencies that exports omit: credentials, linked knowledge bases,
   trigger subscriptions, and relevant runtime files. [D9]

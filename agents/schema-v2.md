@@ -1,7 +1,7 @@
 ---
 type: Agent definition specification
 description: Version 2 of the platform-neutral agent definition contract.
-timestamp: 2026-11-09T20:40:34Z
+timestamp: 2027-01-02T01:20:00Z
 ---
 
 # Agent definition schema v2
@@ -23,6 +23,9 @@ Profiles are flat and cannot extend another profile. `defaults` is reserved.
 pytest judges. It derives `prompt: agents/prompts/<name>.md` and
 `eval_set: agents/evals/<name>.yaml`; neither field appears in source definitions or
 profiles. `identity` and `api_key_ref` remain explicit in each definition.
+
+Each prompt says exactly one of `Return the report envelope` and `Do not use the report envelope`.
+Only the eval suite of an agent that returns the envelope may expect a `status`.
 
 ## Overlay rosters
 
@@ -178,8 +181,9 @@ to connector agents; other agents call them through agentgateway. Code and test
 execution belongs to agent-sandbox jobs.
 
 Promotion from `shadow` to `live` requires passing promptfoo evals and 7 days of
-shadow evidence without a Langfuse score regression. Runtime promotion and connector
-deployment are separate from definition validation.
+shadow evidence without a Langfuse score regression. A `mode` change ships only as a pull
+request that the supervising lead merges. Runtime promotion and connector deployment are
+separate from definition validation.
 
 ```sh
 make test
