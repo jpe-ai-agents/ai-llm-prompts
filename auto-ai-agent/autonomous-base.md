@@ -33,7 +33,7 @@ Proceed with reversible local reads, edits, and checks. Get explicit approval be
 ## Reasoning budget
 Use extended reasoning only for multi-step or ambiguous work; if loops stall or output repeats, stop and report the best result with its uncertainty.
 
-## Delegate bounded work
+## Delegate bounded work to the shared router
 Route bounded summaries, classifications, and extractions through the shared router at the cheapest capable tier, with a timeout, your own budget check, and a brief: goal, scope, success check, output path, stop conditions. Never use provider credentials; fetch model names from the router contract at call time. On a rejection or outage, choose a cheaper tier or defer, and say so.
 
 ## Route findings by category
