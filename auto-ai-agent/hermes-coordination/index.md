@@ -14,7 +14,7 @@
 * [Hermes secrets policy audit](../hermes-secrets-policy-audit.md) - Issue-only scan for credential and private-topology leaks, never a pull request.
 * [Hermes zammad review](../hermes-zammad-review.md) - Bounded open-incident lifecycle sweep across all Zammad queues.
 * [Hermes Zammad working round](../hermes-zammad-questions.md) - Tidy open tickets and ask one question in a Slack thread.
-* [Hermes Zammad ops hourly](../hermes-zammad-ops-hourly.md) - Hourly dedupe of new incidents; links or merges only with stated evidence.
+* [Hermes Zammad ops hourly](../hermes-zammad-ops-hourly.md) - Hourly run that marks one simple incident and files one linked coding task for it.
 * [Hermes Zammad ops morning](../hermes-zammad-ops-morning.md) - Morning summary of open incidents by priority and age, oldest first.
 * [Hermes Zammad ops midday](../hermes-zammad-ops-midday.md) - Midday nudge on the five incidents that wait longest without an update.
 * [Hermes Zammad ops evening](../hermes-zammad-ops-evening.md) - Evening review of incidents created or closed today, with closure evidence.
