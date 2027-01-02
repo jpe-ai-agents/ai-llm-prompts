@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.267.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.1...v1.267.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **agentsmd:** drop the overrides of removed skills ([#1198](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1198)) ([44944ef](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/44944ef6dadaade9d476fe9c7e2d6666583365d0))
+* **hermes:** compare daily ideas with the log and the cards only ([#1199](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1199)) ([06afb25](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/06afb250d38e2f1d82fa556cb9e3d6726ce1c3db))
+
 ## [1.267.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.0...v1.267.1) (2027-01-02)
 
 
