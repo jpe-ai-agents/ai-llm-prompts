@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.268.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.268.0...v1.268.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **hermes:** give the incident sorting job its exact search ([#1207](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1207)) ([9034a8d](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/9034a8d39714744d23b756da0ef142b763a21805))
+
 ## [1.268.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.267.4...v1.268.0) (2027-01-02)
 
 
