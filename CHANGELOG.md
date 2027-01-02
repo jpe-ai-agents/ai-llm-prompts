@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.266.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.266.0...v1.266.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **hermes:** show the one time form the ticket search reads ([#1190](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1190)) ([8411764](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/84117641d7dd75d7692f1ea0f0f5af5cb61e3860))
+
 ## [1.266.0](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.4...v1.266.0) (2027-01-02)
 
 
