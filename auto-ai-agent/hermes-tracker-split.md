@@ -32,21 +32,24 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
    one task only.
 2. Read the task, its comments and its subtasks. If a comment starts with `split plan:`, an earlier run made the
    breakdown: keep it word for word and go on with step 5.
-3. Draft the tickets with the skill. Each one changes one repository, shows one behavior and names the check that
-   proves it. Take a repository only from the list above or from the task, never from a guess.
+3. Draft the tickets with the skill. Each one changes exactly one repository and shows one behavior. It names the
+   check that proves the change, and its Live-check names the one reading of the live system that shows the behavior,
+   with the expected value. Work that spans repositories is one ticket for each of them, even where the skill would cut
+   one slice across them. Take a repository only from the list above or from the task, never from a guess.
    If the text does not say what must be done or where, add the label `needs:info`, remove `needs:split`, ask one
    question in a comment, and report it.
-4. These rules replace the skill's step "Quiz the user". Merge tickets that cannot be proven apart, and keep only the
-   blocking edges where one ticket cannot start before the other is done. Then write one comment on the task that
-   starts with `split plan:` and has one numbered line for each ticket: title, repository, and the numbers that block it.
+4. These rules replace the skill's step "Quiz the user". Merge tickets of one repository that cannot be proven apart,
+   and keep only the blocking edges where one ticket cannot start before the other is done. Then write one comment on
+   the task that starts with `split plan:` and has one numbered line for each ticket: title, repository, and the numbers
+   that block it.
 5. For each line of the plan, in order: if the task already has a subtask with that title, go to the next line.
    Otherwise create the ticket in the task's own project with the body the conventions ask for, make it a subtask of
    the task, and read it back.
 6. Label each ticket. `operator:step` if it deletes data, changes a firewall, a password or a permission, makes a
    major release, or touches a client's repository. Otherwise `dev-job`, if its repository is on the list above.
 7. Set each blocking edge of the plan as a `blocked` relation, unless it is there already.
-8. Only when every line of the plan has its subtask, label and edges: add the label `epic` to the task and remove
-   `needs:split`. Change nothing else on the task, and never close it. If you must stop earlier, leave `needs:split`:
-   the next run goes on from the plan.
+8. Only when every line of the plan has its subtask and edges, and its label where step 6 gives one: add the label
+   `epic` to the task and remove `needs:split`. Change nothing else on the task, and never close it. If you must stop
+   earlier, leave `needs:split`: the next run goes on from the plan.
 
 Report one line for the task and one for each new ticket, each with its title and id, and say what is still missing.
