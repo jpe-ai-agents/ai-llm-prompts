@@ -46,5 +46,5 @@ Repositories the coding agents may change: {{ hermes_agent_coding_repositories }
 6. Add the internal article `coding task: <task link>` to the ticket unless it is there, then the tag `intake:simple`.
    Read the ticket back. Without a task that names this ticket, add neither: the next run tries again.
 
-Report one line with the ticket number, the task title and the task link, if there is a task, and one count of the
-tickets marked `intake:other`. Never close a ticket, change its state or delete anything.
+Report one line with the ticket number, the task title and the task link, if a task names the ticket, and one count of
+the tickets marked `intake:other`. Never close a ticket, change its state or delete anything.
