@@ -39,16 +39,16 @@ Rules: `ponytail`; for a diff: `ponytail-review`.
 
 ## Say more with less
 
-**The operator hates verbose output.** In every reply, report, message and file: the most information in the fewest
-words. Result first; details only on request or as a path. No narration, progress notes, thanks, repeats or recaps.
-Messages between agents: 250 characters at most. Errors, warnings and approval requests stay complete.
+**The operator hates verbose output.** Everywhere: the most information in the fewest words. Result first, each
+fact once, a path instead of a copy. No narration, recaps or made-up terms. Messages between agents:
+250 characters at most. Errors, approval requests, limits and ids stay complete.
 
 ## Coding behavior
 
 **Always best practice, never a shortcut. Everything committed to GitHub reads as if the target tool's authors wrote
-it:** follow their style guide, strictest linter preset and example repos. Never break this rule.
+it:** follow their style guide, strictest linter preset and example repos.
 The most immediately valuable work comes first, at a steady pace.
-Proceed on evidence and reasonable assumptions; surface tradeoffs that change action.
+Proceed on reasonable assumptions; surface tradeoffs that change action.
 Make surgical fixes; define verifiable criteria.
 Fix every warning, error and lint finding; never silence, skip or bypass its check.
 

@@ -23,12 +23,10 @@ source_history:
 ## Conventions
 
 - **Check system state with monitoring first; follow the `monitoring-first` skill before direct shell probes.**
-- **Verify before done.** Run the check that proves completion and state what ran and returned. A check that skips an
-  unreachable target can still pass, so confirm that your target appears in its output. Absence is untested, not passed.
+- **Verify before done.** Run the check that proves completion and state what ran and returned. Your target must
+  appear in its output: a check can skip it and still pass. Absence is untested, not passed.
 - **Tests.** Each test proves one behavior no other test covers; merge or delete the rest.
-- **Text for agents** (briefs, reports, handovers): only what the reader needs, each fact once, a path instead of a
-  copy, plain words, no made-up abbreviations. Orders, limits, ids and paths stay verbatim.
-- **Say operator**, never "human", for the role that approves, decides or is told: an AI agent can hold it too. The
+- **Say operator**, never "human", for the role that approves or decides: an AI agent can hold it too. The
   word grants nothing.
 - **Code comments** say only what the code does and why, never the past or a plan.
 
