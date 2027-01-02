@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.265.2](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.1...v1.265.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **hermes:** name the shared router in the delegation heading ([#1183](https://github.com/jpe-ai-agents/ai-llm-prompts/issues/1183)) ([e648fe0](https://github.com/jpe-ai-agents/ai-llm-prompts/commit/e648fe009c1fcc9723b098883212c4aaabe51259))
+
 ## [1.265.1](https://github.com/jpe-ai-agents/ai-llm-prompts/compare/v1.265.0...v1.265.1) (2027-01-02)
 
 
