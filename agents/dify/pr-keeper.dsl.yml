@@ -599,8 +599,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -714,10 +713,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
             def strip_json_fence(text):
                 # Remove one surrounding Markdown fence (```json or a bare ```) from model output. Only ASCII spaces, tabs, and
@@ -832,8 +827,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -947,10 +941,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
             def strip_json_fence(text):
                 # Remove one surrounding Markdown fence (```json or a bare ```) from model output. Only ASCII spaces, tabs, and
@@ -1069,8 +1059,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -1184,10 +1173,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
             def strip_json_fence(text):
                 # Remove one surrounding Markdown fence (```json or a bare ```) from model output. Only ASCII spaces, tabs, and
@@ -1306,8 +1291,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -1421,10 +1405,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
             def strip_json_fence(text):
                 # Remove one surrounding Markdown fence (```json or a bare ```) from model output. Only ASCII spaces, tabs, and
@@ -1543,8 +1523,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -1658,10 +1637,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
             def strip_json_fence(text):
                 # Remove one surrounding Markdown fence (```json or a bare ```) from model output. Only ASCII spaces, tabs, and
@@ -1780,8 +1755,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -1895,10 +1869,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
             def strip_json_fence(text):
                 # Remove one surrounding Markdown fence (```json or a bare ```) from model output. Only ASCII spaces, tabs, and
@@ -2717,7 +2687,7 @@ workflow:
                 "checks_red": "fix",
                 "review_changes": "fix",
                 "needs_reviewer": "request reviewer",
-                "ready_to_merge": "hand to merge-steward",
+                "ready_to_merge": "propose the merge",
                 "held": "one line for the lead",
                 "pending": "none",
                 "error": "none",

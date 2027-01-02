@@ -1161,8 +1161,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -1276,10 +1275,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
             def main(results:list, policy_ok:bool, timestamp:str, web_host:str, api_base:str, bao_addr:str, role_id:str, secret_id:str, token_path:str)->dict:
                 refs=[]; visible=[]
                 session=[]; failures=[]
@@ -2327,8 +2322,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -2442,10 +2436,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
 
             """Slack thread delivery for rendered Dify Code nodes.
@@ -2731,8 +2721,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -2846,10 +2835,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
 
             """Slack thread delivery for rendered Dify Code nodes.
@@ -3117,8 +3102,7 @@ workflow:
             import re
             import unicodedata
 
-            # The one redaction rule. The finder validator applies it to each quote and to the cited page text before the verbatim
-            # check, so a quote that the prompt redacted still matches its page. A credential keeps its label and loses its value.
+            # The one redaction rule. A credential keeps its label and loses its value.
             SECRET_RE = re.compile(
                 r"(?i)(?:(?P<label>(?:api[_-]?key|secret|token)\s*[:=]\s*['\"]?)[A-Za-z0-9_./+=-]{24,}"
                 r"|(?P<bearer>Bearer\s+)(?:(?=[A-Za-z0-9._~+/=-]*[0-9])[A-Za-z0-9._~+/=-]{16,}|[A-Za-z0-9._~+/=-]{24,})"
@@ -3232,10 +3216,6 @@ workflow:
                 if not isinstance(text, str):
                     return text
                 return _redact_plain(text)
-
-
-            def needs_redaction(text):
-                return REDACTED in text or redact(text) != text
 
 
             """Slack thread delivery for rendered Dify Code nodes.

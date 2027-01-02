@@ -10,10 +10,8 @@ from test_promptfoo_cases import cases, generated_cases
 
 
 @pytest.mark.parametrize("name,shared_file", [
-    ("plain-rewriter", "text-boundaries"), ("commit-grouper", "text-boundaries"),
-    ("style-gate", "text-boundaries"), ("tag-suggester", "text-boundaries"),
-    ("action-extractor", "text-boundaries"), ("vikunja-triage", "triage-boundaries"),
-    ("zammad-triage", "triage-boundaries"),
+    ("plain-rewriter", "text-boundaries"), ("style-gate", "text-boundaries"),
+    ("vikunja-triage", "triage-boundaries"), ("zammad-triage", "triage-boundaries"),
     ("plain-rewriter", "text-empty"), ("style-gate", "text-empty"),
 ])
 def test_shared_boundaries_reach_the_generator_and_coverage_gate(name, shared_file):
@@ -62,9 +60,8 @@ def test_promotion_review_reuses_model_malformed_case():
     )[0]
 
 
-@pytest.mark.parametrize("name", ["merge-steward", "pr-keeper"])
-def test_pr_agents_reuse_malformed_case(name):
-    path = cases.ROOT / "agents/evals" / f"{name}.yaml"
+def test_pr_keeper_reuses_malformed_case():
+    path = cases.ROOT / "agents/evals/pr-keeper.yaml"
     assert "file://shared/pr-malformed.yaml" in cases.load_yaml(path)["cases"]
     suite = cases.load_suite(path)
     validate_eval_suite(suite)

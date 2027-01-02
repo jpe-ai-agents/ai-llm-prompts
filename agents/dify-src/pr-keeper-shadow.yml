@@ -387,7 +387,7 @@ nodes:
             "checks_red": "fix",
             "review_changes": "fix",
             "needs_reviewer": "request reviewer",
-            "ready_to_merge": "hand to merge-steward",
+            "ready_to_merge": "propose the merge",
             "held": "one line for the lead",
             "pending": "none",
             "error": "none",

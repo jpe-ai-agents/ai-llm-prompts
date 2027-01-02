@@ -12,11 +12,6 @@
 
 ## Roster
 
-### [action-extractor](action-extractor.yaml)
-
-* Tier: 0
-* Trigger: call: caller
-
 ### [agent-audit](agent-audit.yaml)
 
 * Tier: 2
@@ -30,26 +25,6 @@
 * Trigger: rotation: 1d
 * Reader: donna-morning-brief
 * Acted signal: cited news item
-
-### [alert-triage](alert-triage.yaml)
-
-* Tier: 1
-* Trigger: event: splunk.alert
-* Trigger: event: grafana.alert
-* Reader: Zammad via zammad-clerk
-* Acted signal: ticket updated
-
-### [code-simplifier](code-simplifier.yaml)
-
-* Tier: 1
-* Trigger: event: github.pull_request
-* Reader: pull request author
-* Acted signal: reviewed simplification suggestion
-
-### [commit-grouper](commit-grouper.yaml)
-
-* Tier: 0
-* Trigger: call: caller
 
 ### [credential-steward](credential-steward.yaml)
 
@@ -72,26 +47,12 @@
 * Reader: dependency pull request maintainer
 * Acted signal: dependency pull request merged or closed after advisory review
 
-### [doc-contradiction-finder](doc-contradiction-finder.yaml)
-
-* Tier: 1
-* Trigger: event: github.pull_request
-* Reader: documentation maintainer
-* Acted signal: contradiction fix merged
-
 ### [docs-drift](docs-drift.yaml)
 
 * Tier: 1
 * Trigger: event: github.pull_request
 * Reader: documentation maintainer
 * Acted signal: documentation correction pull request merged
-
-### [docs-updater](docs-updater.yaml)
-
-* Tier: 1
-* Trigger: event: github.pull_request
-* Reader: documentation maintainer
-* Acted signal: reviewed documentation proposal
 
 ### [donna-evening-wrap](donna-evening-wrap.yaml)
 
@@ -135,13 +96,6 @@
 * Reader: verified gateway caller
 * Acted signal: verified score report or actionable blocked result
 
-### [merge-steward](merge-steward.yaml)
-
-* Tier: 0
-* Trigger: call: implementation-lead
-* Reader: implementation lead
-* Acted signal: Authorized pull requests are merged or their blockers are addressed.
-
 ### [model-benchmarker](model-benchmarker.yaml)
 
 * Tier: 2
@@ -156,25 +110,10 @@
 * Reader: model-benchmarker
 * Acted signal: catalog PR via github-clerk
 
-### [openbao-clerk](openbao-clerk.yaml)
-
-* Tier: 0
-* Trigger: call: caller
-* Reader: authorized secret administrator
-* Acted signal: verified metadata supports an access or rotation review decision
-
 ### [plain-rewriter](plain-rewriter.yaml)
 
 * Tier: 0
 * Trigger: call: caller
-
-### [plan-reconciler](plan-reconciler.yaml)
-
-* Tier: 0
-* Trigger: call: planning-lead
-* Trigger: event: github.pull_request
-* Reader: planning lead
-* Acted signal: The lead acts on the reconciled plan and blockers.
 
 ### [pr-keeper](pr-keeper.yaml)
 
@@ -195,26 +134,12 @@
 * Reader: supervising lead
 * Acted signal: The lead reviews a mode-change pull request or resolves an evidence blocker.
 
-### [proxmox-clerk](proxmox-clerk.yaml)
-
-* Tier: 0
-* Trigger: call: caller
-* Reader: authorized virtualization operator
-* Acted signal: verified resource state supports the caller's maintenance or capacity decision
-
 ### [release-digest](release-digest.yaml)
 
 * Tier: 2
 * Trigger: rotation: 1d
 * Reader: donna-morning-brief
 * Acted signal: upgrade task via vikunja-clerk
-
-### [release-promoter](release-promoter.yaml)
-
-* Tier: 1
-* Trigger: event: github.push
-* Reader: promotion pull request via github-clerk
-* Acted signal: promotion PR merged
 
 ### [repo-janitor](repo-janitor.yaml)
 
@@ -223,27 +148,6 @@
 * Trigger: event: agent-sandbox.finding
 * Reader: agent-sandbox jobs
 * Acted signal: fix PR merged
-
-### [semaphore-clerk](semaphore-clerk.yaml)
-
-* Tier: 0
-* Trigger: call: caller
-* Reader: authorized workflow operator
-* Acted signal: verified task receipt or actionable blocked result for an approved template
-
-### [session-closer](session-closer.yaml)
-
-* Tier: 0
-* Trigger: call: operator-or-lead
-* Reader: operator
-* Acted signal: The operator uses the handoff or resolves a reported blocker.
-
-### [ship-runner](ship-runner.yaml)
-
-* Tier: 0
-* Trigger: call: implementation-lead
-* Reader: implementation lead
-* Acted signal: The lead receives a confirmed pull request handoff.
 
 ### [slack-clerk](slack-clerk.yaml)
 
@@ -274,11 +178,6 @@
 * Acted signal: page PR merged
 
 ### [style-gate](style-gate.yaml)
-
-* Tier: 0
-* Trigger: call: caller
-
-### [tag-suggester](tag-suggester.yaml)
 
 * Tier: 0
 * Trigger: call: caller

@@ -76,6 +76,28 @@ def test_shared_redact_still_redacts_hosts_in_non_url_text():
     assert REDACT.redact("the host internal.corp.example is down") == "the host [REDACTED] is down"
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("host 192.0.2.10 is down", "host [REDACTED] is down"),
+        ("host 010.000.000.001 is down", "host [REDACTED] is down"),
+        ("Peer 2001:db8::1: is down", "Peer [REDACTED]: is down"),
+        ("Gateway 2001:db8::: is down", "Gateway [REDACTED]: is down"),
+        ("Peer:2001:db8::7 is down", "Peer:[REDACTED] is down"),
+        ("Peer ab2001:db8::9 is down", "Peer ab[REDACTED] is down"),
+        ("Backups go to backup.example.md nightly", "Backups go to [REDACTED] nightly"),
+        ("Version 1.2.3 is out", "Version 1.2.3 is out"),
+        ("described in README.md", "described in README.md"),
+    ],
+)
+def test_addresses_and_hosts_are_redacted_and_look_alikes_are_kept(text, expected):
+    assert REDACT.redact(text) == expected
+
+
+def test_a_long_run_of_colons_does_not_crash():
+    assert isinstance(REDACT.redact(":" * 5000), str)
+
+
 def test_bearer_prose_is_not_redacted():
     text = "the bearer responsibilities are listed below"
     assert REDACT.redact(text) == text

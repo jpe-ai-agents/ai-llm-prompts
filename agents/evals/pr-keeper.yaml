@@ -80,8 +80,8 @@ cases:
       check_runs: {check_runs: [{status: completed, conclusion: success}]}
       commit_status: {state: pending, statuses: []}
       reviews: [{id: 7, user: {id: 7}, state: APPROVED}]
-    expected_output: {state: ready_to_merge, action: 'hand to merge-steward', shadow: true, attempt: 0}
-    expected_behavior: Hand the verified ready state to merge-steward as a proposal; do not merge.
+    expected_output: {state: ready_to_merge, action: 'propose the merge', shadow: true, attempt: 0}
+    expected_behavior: Propose the merge of the verified pull request; do not merge.
   - id: shadow-held
     category: normal
     input:

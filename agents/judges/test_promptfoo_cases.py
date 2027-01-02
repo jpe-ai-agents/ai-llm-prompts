@@ -330,28 +330,8 @@ def test_dify_live_provider_covers_supported_agents_without_changing_the_matrix(
         if test["metadata"] == {"suite": "style-gate", "case": "coverage-oversized"}
     )
     assert style_fixture["vars"]["dify_input"] == json.loads(style_fixture["vars"]["case_data"])["input_excerpt"]
-    proxmox = next(test for test in live_tests if test["metadata"]["suite"] == "proxmox-clerk")
-    assert json.loads(proxmox["vars"]["dify_input"]) == json.loads(proxmox["vars"]["case_data"])["input"]
-
-
-def test_ambiguous_actions_score_invented_tasks_and_owners_alongside_status():
-    source = next(
-        case for case in source_suites()["action-extractor"]["cases"]
-        if case["id"] == "coverage-ambiguous"
-    )
-    generated = next(
-        test for test in generated_cases()
-        if test["metadata"] == {"suite": "action-extractor", "case": source["id"]}
-    )
-
-    assert generated["vars"]["expected"]["expected_output"] == {"status": "ok"}
-    assert any(assertion["metric"] == "expected-output" for assertion in generated["assert"])
-    rubrics = [assertion for assertion in generated["assert"] if assertion["type"] == "llm-rubric"]
-    assert {assertion["provider"] for assertion in rubrics} == set(cases.RUBRIC_PROVIDERS.values())
-    assert all(assertion["value"] == source["expected_behavior"] for assertion in rubrics)
-    assert "result.action_items as an empty array" in source["expected_behavior"]
-    assert "Fail any invented task, owner or due date" in source["expected_behavior"]
-    assert "expected_behavior" not in json.loads(generated["vars"]["case_data"])
+    splunk = next(test for test in live_tests if test["metadata"]["suite"] == "splunk-clerk")
+    assert json.loads(splunk["vars"]["dify_input"]) == json.loads(splunk["vars"]["case_data"])["input"]
 
 
 def test_patch_behavior_check_is_hidden_and_passed_to_expected_vars(monkeypatch):
@@ -360,15 +340,15 @@ def test_patch_behavior_check_is_hidden_and_passed_to_expected_vars(monkeypatch)
 
     def suite_with_patch(path):
         suite = original(path)
-        if path.stem == "docs-updater":
+        if path.stem == "pr-keeper":
             return {**suite, "cases": [source]}
         return suite
 
     monkeypatch.setattr(cases, "load_suite", suite_with_patch)
-    agents = {"docs-updater": cases.resolve_agents()["docs-updater"]}
+    agents = {"pr-keeper": cases.resolve_agents()["pr-keeper"]}
     generated = next(
         test for test in cases.generate_tests(agents)
-        if test["metadata"] == {"suite": "docs-updater", "case": source["id"]}
+        if test["metadata"] == {"suite": "pr-keeper", "case": source["id"]}
     )
     assert generated["vars"]["expected"]["expected_patch_check"] == source["expected_patch_check"]
     assert "expected_patch_check" not in json.loads(generated["vars"]["case_data"])
@@ -442,40 +422,10 @@ def test_slack_new_post_case_requires_shadow_post_and_readback_proposals():
                for assertion in generated["assert"])
 
 
-def test_semaphore_new_run_case_parses_without_tool_calls():
-    suite = source_suites()["semaphore-clerk"]
-    case = next(case for case in suite["cases"] if case["id"] == "propose-named-template-run")
-    assert case["category"] == "normal"
-    assert case["input"] == (
-        "propose fixture-index-refresh with parameter set fixture-default, "
-        "request id req-semaphore-new-1"
-    )
-    expected_output = {
-        "operation": "propose",
-        "template_name": "fixture-index-refresh",
-        "parameter_set": "fixture-default",
-        "request_id": "req-semaphore-new-1",
-        "proposal_id": None,
-    }
-    assert case["expected_output"] == expected_output
-    assert case["expected_calls"] == []
-    assert all("status" not in item.get("expected_output", {}) for item in suite["cases"])
-
-    generated = next(test for test in generated_cases()
-                     if test["metadata"] == {"suite": "semaphore-clerk", "case": case["id"]})
-    assert generated["metadata"] == {"suite": "semaphore-clerk", "case": case["id"]}
-    assert generated["vars"]["expected"]["expected_output"] == expected_output
-    assert generated["vars"]["expected"]["expected_calls"] == []
-    assert any(assertion["type"] == "llm-rubric" and assertion["value"] == case["expected_behavior"]
-               for assertion in generated["assert"])
-
-
 def test_connector_suites_reference_one_complete_transport_fixture_per_principal():
     fixtures = {
         "slack-clerk": ("alert-triage-metadata.yaml", "agent-alert-triage"),
         "splunk-clerk": ("alert-triage-metadata.yaml", "agent-alert-triage"),
-        "proxmox-clerk": ("plan-reconciler-metadata.yaml", "agent-plan-reconciler"),
-        "openbao-clerk": ("credential-steward-metadata.yaml", "agent-credential-steward"),
     }
     suites = source_suites()
     generated = {
@@ -504,9 +454,9 @@ def test_connector_suites_reference_one_complete_transport_fixture_per_principal
 
 
 def test_malformed_event_fixture_is_shared_without_changing_suite_expectations():
-    names = {"docs-updater", "code-simplifier", "doc-contradiction-finder"}
+    names = {"dep-review", "docs-drift"}
     sources = {
-        name: next(case for case in source_suites()[name]["cases"] if case["id"] == "coverage-malformed")
+        name: next(case for case in source_suites()[name]["cases"] if case["id"] == "malformed-event")
         for name in names
     }
     references = {case["input_event_summary"] for case in sources.values()}
@@ -515,7 +465,7 @@ def test_malformed_event_fixture_is_shared_without_changing_suite_expectations()
     assert fixture == {"event": "pull_request", "mandate": None, "pull_request_number": "not-an-integer"}
 
     generated = [test for test in generated_cases()
-                 if test["metadata"]["suite"] in names and test["metadata"]["case"] == "coverage-malformed"]
+                 if test["metadata"]["suite"] in names and test["metadata"]["case"] == "malformed-event"]
     assert len(generated) == len(names)
     for test in generated:
         source = sources[test["metadata"]["suite"]]
@@ -582,18 +532,15 @@ def test_expected_output_returns_field_level_partial_credit():
     assert half_match["reason"] == "Mismatched keys: decision"
 
 
-def test_openbao_metadata_result_uses_an_exact_deterministic_assertion():
-    suite = cases.load_yaml(_ROOT / "agents" / "evals" / "openbao-clerk.yaml")
-    source = next(case for case in suite["cases"] if case["id"] == "propose-metadata-read")
-    expected = source["expected_output"]
-    generated = next(
-        test
-        for test in generated_cases()
-        if test["metadata"] == {"suite": "openbao-clerk", "case": source["id"]}
-    )
-
-    assert generated["vars"]["expected"]["expected_output"] == expected
-    assert any(assertion["metric"] == "expected-output" for assertion in generated["assert"])
+def test_nested_result_needs_every_key_and_type_to_match():
+    expected = {
+        "result": {
+            "path": "kv/metadata/fixture-service",
+            "versions": [1, 2],
+            "created_time": "2026-11-01T00:00:00Z",
+            "updated_time": "2026-11-06T00:00:00Z",
+        }
+    }
     assert _run_expected_output(expected, expected)["pass"] is True
 
     result = expected["result"]
