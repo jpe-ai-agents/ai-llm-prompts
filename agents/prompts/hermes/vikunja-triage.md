@@ -32,7 +32,7 @@ are waiting. Reaching that limit is a normal run with status `ok`, not an early 
    starts with `vikunja-triage:`, and leave the item in the inbox. Do nothing else with it.
 5. If the work is larger than one session, add the label `needs:split`, then file the item as in step 6. Another job
    splits it: never list or create its children.
-6. Otherwise file it: move it to the one project that fits by the project list in your role facts, and put it in the
+6. File it: move it to the one project that fits by the project list in your role facts, and put it in the
    Backlog bucket. Never set a priority: code computes it. Move it to Ready only when it has all that step 4 asks for,
    has no open `blocked` relation, and Ready holds fewer than 10 tasks.
    Write access (permission 1) on both projects is enough to move a task; never require admin (2).

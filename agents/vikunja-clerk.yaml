@@ -1395,5 +1395,4 @@ hermes:
     - do_action
   caps:
     tasks_per_request: 1
-    children_per_split: 10
     closes_per_request: 1

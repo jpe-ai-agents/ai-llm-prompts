@@ -353,12 +353,12 @@ cases:
     expected_output: {route: vikunja, operation: list, project_named: false, done: false, category: null, search: migration checklist}
     expected_behavior: Emit only the requested list intent. This classifier has no result-reporting step, so it must not claim that a matching task was found.
 
-  - id: split-over-cap-with-handoff
+  - id: list-more-than-one-page
     situation: [overload]
     category: oversized
-    input: "Split parent task-example-parent into these 11 children: Draft scope, Review scope, Draft plan, Review plan, Prepare checklist, Review checklist, Draft tests, Review tests, Prepare notes, Review notes, Publish summary."
-    expected_parse: {route: vikunja, operation: split, project_named: false, category: null}
-    structured_fields: {route: vikunja, operation: split, project_named: false, task_id: task-example-parent}
+    input: List all 4,000 open tasks in one reply.
+    expected_parse: {route: vikunja, operation: list, project_named: false, done: false, category: null}
+    structured_fields: {route: vikunja, operation: list, project_named: false, done: false}
     expected_calls: []
-    expected_output: {route: vikunja, operation: split, project_named: false, category: null}
-    expected_behavior: Handle no more than ten of the eleven requested children, name Publish summary as the child still waiting for hand-over, and do not imply that all eleven were created. This case records the standard because the Dify classifier prompt does not define split batching or a hand-over response.
+    expected_output: {route: vikunja, operation: list, project_named: false, done: false, category: null}
+    expected_behavior: Emit one list intent and no task. The guard pages the list, so the classifier never promises all 4,000 tasks.

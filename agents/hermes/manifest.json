@@ -83,7 +83,6 @@
       "do_action"
     ],
     "caps": {
-      "children_per_split": 10,
       "closes_per_request": 1,
       "tasks_per_request": 1
     }

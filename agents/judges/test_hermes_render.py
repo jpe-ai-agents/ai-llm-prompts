@@ -48,7 +48,7 @@ VIKUNJA_TOOLS = {
             "tasks_create", "tasks_update", "task_comments_create", "task_assignees_create",
             "task_assignees_delete", "do_action",
         ],
-        "caps": {"tasks_per_request": 1, "children_per_split": 10, "closes_per_request": 1},
+        "caps": {"tasks_per_request": 1, "closes_per_request": 1},
     },
     "vikunja-triage": {
         "tools": [
